@@ -183,7 +183,7 @@ test(recordingTitle, async () => {
   await steps().getByRole('button', { name: '完成当前步骤', exact: true }).click()
   await expect(steps()).toHaveAttribute('data-current-step', 'supply')
   await expect(steps().locator('[data-task-notice]')).toContainText('请检查当前接线')
-  await expect(steps().locator('[data-task-notice]')).toContainText('测量 supply')
+  await expect(steps().locator('[data-task-notice]')).toContainText('测量 实测供电')
   await page.getByRole('button', { name: '记录读数', exact: true }).click()
   await expect(supply).toHaveAttribute('data-captured-from', '')
   await expect(steps()).toHaveAttribute('data-completed-count', '2')

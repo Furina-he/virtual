@@ -85,16 +85,17 @@ test('T1.7 WIR-05 NFR-04 2 s 防抖自动存档、强杀重启崩溃恢复（恢
     await page2.evaluate(() => {
       location.hash = '#/practice/DG-05'
     })
-    await expect(page2.getByRole('banner').getByRole('heading')).toContainText('DG-05 基尔霍夫定律的验证与应用')
 
-    // 检测到未正常关闭的 .autosave 弹出崩溃恢复对话框
+    // 检测到未正常关闭的 .autosave 弹出崩溃恢复对话框（模态框打开期间 Radix 会对后台 banner 设置 aria-hidden）
     const recoveryDialog = page2.getByRole('dialog', { name: '检测到未保存的自动存档' })
-    await expect(recoveryDialog).toBeVisible({ timeout: 10_000 })
+    await expect(recoveryDialog).toBeVisible({ timeout: 15_000 })
+    await expect(page2.locator('header h1')).toContainText('DG-05 基尔霍夫定律的验证与应用')
     await expect(recoveryDialog).toContainText('2 根导线')
 
     // 一键恢复自动存档：恢复全部导线、表格与思考题，且强制处于断电状态
     await recoveryDialog.getByRole('button', { name: '恢复自动存档', exact: true }).click()
     await expect(recoveryDialog).toBeHidden()
+    await expect(page2.getByRole('banner').getByRole('heading')).toContainText('DG-05 基尔霍夫定律的验证与应用')
     await expect(page2.getByText('未上电')).toBeVisible()
     await expect(page2.getByText('导线：2')).toBeVisible()
 
