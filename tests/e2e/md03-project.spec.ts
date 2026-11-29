@@ -556,6 +556,7 @@ test(workflowTitle, async () => {
   }))
   expect(documentSize.scrollWidth).toBeLessThanOrEqual(documentSize.width)
   expect(documentSize.scrollHeight).toBeLessThanOrEqual(documentSize.height)
+  await showTab('实训指导')
   const guide = page.getByRole('tabpanel', { name: '实训指导', exact: true })
   for (const title of ['实训目的', '实训原理', '器材清单', '实训步骤', '注意事项', '思考题'])
     await expect(guide.getByRole('heading', { name: title, exact: true })).toHaveCount(1)

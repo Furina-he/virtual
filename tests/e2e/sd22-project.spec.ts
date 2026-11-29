@@ -93,6 +93,7 @@ test('SD-22 36 个真实 GLB 插孔、六项指导书、原创原理图和双模
   expect(projected.some((jack) => jack.ref.startsWith('dc1.'))).toBe(false)
   await expect(viewport()).toHaveAttribute('data-placed-instruments', '[]')
 
+  await page.getByRole('tab', { name: '实训指导', exact: true }).click()
   const guide = page.getByRole('tabpanel', { name: '实训指导', exact: true })
   for (const section of ['实训目的', '实训原理', '器材清单', '实训步骤', '注意事项', '思考题']) {
     await expect(guide.getByRole('heading', { name: section, exact: true })).toHaveCount(1)

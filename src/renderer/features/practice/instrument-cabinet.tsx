@@ -3,11 +3,23 @@ import type { Instrument } from '@shared/schema/instrument'
 import { ChevronDown, ChevronRight, GripVertical, Plus, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
+import { cn } from '@/lib/utils'
+import { useBenchView } from '@/three/bench-view'
 import { INSTRUMENT_DRAG_TYPE, useInstrumentPlacement } from './instrument-placement'
 import { instrumentCatalog } from './practice-content'
 import { circuitStore, placeInstrumentInFirstSlot, slotDisplayName, useCircuit } from './wiring-state'
 
-function CabinetInstrument({ instrument, disabled }: { instrument: Instrument; disabled: boolean }) {
+function CabinetInstrument({
+  instrument,
+  disabled,
+  recommended = false,
+  highlighted = false,
+}: {
+  instrument: Instrument
+  disabled: boolean
+  recommended?: boolean
+  highlighted?: boolean
+}) {
   const { ref, isDragging } = useDraggable({
     id: `cabinet-${instrument.id}`,
     type: INSTRUMENT_DRAG_TYPE,
@@ -15,7 +27,15 @@ function CabinetInstrument({ instrument, disabled }: { instrument: Instrument; d
     disabled,
   })
   return (
-    <div className="flex items-stretch gap-1">
+    <div
+      data-cabinet-recommended={recommended ? 'true' : undefined}
+      data-cabinet-highlighted={highlighted ? 'true' : undefined}
+      className={cn(
+        'flex items-stretch gap-1 rounded-md',
+        highlighted && 'ring-2 ring-primary ring-offset-1',
+        !highlighted && recommended && 'ring-1 ring-warning/60',
+      )}
+    >
       <Button
         ref={ref}
         variant="outline"
@@ -27,15 +47,23 @@ function CabinetInstrument({ instrument, disabled }: { instrument: Instrument; d
         data-dragging={isDragging}
       >
         <GripVertical className="shrink-0 text-muted-foreground" />
-        <span className="min-w-0 flex-1">{instrument.name}</span>
+        <span className="min-w-0 flex-1">
+          <span className="block">{instrument.name}</span>
+          {recommended && <span className="block text-xs font-normal text-warning">本步需要</span>}
+        </span>
       </Button>
       <Button
         size="sm"
-        variant="secondary"
+        variant={highlighted || recommended ? 'default' : 'secondary'}
         className="h-auto shrink-0 px-2"
         aria-label={`放置 ${instrument.name}`}
         title={`一键放置 ${instrument.name} 到首个空闲台面安装位`}
-        onClick={() => placeInstrumentInFirstSlot(instrument.id)}
+        onClick={() => {
+          const ok = placeInstrumentInFirstSlot(instrument.id)
+          if (ok && useBenchView.getState().highlightedCabinetInstrumentId === instrument.id) {
+            useBenchView.getState().highlightCabinetInstrument(null)
+          }
+        }}
       >
         <Plus />
         上台
@@ -47,13 +75,19 @@ function CabinetInstrument({ instrument, disabled }: { instrument: Instrument; d
 export function InstrumentCabinet({
   collapsed = false,
   onToggleCollapse,
+  recommendedInstrumentIds,
 }: {
   collapsed?: boolean
   onToggleCollapse?: (collapsed: boolean) => void
+  /** 引导模式下当前步骤尚待上台的台式仪表 ID 列表；自主模式传空。 */
+  recommendedInstrumentIds?: readonly string[]
 }) {
   const { allowedInstruments } = useInstrumentPlacement()
   const powered = useCircuit((state) => state.powered)
   const placed = useCircuit((state) => state.placedInstruments)
+  const highlightedInstrumentId = useBenchView((state) => state.highlightedCabinetInstrumentId)
+  const placedIds = new Set(placed.map((item) => item.instrumentId))
+  const recommendedSet = new Set(recommendedInstrumentIds ?? [])
   const available = instrumentCatalog.filter(
     (instrument) => instrument.mounting === 'desktop' && allowedInstruments.includes(instrument.id),
   )
@@ -95,7 +129,13 @@ export function InstrumentCabinet({
             {powered && <p className="text-xs text-warning">请先断电，再放置或移除仪表。</p>}
             <div className="space-y-2">
               {available.map((instrument) => (
-                <CabinetInstrument key={instrument.id} instrument={instrument} disabled={powered} />
+                <CabinetInstrument
+                  key={instrument.id}
+                  instrument={instrument}
+                  disabled={powered}
+                  recommended={recommendedSet.has(instrument.id) && !placedIds.has(instrument.id)}
+                  highlighted={highlightedInstrumentId === instrument.id}
+                />
               ))}
               {!available.length && <p className="text-xs text-muted-foreground">当前任务没有可选的台式仪表。</p>}
             </div>

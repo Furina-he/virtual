@@ -26,14 +26,14 @@
     },
     {
       "id": "rc_transient",
-      "text": "阶段 1（一阶 RC 零状态/零输入响应与 τ 测定）：断电按图连接 ins-func-gen.CH1→Rt1、Rt2→Ct1、Ct2→GND；示波器 CH1 接 Rt1（输入方波）、CH2 接 Ct1（电容电压 u_C）、GND 接 Ct2，点击“检查接线”。上电后调时基至 200 µs/div 或 500 µs/div，启用示波器双光标依次在 Rt = 1 kΩ、5 kΩ、10 kΩ 下测出 u_C 上升至 0.632·U_m 处的时间常数 τ。",
+      "text": "阶段 1（一阶 RC 零状态/零输入响应与 τ 测定）：断电按图连接信号发生器 CH1→Rt1、Rt2→Ct1、Ct2→信号发生器 GND；示波器 CH1 接 Rt1（输入方波）、CH2 接 Ct1（电容电压 u_C）、GND 接 Ct2，点击“检查接线”。上电后调时基至 200 µs/div 或 500 µs/div，启用示波器双光标依次在 Rt = 1 kΩ、5 kΩ、10 kΩ 下测出 u_C 上升至 0.632·U_m 处的时间常数 τ。",
       "measurePoints": ["u_in", "u_rc"],
       "checkWiring": true,
       "dataTable": "tau_measure"
     },
     {
       "id": "rl_transient",
-      "text": "阶段 2（一阶 RL 暂态响应测定）：断电改接 ins-func-gen.CH1→L1（10 mH）、L2→Rs1（51 Ω）、Rs2→GND；示波器 CH1 接 L1、CH2 接 Rs1、GND 接 Rs2，点击“检查接线”。上电调信号频率至 1 kHz，用光标观测电感支路电流波形（由 u_R 反映）的指数上升时间常数 τ = L / R_total ≈ 94 µs。",
+      "text": "阶段 2（一阶 RL 暂态响应测定）：断电改接信号发生器 CH1→L1（10 mH）、L2→Rs1（51 Ω）、Rs2→信号发生器 GND；示波器 CH1 接 L1、CH2 接 Rs1、GND 接 Rs2，点击“检查接线”。上电调信号频率至 1 kHz，用光标观测电感支路电流波形（由 u_R 反映）的指数上升时间常数 τ = L / R_total ≈ 94 µs。",
       "referenceNets": [
         ["ins-func-gen.CH1", "rlc1.LS_1"],
         ["rlc1.LS_2", "rlc1.RS_1"],

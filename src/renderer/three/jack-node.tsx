@@ -1,3 +1,4 @@
+import type { GuideMode } from '@domain/task'
 import { Html } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import { useEffect } from 'react'
@@ -7,15 +8,27 @@ import type { AssetAnchor } from './anchors'
 import { useBenchView } from './bench-view'
 
 // Canvas resolves the existing CSS token to sRGB; Three does not parse OKLCH.
-export function readHighlightColor() {
+export function readCssTokenColor(tokenName: string) {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 1
   const context = canvas.getContext('2d')
   if (!context) return new Color()
-  context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim()
+  context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim()
   context.fillRect(0, 0, 1, 1)
   const [r = 0, g = 0, b = 0] = context.getImageData(0, 0, 1, 1).data
   return new Color().setRGB(r / 255, g / 255, b / 255, SRGBColorSpace)
+}
+
+export function readHighlightColor() {
+  return readCssTokenColor('--primary')
+}
+
+export function readWarningColor() {
+  return readCssTokenColor('--warning')
+}
+
+export function readDestructiveColor() {
+  return readCssTokenColor('--destructive')
 }
 
 /** Visual ring and label only; picking is screen-space in `useWiringInteraction` (技术设计 §10.3). */
@@ -24,6 +37,9 @@ export function JackNode3D({
   globalId,
   assetName,
   color,
+  warningColor,
+  destructiveColor,
+  guideMode = 'guided',
   stackCount,
   pending,
 }: {
@@ -31,6 +47,9 @@ export function JackNode3D({
   globalId: string
   assetName: string
   color: Color
+  warningColor?: Color
+  destructiveColor?: Color
+  guideMode?: GuideMode
   stackCount: number
   pending: boolean
 }) {
@@ -38,17 +57,39 @@ export function JackNode3D({
   const showJackLabels = useBenchView((state) => state.showJackLabels)
   const nearby = useBenchView((state) => state.nearbyJacks.includes(globalId))
   const persistent = useBenchView((state) => state.persistentLabels.find((item) => item.id === globalId))
-  const diagnosticHighlighted = useBenchView(
-    (state) => Boolean(state.highlightedLink?.jacks.includes(globalId)) || state.pulsingJack === globalId,
-  )
+  const highlightedLink = useBenchView((state) => state.highlightedLink)
   const pulsing = useBenchView((state) => state.pulsingJack === globalId)
+
+  const linkVisible = Boolean(highlightedLink) && !(guideMode === 'free' && highlightedLink?.source === 'step')
+  const matchedBadge = linkVisible
+    ? highlightedLink?.endpointBadges?.find((badge) => badge.jackRef === globalId)
+    : undefined
+  const matchedMeterProbe = linkVisible
+    ? highlightedLink?.probeGuides?.find((probe) => probe.meterJack === globalId)
+    : undefined
+  const inLinkJacks = linkVisible && Boolean(highlightedLink?.jacks.includes(globalId))
+  const diagnosticHighlighted = inLinkJacks || Boolean(matchedMeterProbe) || pulsing
+
+  const isMeasureKind = Boolean(linkVisible && highlightedLink?.kind?.startsWith('measure-'))
+  const isRemoveKind = Boolean(linkVisible && highlightedLink?.kind === 'wire-remove')
+  const ringColor =
+    matchedBadge?.tone === 'destructive' || (inLinkJacks && isRemoveKind)
+      ? (destructiveColor ?? color)
+      : matchedBadge?.tone === 'warning' || (inLinkJacks && isMeasureKind) || matchedMeterProbe
+        ? (warningColor ?? color)
+        : color
+
+  const badgeText = matchedBadge?.text ?? (matchedMeterProbe ? `表端 ${matchedMeterProbe.meterLabel}` : null)
+  const badgeTone =
+    matchedBadge?.tone ?? (matchedMeterProbe || isMeasureKind ? 'warning' : isRemoveKind ? 'destructive' : 'primary')
+
   const invalidate = useThree((state) => state.invalidate)
   useEffect(() => {
     if (hovered || pending || nearby || persistent || diagnosticHighlighted || pulsing) invalidate()
   }, [hovered, pending, nearby, persistent, diagnosticHighlighted, pulsing, invalidate])
   return (
     <group position={anchor.position} quaternion={anchor.quaternion}>
-      {showJackLabels && persistent && !hovered && !pulsing && (
+      {showJackLabels && persistent && !hovered && !pulsing && !badgeText && (
         <Html center zIndexRange={[10, 0]} position={[0, 0, 0.012]} style={{ pointerEvents: 'none' }}>
           <span
             data-persistent-jack-label={globalId}
@@ -59,7 +100,7 @@ export function JackNode3D({
           </span>
         </Html>
       )}
-      {showJackLabels && !persistent && nearby && !hovered && !pulsing && (
+      {showJackLabels && !persistent && nearby && !hovered && !pulsing && !badgeText && (
         <Html center zIndexRange={[10, 0]} position={[0, 0.016, 0.012]} style={{ pointerEvents: 'none' }}>
           <span
             data-jack-label={globalId}
@@ -73,26 +114,46 @@ export function JackNode3D({
         <>
           <mesh position={[0, 0, 0.002]} userData={{ ignoreWiringHit: true }} raycast={() => null}>
             <ringGeometry args={[0.006, 0.0085, 24]} />
-            <meshBasicMaterial color={color} toneMapped={false} />
+            <meshBasicMaterial color={hovered || pending ? color : ringColor} toneMapped={false} />
           </mesh>
-          {pulsing && (
-            <>
-              <mesh position={[0, 0, 0.0025]} userData={{ ignoreWiringHit: true }} raycast={() => null}>
-                <ringGeometry args={[0.01, 0.013, 24]} />
-                <meshBasicMaterial color={color} transparent opacity={0.85} toneMapped={false} />
-              </mesh>
-              <Html center zIndexRange={[10, 0]} position={[0, 0.022, 0.014]} style={{ pointerEvents: 'none' }}>
-                <span
-                  data-pulsing-jack-badge={globalId}
-                  className="pointer-events-none rounded-sm border border-primary bg-primary px-1.5 py-0.5 text-xs font-medium whitespace-nowrap text-primary-foreground shadow-sm"
-                >
-                  {anchor.label}
-                </span>
-              </Html>
-            </>
+          {(pulsing || (inLinkJacks && (isMeasureKind || isRemoveKind))) && (
+            <mesh position={[0, 0, 0.0025]} userData={{ ignoreWiringHit: true }} raycast={() => null}>
+              <ringGeometry args={[0.01, 0.013, 24]} />
+              <meshBasicMaterial color={ringColor} transparent opacity={0.85} toneMapped={false} />
+            </mesh>
+          )}
+          {badgeText && !hovered && (
+            <Html center zIndexRange={[12, 0]} position={[0, 0.022, 0.014]} style={{ pointerEvents: 'none' }}>
+              <span
+                data-semantic-jack-badge={globalId}
+                data-semantic-badge-tone={badgeTone}
+                className={
+                  badgeTone === 'destructive'
+                    ? 'pointer-events-none inline-flex items-center gap-1 rounded-sm border border-destructive bg-destructive px-1.5 py-0.5 text-xs font-medium whitespace-nowrap text-primary-foreground shadow-sm'
+                    : badgeTone === 'warning'
+                      ? 'pointer-events-none inline-flex items-center gap-1 rounded-sm border border-warning bg-background/95 px-1.5 py-0.5 text-xs font-medium whitespace-nowrap text-foreground shadow-sm'
+                      : 'pointer-events-none inline-flex items-center gap-1 rounded-sm border border-primary bg-primary px-1.5 py-0.5 text-xs font-medium whitespace-nowrap text-primary-foreground shadow-sm'
+                }
+              >
+                {badgeTone === 'warning' && (
+                  <span className="size-1.5 shrink-0 rounded-full bg-warning" aria-hidden="true" />
+                )}
+                {badgeText}
+              </span>
+            </Html>
+          )}
+          {pulsing && !badgeText && !hovered && (
+            <Html center zIndexRange={[10, 0]} position={[0, 0.022, 0.014]} style={{ pointerEvents: 'none' }}>
+              <span
+                data-pulsing-jack-badge={globalId}
+                className="pointer-events-none rounded-sm border border-primary bg-primary px-1.5 py-0.5 text-xs font-medium whitespace-nowrap text-primary-foreground shadow-sm"
+              >
+                {anchor.label}
+              </span>
+            </Html>
           )}
           {hovered && (
-            <Html center zIndexRange={[10, 0]} position={[0, 0.025, 0.012]} style={{ pointerEvents: 'none' }}>
+            <Html center zIndexRange={[14, 0]} position={[0, 0.025, 0.012]} style={{ pointerEvents: 'none' }}>
               <TooltipProvider>
                 <Tooltip open>
                   <TooltipTrigger asChild>
@@ -100,6 +161,7 @@ export function JackNode3D({
                   </TooltipTrigger>
                   <TooltipContent data-jack-id={globalId} className="pointer-events-none">
                     {assetName} · {anchor.label}（{anchor.id}）{stackCount > 0 ? ` · 叠插 ${stackCount}` : ''}
+                    {badgeText ? ` · ${badgeText}` : ''}
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>

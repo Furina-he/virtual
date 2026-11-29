@@ -191,7 +191,7 @@ describe('task UI state', () => {
     selectTaskRow(project, 1)
     selectTaskSource('vm')
     writeTaskCell(project, 'readings', 1, 'u', 8)
-    taskStore.setState({ leftTab: 'steps', bottomTab: 'data', notice: 'old notice' })
+    taskStore.setState({ leftTab: 'guide', bottomTab: 'data', notice: 'old notice' })
     resetTask(project)
     expect(taskStore.getState()).toMatchObject({
       projectId: project.id,
@@ -207,11 +207,16 @@ describe('task UI state', () => {
       selectedTable: 'readings',
       selectedRow: 0,
       selectedSource: 'auto',
-      leftTab: 'guide',
+      leftTab: 'steps',
       bottomTab: 'instruments',
       notice: null,
       warnings: [],
       captures: {},
+    })
+    resetTask(project, 'free')
+    expect(taskStore.getState()).toMatchObject({
+      guideMode: 'free',
+      leftTab: 'guide',
     })
     expect(taskStore.getState().resetVersion).toBeGreaterThan(version)
     expect(taskStore).not.toHaveProperty('temporal')
@@ -220,6 +225,7 @@ describe('task UI state', () => {
       projectId: undefined,
       task: { completedSteps: [], tables: {} },
       selectedTable: '',
+      leftTab: 'guide',
       captures: {},
     })
   })

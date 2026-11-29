@@ -27,7 +27,7 @@
     },
     {
       "id": "differentiator",
-      "text": "阶段 1（RC 微分电路，τ ≪ tp，电阻端输出）：断电按图连接 ins-func-gen.CH1→Ct1、Ct2→Rt1、Rt2→GND；示波器 CH1 接 Ct1、CH2 接 Rt1、GND 接 Rt2，点击“检查接线”。上电观测方波上升/下降沿被变换为尖锐正负双向尖脉冲（Vpp ≈ 7.6 V，接近输入峰峰值 2 倍），记录至第 1 行；将 Ct 切至 0.1 µF（τ = 105 µs）观察脉冲变宽并记入第 2 行。",
+      "text": "阶段 1（RC 微分电路，τ ≪ tp，电阻端输出）：断电按图连接信号发生器 CH1→Ct1、Ct2→Rt1、Rt2→信号发生器 GND；示波器 CH1 接 Ct1、CH2 接 Rt1、GND 接 Rt2，点击“检查接线”。上电观测方波上升/下降沿被变换为尖锐正负双向尖脉冲（Vpp ≈ 7.6 V，接近输入峰峰值 2 倍），记录至第 1 行；将 Ct 切至 0.1 µF（τ = 105 µs）观察脉冲变宽并记入第 2 行。",
       "measurePoints": ["u_in_diff", "u_out_diff"],
       "checkWiring": true,
       "expect": { "measurePoint": "u_out_diff", "min": 6.5, "max": 8.4 },
@@ -35,7 +35,7 @@
     },
     {
       "id": "integrator",
-      "text": "阶段 2（RC 积分电路，τ ≫ tp，电容端输出）：断电对调 R 与 C 顺序，改为 ins-func-gen.CH1→Rt1、Rt2→Ct1、Ct2→GND；示波器 CH1 接 Rt1、CH2 接 Ct1、GND 接 Ct2，点击“检查接线”。设 Rt = 10 kΩ、Ct = 0.1 µF（τ = 1.005 ms），信号源调至 2 kHz（tp = 0.25 ms ≈ 0.25 τ）、4 Vpp 方波；上电观测输出变换为线性度良好的三角波（Vpp ≈ 0.50 V），记录至第 3 行；降频至 500 Hz（tp ≈ τ）对比弧形失真并记入第 4 行。",
+      "text": "阶段 2（RC 积分电路，τ ≫ tp，电容端输出）：断电对调 R 与 C 顺序，改为信号发生器 CH1→Rt1、Rt2→Ct1、Ct2→信号发生器 GND；示波器 CH1 接 Rt1、CH2 接 Ct1、GND 接 Ct2，点击“检查接线”。设 Rt = 10 kΩ、Ct = 0.1 µF（τ = 1.005 ms），信号源调至 2 kHz（tp = 0.25 ms ≈ 0.25 τ）、4 Vpp 方波；上电观测输出变换为线性度良好的三角波（Vpp ≈ 0.50 V），记录至第 3 行；降频至 500 Hz（tp ≈ τ）对比弧形失真并记入第 4 行。",
       "referenceNets": [
         ["ins-func-gen.CH1", "rlc1.TR_1"],
         ["rlc1.TR_2", "rlc1.TC_1"],

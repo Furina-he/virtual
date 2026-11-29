@@ -198,6 +198,27 @@ html[data-font-scale="1.25"] {
   stroke-width: 5;
 }
 
+.schematic-viewer [data-schematic-guide-highlighted="true"][data-schematic-guide-tone="primary"],
+.schematic-viewer [data-schematic-guide-highlighted="true"][data-schematic-guide-tone="primary"] circle {
+  stroke: var(--primary);
+  fill: var(--primary);
+  stroke-width: 4;
+}
+
+.schematic-viewer [data-schematic-guide-highlighted="true"][data-schematic-guide-tone="warning"],
+.schematic-viewer [data-schematic-guide-highlighted="true"][data-schematic-guide-tone="warning"] circle {
+  stroke: var(--warning);
+  fill: var(--warning);
+  stroke-width: 4.5;
+}
+
+.schematic-viewer [data-schematic-guide-highlighted="true"][data-schematic-guide-tone="destructive"],
+.schematic-viewer [data-schematic-guide-highlighted="true"][data-schematic-guide-tone="destructive"] circle {
+  stroke: var(--destructive);
+  fill: var(--destructive);
+  stroke-width: 4.5;
+}
+
 /* 站内大尺寸仪表面板浮层（T1.9B） */
 .instrument-enlarged-dialog {
   width: min(92vw, 68rem);

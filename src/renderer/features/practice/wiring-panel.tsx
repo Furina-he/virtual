@@ -1,3 +1,4 @@
+import { buildDiagnosticHighlight, type StepGuide } from '@domain/task'
 import type { WiringIssue } from '@domain/wiring-check'
 import type { Wire, WireColor } from '@shared/schema/circuit'
 import { Cable, ChevronsUpDown, Crosshair, Plus, Redo2, Trash2, Undo2 } from 'lucide-react'
@@ -262,7 +263,7 @@ const ISSUE_CODE_LABEL: Record<WiringIssue['code'], string> = {
   'source-short': '电源短接',
 }
 
-export function WiringPanel() {
+export function WiringPanel({ stepGuide }: { stepGuide?: StepGuide } = {}) {
   const wires = useCircuit((state) => state.wires)
   const selected = useCircuit((state) => state.selectedWireId)
   const wireColor = useCircuit((state) => state.wireColor)
@@ -339,23 +340,26 @@ export function WiringPanel() {
               {diagnosticIssues.map((issue, index) => {
                 const startJack = issue.jacks[0]
                 const endJack = issue.jacks[1]
-                const pair = startJack && endJack ? ([startJack, endJack] as const) : undefined
                 const isDanger = issue.code === 'source-short' || issue.code === 'ammeter-across-source'
-                const sourceType = isDanger ? 'danger' : 'diagnostic'
+                const isShortedMeasure = Boolean(issue.shortedMeasurePointId)
+                const highlightSpec = buildDiagnosticHighlight(issue, stepGuide)
+                const badgeLabel =
+                  isShortedMeasure && issue.code === 'extra-connection' ? '导线短接测点' : ISSUE_CODE_LABEL[issue.code]
+                const detailText =
+                  issue.code === 'missing-connection' && startJack && endJack
+                    ? `${jackName(startJack)} → ${jackName(endJack)}`
+                    : issue.message
                 return (
                   <li
                     key={`${issue.code}:${issue.jacks.join(':')}:${issue.message}`}
                     data-diagnostic-issue={issue.code}
+                    data-diagnostic-kind={highlightSpec.kind}
                     data-issue-jacks={issue.jacks.join(',')}
                     title={issue.message}
                     className="space-y-0.5 px-2 py-1 text-xs leading-snug hover:bg-accent/60"
                     onMouseEnter={() => {
                       if (issue.jacks.length) {
-                        useBenchView.getState().setHighlightedLink({
-                          jacks: issue.jacks,
-                          guidePair: pair,
-                          source: sourceType,
-                        })
+                        useBenchView.getState().setHighlightedLink(highlightSpec)
                       }
                     }}
                     onMouseLeave={() => useBenchView.getState().setHighlightedLink(null)}
@@ -363,12 +367,12 @@ export function WiringPanel() {
                     <div className="flex items-center justify-between gap-1">
                       <span
                         className={
-                          isDanger
+                          isDanger || isShortedMeasure
                             ? 'inline-block font-medium text-destructive'
                             : 'inline-block font-medium text-warning'
                         }
                       >
-                        {ISSUE_CODE_LABEL[issue.code]}
+                        {badgeLabel}
                       </span>
                       {startJack && (
                         <Button
@@ -377,16 +381,14 @@ export function WiringPanel() {
                           data-locate-issue={index}
                           aria-label={`定位问题 ${index + 1}`}
                           className="h-5 shrink-0 px-1.5"
-                          onClick={() => useBenchView.getState().locateJack(startJack, pair, sourceType)}
+                          onClick={() => useBenchView.getState().locateHighlight(startJack, highlightSpec)}
                         >
                           <Crosshair className="size-3" />
                           定位
                         </Button>
                       )}
                     </div>
-                    <p className="break-words text-foreground">
-                      {startJack && endJack ? `${jackName(startJack)} → ${jackName(endJack)}` : issue.message}
-                    </p>
+                    <p className="break-words text-foreground">{detailText}</p>
                   </li>
                 )
               })}

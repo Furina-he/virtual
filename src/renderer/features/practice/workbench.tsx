@@ -56,8 +56,17 @@ import { BenchViewport3D } from '@/three/bench-viewport'
 import { qualityPreset, useQuality } from '@/three/quality-store'
 import { formatRealtimeRatio } from '../../../domain/measurement/pace'
 import { buildMeasurementPlan } from '../../../domain/measurement/plan'
-import { assembleLabReport, currentTaskStep, GUIDE_MODE_LABELS, scopedReference } from '../../../domain/task'
-import { checkWiring, detectDanger } from '../../../domain/wiring-check'
+import {
+  assembleLabReport,
+  currentTaskStep,
+  deriveStepGuide,
+  GUIDE_MODE_LABELS,
+  measurePointLabelMap,
+  requiredMeasurements,
+  type StepLocateTarget,
+  scopedReference,
+} from '../../../domain/task'
+import { type CheckInput, checkWiring, detectDanger } from '../../../domain/wiring-check'
 import type { Project } from '../../../shared/schema/project'
 import { POWERED_INSTRUMENT_NOTICE, POWERED_WIRING_NOTICE } from '../../stores/circuit'
 import { InstrumentCabinet } from './instrument-cabinet'
@@ -65,14 +74,14 @@ import { InstrumentDock } from './instrument-dock'
 import { InstrumentPlacementProvider } from './instrument-placement'
 import { LiveReadingsBar } from './live-readings-bar'
 import { ModuleProperties, resetModuleSelection } from './module-controls'
-import { findProject, projectGuide } from './practice-content'
+import { findProject, instrumentCatalog, moduleCatalog, projectGuide } from './practice-content'
 import { TaskChartsPanel } from './task-charts'
 import { recordTaskReadings, TaskDataPanel, TaskStepsPanel } from './task-panel'
 import { usePersistedLayout } from './use-persisted-layout'
 import { useProjectStorage, useProjectStorageState } from './use-project-storage'
 import { WireContextMenu } from './wire-menu'
 import { WiringShortcuts } from './wiring-panel'
-import { activateProject, circuitStore, resetProject, useCircuit } from './wiring-state'
+import { activateProject, circuitStore, resetProject, useActivePlacements, useCircuit } from './wiring-state'
 import 'katex/dist/katex.min.css'
 
 type PanelHandle = ReturnType<typeof usePanelRef>
@@ -145,6 +154,7 @@ function TopBar({
     if (next === 'free') {
       useBenchView.getState().setShowGuide(false)
       useBenchView.getState().setHighlightedLink(null)
+      useBenchView.getState().highlightCabinetInstrument(null)
     }
     setTaskGuideMode(next)
   }
@@ -184,7 +194,9 @@ function TopBar({
       const state = taskStore.getState()
       const activeStep = currentTaskStep(project, state.task)
       const reference = scopedReference(project, activeStep)
-      const report = checkWiring(plan.checkInput, reference)
+      const report = checkWiring(plan.checkInput, reference, {
+        measurePointLabels: measurePointLabelMap(project, plan.checkInput),
+      })
       const issues = danger.length ? danger : report.issues
       const message = danger.length
         ? '存在电源短接或电流表并联接法。请先断电，检查电源两端和电流插孔。'
@@ -571,13 +583,55 @@ export function Workbench() {
   const leftTab = useTask((state) => state.leftTab)
   const bottomTab = useTask((state) => state.bottomTab)
   const guideMode = useTask((state) => state.guideMode)
+  const selectedRow = useTask((state) => state.selectedRow)
   const resetVersion = useTask((state) => state.resetVersion)
   const presentationMode = useSettings((state) => state.presentationMode)
   const task = useTask((state) => (state.projectId === project?.id ? state.task : undefined))
+  const placements = useActivePlacements()
+  const wires = useCircuit((state) => state.wires)
+  const powered = useCircuit((state) => state.powered)
+  const checkInput = useMemo<CheckInput>(
+    () => ({
+      modules: placements.flatMap(({ instanceId, assetId }) => {
+        const module = moduleCatalog.find((entry) => entry.id === assetId)
+        return module ? [{ instanceId, module }] : []
+      }),
+      instruments: placements.flatMap(({ instanceId, assetId }) => {
+        const instrument = instrumentCatalog.find((entry) => entry.id === assetId)
+        return instrument ? [{ instanceId, instrument }] : []
+      }),
+      wires,
+    }),
+    [placements, wires],
+  )
+  const activeStep = useMemo(() => (project && task ? currentTaskStep(project, task) : undefined), [project, task])
   const guideNets = useMemo(() => {
     if (!project || !task) return undefined
-    return scopedReference(project, currentTaskStep(project, task)).nets
-  }, [project, task])
+    return scopedReference(project, activeStep).nets
+  }, [project, task, activeStep])
+  const seriesBranches = useMemo(() => {
+    if (!project || !activeStep) return []
+    const req = requiredMeasurements(activeStep)
+    return req.flatMap((id) => {
+      const mp = project.reference.measurePoints.find((entry) => entry.id === id)
+      return mp?.branch ? [mp.branch] : []
+    })
+  }, [project, activeStep])
+  const stepGuide = useMemo(() => {
+    if (!project || !task) return undefined
+    return deriveStepGuide({
+      project,
+      taskState: task,
+      checkInput,
+      instrumentCatalog,
+      powered,
+      selectedRow,
+    })
+  }, [project, task, checkInput, powered, selectedRow])
+  const recommendedCabinetInstruments = useMemo(() => {
+    if (guideMode !== 'guided' || !stepGuide) return []
+    return stepGuide.instruments.filter((item) => !item.placed).map((item) => item.instrumentId)
+  }, [guideMode, stepGuide])
   const leftRef = usePanelRef()
   const rightRef = usePanelRef()
   const bottomRef = usePanelRef()
@@ -586,6 +640,27 @@ export function Workbench() {
   const center = usePersistedLayout('wb-center')
   const right = usePersistedLayout('wb-right')
   const storage = useProjectStorage(project, !activationError)
+  const handleFocusInstrumentCabinet = (instrumentId: string) => {
+    rightRef.current?.expand()
+    cabinetRef.current?.expand()
+    setCabinetCollapsed(false)
+    useBenchView.getState().highlightCabinetInstrument(instrumentId)
+  }
+  const handleFocusBenchInstrument = (instanceId: string) => {
+    if (useInstrumentPanels.getState().panels.some((panel) => panel.id === instanceId)) {
+      instrumentDockStore.getState().selectInstrument(instanceId, { expandFixed: true })
+      taskStore.setState({ bottomTab: 'instruments' })
+      if (!settingsStore.getState().presentationMode) bottomRef.current?.expand()
+    }
+  }
+  const handleLocateStepTarget = (target: StepLocateTarget) => {
+    useBenchView.getState().locateHighlight(target.jackRef, target.highlight)
+    if (target.highlight.instrumentId && !target.highlight.instrumentInstanceId) {
+      handleFocusInstrumentCabinet(target.highlight.instrumentId)
+    } else if (target.highlight.instrumentInstanceId) {
+      handleFocusBenchInstrument(target.highlight.instrumentInstanceId)
+    }
+  }
   const handleSelectStagePreset = (next: 'wiring' | 'debug') => {
     if (stagePreset === next) {
       rightRef.current?.expand()
@@ -739,7 +814,16 @@ export function Workbench() {
                 {project ? <SchematicViewer project={project} /> : <Placeholder>该项目的原理图尚未交付。</Placeholder>}
               </TabsContent>
               <TabsContent value="steps" className="min-h-0 overflow-auto">
-                {project ? <TaskStepsPanel project={project} /> : <Placeholder>该项目步骤尚未交付。</Placeholder>}
+                {project ? (
+                  <TaskStepsPanel
+                    project={project}
+                    stepGuide={stepGuide}
+                    onFocusInstrumentCabinet={handleFocusInstrumentCabinet}
+                    onFocusBenchInstrument={handleFocusBenchInstrument}
+                  />
+                ) : (
+                  <Placeholder>该项目步骤尚未交付。</Placeholder>
+                )}
               </TabsContent>
             </Tabs>
           </ResizablePanel>
@@ -750,6 +834,15 @@ export function Workbench() {
                 <BenchViewport3D
                   onReadyChange={setSceneReady}
                   guideNets={guideNets}
+                  checkInput={checkInput}
+                  seriesBranches={seriesBranches}
+                  stepGuide={stepGuide}
+                  showStepsShortcut={leftTab !== 'steps'}
+                  onOpenStepsTab={() => {
+                    leftRef.current?.expand()
+                    taskStore.setState({ leftTab: 'steps' })
+                  }}
+                  onLocateStepTarget={handleLocateStepTarget}
                   guideMode={guideMode}
                   onGuideBlocked={(message) => {
                     taskStore.setState({ notice: message })
@@ -830,6 +923,7 @@ export function Workbench() {
               >
                 <InstrumentCabinet
                   collapsed={cabinetCollapsed}
+                  recommendedInstrumentIds={recommendedCabinetInstruments}
                   onToggleCollapse={(nextCollapsed) => {
                     setCabinetCollapsed(nextCollapsed)
                     if (nextCollapsed) cabinetRef.current?.collapse()
@@ -839,7 +933,11 @@ export function Workbench() {
               </ResizablePanel>
               <ResizableHandle />
               <ResizablePanel id="properties" defaultSize="64" minSize={240}>
-                <ModuleProperties key={`${project?.id ?? 'unconfigured'}:${resetVersion}`} project={project} />
+                <ModuleProperties
+                  key={`${project?.id ?? 'unconfigured'}:${resetVersion}`}
+                  project={project}
+                  stepGuide={stepGuide}
+                />
               </ResizablePanel>
             </ResizablePanelGroup>
           </ResizablePanel>
@@ -865,7 +963,7 @@ export function Workbench() {
                 variant="destructive"
                 onClick={() => {
                   resetProject()
-                  resetTask(project)
+                  resetTask(project, settingsStore.getState().settings.guideMode)
                   instrumentDockStore.getState().resetDock()
                   useBenchView.getState().clearDiagnostics()
                   resetScopeAcquisition()

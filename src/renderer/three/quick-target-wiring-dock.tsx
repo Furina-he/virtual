@@ -1,4 +1,6 @@
-import { Search, X } from 'lucide-react'
+import { deriveQuickTargetHints, type GuideMode, type StepGuide } from '@domain/task'
+import type { CheckInput } from '@domain/wiring-check'
+import { AlertTriangle, Cable, Gauge, Search, X } from 'lucide-react'
 import { useEffect, useId, useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -37,10 +39,19 @@ function classifyDevice(
 /**
  * 免切镜跨设备快捷落点浮窗（技术设计 §10.3，T1.9B）：
  * - 进入 pendingJack 待接线/改接态时自动从 3D 视口右侧滑出；
+ * - 引导模式下置顶当前步骤建议落点/接表端子并提示勿短接测量端；自主模式严格不渲染建议；
  * - 悬停端子芯片时联动 hoveredJack，3D 预览导线实时吸附指向真实目标插孔；
  * - 单击即走 circuitStore.completeConnection 完成真实连线，支持 Shift 或开关连续同源引出。
  */
-export function QuickTargetWiringDock() {
+export function QuickTargetWiringDock({
+  stepGuide,
+  checkInput,
+  guideMode = 'guided',
+}: {
+  stepGuide?: StepGuide
+  checkInput?: CheckInput
+  guideMode?: GuideMode
+}) {
   const pending = useCircuit((state) => state.pendingJack)
   const pendingRewire = useCircuit((state) => state.pendingRewire)
   const wires = useCircuit((state) => state.wires)
@@ -78,6 +89,34 @@ export function QuickTargetWiringDock() {
     }
     return set
   }, [wires, pending, pendingRewire])
+
+  const quickHints = useMemo(() => {
+    if (guideMode !== 'guided' || !stepGuide || !checkInput || !pending) {
+      return { recommended: [], avoid: [] }
+    }
+    return deriveQuickTargetHints(stepGuide, pending, checkInput)
+  }, [guideMode, stepGuide, checkInput, pending])
+
+  const avoidMap = useMemo(
+    () => new Map(quickHints.avoid.map((item) => [item.jackRef, item.reason])),
+    [quickHints.avoid],
+  )
+
+  const recommendedEntries = useMemo(() => {
+    if (!quickHints.recommended.length) return []
+    const needle = query.trim().toLowerCase()
+    const jackByRef = new Map(jacks.map((jack) => [jack.ref, jack]))
+    return quickHints.recommended.flatMap((suggestion) => {
+      const jack = jackByRef.get(suggestion.jackRef)
+      if (!jack) return []
+      if (pendingRewire && jack.ref === pendingRewire.fixedJack) return []
+      if (needle) {
+        const haystack = `${jack.deviceName} ${jack.label} ${jack.id} ${jack.ref} ${suggestion.reason}`.toLowerCase()
+        if (!haystack.includes(needle)) return []
+      }
+      return [{ jack, suggestion }]
+    })
+  }, [quickHints.recommended, jacks, pendingRewire, query])
 
   const grouped = useMemo(() => {
     if (!pending) return []
@@ -178,6 +217,71 @@ export function QuickTargetWiringDock() {
       </div>
       <ScrollArea type="auto" className="min-h-0 flex-1">
         <div className="space-y-3 p-2">
+          {recommendedEntries.length > 0 && (
+            <div data-quick-target-recommended className="space-y-1.5 rounded-sm border bg-muted/40 p-2">
+              <div className="text-xs font-medium text-foreground">当前步骤建议落点</div>
+              <div className="space-y-1">
+                {recommendedEntries.map(({ jack, suggestion }) => {
+                  const linked = alreadyLinkedToSource.has(jack.ref)
+                  const isMeasure = suggestion.kind === 'measure'
+                  return (
+                    <Button
+                      key={`rec:${jack.ref}`}
+                      size="xs"
+                      variant="outline"
+                      disabled={linked}
+                      data-quick-target-rec-jack={jack.ref}
+                      title={`${jack.deviceName} · ${jack.label}（${jack.id}）· ${suggestion.reason}`}
+                      className={cn(
+                        'h-auto w-full justify-start gap-1.5 px-2 py-1 text-left text-xs',
+                        isMeasure ? 'border-warning/60' : 'border-primary/50',
+                      )}
+                      onMouseEnter={() => useBenchView.getState().setHover({ hoveredJack: jack.ref })}
+                      onFocus={() => useBenchView.getState().setHover({ hoveredJack: jack.ref })}
+                      onMouseLeave={() => {
+                        if (useBenchView.getState().hoveredJack === jack.ref) {
+                          useBenchView.getState().setHover({ hoveredJack: null })
+                        }
+                      }}
+                      onBlur={() => {
+                        if (useBenchView.getState().hoveredJack === jack.ref) {
+                          useBenchView.getState().setHover({ hoveredJack: null })
+                        }
+                      }}
+                      onClick={(event) => {
+                        const keepSource = !pendingRewire && (continuous || event.shiftKey)
+                        const ok = circuitStore.getState().completeConnection(jack.ref, { keepSource })
+                        if (ok && useBenchView.getState().hoveredJack === jack.ref) {
+                          useBenchView.getState().setHover({ hoveredJack: null })
+                        }
+                      }}
+                    >
+                      {isMeasure ? (
+                        <Gauge className="size-3 shrink-0 text-warning" />
+                      ) : (
+                        <Cable className="size-3 shrink-0 text-primary" />
+                      )}
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate font-medium text-foreground">
+                          {jack.deviceName} · {jack.label}
+                        </span>
+                        <span className="block truncate text-muted-foreground">{suggestion.reason}</span>
+                      </span>
+                    </Button>
+                  )
+                })}
+              </div>
+            </div>
+          )}
+          {quickHints.avoid.length > 0 && (
+            <div
+              data-quick-target-avoid
+              className="flex items-start gap-1.5 rounded-sm border border-warning/40 bg-muted/30 px-2 py-1.5 text-xs text-muted-foreground"
+            >
+              <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-warning" />
+              <span>当前起点是测量点，请接入对应电表端子，不要直接用导线短接另一测量端。</span>
+            </div>
+          )}
           {grouped.length === 0 ? (
             <p className="py-4 text-center text-xs text-muted-foreground">未找到匹配的端子。</p>
           ) : (
@@ -191,6 +295,7 @@ export function QuickTargetWiringDock() {
                   {group.jacks.map((jack) => {
                     const linked = alreadyLinkedToSource.has(jack.ref)
                     const isOriginal = pendingRewire?.originalJack === jack.ref
+                    const avoidReason = avoidMap.get(jack.ref)
                     return (
                       <Button
                         key={jack.ref}
@@ -198,8 +303,12 @@ export function QuickTargetWiringDock() {
                         variant="outline"
                         disabled={linked}
                         data-quick-target-jack={jack.ref}
-                        title={`${jack.deviceName} · ${jack.label}（${jack.id}）${linked ? ' · 已连接' : ''}`}
-                        className={cn('h-6 max-w-full px-2 text-xs', isOriginal && 'border-primary/50 text-primary')}
+                        title={`${jack.deviceName} · ${jack.label}（${jack.id}）${linked ? ' · 已连接' : ''}${avoidReason ? ` · ${avoidReason}` : ''}`}
+                        className={cn(
+                          'h-6 max-w-full px-2 text-xs',
+                          isOriginal && 'border-primary/50 text-primary',
+                          avoidReason && !linked && 'border-warning/60 text-muted-foreground',
+                        )}
                         onMouseEnter={() => useBenchView.getState().setHover({ hoveredJack: jack.ref })}
                         onFocus={() => useBenchView.getState().setHover({ hoveredJack: jack.ref })}
                         onMouseLeave={() => {
@@ -222,6 +331,7 @@ export function QuickTargetWiringDock() {
                       >
                         <span className="truncate">{jack.label}</span>
                         {linked && <span className="text-muted-foreground">已连</span>}
+                        {!linked && avoidReason && <span className="text-warning">勿短接</span>}
                       </Button>
                     )
                   })}

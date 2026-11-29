@@ -6,25 +6,31 @@ import {
   circuitPartition,
   jackLabeler,
   meterJacks,
+  plainWirePartition,
+  refMapper,
   type WiringIssue,
   wiredJacks,
 } from './common.ts'
 
 type Reference = Project['reference']
 
-/**
- * 参考拓扑里的实例 ID 换成台面上的实际实例 ID。
- * 固定仪表的实例 ID 就是仪表 id；学员放置的台式仪表在参考中按仪表 id 书写，映射到台面上该仪表的实例。
- */
-function refMapper(input: CheckInput): (r: string) => string {
-  const instances = new Set([...input.modules, ...input.instruments].map((x) => x.instanceId))
-  return (r) => {
-    const dot = r.indexOf('.')
-    const inst = r.slice(0, dot)
-    if (instances.has(inst)) return r
-    const placed = input.instruments.find((i) => i.instrument.id === inst)
-    return placed ? `${placed.instanceId}${r.slice(dot)}` : r
+export type CheckWiringOptions = {
+  /** 测量点 ID → 面向学生的中文测项名映射（避免 UI 裸露 u_c、i1 等内部标识）。 */
+  measurePointLabels?: Readonly<Record<string, string>>
+}
+
+function buildExpectedPartition(input: CheckInput, reference: Reference): UnionFind<string> {
+  const map = refMapper(input)
+  const expected = new UnionFind<string>()
+  // 参考电路中电流表按短路处理，电流插座等同接通
+  applyModuleInternals(expected, input, new Set())
+  for (const { instanceId, instrument } of input.instruments)
+    for (const j of instrument.jacks) expected.add(`${instanceId}.${j.id}`)
+  for (const net of reference.nets) {
+    const [first, ...rest] = net.map(map)
+    for (const j of rest) expected.union(first as string, j)
   }
+  return expected
 }
 
 function classesOf(uf: UnionFind<string>, universe: string[]): Map<string, string[]> {
@@ -38,28 +44,31 @@ function classesOf(uf: UnionFind<string>, universe: string[]): Map<string, strin
   return byRoot
 }
 
+function measureName(mpId: string, options?: CheckWiringOptions): string {
+  return options?.measurePointLabels?.[mpId] ?? mpId
+}
+
 /** 拓扑比对：比较两个插孔划分，差异转为可读提示（技术设计 §6 第 1、2 步） */
-export function checkTopology(input: CheckInput, reference: Reference): WiringIssue[] {
+export function checkTopology(input: CheckInput, reference: Reference, options?: CheckWiringOptions): WiringIssue[] {
   const label = jackLabeler(input)
   const map = refMapper(input)
   const meters = meterJacks(input)
 
   const student = circuitPartition(input)
-  const expected = new UnionFind<string>()
-  // 参考电路中电流表按短路处理，电流插座等同接通
-  applyModuleInternals(expected, input, new Set())
-  for (const { instanceId, instrument } of input.instruments)
-    for (const j of instrument.jacks) expected.add(`${instanceId}.${j.id}`)
-  for (const net of reference.nets) {
-    const [first, ...rest] = net.map(map)
-    for (const j of rest) expected.union(first as string, j)
-  }
+  const expected = buildExpectedPartition(input, reference)
 
   const universe = [...new Set([...student.groups().flat(), ...expected.groups().flat()])].filter((j) => !meters.has(j))
   const issues: WiringIssue[] = []
   const wired = wiredJacks(input)
   // 每组里优先挑学员实际接了线的插孔做代表，提示更好理解
   const pick = (group: string[]) => group.find((j) => wired.has(j)) ?? (group[0] as string)
+
+  const betweenMeasurePoints = reference.measurePoints
+    .filter((mp) => mp.between)
+    .map((mp) => {
+      const [p, n] = (mp.between as [string, string]).map(map) as [string, string]
+      return { mp, p, n }
+    })
 
   for (const group of classesOf(expected, universe).values()) {
     const pieces = [...classesOf(student, group).values()]
@@ -77,26 +86,56 @@ export function checkTopology(input: CheckInput, reference: Reference): WiringIs
     const pieces = [...classesOf(expected, group).values()]
     const [head, ...others] = pieces
     if (!head) continue
-    for (const piece of others)
-      issues.push({
-        severity: 'error',
-        code: 'extra-connection',
-        message: `${label(pick(head))} 与 ${label(pick(piece))} 之间多了连线，这两点不应相连。`,
-        jacks: [pick(head), pick(piece)],
-      })
+    for (const piece of others) {
+      const a = pick(head)
+      const b = pick(piece)
+      const shortedMp = betweenMeasurePoints.find(
+        ({ p, n }) =>
+          (expected.find(a) === expected.find(p) && expected.find(b) === expected.find(n)) ||
+          (expected.find(a) === expected.find(n) && expected.find(b) === expected.find(p)),
+      )
+      if (shortedMp) {
+        const what =
+          shortedMp.mp.kind === 'waveform' ? '示波器探头' : shortedMp.mp.kind === 'power' ? '功率表电压端' : '电压表'
+        issues.push({
+          severity: 'error',
+          code: 'extra-connection',
+          message: `${label(a)} 与 ${label(b)} 是 ${measureName(shortedMp.mp.id, options)} 测量点，不应使用导线直接短接，请拆除短接导线后改接${what}。`,
+          jacks: [a, b],
+          measureKind: shortedMp.mp.kind,
+          shortedMeasurePointId: shortedMp.mp.id,
+        })
+      } else {
+        issues.push({
+          severity: 'error',
+          code: 'extra-connection',
+          message: `${label(a)} 与 ${label(b)} 之间多了连线，这两点不应相连。`,
+          jacks: [a, b],
+        })
+      }
+    }
   }
   return issues
 }
 
 /** 测量点检查：电压表跨接在 between 两点，电流表串在 branch 中（技术设计 §6 第 3 步） */
-export function checkMeasurePoints(input: CheckInput, reference: Reference): WiringIssue[] {
+export function checkMeasurePoints(
+  input: CheckInput,
+  reference: Reference,
+  options?: CheckWiringOptions,
+): WiringIssue[] {
   const label = jackLabeler(input)
   const map = refMapper(input)
   const wired = wiredJacks(input)
   const full = circuitPartition(input)
+  const plain = plainWirePartition(input)
+  const expected = buildExpectedPartition(input, reference)
+  const internalsOnly = new UnionFind<string>()
+  applyModuleInternals(internalsOnly, input, wired)
   const issues: WiringIssue[] = []
 
   for (const mp of reference.measurePoints) {
+    const mpLabel = measureName(mp.id, options)
     if (mp.kind === 'power' && mp.between && mp.branch) {
       const [p, n] = mp.between.map(map) as [string, string]
       const [x, y] = mp.branch.map(map) as [string, string]
@@ -134,16 +173,31 @@ export function checkMeasurePoints(input: CheckInput, reference: Reference): Wir
         issues.push({
           severity: 'warning',
           code: 'measure-polarity',
-          message: `测量 ${mp.id} 的功率表电压端或电流端极性接反，有功功率读数为负。请检查同名端（*）接法。`,
+          message: `测量 ${mpLabel} 的功率表电压端或电流端极性接反，有功功率读数为负。请检查同名端（*）接法。`,
           jacks: [p, n, x, y],
+          measureKind: 'power',
+          measurePointId: mp.id,
         })
-      else if (!found)
+      else if (!found) {
+        const voltageShorted = expected.find(p) !== expected.find(n) && full.find(p) === full.find(n)
+        const currentShorted =
+          wired.has(x) &&
+          wired.has(y) &&
+          internalsOnly.find(x) !== internalsOnly.find(y) &&
+          plain.find(x) === plain.find(y)
         issues.push({
           severity: 'error',
           code: 'measure-missing',
-          message: `测量 ${mp.id} 需要将功率表电压端接在 ${label(p)} 与 ${label(n)} 两端，并将电流端串入 ${label(x)} 与 ${label(y)} 之间。`,
+          message:
+            voltageShorted || currentShorted
+              ? `测量 ${mpLabel} 需要将功率表电压端并联在 ${label(p)} 与 ${label(n)} 两端，并将电流端串入 ${label(x)} 与 ${label(y)} 之间，请拆除直接短接测量点的导线后再接功率表。`
+              : `测量 ${mpLabel} 需要将功率表电压端接在 ${label(p)} 与 ${label(n)} 两端，并将电流端串入 ${label(x)} 与 ${label(y)} 之间。`,
           jacks: [p, n, x, y],
+          measureKind: 'power',
+          measurePointId: mp.id,
+          ...(voltageShorted || currentShorted ? { shortedMeasurePointId: mp.id } : {}),
         })
+      }
       continue
     }
     if (mp.kind === 'current' && mp.branch) {
@@ -165,16 +219,29 @@ export function checkMeasurePoints(input: CheckInput, reference: Reference): Wir
         issues.push({
           severity: 'warning',
           code: 'measure-polarity',
-          message: `测量 ${mp.id} 的电流表极性接反，读数为负。电流应从电流表正端流入。`,
+          message: `测量 ${mpLabel} 的电流表极性接反，读数为负。电流应从电流表正端流入。`,
           jacks: [x, y],
+          measureKind: 'current',
+          measurePointId: mp.id,
         })
-      else if (!found)
+      else if (!found) {
+        const shortedByWire =
+          wired.has(x) &&
+          wired.has(y) &&
+          internalsOnly.find(x) !== internalsOnly.find(y) &&
+          plain.find(x) === plain.find(y)
         issues.push({
           severity: 'error',
           code: 'measure-missing',
-          message: `测量 ${mp.id} 需要把电流表串入 ${label(x)} 与 ${label(y)} 之间。`,
+          message: shortedByWire
+            ? `测量 ${mpLabel} 需要把电流表串入 ${label(x)} 与 ${label(y)} 之间，当前这两点被普通导线直接相连，请拆除短接导线后再串入电流表。`
+            : `测量 ${mpLabel} 需要把电流表串入 ${label(x)} 与 ${label(y)} 之间。`,
           jacks: [x, y],
+          measureKind: 'current',
+          measurePointId: mp.id,
+          ...(shortedByWire ? { shortedMeasurePointId: mp.id } : {}),
         })
+      }
       continue
     }
     if (!mp.between) continue
@@ -193,24 +260,33 @@ export function checkMeasurePoints(input: CheckInput, reference: Reference): Wir
       issues.push({
         severity: 'warning',
         code: 'measure-polarity',
-        message: `测量 ${mp.id} 的${what}正负端接反，读数为负。正端应接 ${label(p)}。`,
+        message: `测量 ${mpLabel} 的${what}正负端接反，读数为负。正端应接 ${label(p)}。`,
         jacks: [p, n],
+        measureKind: mp.kind,
+        measurePointId: mp.id,
       })
-    else if (!found)
+    else if (!found) {
+      const shortedByWire = expected.find(p) !== expected.find(n) && full.find(p) === full.find(n)
       issues.push({
         severity: 'error',
         code: 'measure-missing',
-        message: `测量 ${mp.id} 需要把${what}接在 ${label(p)} 与 ${label(n)} 两端。`,
+        message: shortedByWire
+          ? `测量 ${mpLabel} 需要把${what}接在 ${label(p)} 与 ${label(n)} 两端，当前这两点被导线直接短接，请先拆除短接导线后再接入${what}。`
+          : `测量 ${mpLabel} 需要把${what}接在 ${label(p)} 与 ${label(n)} 两端。`,
         jacks: [p, n],
+        measureKind: mp.kind,
+        measurePointId: mp.id,
+        ...(shortedByWire ? { shortedMeasurePointId: mp.id } : {}),
       })
+    }
   }
   return issues
 }
 
 /** "检查接线"：拓扑 + 测量点。仪表接法不参与拓扑判定（WIR-03） */
-export function checkWiring(input: CheckInput, reference: Reference) {
-  const topology = checkTopology(input, reference)
-  const measurements = checkMeasurePoints(input, reference)
+export function checkWiring(input: CheckInput, reference: Reference, options?: CheckWiringOptions) {
+  const topology = checkTopology(input, reference, options)
+  const measurements = checkMeasurePoints(input, reference, options)
   return {
     circuitOk: topology.length === 0,
     measurementsOk: measurements.every((i) => i.severity !== 'error'),

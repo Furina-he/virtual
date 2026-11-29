@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/dialog'
 import { projectSchematic, projectSchematicSvg } from '@/features/practice/practice-content'
 import { circuitStore, jackName, useCircuit, useWiringJacks } from '@/features/practice/wiring-state'
+import { useTask } from '@/stores/task'
 import { useBenchView } from '@/three/bench-view'
 import type { Project } from '../../../shared/schema/project'
 import { extractSchematicJackLinks, resolveJackRefFromElement, resolveSchematicJackClick } from './schematic-link'
@@ -22,6 +23,8 @@ function InteractiveSvgCanvas({
   availableJackRefs,
   activeJack,
   pendingJack,
+  guideHighlightedJacks,
+  guideTone,
   syncBenchHover = true,
   onHoverJack,
   onClickJack,
@@ -32,6 +35,8 @@ function InteractiveSvgCanvas({
   availableJackRefs: readonly string[]
   activeJack: string | null
   pendingJack: string | null
+  guideHighlightedJacks: ReadonlySet<string>
+  guideTone: 'primary' | 'warning' | 'destructive'
   syncBenchHover?: boolean
   onHoverJack: (jackRef: string | null) => void
   onClickJack: (jackRef: string, options: { shiftKey: boolean; focusBench: boolean }) => void
@@ -135,14 +140,22 @@ function InteractiveSvgCanvas({
     for (const [jackRef, elements] of linkedElementsRef.current.entries()) {
       const highlighted = activeJack === jackRef
       const isPending = pendingJack === jackRef
+      const isGuideHighlighted = guideHighlightedJacks.has(jackRef)
       for (const element of elements) {
         if (highlighted) element.setAttribute('data-schematic-highlighted', 'true')
         else element.removeAttribute('data-schematic-highlighted')
         if (isPending) element.setAttribute('data-schematic-pending', 'true')
         else element.removeAttribute('data-schematic-pending')
+        if (isGuideHighlighted) {
+          element.setAttribute('data-schematic-guide-highlighted', 'true')
+          element.setAttribute('data-schematic-guide-tone', guideTone)
+        } else {
+          element.removeAttribute('data-schematic-guide-highlighted')
+          element.removeAttribute('data-schematic-guide-tone')
+        }
       }
     }
-  }, [activeJack, pendingJack])
+  }, [activeJack, pendingJack, guideHighlightedJacks, guideTone])
 
   return (
     <div className="relative overflow-hidden rounded-md border bg-background">
@@ -158,11 +171,26 @@ export function SchematicViewer({ project }: { project: Project }) {
   const svgText = projectSchematicSvg(project)
   const jacks = useWiringJacks()
   const hoveredJack = useBenchView((s) => s.hoveredJack)
+  const highlightedLink = useBenchView((s) => s.highlightedLink)
+  const guideMode = useTask((s) => s.guideMode)
   const pendingJack = useCircuit((s) => s.pendingJack)
   const pendingRewire = useCircuit((s) => s.pendingRewire)
   const wires = useCircuit((s) => s.wires)
   const [localHover, setLocalHover] = useState<string | null>(null)
   const [selectedJack, setSelectedJack] = useState<string | null>(null)
+
+  const guideHighlightedJacks = useMemo(() => {
+    if (!highlightedLink || (guideMode === 'free' && highlightedLink.source === 'step')) {
+      return new Set<string>()
+    }
+    return new Set(highlightedLink.jacks)
+  }, [highlightedLink, guideMode])
+  const guideTone: 'primary' | 'warning' | 'destructive' =
+    highlightedLink?.kind === 'wire-remove'
+      ? 'destructive'
+      : highlightedLink?.kind?.startsWith('measure-')
+        ? 'warning'
+        : 'primary'
 
   const availableJackRefs = useMemo(() => jacks.map((jack) => jack.ref), [jacks])
   const links = useMemo(
@@ -213,6 +241,8 @@ export function SchematicViewer({ project }: { project: Project }) {
         availableJackRefs={availableJackRefs}
         activeJack={activeJack}
         pendingJack={pendingJack}
+        guideHighlightedJacks={guideHighlightedJacks}
+        guideTone={guideTone}
         onHoverJack={setLocalHover}
         onClickJack={handleJackClick}
       />
@@ -289,6 +319,8 @@ export function SchematicViewer({ project }: { project: Project }) {
               availableJackRefs={availableJackRefs}
               activeJack={activeJack}
               pendingJack={pendingJack}
+              guideHighlightedJacks={guideHighlightedJacks}
+              guideTone={guideTone}
               syncBenchHover={false}
               onHoverJack={setLocalHover}
               onClickJack={handleJackClick}

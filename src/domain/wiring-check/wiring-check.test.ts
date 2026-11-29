@@ -140,6 +140,27 @@ describe('接线检查', () => {
     expect(codes(r.issues)).toContain('measure-missing')
   })
 
+  it('用普通导线直接短接电压测点或电流插座时给出专属拆线改表提示并支持中文测项名', () => {
+    const shortedVoltage = checkWiring(input([...supplyWires, { a: 'dc1.KH_F', b: 'dc1.KH_A' }]), reference, {
+      measurePointLabels: { I1: '支路电流 I1', U_FA: '电压 U_FA' },
+    })
+    const extraIssue = shortedVoltage.issues.find((i) => i.code === 'extra-connection')
+    const mpIssue = shortedVoltage.issues.find((i) => i.code === 'measure-missing' && i.measurePointId === 'U_FA')
+    expect(extraIssue?.shortedMeasurePointId).toBe('U_FA')
+    expect(extraIssue?.message).toContain('电压 U_FA')
+    expect(extraIssue?.message).toContain('拆除短接导线')
+    expect(mpIssue?.shortedMeasurePointId).toBe('U_FA')
+    expect(mpIssue?.message).toContain('拆除短接导线')
+
+    const shortedCurrent = checkWiring(input([...supplyWires, { a: 'dc1.KH_I1A', b: 'dc1.KH_I1B' }]), reference, {
+      measurePointLabels: { I1: '支路电流 I1', U_FA: '电压 U_FA' },
+    })
+    const iIssue = shortedCurrent.issues.find((i) => i.code === 'measure-missing' && i.measurePointId === 'I1')
+    expect(iIssue?.shortedMeasurePointId).toBe('I1')
+    expect(iIssue?.message).toContain('支路电流 I1')
+    expect(iIssue?.message).toContain('拆除短接导线')
+  })
+
   it('桥路检流计跨接在两个独立节点间时不误判为多余短接', () => {
     const comp = Module.parse(load('content/modules/mod-dc-components/module.json'))
     const galv = Instrument.parse(load('content/instruments/ins-galvanometer/instrument.json'))

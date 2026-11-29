@@ -1,4 +1,4 @@
-import { missingReferenceLinks } from '@domain/wiring-check'
+import { type CheckInput, missingReferenceLinks } from '@domain/wiring-check'
 import { Html, Line } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import type { Wire, WireColor } from '@shared/schema/circuit'
@@ -468,55 +468,217 @@ export function PatchCords3D({
   )
 }
 
-/** 单条诊断/步骤悬停或定位的 3D 引导虚线（T1.9B）：不触发 CordBatch 重建；自主模式下屏蔽过程引导。 */
+function findWiresConnecting(wires: readonly Wire[], jacks: readonly string[]): Wire[] {
+  if (jacks.length < 2 || wires.length === 0) return []
+  const jackSet = new Set(jacks)
+  const direct = wires.filter((wire) => jackSet.has(wire.a) && jackSet.has(wire.b))
+  if (direct.length > 0) return direct
+
+  // 若两孔经中间节点间接相连，按 BFS 找出最短导线链路以便标红提示拆除
+  const [start, target] = jacks
+  if (!start || !target) return []
+  const queue: string[] = [start]
+  const prev = new Map<string, { node: string; wire: Wire }>()
+  const visited = new Set<string>([start])
+  while (queue.length > 0) {
+    const cur = queue.shift()
+    if (!cur) break
+    if (cur === target) break
+    for (const wire of wires) {
+      const next = wire.a === cur ? wire.b : wire.b === cur ? wire.a : null
+      if (!next || visited.has(next)) continue
+      visited.add(next)
+      prev.set(next, { node: cur, wire })
+      queue.push(next)
+    }
+  }
+  if (!prev.has(target)) return []
+  const chain: Wire[] = []
+  let node = target
+  while (node !== start) {
+    const step = prev.get(node)
+    if (!step) break
+    chain.push(step.wire)
+    node = step.node
+  }
+  return chain
+}
+
+/**
+ * 单条诊断/步骤悬停或定位的 3D 语义化视觉引导（不触发 CordBatch 重建；自主模式下屏蔽过程引导）：
+ * - kind === 'wire'：画工程蓝主电路虚线；
+ * - kind === 'wire-remove'：绝不画建议导线，改为标红实际多余/短接导线；
+ * - kind === 'measure-*'：绝不在被测两点间画导线，匹配仪表在台面上时从仪表端子引出独立琥珀色接表点线。
+ */
 export function DiagnosticGuideCord({
   jacks,
   color,
+  warningColor,
+  destructiveColor,
   region,
   guideMode,
 }: {
   jacks: WiringJack[]
   color: Color
+  warningColor: Color
+  destructiveColor: Color
   region: RefObject<HTMLElement | null>
   guideMode: 'guided' | 'free'
 }) {
   const highlighted = useBenchView((state) => state.highlightedLink)
+  const wires = useCircuit((state) => state.wires)
   const invalidate = useThree((state) => state.invalidate)
-  const pair = useMemo(() => {
-    if (!highlighted?.guidePair) return null
+
+  const visual = useMemo(() => {
+    if (!highlighted) return null
     if (guideMode === 'free' && highlighted.source === 'step') return null
-    const [a, b] = highlighted.guidePair
-    if (!jacks.some((jack) => jack.ref === a) || !jacks.some((jack) => jack.ref === b)) return null
-    const guide: Wire = { id: `diag:${a}:${b}`, a, b, color: 'white' }
-    const { geometry, path } = patchCordGeometry(guide, jacks, [guide], wiringScene.workSurface)
-    geometry.dispose()
-    return { key: `${a}:${b}`, path }
-  }, [highlighted, jacks, guideMode])
+
+    const placed = new Set(jacks.map((jack) => jack.ref))
+    const effectiveKind = highlighted.kind ?? (highlighted.guidePair ? 'wire' : undefined)
+
+    if (effectiveKind === 'wire' && highlighted.guidePair) {
+      const [a, b] = highlighted.guidePair
+      if (!placed.has(a) || !placed.has(b)) return null
+      const guide: Wire = { id: `diag:${a}:${b}`, a, b, color: 'white' }
+      const { geometry, path } = patchCordGeometry(guide, jacks, [guide], wiringScene.workSurface)
+      geometry.dispose()
+      return {
+        kind: 'wire' as const,
+        linkKey: `${a}:${b}`,
+        lines: [{ id: guide.id, path, connected: false }],
+      }
+    }
+
+    if (effectiveKind === 'wire-remove') {
+      const badWires = findWiresConnecting(wires, highlighted.jacks)
+      const lines = badWires
+        .filter((wire) => placed.has(wire.a) && placed.has(wire.b))
+        .map((wire) => {
+          const { geometry, path } = patchCordGeometry(wire, jacks, wires, wiringScene.workSurface)
+          geometry.dispose()
+          return { id: `remove:${wire.id}`, path, connected: false }
+        })
+      return {
+        kind: 'wire-remove' as const,
+        linkKey: '',
+        lines,
+      }
+    }
+
+    if (effectiveKind?.startsWith('measure-')) {
+      const probes = (highlighted.probeGuides ?? []).filter(
+        (probe) => placed.has(probe.meterJack) && placed.has(probe.targetJack),
+      )
+      const lines = probes.map((probe) => {
+        const guide: Wire = {
+          id: `probe:${probe.meterJack}:${probe.targetJack}`,
+          a: probe.meterJack,
+          b: probe.targetJack,
+          color: 'white',
+        }
+        const { geometry, path } = patchCordGeometry(guide, jacks, [guide], wiringScene.workSurface)
+        geometry.dispose()
+        return {
+          id: guide.id,
+          key: `${probe.meterJack}:${probe.targetJack}`,
+          path,
+          connected: probe.connected,
+        }
+      })
+      return {
+        kind: effectiveKind,
+        linkKey: '',
+        probeKeys: lines.map((line) => line.key).join(' '),
+        lines,
+      }
+    }
+
+    return null
+  }, [highlighted, jacks, wires, guideMode])
 
   useEffect(() => {
     const element = region.current
     if (element) {
-      if (pair) element.dataset.diagnosticGuideLink = pair.key
-      else delete element.dataset.diagnosticGuideLink
+      if (visual?.kind === 'wire' && visual.linkKey) {
+        element.dataset.diagnosticGuideLink = visual.linkKey
+      } else {
+        delete element.dataset.diagnosticGuideLink
+      }
+      if (visual) {
+        element.dataset.diagnosticGuideKind = visual.kind
+      } else {
+        delete element.dataset.diagnosticGuideKind
+      }
+      if (visual && 'probeKeys' in visual && visual.probeKeys) {
+        element.dataset.diagnosticProbeLinks = visual.probeKeys
+      } else {
+        delete element.dataset.diagnosticProbeLinks
+      }
     }
     invalidate()
     return () => {
-      if (element) delete element.dataset.diagnosticGuideLink
+      if (element) {
+        delete element.dataset.diagnosticGuideLink
+        delete element.dataset.diagnosticGuideKind
+        delete element.dataset.diagnosticProbeLinks
+      }
     }
-  }, [pair, region, invalidate])
+  }, [visual, region, invalidate])
 
-  if (!pair) return null
+  if (!visual || visual.lines.length === 0) return null
+
+  if (visual.kind === 'wire') {
+    const line = visual.lines[0]
+    if (!line) return null
+    return (
+      <Line
+        points={line.path}
+        color={color}
+        lineWidth={2.5}
+        dashed
+        dashSize={0.014}
+        gapSize={0.008}
+        toneMapped={false}
+        raycast={() => null}
+      />
+    )
+  }
+
+  if (visual.kind === 'wire-remove') {
+    return (
+      <>
+        {visual.lines.map((line) => (
+          <Line
+            key={line.id}
+            points={line.path}
+            color={destructiveColor}
+            lineWidth={4}
+            toneMapped={false}
+            raycast={() => null}
+          />
+        ))}
+      </>
+    )
+  }
+
   return (
-    <Line
-      points={pair.path}
-      color={color}
-      lineWidth={2.5}
-      dashed
-      dashSize={0.014}
-      gapSize={0.008}
-      toneMapped={false}
-      raycast={() => null}
-    />
+    <>
+      {visual.lines.map((line) => (
+        <Line
+          key={line.id}
+          points={line.path}
+          color={warningColor}
+          lineWidth={line.connected ? 1.5 : 2.5}
+          dashed
+          dashSize={0.008}
+          gapSize={0.006}
+          transparent={line.connected}
+          opacity={line.connected ? 0.35 : 0.95}
+          toneMapped={false}
+          raycast={() => null}
+        />
+      ))}
+    </>
   )
 }
 
@@ -524,26 +686,31 @@ export function DiagnosticGuideCord({
 export function GuideCords({
   jacks,
   nets,
+  checkInput,
+  seriesBranches,
   color,
   region,
 }: {
   jacks: WiringJack[]
   nets: readonly (readonly string[])[]
+  checkInput?: CheckInput
+  seriesBranches?: readonly (readonly [string, string])[]
   color: Color
   region: RefObject<HTMLElement | null>
 }) {
   const wires = useCircuit((state) => state.wires)
+  const highlighted = useBenchView((state) => state.highlightedLink)
   const paths = useMemo(() => {
     const placed = new Set(jacks.map((jack) => jack.ref))
-    return missingReferenceLinks(nets, wires)
+    return missingReferenceLinks(nets, wires, checkInput, seriesBranches)
       .filter(([a, b]) => placed.has(a) && placed.has(b))
       .map(([a, b]) => {
         const guide: Wire = { id: `guide:${a}:${b}`, a, b, color: 'white' }
         const { geometry, path } = patchCordGeometry(guide, jacks, [guide], wiringScene.workSurface)
         geometry.dispose()
-        return { id: guide.id, path }
+        return { id: guide.id, a, b, path }
       })
-  }, [jacks, nets, wires])
+  }, [jacks, nets, wires, checkInput, seriesBranches])
   const invalidate = useThree((state) => state.invalidate)
   useEffect(() => {
     const element = region.current
@@ -553,21 +720,32 @@ export function GuideCords({
       if (element) delete element.dataset.guideLinks
     }
   }, [paths, region, invalidate])
+  const hasFocus = Boolean(highlighted)
   return (
     <>
-      {paths.map((item) => (
-        <Line
-          key={item.id}
-          points={item.path}
-          color={color}
-          lineWidth={2}
-          dashed
-          dashSize={0.012}
-          gapSize={0.008}
-          toneMapped={false}
-          raycast={() => null}
-        />
-      ))}
+      {paths.map((item) => {
+        const isFocusedWire =
+          highlighted?.kind === 'wire' &&
+          highlighted.guidePair &&
+          ((highlighted.guidePair[0] === item.a && highlighted.guidePair[1] === item.b) ||
+            (highlighted.guidePair[0] === item.b && highlighted.guidePair[1] === item.a))
+        const dimmed = hasFocus && !isFocusedWire
+        return (
+          <Line
+            key={item.id}
+            points={item.path}
+            color={color}
+            lineWidth={dimmed ? 1.5 : 2}
+            dashed
+            dashSize={0.012}
+            gapSize={0.008}
+            transparent={dimmed}
+            opacity={dimmed ? 0.18 : 0.92}
+            toneMapped={false}
+            raycast={() => null}
+          />
+        )
+      })}
     </>
   )
 }

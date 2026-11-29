@@ -1,5 +1,6 @@
 import { moduleControlValid } from '@domain/circuit/module-controls'
 import { findLearnResourceForBenchTarget } from '@domain/learn/catalog'
+import type { StepGuide } from '@domain/task'
 import type { Project } from '@shared/schema/project'
 import { BookOpen } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -138,7 +139,7 @@ function ModuleLedStrip({ instanceId, module }: { instanceId: string; module: Mo
   )
 }
 
-export function ModuleProperties({ project }: { project?: Project }) {
+export function ModuleProperties({ project, stepGuide }: { project?: Project; stepGuide?: StepGuide }) {
   const navigate = useNavigate()
   const location = useLocation()
   const tab = moduleSelection((state) => state.tab)
@@ -170,7 +171,7 @@ export function ModuleProperties({ project }: { project?: Project }) {
         <TabsTrigger value="fault">排故</TabsTrigger>
       </TabsList>
       <TabsContent value="wiring" className="min-h-0 flex-1 overflow-hidden">
-        <WiringPanel />
+        <WiringPanel stepGuide={stepGuide} />
       </TabsContent>
       <TabsContent value="controls" className="min-h-0 flex-1 overflow-auto">
         <section aria-label="模块控件" data-instance-id={active?.instanceId ?? ''} className="space-y-3 p-3">

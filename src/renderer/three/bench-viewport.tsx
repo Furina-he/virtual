@@ -1,8 +1,9 @@
 import { useDroppable } from '@dnd-kit/react'
-import { canToggleReferenceOverlay, type GuideMode } from '@domain/task'
+import { canToggleReferenceOverlay, type GuideMode, type StepGuide, type StepLocateTarget } from '@domain/task'
+import type { CheckInput } from '@domain/wiring-check'
 import { CameraControls, ContactShadows, Environment, Html, useEnvironment, useGLTF } from '@react-three/drei'
 import { addAfterEffect, Canvas, type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
-import { Power, X } from 'lucide-react'
+import { ChevronDown, ChevronRight, Crosshair, ListChecks, Power, X } from 'lucide-react'
 import { useReducedMotion } from 'motion/react'
 import {
   Component,
@@ -56,7 +57,7 @@ import { InstrumentControls3D, InstrumentKnobPopover } from './instrument-contro
 import { InstrumentScreens } from './instrument-screens'
 import { createSlotTargets, pickInstrumentSlot, type SlotTarget } from './instrument-slot-picking'
 import { layoutVisibleJackLabels } from './jack-label-layout'
-import { JackNode3D, readHighlightColor } from './jack-node'
+import { JackNode3D, readDestructiveColor, readHighlightColor, readWarningColor } from './jack-node'
 import { cloneQualityModel } from './model-quality'
 import { ModuleControls3D } from './module-controls'
 import { DiagnosticGuideCord, DraftCord, GuideCords, PatchCords3D, wireEndpointPositions } from './patch-cords'
@@ -535,6 +536,8 @@ function PreviewModels({
   enabled,
   registry,
   guideNets,
+  checkInput,
+  seriesBranches,
   guideMode,
 }: {
   onReady: (summary: PreviewSummary) => void
@@ -543,6 +546,8 @@ function PreviewModels({
   enabled: boolean
   registry: RefObject<Map<string, Object3D>>
   guideNets: readonly (readonly string[])[]
+  checkInput?: CheckInput
+  seriesBranches?: readonly (readonly [string, string])[]
   guideMode: GuideMode
 }) {
   const showGuide = useBenchView((state) => state.showGuide)
@@ -585,6 +590,8 @@ function PreviewModels({
     }
   }, [models, region, registry])
   const highlight = useMemo(readHighlightColor, [])
+  const warningColor = useMemo(readWarningColor, [])
+  const destructiveColor = useMemo(readDestructiveColor, [])
   const slots = useMemo(
     () =>
       models.flatMap((item) =>
@@ -723,8 +730,24 @@ function PreviewModels({
       <InstrumentSlotTargets targets={slots} />
       <PatchCords3D jacks={actualJacks} highlight={highlight} region={region} />
       <DraftCord jacks={actualJacks} draft={interaction.draft} meshRef={draftMesh} />
-      <DiagnosticGuideCord jacks={actualJacks} color={highlight} region={region} guideMode={guideMode} />
-      {showGuide && <GuideCords jacks={actualJacks} nets={guideNets} color={highlight} region={region} />}
+      <DiagnosticGuideCord
+        jacks={actualJacks}
+        color={highlight}
+        warningColor={warningColor}
+        destructiveColor={destructiveColor}
+        region={region}
+        guideMode={guideMode}
+      />
+      {showGuide && (
+        <GuideCords
+          jacks={actualJacks}
+          nets={guideNets}
+          checkInput={checkInput}
+          seriesBranches={seriesBranches}
+          color={highlight}
+          region={region}
+        />
+      )}
       {models.map(({ asset, instanceId, position, rotation, model, anchors }) => (
         <group key={instanceId} position={position} rotation={rotation}>
           {/* biome-ignore lint/a11y/noStaticElementInteractions: Opaque Three.js geometry blocks raycasts to hidden objects; not a DOM control. */}
@@ -765,6 +788,9 @@ function PreviewModels({
                 globalId={`${instanceId}.${anchor.id}`}
                 assetName={asset.name}
                 color={highlight}
+                warningColor={warningColor}
+                destructiveColor={destructiveColor}
+                guideMode={guideMode}
                 stackCount={jackStackCount(wires, `${instanceId}.${anchor.id}`)}
                 pending={pending === `${instanceId}.${anchor.id}`}
               />
@@ -807,15 +833,32 @@ function quickDevicePriority(assetId: string, kind: string, isDesktop: boolean):
 export function BenchViewport3D({
   onReadyChange,
   guideNets = noGuide,
+  checkInput,
+  seriesBranches,
+  stepGuide,
+  showStepsShortcut = false,
+  onOpenStepsTab,
+  onLocateStepTarget,
   guideMode = 'guided',
   onGuideBlocked,
 }: {
   onReadyChange?: (ready: boolean) => void
   /** Reference nets of the current step, drawn dashed when the guide toggle is on. */
   guideNets?: readonly (readonly string[])[]
+  /** Current circuit check input so 3D reference cords map desktop instruments and commonNets accurately. */
+  checkInput?: CheckInput
+  /** Series ammeter branches active in this step (excluded from plain reference cords so meters are not bypassed). */
+  seriesBranches?: readonly (readonly [string, string])[]
+  /** Derived live step guide for guided-mode micro-bar & quick-target recommendations. */
+  stepGuide?: StepGuide
+  /** True when left steps panel is hidden or another left tab is active, showing a quick jump button. */
+  showStepsShortcut?: boolean
+  onOpenStepsTab?: () => void
+  onLocateStepTarget?: (target: StepLocateTarget) => void
   guideMode?: GuideMode
   onGuideBlocked?: (message: string) => void
 }) {
+  const [stepBarCollapsed, setStepBarCollapsed] = useState(false)
   const showGuide = useBenchView((state) => state.showGuide)
   const wireXRay = useBenchView((state) => state.wireXRay)
   const showJackLabels = useBenchView((state) => state.showJackLabels)
@@ -1116,7 +1159,7 @@ export function BenchViewport3D({
         data-drop-target={drop.isDropTarget}
         className="relative min-h-0 flex-1"
       >
-        {pending && (
+        {pending ? (
           <div
             data-pending-wire-banner
             className="pointer-events-none absolute top-2.5 left-2.5 z-10 flex items-center gap-1.5 rounded-md border border-primary/40 bg-background/95 px-2.5 py-1 text-xs shadow-sm"
@@ -1135,6 +1178,90 @@ export function BenchViewport3D({
               <X />
             </Button>
           </div>
+        ) : (
+          guideMode === 'guided' &&
+          stepGuide?.step &&
+          loadState === 'ready' && (
+            <div
+              data-guided-step-bar
+              data-collapsed={stepBarCollapsed ? 'true' : 'false'}
+              className="pointer-events-none absolute top-2.5 right-24 left-2.5 z-10 flex items-start"
+            >
+              {stepBarCollapsed ? (
+                <Button
+                  size="xs"
+                  variant="outline"
+                  aria-label="展开当前步骤引导条"
+                  className="pointer-events-auto gap-1 bg-background/95 shadow-sm"
+                  onClick={() => setStepBarCollapsed(false)}
+                >
+                  <ChevronRight className="size-3" />
+                  <span className="font-mono">
+                    第 {stepGuide.stepIndex + 1}/{stepGuide.totalSteps} 步
+                  </span>
+                </Button>
+              ) : (
+                <div className="pointer-events-auto flex max-w-xl min-w-0 items-center gap-1.5 rounded-md border bg-background/95 px-2 py-1 text-xs shadow-sm">
+                  <span className="shrink-0 rounded-sm bg-primary/10 px-1.5 py-0.5 font-mono font-medium text-primary">
+                    第 {stepGuide.stepIndex + 1}/{stepGuide.totalSteps} 步
+                  </span>
+                  <span
+                    className={cn(
+                      'min-w-0 flex-1 truncate',
+                      stepGuide.wires.extra.length > 0 ? 'font-medium text-destructive' : 'text-foreground',
+                    )}
+                    title={stepGuide.readiness.nextActionSummary}
+                  >
+                    {stepGuide.readiness.nextActionSummary}
+                  </span>
+                  {stepGuide.readiness.primaryLocate && (
+                    <Button
+                      size="xs"
+                      variant="outline"
+                      className="h-5 shrink-0 gap-1 px-1.5"
+                      aria-label={stepGuide.readiness.primaryLocate.label}
+                      onMouseEnter={() => {
+                        const target = stepGuide.readiness.primaryLocate
+                        if (target) useBenchView.getState().setHighlightedLink(target.highlight)
+                      }}
+                      onMouseLeave={() => useBenchView.getState().setHighlightedLink(null)}
+                      onClick={() => {
+                        const target = stepGuide.readiness.primaryLocate
+                        if (!target) return
+                        if (onLocateStepTarget) onLocateStepTarget(target)
+                        else useBenchView.getState().locateHighlight(target.jackRef, target.highlight)
+                      }}
+                    >
+                      <Crosshair className="size-3" />
+                      定位
+                    </Button>
+                  )}
+                  {showStepsShortcut && onOpenStepsTab && (
+                    <Button
+                      size="xs"
+                      variant="ghost"
+                      className="h-5 shrink-0 gap-1 px-1.5"
+                      aria-label="切至步骤面板"
+                      onClick={onOpenStepsTab}
+                    >
+                      <ListChecks className="size-3" />
+                      步骤
+                    </Button>
+                  )}
+                  <Button
+                    size="icon-xs"
+                    variant="ghost"
+                    className="size-5 shrink-0"
+                    aria-label="收起当前步骤引导条"
+                    title="收起当前步骤引导条"
+                    onClick={() => setStepBarCollapsed(true)}
+                  >
+                    <ChevronDown className="size-3" />
+                  </Button>
+                </div>
+              )}
+            </div>
+          )
         )}
         <Button
           size="xs"
@@ -1154,7 +1281,7 @@ export function BenchViewport3D({
           <span>{powered ? '电源开' : '电源关'}</span>
         </Button>
         <BenchOnboarding ready={loadState === 'ready'} />
-        <QuickTargetWiringDock />
+        <QuickTargetWiringDock stepGuide={stepGuide} checkInput={checkInput} guideMode={guideMode} />
         <InstrumentKnobPopover />
         <AssetBoundary key={attempt} onError={onError} onRetry={retry}>
           {contextLost ? (
@@ -1184,6 +1311,8 @@ export function BenchViewport3D({
                   enabled={loadState === 'ready'}
                   registry={models}
                   guideNets={effectiveGuideNets}
+                  checkInput={checkInput}
+                  seriesBranches={seriesBranches}
                   guideMode={guideMode}
                 />
                 {settings.shadows > 0 && (

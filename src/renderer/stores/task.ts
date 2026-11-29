@@ -18,6 +18,7 @@ import {
   type GuideMode,
   type MeasurementSnapshot,
   measurementUnit,
+  measurePointLabelMap,
   normalizeQuestionAnswers,
   observeFaultSymptom,
   recordCurrentReading,
@@ -82,7 +83,7 @@ export const taskStore = createStore<TaskUiState>()(() => ({
   selectedTable: '',
   selectedRow: 0,
   selectedSource: 'auto',
-  leftTab: 'guide',
+  leftTab: 'steps',
   bottomTab: 'instruments',
   notice: null,
   noticeDetail: null,
@@ -125,7 +126,7 @@ export function resetTask(project?: Project, defaultGuideMode: GuideMode = 'guid
     selectedTable: project?.dataTables[0]?.id ?? '',
     selectedRow: 0,
     selectedSource: 'auto',
-    leftTab: 'guide',
+    leftTab: project ? (defaultGuideMode === 'guided' ? 'steps' : 'guide') : 'guide',
     bottomTab: 'instruments',
     notice: null,
     noticeDetail: null,
@@ -264,7 +265,9 @@ function freshWiring(project: Project, step: Step) {
   try {
     const state = circuitStore.getState()
     const plan = buildMeasurementPlan(benchCircuitInput(state), state.powered, 'task-check')
-    const report = checkWiring(plan.checkInput, scopedReference(project, step))
+    const report = checkWiring(plan.checkInput, scopedReference(project, step), {
+      measurePointLabels: measurePointLabelMap(project, plan.checkInput),
+    })
     const dangers = detectDanger(plan.checkInput)
     return {
       correct: report.circuitOk && report.measurementsOk && dangers.length === 0,

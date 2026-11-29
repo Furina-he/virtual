@@ -1,3 +1,4 @@
+import type { EndpointBadge, GuideLinkKind, HighlightSpec, ProbeGuidePair } from '@domain/task'
 import type { WiringIssue } from '@domain/wiring-check'
 import { create } from 'zustand'
 import type { CameraPreset } from './asset-catalog'
@@ -7,8 +8,16 @@ import type { PlacedJackLabel } from './jack-label-layout'
 export type ViewPreset = CameraPreset | `focus:${string}`
 
 export interface HighlightedDiagnosticLink {
+  kind?: GuideLinkKind
   jacks: readonly string[]
+  /** 仅主电路导线引导（kind === 'wire'）使用；测点与拆除项严禁填此字段。 */
   guidePair?: readonly [string, string]
+  /** 双阶段测点引导：推荐仪表已在台面上时，从仪表端子到被测点的独立接表点线。 */
+  probeGuides?: readonly ProbeGuidePair[]
+  /** 3D 插孔旁语义极性/拆除标牌。 */
+  endpointBadges?: readonly EndpointBadge[]
+  instrumentId?: string
+  instrumentInstanceId?: string
   /** 过程提示类高亮在自主模式下会被严格屏蔽，仅安全告警允许。 */
   source?: 'diagnostic' | 'step' | 'danger'
 }
@@ -44,6 +53,8 @@ interface BenchViewState {
   highlightedLink: HighlightedDiagnosticLink | null
   /** Jack currently pulsing after clicking [定位] (T1.9B). */
   pulsingJack: string | null
+  /** Desktop instrument template ID highlighted in the right cabinet when user locates a missing instrument. */
+  highlightedCabinetInstrumentId: string | null
   setPreset: (preset: ViewPreset | null) => void
   focus: (instanceId: string) => void
   /** Esc: leave a device close-up for the work view. Returns false when nothing changed. */
@@ -62,6 +73,8 @@ interface BenchViewState {
   setAltHeld: (held: boolean) => void
   setDiagnosticIssues: (issues: readonly WiringIssue[], notice?: string | null) => void
   setHighlightedLink: (link: HighlightedDiagnosticLink | null) => void
+  highlightCabinetInstrument: (instrumentId: string | null) => void
+  locateHighlight: (jackRef: string, spec: HighlightSpec | HighlightedDiagnosticLink) => void
   locateJack: (
     jackRef: string,
     guidePair?: readonly [string, string],
@@ -74,6 +87,7 @@ const none: readonly string[] = []
 const noLabels: readonly PlacedJackLabel[] = []
 const noIssues: readonly WiringIssue[] = []
 let pulseTimer: ReturnType<typeof setTimeout> | null = null
+let cabinetTimer: ReturnType<typeof setTimeout> | null = null
 
 /** Transient view state; it never enters the circuit undo history. */
 export const useBenchView = create<BenchViewState>()((set, get) => ({
@@ -94,6 +108,7 @@ export const useBenchView = create<BenchViewState>()((set, get) => ({
   diagnosticNotice: null,
   highlightedLink: null,
   pulsingJack: null,
+  highlightedCabinetInstrumentId: null,
   setPreset: (preset) =>
     set({
       preset,
@@ -156,7 +171,20 @@ export const useBenchView = create<BenchViewState>()((set, get) => ({
       diagnosticNotice: issues.length ? notice : null,
     }),
   setHighlightedLink: (highlightedLink) => set({ highlightedLink }),
-  locateJack: (jackRef, guidePair, source = 'diagnostic') => {
+  highlightCabinetInstrument: (instrumentId) => {
+    if (cabinetTimer) {
+      clearTimeout(cabinetTimer)
+      cabinetTimer = null
+    }
+    set({ highlightedCabinetInstrumentId: instrumentId })
+    if (instrumentId) {
+      cabinetTimer = setTimeout(() => {
+        cabinetTimer = null
+        if (get().highlightedCabinetInstrumentId === instrumentId) set({ highlightedCabinetInstrumentId: null })
+      }, 3600)
+    }
+  },
+  locateHighlight: (jackRef, spec) => {
     const dot = jackRef.indexOf('.')
     const instanceId = dot > 0 ? jackRef.slice(0, dot) : null
     if (pulseTimer) clearTimeout(pulseTimer)
@@ -171,23 +199,40 @@ export const useBenchView = create<BenchViewState>()((set, get) => ({
           }
         : {}),
       pulsingJack: jackRef,
-      highlightedLink: {
-        jacks: guidePair ? [...guidePair] : [jackRef],
-        guidePair,
-        source,
-      },
+      highlightedLink: spec,
     })
+    if (spec.instrumentId && !spec.instrumentInstanceId) {
+      get().highlightCabinetInstrument(spec.instrumentId)
+    }
     pulseTimer = setTimeout(() => {
       pulseTimer = null
       if (get().pulsingJack === jackRef) set({ pulsingJack: null })
     }, 2400)
+  },
+  locateJack: (jackRef, guidePair, source = 'diagnostic') => {
+    get().locateHighlight(jackRef, {
+      kind: guidePair ? 'wire' : undefined,
+      jacks: guidePair ? [...guidePair] : [jackRef],
+      guidePair,
+      source,
+    })
   },
   clearDiagnostics: () => {
     if (pulseTimer) {
       clearTimeout(pulseTimer)
       pulseTimer = null
     }
-    set({ diagnosticIssues: noIssues, diagnosticNotice: null, highlightedLink: null, pulsingJack: null })
+    if (cabinetTimer) {
+      clearTimeout(cabinetTimer)
+      cabinetTimer = null
+    }
+    set({
+      diagnosticIssues: noIssues,
+      diagnosticNotice: null,
+      highlightedLink: null,
+      pulsingJack: null,
+      highlightedCabinetInstrumentId: null,
+    })
   },
   setNearbyJacks: (ids) => {
     const current = get().nearbyJacks

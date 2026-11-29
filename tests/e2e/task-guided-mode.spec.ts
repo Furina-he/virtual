@@ -31,24 +31,26 @@ test('T1.5 TSK-01/03/07 WIR-08 引导/自主模式切换联动 3D 参考虚线�
     await expect(page.getByRole('banner').getByRole('heading')).toContainText('MD-07 三极管放大电路故障排除')
     await expect(viewport(page)).toHaveAttribute('data-assets-state', 'ready', { timeout: 30_000 })
 
-    // 1. 引导模式下开启 3D 参考接线虚线，切换到自主模式后自动隐藏且禁止开启
+    // 1. 引导模式下默认直达“步骤”标签页并显示 3D 左上角步骤微提示条，开启参考接线虚线后切换自主模式全部隐藏
     await expect(viewport(page)).toHaveAttribute('data-guide-mode', 'guided')
+    await expect(page.getByRole('tab', { name: '步骤', exact: true })).toHaveAttribute('aria-selected', 'true')
+    await expect(viewport(page).locator('[data-guided-step-bar]')).toBeVisible()
     await expect(viewport(page)).toHaveAttribute('data-reference-guide', 'off')
     await viewport(page).getByRole('button', { name: '参考接线', exact: true }).click()
     await expect(viewport(page)).toHaveAttribute('data-reference-guide', 'on')
 
-    // 切换到左栏“步骤”标签页，核对引导模式过程提示与定位列表可见（文案已净化为中文测项名）
-    await page.getByRole('tab', { name: '步骤', exact: true }).click()
+    // 核对引导模式过程提示与结构化定位列表可见（文案已净化为中文测项名）
     await expect(stepsPanel(page)).toHaveAttribute('data-guide-mode', 'guided')
     const measureHint = stepsPanel(page).locator('[data-step-hint="measure-locate"]')
     await expect(measureHint).toHaveAttribute('data-measure-points', 'uc')
     await expect(measureHint).toContainText('需测项：')
     await expect(stepsPanel(page).locator('[data-step-locate-list]')).toBeVisible()
 
-    // 点击顶栏切换为“自主模式” -> 3D 参考虚线立即关闭，且步骤过程测点提示与定位列表全部隐藏
+    // 点击顶栏切换为“自主模式” -> 3D 参考虚线、微提示条、步骤过程测点提示与定位列表全部隐藏
     await page.getByRole('button', { name: '切换引导或自主模式', exact: true }).click()
     await expect(viewport(page)).toHaveAttribute('data-guide-mode', 'free')
     await expect(viewport(page)).toHaveAttribute('data-reference-guide', 'off')
+    await expect(viewport(page).locator('[data-guided-step-bar]')).toHaveCount(0)
     await expect(viewport(page).locator('[data-guide-mode-notice]')).toContainText('自主模式')
     await expect(stepsPanel(page).locator('[data-step-hint="measure-locate"]')).toHaveCount(0)
     await expect(stepsPanel(page).locator('[data-step-locate-list]')).toHaveCount(0)
@@ -113,6 +115,70 @@ test('T1.5 TSK-01/03/07 WIR-08 引导/自主模式切换联动 3D 参考虚线�
     await expect(dataPanel(page).locator('[data-task-warnings]')).toContainText('排故标准供电为 12 V')
 
     await page.getByRole('button', { name: '断电', exact: true }).click()
+    expect(errors).toEqual([])
+  } finally {
+    await app.close()
+  }
+})
+
+test('真机实测回归：DG-14 引导模式区分导线与双阶段测点接表、映射信号发生器并拦截测点短接', async () => {
+  const app = await electron.launch({
+    args: ['.'],
+    env: { ...process.env, VIRTUAL_USER_DATA: mkdtempSync(join(tmpdir(), 'virtual-guided-dg14-')) },
+  })
+  const errors: string[] = []
+  try {
+    const page = await app.firstWindow()
+    page.on('pageerror', (error) => errors.push(error.message))
+    await expect(viewport(page)).toHaveAttribute('data-assets-state', 'ready', { timeout: 30_000 })
+    await page.evaluate(() => {
+      location.hash = '#/practice/DG-14'
+    })
+    await expect(page.getByRole('banner').getByRole('heading')).toContainText('DG-14')
+    await expect(viewport(page)).toHaveAttribute('data-assets-state', 'ready', { timeout: 30_000 })
+
+    // 引导模式默认打开“步骤”页签与 3D 左上角步骤微提示条
+    await expect(page.getByRole('tab', { name: '步骤', exact: true })).toHaveAttribute('aria-selected', 'true')
+    await expect(viewport(page).locator('[data-guided-step-bar]')).toBeVisible()
+
+    // 推进到第 2 步（wire：串联 RLC 回路 + 测量电容电压 U_C）
+    await stepsPanel(page).getByRole('button', { name: '完成当前步骤', exact: true }).click()
+    await expect(stepsPanel(page)).toHaveAttribute('data-current-step', 'wire')
+
+    // 阶段 1（未放毫伏表时）：定位测点 U_C，绝不在电容两端画导线虚线（无 data-diagnostic-guide-link）
+    const ucLocateItem = stepsPanel(page).locator('[data-step-locate-item="mp:u_c"]')
+    await expect(ucLocateItem).toHaveAttribute('data-measure-status', 'need-instrument')
+    await ucLocateItem.locator('[data-step-locate-btn="mp:u_c"]').click()
+    await expect(viewport(page)).toHaveAttribute('data-diagnostic-guide-kind', 'measure-voltage')
+    await expect(viewport(page)).not.toHaveAttribute('data-diagnostic-guide-link', /.+/)
+    await expect(viewport(page)).not.toHaveAttribute('data-diagnostic-probe-links', /.+/)
+
+    // 从右栏仪表柜上台信号发生器与交流毫伏表
+    const cabinet = page.getByRole('region', { name: '仪表柜', exact: true })
+    await cabinet.getByRole('button', { name: '放置 双通道函数信号发生器', exact: true }).click()
+    await cabinet.getByRole('button', { name: '放置 双通道交流毫伏表', exact: true }).click()
+
+    // 4 根主电路参考导线（含映射后的 generator1.CH1 与 generator1.GND）全部出现在参考接线中
+    await viewport(page).getByRole('button', { name: '参考接线', exact: true }).click()
+    await expect(viewport(page)).toHaveAttribute('data-guide-links', /generator1\.CH1/)
+    await expect(viewport(page)).toHaveAttribute('data-guide-links', /generator1\.GND/)
+
+    // 阶段 2（毫伏表已上台）：定位 U_C 展示从毫伏表 CH1/GND 引出的两条独立接表点线，绝不画电容短接线
+    await ucLocateItem.locator('[data-step-locate-btn="mp:u_c"]').click()
+    await expect(viewport(page)).toHaveAttribute('data-diagnostic-guide-kind', 'measure-voltage')
+    await expect(viewport(page)).not.toHaveAttribute('data-diagnostic-guide-link', /.+/)
+    await expect(viewport(page)).toHaveAttribute('data-diagnostic-probe-links', /rlc1\.CS_1/)
+    await expect(viewport(page)).toHaveAttribute('data-diagnostic-probe-links', /rlc1\.CS_2/)
+
+    // 模拟误操作：用导线直接短接电容两端 rlc1.CS_1 ↔ rlc1.CS_2 -> 步骤面板与接线诊断明确提示拆除短接线且不裸露 u_c
+    await addInstrumentWireFromList(page, 'rlc1.CS_1', 'rlc1.CS_2')
+    await expect(ucLocateItem).toHaveAttribute('data-measure-status', 'shorted-by-wire')
+    await page.getByRole('button', { name: '检查接线', exact: true }).click()
+    const diagList = page.getByRole('region', { name: '接线编辑', exact: true }).locator('[data-diagnostic-list]')
+    await expect(diagList).toContainText('拆除短接导线')
+    await expect(diagList).toContainText('电容电压 U_C')
+    await expect(diagList).not.toContainText('u_c')
+
     expect(errors).toEqual([])
   } finally {
     await app.close()

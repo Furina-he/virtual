@@ -269,6 +269,7 @@ test(fullFlowTitle, async () => {
   expect(Math.abs(size.height - 768)).toBeLessThanOrEqual(2)
   expect(size.scrollWidth).toBeLessThanOrEqual(size.width)
   expect(size.scrollHeight).toBeLessThanOrEqual(size.height)
+  await page.getByRole('tab', { name: '实训指导', exact: true }).click()
   const guide = page.getByRole('tabpanel', { name: '实训指导', exact: true })
   for (const section of ['实训目的', '实训原理', '器材清单', '实训步骤', '注意事项', '思考题']) {
     await expect(guide.getByRole('heading', { name: section, exact: true })).toHaveCount(1)

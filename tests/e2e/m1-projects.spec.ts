@@ -118,6 +118,7 @@ async function readNumericScreen(page: Page, key: string): Promise<number | null
 }
 
 async function verifyGuideAndSchematic(page: Page, projectId: string) {
+  await showTab(page, '实训指导')
   const guide = page.getByRole('tabpanel', { name: '实训指导', exact: true })
   for (const heading of ['实训目的', '实训原理', '器材清单', '实训步骤', '注意事项', '思考题']) {
     await expect(guide.getByRole('heading', { name: heading, exact: true })).toHaveCount(1)

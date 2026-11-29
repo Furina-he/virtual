@@ -28,14 +28,14 @@
     },
     {
       "id": "impedance_l",
-      "text": "阶段 1a（电感感抗频率特性）：断电按图连接 ins-func-gen.CH1→Rs1、Rs2→L1、L2→GND；交流毫伏表测 L1–L2 两端电压 U_L（并在 Rs 两端核对电流），点击“检查接线”。上电依次扫频 500、1000、2000、4000、8000 Hz，记录电感电压 U_L 随频率升高而增大的感抗特性。",
+      "text": "阶段 1a（电感感抗频率特性）：断电按图连接信号发生器 CH1→Rs1、Rs2→L1、L2→信号发生器 GND；交流毫伏表测 L1–L2 两端电压 U_L（并在 Rs 两端核对电流），点击“检查接线”。上电依次扫频 500、1000、2000、4000、8000 Hz，记录电感电压 U_L 随频率升高而增大的感抗特性。",
       "measurePoints": ["u_l"],
       "checkWiring": true,
       "dataTable": "impedance_freq"
     },
     {
       "id": "impedance_c",
-      "text": "阶段 1b（电容容抗频率特性）：断电将电感替换为电容 C1/C2（ins-func-gen.CH1→Rs1、Rs2→C1、C2→GND），毫伏表改接 C1–C2，检查接线。上电在相同 5 个频率点记录 U_C 随频率升高而单调下降的容抗特性。",
+      "text": "阶段 1b（电容容抗频率特性）：断电将电感替换为电容 C1/C2（信号发生器 CH1→Rs1、Rs2→C1、C2→信号发生器 GND），毫伏表改接 C1–C2，检查接线。上电在相同 5 个频率点记录 U_C 随频率升高而单调下降的容抗特性。",
       "referenceNets": [
         ["ins-func-gen.CH1", "rlc1.RS_1"],
         ["rlc1.RS_2", "rlc1.CS_1"],
@@ -47,7 +47,7 @@
     },
     {
       "id": "rectifier_filter",
-      "text": "阶段 2（桥式整流与 C / π型 LC 滤波对比）：断电改接 ins-func-gen.CH1→~1、GND→~2（设为 50 Hz、10 Vpp 正弦波）；直流电压表（20 V 档）与示波器 CH1 均接 Vo 与 桥−，检查接线。上电依次切换“滤波方式”为无滤波、电容滤波（100 µF）、π型 LC 滤波，记录直流均值 U_DC 与纹波峰峰值 Vpp。",
+      "text": "阶段 2（桥式整流与 C / π型 LC 滤波对比）：断电改接信号发生器 CH1→~1、GND→~2（设为 50 Hz、10 Vpp 正弦波）；直流电压表（20 V 档）与示波器 CH1 均接 Vo 与 桥−，检查接线。上电依次切换“滤波方式”为无滤波、电容滤波（100 µF）、π型 LC 滤波，记录直流均值 U_DC 与纹波峰峰值 Vpp。",
       "referenceNets": [
         ["ins-func-gen.CH1", "rlc1.BR_AC1"],
         ["ins-func-gen.GND", "rlc1.BR_AC2"]

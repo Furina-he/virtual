@@ -6,12 +6,23 @@ import {
   GUIDE_MODES,
   measurementUnit,
   resolveGuideModePolicy,
-  scopedReference,
+  type StepGuide,
+  type StepMeasureGuideItem,
 } from '@domain/task'
-import { missingReferenceLinks } from '@domain/wiring-check'
 import type { Project } from '@shared/schema/project'
-import { Crosshair } from 'lucide-react'
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import {
+  Activity,
+  AlertTriangle,
+  Box,
+  Cable,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Crosshair,
+  Gauge,
+  Zap,
+} from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { formatEngineeringValue } from '@/components/instruments/rotary-knob-values'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -41,7 +52,6 @@ import {
 } from '@/stores/task'
 import { useBenchView } from '@/three/bench-view'
 import type { CapturedMeasurement } from '../../../domain/task'
-import { jackName, useCircuit, useWiringJacks } from './wiring-state'
 
 export { completeCurrentTaskStep, recordTaskReadings } from '@/stores/task'
 
@@ -511,40 +521,59 @@ export function TaskDataPanel({ project }: { project?: Project }) {
   )
 }
 
-export function TaskStepsPanel({ project }: { project?: Project }) {
+function MeasureKindIcon({ item }: { item: StepMeasureGuideItem }) {
+  if (item.status === 'connected') return <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-success" />
+  if (item.status === 'shorted-by-wire') return <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-destructive" />
+  if (item.status === 'reversed') return <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-warning" />
+  if (item.kind === 'waveform') return <Activity className="mt-0.5 size-3.5 shrink-0 text-warning" />
+  if (item.kind === 'current' || item.kind === 'power') return <Zap className="mt-0.5 size-3.5 shrink-0 text-warning" />
+  return <Gauge className="mt-0.5 size-3.5 shrink-0 text-warning" />
+}
+
+export function TaskStepsPanel({
+  project,
+  stepGuide,
+  onFocusInstrumentCabinet,
+  onFocusBenchInstrument,
+}: {
+  project?: Project
+  stepGuide?: StepGuide
+  onFocusInstrumentCabinet?: (instrumentId: string) => void
+  onFocusBenchInstrument?: (instanceId: string) => void
+}) {
   const state = useTask((value) => value)
-  const wires = useCircuit((value) => value.wires)
-  const jacks = useWiringJacks()
+  const [expandedWiresStepKey, setExpandedWiresStepKey] = useState<string | null>(null)
   const initialized = Boolean(project) && state.projectId === project?.id
   const current = project && initialized ? currentTaskStep(project, state.task) : undefined
   const policy = resolveGuideModePolicy(state.guideMode)
-  const availableJackSet = useMemo(() => new Set(jacks.map((jack) => jack.ref)), [jacks])
-  // 引导模式下当前步骤的待连与待测定位条目（T1.9B；自主模式严格为空）
-  const currentLocateItems = useMemo(() => {
-    if (!project || !current || !policy.showProcessHints) return []
-    const items: { key: string; label: string; a: string; b: string }[] = []
-    const ref = scopedReference(project, current)
-    const missing = missingReferenceLinks(ref.nets, wires).filter(
-      ([a, b]) => availableJackSet.has(a) && availableJackSet.has(b),
-    )
-    for (const [a, b] of missing.slice(0, 4)) {
-      items.push({ key: `net:${a}:${b}`, label: `${jackName(a)} → ${jackName(b)}`, a, b })
-    }
-    for (const mpId of current.measurePoints ?? []) {
-      const mp = project.reference.measurePoints.find((entry) => entry.id === mpId)
-      const endpoints = mp?.between ?? mp?.branch
-      if (!endpoints) continue
-      const [a, b] = endpoints
-      if (!availableJackSet.has(a) || !availableJackSet.has(b)) continue
-      const colTitle =
-        project.dataTables.flatMap((t) => t.columns).find((col) => col.measurePoint === mpId)?.title ?? mpId
-      items.push({ key: `mp:${mpId}`, label: `测量 ${colTitle}（${jackName(a)} / ${jackName(b)}）`, a, b })
-    }
-    return items
-  }, [project, current, policy.showProcessHints, wires, availableJackSet])
+  const currentStepKey = project && current ? `${project.id}:${current.id}` : null
+  const showAllWires = currentStepKey !== null && expandedWiresStepKey === currentStepKey
+
   if (!project) return <p className="p-3 text-sm text-muted-foreground">当前未选择有效实训项目。</p>
   const completed = initialized ? state.task.completedSteps : []
   const stepViews = initialized ? buildStepViewList(project, state.task, state.focusedStepId) : []
+
+  const hasStructuredGuide = Boolean(
+    policy.showProcessHints &&
+      stepGuide &&
+      stepGuide.step?.id === current?.id &&
+      (stepGuide.instruments.length > 0 ||
+        stepGuide.wires.extra.length > 0 ||
+        stepGuide.wires.missing.length > 0 ||
+        stepGuide.wires.blocked.length > 0 ||
+        stepGuide.measurements.length > 0),
+  )
+
+  const visibleMissingWires = stepGuide
+    ? showAllWires
+      ? stepGuide.wires.missing
+      : stepGuide.wires.missing.slice(0, 4)
+    : []
+  const hiddenWireCount = stepGuide ? Math.max(0, stepGuide.wires.missing.length - visibleMissingWires.length) : 0
+  const connectedMeasureCount = stepGuide
+    ? stepGuide.measurements.filter((item) => item.status === 'connected' || item.status === 'reversed').length
+    : 0
+
   return (
     <section
       aria-label="实训步骤"
@@ -558,7 +587,7 @@ export function TaskStepsPanel({ project }: { project?: Project }) {
       <div className="sticky top-0 z-10 space-y-2 border-b bg-background p-3">
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-sm font-medium">步骤进度</h2>
-          <span className="font-mono text-xs">
+          <span className="font-mono text-xs tabular-nums">
             {completed.length}/{project.steps.length}
           </span>
         </div>
@@ -573,6 +602,7 @@ export function TaskStepsPanel({ project }: { project?: Project }) {
                 if (mode === 'free') {
                   useBenchView.getState().setShowGuide(false)
                   useBenchView.getState().setHighlightedLink(null)
+                  useBenchView.getState().highlightCabinetInstrument(null)
                 }
                 setTaskGuideMode(mode)
               }}
@@ -583,7 +613,7 @@ export function TaskStepsPanel({ project }: { project?: Project }) {
         </fieldset>
         <p data-guide-mode-policy className="text-xs leading-relaxed text-muted-foreground">
           {policy.showProcessHints
-            ? '按顺序完成。测量步骤会核对当前真实读数，手填数据不能替代测量证据。'
+            ? '按顺序完成。蓝色虚线表示电路导线，琥珀色标牌表示接入测量仪表（切勿用导线直接短接测量点）。'
             : '自主模式：已隐藏 3D 参考接线虚线与步骤过程测点提示，保留安全告警与手动接线检查。'}
         </p>
         <Button className="w-full" disabled={!initialized || !current} onClick={() => completeCurrentTaskStep(project)}>
@@ -642,39 +672,264 @@ export function TaskStepsPanel({ project }: { project?: Project }) {
                     : ''}
                 </p>
               )}
-              {active && policy.showProcessHints && currentLocateItems.length > 0 && (
-                <ul data-step-locate-list className="space-y-1 pt-1">
-                  {currentLocateItems.map((item) => (
-                    <li
-                      key={item.key}
-                      data-step-locate-item={item.key}
-                      className="flex items-center justify-between gap-1.5 rounded-sm border bg-background px-2 py-1 text-xs hover:bg-accent/50"
-                      onMouseEnter={() =>
-                        useBenchView.getState().setHighlightedLink({
-                          jacks: [item.a, item.b],
-                          guidePair: [item.a, item.b],
-                          source: 'step',
-                        })
-                      }
-                      onMouseLeave={() => useBenchView.getState().setHighlightedLink(null)}
+              {active && hasStructuredGuide && stepGuide && (
+                <div data-step-locate-list className="space-y-2.5 pt-1.5">
+                  {stepGuide.instruments.length > 0 && (
+                    <div data-step-instruments className="space-y-1">
+                      <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
+                        <span className="inline-flex items-center gap-1">
+                          <Box className="size-3" />
+                          需用台式仪表
+                        </span>
+                        <span className="font-mono tabular-nums">
+                          {stepGuide.instruments.filter((i) => i.placed).length}/{stepGuide.instruments.length}
+                        </span>
+                      </div>
+                      <ul className="space-y-1">
+                        {stepGuide.instruments.map((ins) => (
+                          <li
+                            key={ins.instrumentId}
+                            data-step-instrument={ins.instrumentId}
+                            data-placed={ins.placed ? 'true' : 'false'}
+                            className="flex items-center justify-between gap-1.5 rounded-sm border bg-background px-2 py-1 text-xs"
+                          >
+                            <span className="min-w-0 flex-1 truncate" title={`${ins.name}（${ins.reason}）`}>
+                              <span className={ins.placed ? 'text-muted-foreground' : 'font-medium text-foreground'}>
+                                {ins.name}
+                              </span>
+                            </span>
+                            {ins.placed ? (
+                              <span className="inline-flex shrink-0 items-center gap-0.5 text-success">
+                                <CheckCircle2 className="size-3" />
+                                已上台
+                              </span>
+                            ) : (
+                              <Button
+                                size="xs"
+                                variant="outline"
+                                className="h-5 shrink-0 px-1.5"
+                                onClick={() => onFocusInstrumentCabinet?.(ins.instrumentId)}
+                              >
+                                去上台
+                              </Button>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {stepGuide.wires.extra.length > 0 && (
+                    <div data-step-extra-wires className="space-y-1">
+                      <div className="flex items-center gap-1 text-xs font-medium text-destructive">
+                        <AlertTriangle className="size-3" />
+                        需拆除异常连线（{stepGuide.wires.extra.length}）
+                      </div>
+                      <ul className="space-y-1">
+                        {stepGuide.wires.extra.map((extra) => {
+                          const firstExtraJack = extra.jacks[0]
+                          return (
+                            <li
+                              key={extra.key}
+                              data-step-locate-item={extra.key}
+                              className="space-y-1 rounded-sm border border-destructive/50 bg-background px-2 py-1.5 text-xs hover:bg-accent/50"
+                              onMouseEnter={() => useBenchView.getState().setHighlightedLink(extra.highlight)}
+                              onMouseLeave={() => useBenchView.getState().setHighlightedLink(null)}
+                            >
+                              <div className="flex items-start justify-between gap-1.5">
+                                <span className="min-w-0 flex-1 leading-snug text-foreground">{extra.message}</span>
+                                {firstExtraJack && (
+                                  <Button
+                                    size="xs"
+                                    variant="ghost"
+                                    data-step-locate-btn={extra.key}
+                                    aria-label={`定位异常连线 ${extra.message}`}
+                                    className="h-5 shrink-0 px-1.5"
+                                    onClick={() =>
+                                      useBenchView.getState().locateHighlight(firstExtraJack, extra.highlight)
+                                    }
+                                  >
+                                    <Crosshair className="size-3" />
+                                    定位
+                                  </Button>
+                                )}
+                              </div>
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    </div>
+                  )}
+
+                  {stepGuide.wires.show &&
+                    (stepGuide.wires.missing.length > 0 || stepGuide.wires.blocked.length > 0) && (
+                      <div data-step-circuit-wires className="space-y-1">
+                        <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
+                          <span className="inline-flex items-center gap-1">
+                            <Cable className="size-3 text-primary" />
+                            主电路导线
+                          </span>
+                          <span className="font-mono tabular-nums">
+                            {stepGuide.wires.connected}/{stepGuide.wires.total}
+                          </span>
+                        </div>
+                        {visibleMissingWires.length > 0 && (
+                          <ul className="space-y-1">
+                            {visibleMissingWires.map((item) => (
+                              <li
+                                key={item.key}
+                                data-step-locate-item={item.key}
+                                data-step-locate-kind="wire"
+                                className="flex items-center justify-between gap-1.5 rounded-sm border bg-background px-2 py-1 text-xs hover:bg-accent/50"
+                                onMouseEnter={() => useBenchView.getState().setHighlightedLink(item.highlight)}
+                                onMouseLeave={() => useBenchView.getState().setHighlightedLink(null)}
+                              >
+                                <span className="min-w-0 flex-1 truncate text-foreground" title={item.label}>
+                                  {item.label}
+                                </span>
+                                <Button
+                                  size="xs"
+                                  variant="ghost"
+                                  data-step-locate-btn={item.key}
+                                  aria-label={`定位导线 ${item.label}`}
+                                  className="h-5 shrink-0 px-1.5"
+                                  onClick={() => useBenchView.getState().locateHighlight(item.a, item.highlight)}
+                                >
+                                  <Crosshair className="size-3" />
+                                  定位
+                                </Button>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {stepGuide.wires.missing.length > 4 && (
+                          <Button
+                            size="xs"
+                            variant="ghost"
+                            className="h-6 w-full justify-center gap-1 text-xs text-muted-foreground"
+                            onClick={() =>
+                              setExpandedWiresStepKey((prev) => (prev === currentStepKey ? null : currentStepKey))
+                            }
+                          >
+                            {showAllWires ? (
+                              <>
+                                <ChevronUp className="size-3" />
+                                收起导线列表
+                              </>
+                            ) : (
+                              <>
+                                <ChevronDown className="size-3" />
+                                展开其余 {hiddenWireCount} 条主电路连线
+                              </>
+                            )}
+                          </Button>
+                        )}
+                        {stepGuide.wires.blocked.length > 0 && (
+                          <p className="rounded-sm border border-dashed px-2 py-1 text-xs text-muted-foreground">
+                            其余 {stepGuide.wires.blocked.length} 条连线需先将
+                            {[...new Set(stepGuide.wires.blocked.map((b) => b.instrumentName))].join('、')}
+                            上台后连接。
+                          </p>
+                        )}
+                      </div>
+                    )}
+
+                  {stepGuide.measurements.length > 0 && (
+                    <div data-step-measurements className="space-y-1">
+                      <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
+                        <span className="inline-flex items-center gap-1">
+                          <Gauge className="size-3 text-warning" />
+                          接入测量仪表（非导线直连）
+                        </span>
+                        <span className="font-mono tabular-nums">
+                          {connectedMeasureCount}/{stepGuide.measurements.length}
+                        </span>
+                      </div>
+                      <ul className="space-y-1.5">
+                        {stepGuide.measurements.map((item) => {
+                          const firstTarget = item.targetJacks[0]
+                          return (
+                            <li
+                              key={item.key}
+                              data-step-locate-item={item.key}
+                              data-step-locate-kind={item.highlight.kind}
+                              data-measure-status={item.status}
+                              className={cn(
+                                'space-y-1 rounded-sm border bg-background px-2 py-1.5 text-xs hover:bg-accent/50',
+                                item.status === 'shorted-by-wire' && 'border-destructive/60',
+                                item.status === 'connected' && 'border-success/40 bg-muted/20',
+                              )}
+                              onMouseEnter={() => useBenchView.getState().setHighlightedLink(item.highlight)}
+                              onMouseLeave={() => useBenchView.getState().setHighlightedLink(null)}
+                            >
+                              <div className="flex items-start justify-between gap-1.5">
+                                <div className="flex min-w-0 flex-1 items-start gap-1.5">
+                                  <MeasureKindIcon item={item} />
+                                  <div className="min-w-0 flex-1">
+                                    <div className="flex flex-wrap items-center gap-1">
+                                      <span className="truncate font-medium text-foreground" title={item.title}>
+                                        {item.title}
+                                      </span>
+                                      <span className="shrink-0 rounded-sm bg-muted px-1 py-0.5 text-xs text-muted-foreground">
+                                        {item.modeLabel}
+                                      </span>
+                                    </div>
+                                    <p
+                                      className={cn(
+                                        'mt-0.5 leading-snug',
+                                        item.status === 'shorted-by-wire'
+                                          ? 'font-medium text-destructive'
+                                          : item.status === 'connected'
+                                            ? 'text-success'
+                                            : item.status === 'reversed' || item.status === 'need-instrument'
+                                              ? 'text-warning'
+                                              : 'text-muted-foreground',
+                                      )}
+                                    >
+                                      {item.status === 'shorted-by-wire' || item.status === 'need-instrument'
+                                        ? item.statusText
+                                        : item.connectionSummary}
+                                    </p>
+                                  </div>
+                                </div>
+                                {firstTarget && (
+                                  <Button
+                                    size="xs"
+                                    variant="ghost"
+                                    data-step-locate-btn={item.key}
+                                    aria-label={`定位测点 ${item.title}`}
+                                    className="h-5 shrink-0 px-1.5"
+                                    onClick={() => {
+                                      useBenchView.getState().locateHighlight(firstTarget, item.highlight)
+                                      if (!item.instrumentPlaced) {
+                                        onFocusInstrumentCabinet?.(item.instrumentId)
+                                      } else if (item.instrumentInstanceId) {
+                                        onFocusBenchInstrument?.(item.instrumentInstanceId)
+                                      }
+                                    }}
+                                  >
+                                    <Crosshair className="size-3" />
+                                    定位
+                                  </Button>
+                                )}
+                              </div>
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    </div>
+                  )}
+
+                  {stepGuide.readiness.items.length > 0 && (
+                    <div
+                      data-step-readiness
+                      className="rounded-sm border bg-muted/30 px-2 py-1.5 text-xs text-muted-foreground"
                     >
-                      <span className="min-w-0 flex-1 truncate text-muted-foreground" title={item.label}>
-                        {item.label}
-                      </span>
-                      <Button
-                        size="xs"
-                        variant="ghost"
-                        data-step-locate-btn={item.key}
-                        aria-label={`定位 ${item.label}`}
-                        className="h-5 shrink-0 px-1.5"
-                        onClick={() => useBenchView.getState().locateJack(item.a, [item.a, item.b], 'step')}
-                      >
-                        <Crosshair className="size-3" />
-                        定位
-                      </Button>
-                    </li>
-                  ))}
-                </ul>
+                      <span className="font-medium text-foreground">下一步：</span>
+                      {stepGuide.readiness.nextActionSummary}
+                    </div>
+                  )}
+                </div>
               )}
             </li>
           )

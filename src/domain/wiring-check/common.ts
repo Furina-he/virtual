@@ -23,9 +23,91 @@ export type WiringIssue = {
   message: string
   /** 相关插孔，供 3D 台面与原理图高亮 */
   jacks: string[]
+  /** 测量类问题的语义种类，供 3D 与诊断 UI 区分导线与接表提示。 */
+  measureKind?: 'voltage' | 'current' | 'waveform' | 'power'
+  /** 关联测量点 ID（仅作内部元数据，禁止直接展示给学生）。 */
+  measurePointId?: string
+  /** 若问题由普通导线直接短接某测量点引起，记录该测量点 ID。 */
+  shortedMeasurePointId?: string
 }
 
 const ref = (inst: string, jack: string) => `${inst}.${jack}`
+
+/**
+ * 参考拓扑里的实例 ID 换成台面上的实际实例 ID。
+ * 固定仪表的实例 ID 就是仪表 id；学员放置的台式仪表在参考中按仪表 id 书写，映射到台面上该仪表的实例。
+ */
+export function refMapper(input: CheckInput): (r: string) => string {
+  const instances = new Set([...input.modules, ...input.instruments].map((x) => x.instanceId))
+  return (r) => {
+    const dot = r.indexOf('.')
+    if (dot <= 0) return r
+    const inst = r.slice(0, dot)
+    if (instances.has(inst)) return r
+    const placed = input.instruments.find((i) => i.instrument.id === inst)
+    return placed ? `${placed.instanceId}${r.slice(dot)}` : r
+  }
+}
+
+/** 解析参考插孔引用是否已对应到台面上实际安装的模块或仪表插孔。 */
+export function resolveReferenceJack(
+  jackRef: string,
+  input: CheckInput,
+): { ref: string; placed: boolean; missingInstrumentId?: string } {
+  const dot = jackRef.indexOf('.')
+  if (dot <= 0) return { ref: jackRef, placed: false }
+  const owner = jackRef.slice(0, dot)
+  const jackId = jackRef.slice(dot + 1)
+  const moduleEntry = input.modules.find((m) => m.instanceId === owner)
+  if (moduleEntry) {
+    return {
+      ref: jackRef,
+      placed: moduleEntry.module.jacks.some((j) => j.id === jackId),
+    }
+  }
+  const instByInstance = input.instruments.find((i) => i.instanceId === owner)
+  if (instByInstance) {
+    return {
+      ref: jackRef,
+      placed: instByInstance.instrument.jacks.some((j) => j.id === jackId),
+    }
+  }
+  const instByType = input.instruments.find((i) => i.instrument.id === owner)
+  if (instByType) {
+    return {
+      ref: `${instByType.instanceId}.${jackId}`,
+      placed: instByType.instrument.jacks.some((j) => j.id === jackId),
+    }
+  }
+  return { ref: jackRef, placed: false, missingInstrumentId: owner }
+}
+
+/** 台面上实际存在的全部插孔集合。 */
+export function placedJackSet(input: CheckInput): Set<string> {
+  const set = new Set<string>()
+  for (const { instanceId, module } of input.modules) {
+    for (const j of module.jacks) set.add(ref(instanceId, j.id))
+  }
+  for (const { instanceId, instrument } of input.instruments) {
+    for (const j of instrument.jacks) set.add(ref(instanceId, j.id))
+  }
+  return set
+}
+
+/**
+ * 仅含模块内部连接与学员普通导线的连通划分（不闭合电流表串入端）。
+ * 用于准确识别“用普通导线直接短接电流插座/电流支路”而不把正常串入的电流表误判为短接。
+ */
+export function plainWirePartition(input: CheckInput): UnionFind<string> {
+  const wired = wiredJacks(input)
+  const uf = new UnionFind<string>()
+  applyModuleInternals(uf, input, wired)
+  for (const { instanceId, instrument } of input.instruments) {
+    for (const j of instrument.jacks) uf.add(ref(instanceId, j.id))
+  }
+  for (const w of input.wires) uf.union(w.a, w.b)
+  return uf
+}
 
 /** 插孔的可读名称：模块或仪表名 + 丝印，如"电路基础实验挂箱（一） 的 A" */
 export function jackLabeler(input: CheckInput): (jackRef: string) => string {
