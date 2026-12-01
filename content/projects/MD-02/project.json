@@ -30,16 +30,16 @@
     },
     {
       "id": "bjt_out",
-      "text": "阶段 1（NPN 三极管 S9013 输出特性）：断电按图连接 CH1+→100kΩ左、100kΩ右→9013基极 B，CH2+ 经直流毫安表（20 mA 档）接 9013集电极 C，9013发射极 E 共接 CH1−/CH2−；直流电压表测 C–E，点击“检查接线”。上电固定 CH1 = 2.7 V（IB ≈ 20 µA）及 4.7 V（IB ≈ 40 µA），扫描 CH2 = 0.06、1、5、10 V 记录 U_CE 与 I_C。",
+      "text": "阶段 1（NPN 三极管 S9013 输出特性）：断电按图连接 CH1+→100kΩ左、100kΩ右→9013基极 B，CH2+ 经直流毫安表（20 mA 档）接 9013集电极 C，9013发射极 E 共接 CH1−/CH2−；直流电压表测 C–E，点击“检查接线”。上电固定 CH1 = 2.7 V（IB ≈ 20 µA）及 4.7 V（IB ≈ 40 µA），扫描 CH2 = 0.1、1、5、10 V 记录 U_CE 与 I_C。",
       "measurePoints": ["u_ce", "i_c"],
       "checkWiring": true,
       "dataTable": "bjt_output",
       "trials": [
-        { "row": 1, "label": "CH1 2.7 V、CH2 0.06 V", "settings": { "ins-dc-power.ch1_v": 2.7, "ins-dc-power.ch2_v": 0.06 } },
+        { "row": 1, "label": "CH1 2.7 V、CH2 0.1 V", "settings": { "ins-dc-power.ch1_v": 2.7, "ins-dc-power.ch2_v": 0.1 } },
         { "row": 2, "label": "CH1 2.7 V、CH2 1 V", "settings": { "ins-dc-power.ch1_v": 2.7, "ins-dc-power.ch2_v": 1 } },
         { "row": 3, "label": "CH1 2.7 V、CH2 5 V", "settings": { "ins-dc-power.ch1_v": 2.7, "ins-dc-power.ch2_v": 5 } },
         { "row": 4, "label": "CH1 2.7 V、CH2 10 V", "settings": { "ins-dc-power.ch1_v": 2.7, "ins-dc-power.ch2_v": 10 } },
-        { "row": 5, "label": "CH1 4.7 V、CH2 0.06 V", "settings": { "ins-dc-power.ch1_v": 4.7, "ins-dc-power.ch2_v": 0.06 } },
+        { "row": 5, "label": "CH1 4.7 V、CH2 0.1 V", "settings": { "ins-dc-power.ch1_v": 4.7, "ins-dc-power.ch2_v": 0.1 } },
         { "row": 6, "label": "CH1 4.7 V、CH2 1 V", "settings": { "ins-dc-power.ch1_v": 4.7, "ins-dc-power.ch2_v": 1 } },
         { "row": 7, "label": "CH1 4.7 V、CH2 5 V", "settings": { "ins-dc-power.ch1_v": 4.7, "ins-dc-power.ch2_v": 5 } },
         { "row": 8, "label": "CH1 4.7 V、CH2 10 V", "settings": { "ins-dc-power.ch1_v": 4.7, "ins-dc-power.ch2_v": 10 } }
