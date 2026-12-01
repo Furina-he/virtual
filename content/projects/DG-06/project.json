@@ -36,7 +36,12 @@
       "text": "上电后依次调节负载电阻箱为 20 Ω、50 Ω、80 Ω，待读数稳定后分别将 RL、U_L、I_L 记入“最大功率传输测量”表第 1~3 行，观察负载功率 P_L = U_L·I_L 随 RL 增大而上升。",
       "measurePoints": ["u_load", "i_load"],
       "expect": { "measurePoint": "u_load", "min": 1.5, "max": 4.6 },
-      "dataTable": "max_power"
+      "dataTable": "max_power",
+      "trials": [
+        { "row": 1, "label": "电阻箱 20 Ω", "settings": { "comp1.RBOX": 20 } },
+        { "row": 2, "label": "电阻箱 50 Ω", "settings": { "comp1.RBOX": 50 } },
+        { "row": 3, "label": "电阻箱 80 Ω", "settings": { "comp1.RBOX": 80 } }
+      ]
     },
     {
       "id": "match_point",
@@ -44,14 +49,22 @@
       "measurePoints": ["u_load", "i_load"],
       "expect": { "measurePoint": "u_load", "min": 4.85, "max": 5.1 },
       "expects": [{ "measurePoint": "i_load", "min": 0.048, "max": 0.052 }],
-      "dataTable": "max_power"
+      "dataTable": "max_power",
+      "trials": [
+        { "row": 4, "label": "电阻箱 100 Ω", "settings": { "comp1.RBOX": 100 } }
+      ]
     },
     {
       "id": "sweep_high",
       "text": "继续增大 Rbox 至 150 Ω、200 Ω、400 Ω，依次记录第 5~7 行数据，观察负载功率回落但供电效率 η 持续上升的规律。",
       "measurePoints": ["u_load", "i_load"],
       "expect": { "measurePoint": "u_load", "min": 5.8, "max": 8.2 },
-      "dataTable": "max_power"
+      "dataTable": "max_power",
+      "trials": [
+        { "row": 5, "label": "电阻箱 150 Ω", "settings": { "comp1.RBOX": 150 } },
+        { "row": 6, "label": "电阻箱 200 Ω", "settings": { "comp1.RBOX": 200 } },
+        { "row": 7, "label": "电阻箱 400 Ω", "settings": { "comp1.RBOX": 400 } }
+      ]
     },
     {
       "id": "analyse",

@@ -16,9 +16,12 @@
       ["ff1.CP_MAN", "ff1.D_CP", "ff1.JK_CP"]
     ],
     "measurePoints": [
-      { "id": "u_rs_q", "kind": "voltage", "mode": "dcv", "between": ["ff1.RS_Q", "ff1.GND"] },
-      { "id": "u_d_q", "kind": "voltage", "mode": "dcv", "between": ["ff1.D_Q", "ff1.GND"] },
-      { "id": "u_jk_q", "kind": "voltage", "mode": "dcv", "between": ["ff1.JK_Q", "ff1.GND"] },
+      { "id": "u_rs_q", "kind": "voltage", "mode": "dcv", "between": ["ff1.RS_Q", "ff1.GND"],
+        "indicator": "ff1.L_RS_Q" },
+      { "id": "u_d_q", "kind": "voltage", "mode": "dcv", "between": ["ff1.D_Q", "ff1.GND"],
+        "indicator": "ff1.L_D_Q" },
+      { "id": "u_jk_q", "kind": "voltage", "mode": "dcv", "between": ["ff1.JK_Q", "ff1.GND"],
+        "indicator": "ff1.L_JK_Q" },
       { "id": "f_clk", "kind": "waveform", "quantity": "frequency", "minCycles": 2, "between": ["ff1.CLK_OUT", "ff1.GND"] },
       { "id": "f_jk_q", "kind": "waveform", "quantity": "frequency", "minCycles": 2, "between": ["ff1.JK_Q", "ff1.GND"] }
     ]

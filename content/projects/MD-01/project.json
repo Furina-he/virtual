@@ -31,11 +31,16 @@
     },
     {
       "id": "zener_reg",
-      "text": "阶段 2（稳压二极管 2CW51 稳压特性）：断电拆去万用表，按图连接直流稳压电源 CH1+→470Ω左、470Ω右→2CW51阴极(−)、2CW51阳极(+)→CH1−；直流电压表（20 V 档）并接 2CW51 阴极(+)与阳极(−)，点击“检查接线”。上电依次设 CH1 = 6、9、12 V，记录稳压输出 U_Z（稳定在约 3.30~3.52 V）。",
+      "text": "阶段 2（稳压二极管 2CW51 稳压特性）：断电拆去万用表，按图连接直流稳压电源 CH1+→470Ω左、470Ω右→2CW51阴极(−)、2CW51阳极(+)→CH1−；直流电压表（20 V 档）正表笔接 2CW51 阴极，负表笔接阳极，点击“检查接线”。上电依次设 CH1 = 6、9、12 V，记录稳压输出 U_Z（稳定在约 3.30~3.52 V）。",
       "measurePoints": ["u_zener"],
       "checkWiring": true,
       "expect": { "measurePoint": "u_zener", "min": 3.15, "max": 3.65 },
-      "dataTable": "zener_reg"
+      "dataTable": "zener_reg",
+      "trials": [
+        { "row": 1, "label": "CH1 6 V", "settings": { "ins-dc-power.ch1_v": 6 } },
+        { "row": 2, "label": "CH1 9 V", "settings": { "ins-dc-power.ch1_v": 9 } },
+        { "row": 3, "label": "CH1 12 V", "settings": { "ins-dc-power.ch1_v": 12 } }
+      ]
     },
     {
       "id": "clipper",

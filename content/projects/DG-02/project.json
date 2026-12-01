@@ -32,7 +32,14 @@
       "checkWiring": true,
       "measurePoints": ["u_ra", "i_dut"],
       "expect": { "measurePoint": "i_dut", "min": 0.0018, "max": 0.011 },
-      "dataTable": "vi_resistor"
+      "dataTable": "vi_resistor",
+      "trials": [
+        { "row": 1, "label": "CH1 2 V", "settings": { "ins-dc-power.ch1_v": 2 } },
+        { "row": 2, "label": "CH1 4 V", "settings": { "ins-dc-power.ch1_v": 4 } },
+        { "row": 3, "label": "CH1 6 V", "settings": { "ins-dc-power.ch1_v": 6 } },
+        { "row": 4, "label": "CH1 8 V", "settings": { "ins-dc-power.ch1_v": 8 } },
+        { "row": 5, "label": "CH1 10 V", "settings": { "ins-dc-power.ch1_v": 10 } }
+      ]
     },
     {
       "id": "lamp",
@@ -45,7 +52,15 @@
       "checkWiring": true,
       "measurePoints": ["u_el", "i_dut"],
       "expect": { "measurePoint": "i_dut", "min": 0.025, "max": 0.11 },
-      "dataTable": "vi_lamp"
+      "dataTable": "vi_lamp",
+      "trials": [
+        { "row": 1, "label": "CH1 2 V", "settings": { "ins-dc-power.ch1_v": 2 } },
+        { "row": 2, "label": "CH1 4 V", "settings": { "ins-dc-power.ch1_v": 4 } },
+        { "row": 3, "label": "CH1 6 V", "settings": { "ins-dc-power.ch1_v": 6 } },
+        { "row": 4, "label": "CH1 8 V", "settings": { "ins-dc-power.ch1_v": 8 } },
+        { "row": 5, "label": "CH1 10 V", "settings": { "ins-dc-power.ch1_v": 10 } },
+        { "row": 6, "label": "CH1 12 V", "settings": { "ins-dc-power.ch1_v": 12 } }
+      ]
     },
     {
       "id": "diode",
@@ -59,7 +74,15 @@
       "checkWiring": true,
       "measurePoints": ["u_vd", "i_dut"],
       "expect": { "measurePoint": "u_vd", "min": 0.45, "max": 0.9 },
-      "dataTable": "vi_diode"
+      "dataTable": "vi_diode",
+      "trials": [
+        { "row": 1, "label": "CH1 0.5 V", "settings": { "ins-dc-power.ch1_v": 0.5 }, "checkRange": false },
+        { "row": 2, "label": "CH1 0.7 V", "settings": { "ins-dc-power.ch1_v": 0.7 }, "checkRange": false },
+        { "row": 3, "label": "CH1 1 V", "settings": { "ins-dc-power.ch1_v": 1 } },
+        { "row": 4, "label": "CH1 2 V", "settings": { "ins-dc-power.ch1_v": 2 } },
+        { "row": 5, "label": "CH1 5 V", "settings": { "ins-dc-power.ch1_v": 5 } },
+        { "row": 6, "label": "CH1 10 V", "settings": { "ins-dc-power.ch1_v": 10 } }
+      ]
     },
     {
       "id": "zener",
@@ -73,7 +96,15 @@
       "checkWiring": true,
       "measurePoints": ["u_vz", "i_dut"],
       "expect": { "measurePoint": "u_vz", "min": 2.9, "max": 3.7 },
-      "dataTable": "vi_zener"
+      "dataTable": "vi_zener",
+      "trials": [
+        { "row": 1, "label": "CH1 1 V", "settings": { "ins-dc-power.ch1_v": 1 }, "checkRange": false },
+        { "row": 2, "label": "CH1 2 V", "settings": { "ins-dc-power.ch1_v": 2 }, "checkRange": false },
+        { "row": 3, "label": "CH1 3 V", "settings": { "ins-dc-power.ch1_v": 3 }, "checkRange": false },
+        { "row": 4, "label": "CH1 4 V", "settings": { "ins-dc-power.ch1_v": 4 } },
+        { "row": 5, "label": "CH1 5 V", "settings": { "ins-dc-power.ch1_v": 5 } },
+        { "row": 6, "label": "CH1 6 V", "settings": { "ins-dc-power.ch1_v": 6 } }
+      ]
     },
     {
       "id": "analyse",

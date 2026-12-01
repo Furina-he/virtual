@@ -214,6 +214,30 @@ export function connectInstrumentRuntime(onStatus: (status: RuntimeStatus) => vo
           readings: Object.fromEntries(
             job.plan.meters.map((meter) => [meter.instanceId, getInstrumentReading(meter.instanceId)]),
           ),
+          indicatorVoltages: Object.fromEntries(
+            job.powered
+              ? job.plan.leds.flatMap((led) => {
+                  const reading = getInstrumentReading(led.instanceId, led.indicatorId)
+                  return reading.status === 'ok' && typeof reading.rawValue === 'number'
+                    ? [[`${led.instanceId}.${led.indicatorId}`, reading.rawValue]]
+                    : []
+                })
+              : [],
+          ),
+          settings: Object.fromEntries([
+            ...job.input.modules.flatMap(({ instanceId, module }) =>
+              module.controls.map((control) => {
+                const key = `${instanceId}.${control.id}`
+                return [key, job?.input.controlValues[key] ?? control.default]
+              }),
+            ),
+            ...job.input.instruments.flatMap(({ instrument, settings }) =>
+              Object.entries(settings).map(([key, value]) => [`${instrument.id}.${key}`, value]),
+            ),
+            ...job.plan.meters
+              .filter((meter) => meter.config.internalR !== undefined)
+              .map((meter) => [`${meter.config.instrument.id}.internalR`, meter.config.internalR]),
+          ]),
           waveforms: snapshotWaveforms(job, validateWindowSeconds(requestedSeconds)),
         }
       : undefined

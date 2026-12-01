@@ -17,10 +17,13 @@ export const MeasurePoint = z
     // Optional bounded raw/stream window for static waveform evidence.
     windowSec: z.number().finite().gt(0).lte(16).optional(),
     between: z.tuple([JackRef, JackRef]).optional(),
+    indicator: JackRef.optional(),
     // 电流测量所在支路：串入电流表时断开的两个插孔
     branch: z.tuple([JackRef, JackRef]).optional(),
   })
   .superRefine((p, ctx) => {
+    if (p.indicator && (p.kind !== 'voltage' || p.mode !== 'dcv'))
+      ctx.addIssue({ code: 'custom', message: '板载电平指示只提供直流电压', path: ['indicator'] })
     if ((p.kind === 'current' || p.kind === 'power') && !p.branch)
       ctx.addIssue({ code: 'custom', message: '电流/功率测量点需要 branch', path: ['branch'] })
     if (p.kind !== 'current' && !p.between)
@@ -121,6 +124,22 @@ export const Step = z.object({
     .optional(),
   referenceNets: z.array(z.array(JackRef).min(2)).min(1).optional(),
   checkWiring: z.boolean().optional(),
+  wiringMeasurePoints: z.array(z.string().min(1)).min(1).optional(),
+  faultMilestone: z.enum(['drawn', 'measured', 'verified']).optional(),
+  overloadHint: z.object({ control: JackRef, text: z.string().min(1) }).optional(),
+  trials: z
+    .array(
+      z.object({
+        row: z.number().int().positive(),
+        label: z.string().min(1),
+        settings: z.record(z.string(), z.union([z.number(), z.string()])).optional(),
+        levels: z.record(JackRef, z.boolean()).optional(),
+        checkRange: z.literal(false).optional(),
+      }),
+    )
+    .min(1)
+    .superRefine(uniqueBy('row'))
+    .optional(),
   recordTable: z.string().min(1).optional(),
   dataTable: z.string().min(1).optional(),
 })
@@ -211,6 +230,25 @@ export const Project = z
             path: ['steps', i, 'expects', j, 'measurePoint'],
           })
       })
+      if (s.trials) {
+        const table = p.dataTables.find((item) => item.id === s.dataTable)
+        if (
+          !table ||
+          s.trials.some((trial) => trial.row > table.rows) ||
+          s.trials.every((trial) => trial.checkRange === false)
+        )
+          ctx.addIssue({
+            code: 'custom',
+            message: '逐行工况须使用有效的表行并保留步骤范围校验',
+            path: ['steps', i, 'trials'],
+          })
+      }
+      if (s.wiringMeasurePoints && (!s.checkWiring || s.wiringMeasurePoints.some((id) => !points.has(id))))
+        ctx.addIssue({
+          code: 'custom',
+          message: '断电测点须存在并启用接线检查',
+          path: ['steps', i, 'wiringMeasurePoints'],
+        })
       s.measurePoints?.forEach((point, j) => {
         if (!points.has(point))
           ctx.addIssue({

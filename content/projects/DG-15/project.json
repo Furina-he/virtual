@@ -32,9 +32,10 @@
     {
       "id": "wire",
       "text": "断电搭建三相四线星形（Y）负载：U→U进、V→V进、W→W进；将 A2、B2、C2 与负载中性点 N' 短接；中线电源端 N 接电源 N；交流电流表（1 A 档）串入中线插座 IN+/IN−，交流电压表（500 V 档）先跨接 A1–A2，点击“检查接线”。",
-      "measurePoints": ["u_a", "i_n"],
+      "measurePoints": [],
       "checkWiring": true,
-      "dataTable": "three_phase_4w"
+      "dataTable": "three_phase_4w",
+      "wiringMeasurePoints": ["u_a", "i_n"]
     },
     {
       "id": "sym_4w",

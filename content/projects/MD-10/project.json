@@ -27,16 +27,22 @@
     {
       "id": "wire",
       "text": "断电按图连接：直流电源 CH1+→+12V 电源，CH1−→GND 1；信号发生器 CH1→音频输入 IN、GND→GND 2；直流电压表测中点电压 K 与 GND 1，示波器 CH1 接输入 IN、CH2 接扬声器输出 +、GND 接扬声器输出 −，点击“检查接线”。",
-      "measurePoints": ["u_mid", "u_spk_vpp"],
+      "measurePoints": [],
       "checkWiring": true,
-      "dataTable": "otl_debug"
+      "dataTable": "otl_debug",
+      "wiringMeasurePoints": ["u_mid", "u_spk_vpp"]
     },
     {
       "id": "midpoint_tune",
       "text": "静态中点电压调整：上电观察直流电压表读数，带电调节“中点偏置电位器 RP1”（20%、50%、80%），实测中点电压 U_K 随偏置平滑变化，最终调回约 VCC/2 = 6.0 V（5.4~6.6 V 之间），记录各档中点电压与 8 Ω 扬声器不失真输出幅值。",
       "measurePoints": ["u_mid"],
       "expect": { "measurePoint": "u_mid", "min": 5.3, "max": 6.7 },
-      "dataTable": "otl_debug"
+      "dataTable": "otl_debug",
+      "trials": [
+        { "row": 1, "label": "中点偏置电位器 20 %", "settings": { "otl1.RP_MID": 20 }, "checkRange": false },
+        { "row": 2, "label": "中点偏置电位器 50 %", "settings": { "otl1.RP_MID": 50 } },
+        { "row": 3, "label": "中点偏置电位器 80 %", "settings": { "otl1.RP_MID": 80 }, "checkRange": false }
+      ]
     },
     {
       "id": "xover_test",

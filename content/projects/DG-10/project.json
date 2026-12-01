@@ -43,9 +43,10 @@
     {
       "id": "wire",
       "text": "断电连接交流电源 U→L、N→N；交流电流表（1 A 档）串入 I总 插座，功率表电流端串入 Iw 插座、电压端并联至 U 与 N，交流电压表（500 V 档）先并联至 U 与 N，点击“检查接线”。",
-      "measurePoints": ["u_total", "i_rl", "p_rl", "pf_rl"],
+      "measurePoints": [],
       "checkWiring": true,
-      "dataTable": "phasor_sweep"
+      "dataTable": "phasor_sweep",
+      "wiringMeasurePoints": ["u_total", "i_rl", "p_rl", "pf_rl"]
     },
     {
       "id": "ignition",
@@ -59,7 +60,13 @@
       "id": "phasor",
       "text": "保持“稳态点亮”，依次设定交流电源相电压为 180、200、220、240 V，分别用交流电压表测总电压 U（U-N）、镇流器电压 U_L（U-M）与灯管电压 U_A（M-N1），同步记录 I 与 P，验证 U_A + U_L 明显大于 U 且满足电压相量三角形关系。",
       "measurePoints": ["i_rl", "p_rl", "pf_rl"],
-      "dataTable": "phasor_sweep"
+      "dataTable": "phasor_sweep",
+      "trials": [
+        { "row": 1, "label": "交流相电压 180 V", "settings": { "ins-ac-power.u_phase": 180 } },
+        { "row": 2, "label": "交流相电压 200 V", "settings": { "ins-ac-power.u_phase": 200 } },
+        { "row": 3, "label": "交流相电压 220 V", "settings": { "ins-ac-power.u_phase": 220 } },
+        { "row": 4, "label": "交流相电压 240 V", "settings": { "ins-ac-power.u_phase": 240 } }
+      ]
     },
     {
       "id": "analyse",

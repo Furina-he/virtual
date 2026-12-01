@@ -29,7 +29,12 @@
       "text": "阶段 1（一阶 RC 零状态/零输入响应与 τ 测定）：断电按图连接信号发生器 CH1→Rt1、Rt2→Ct1、Ct2→信号发生器 GND；示波器 CH1 接 Rt1（输入方波）、CH2 接 Ct1（电容电压 u_C）、GND 接 Ct2，点击“检查接线”。上电后调时基至 200 µs/div 或 500 µs/div，启用示波器双光标依次在 Rt = 1 kΩ、5 kΩ、10 kΩ 下测出 u_C 上升至 0.632·U_m 处的时间常数 τ。",
       "measurePoints": ["u_in", "u_rc"],
       "checkWiring": true,
-      "dataTable": "tau_measure"
+      "dataTable": "tau_measure",
+      "trials": [
+        { "row": 1, "label": "暂态电阻 1 kΩ", "settings": { "rlc1.SW_TAU_R": 1000 } },
+        { "row": 2, "label": "暂态电阻 5 kΩ", "settings": { "rlc1.SW_TAU_R": 5000 } },
+        { "row": 3, "label": "暂态电阻 10 kΩ", "settings": { "rlc1.SW_TAU_R": 10000 } }
+      ]
     },
     {
       "id": "rl_transient",

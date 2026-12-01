@@ -2,12 +2,17 @@ import { evaluateFormula } from '../../shared/formula.ts'
 import type { Project, Step } from '../../shared/schema/project.ts'
 import { type CapturedMeasurement, captureMeasurePoint, type MeasurementSnapshot } from './measurements.ts'
 import {
+  type CompletionEvidence,
+  checkStepMeasurements,
   completeTaskStep,
   currentTaskStep,
+  pendingTrial,
   recordCurrentReading,
   requiredMeasurements,
   scopedReference,
   type TaskState,
+  trialSettingsMatch,
+  verifyRecordedTrial,
 } from './progress.ts'
 
 export const GUIDE_MODES = ['guided', 'free'] as const
@@ -239,6 +244,8 @@ export function recordMultiRowReading(
     advanceRow?: boolean
     advanceStep?: boolean
     wiringCorrect?: boolean
+    faultFlow?: CompletionEvidence['faultFlow']
+    recordedCaptures?: CompletionEvidence['recordedCaptures']
   } = {},
 ): MultiRowRecordResult {
   const table = project.dataTables.find((item) => item.id === tableId)
@@ -253,9 +260,13 @@ export function recordMultiRowReading(
       message: '当前项目没有可记录的数据表，请选择已配置的数据表。',
     }
   }
+  const step = currentTaskStep(project, state)
+  const pending = pendingTrial(step, state)
   const resolvedRow =
     options.targetRow === 'next'
-      ? findNextIncompleteRow(project, state, table.id, options.currentRow ?? 0)
+      ? pending
+        ? pending.row - 1
+        : findNextIncompleteRow(project, state, table.id, options.currentRow ?? 0)
       : (options.targetRow ?? options.currentRow ?? 0)
   if (!Number.isInteger(resolvedRow) || resolvedRow < 0 || resolvedRow >= table.rows) {
     return {
@@ -269,7 +280,21 @@ export function recordMultiRowReading(
     }
   }
 
-  const step = currentTaskStep(project, state)
+  const trial = step?.trials?.find((t) => t.row === resolvedRow + 1)
+  if (
+    step?.trials &&
+    (!trial || step.dataTable !== table.id || (!trialSettingsMatch(trial, options.snapshot) && step.trials.length > 1))
+  ) {
+    return {
+      ok: false,
+      state,
+      recordedRow: resolvedRow,
+      nextSelectedRow: (pending?.row ?? resolvedRow + 1) - 1,
+      measurements: [],
+      warnings: [],
+      message: `请核对本阶段记录行与工况：${(trial ?? pending)?.label ?? ''}。`,
+    }
+  }
   const required = requiredMeasurements(step)
   let nextState = state
   const measurements: CapturedMeasurement[] = []
@@ -330,18 +355,27 @@ export function recordMultiRowReading(
     step &&
     required.some((id) => measurements.some((capture) => capture.measurePoint === id))
   ) {
-    const completion = completeTaskStep(project, nextState, step.id, {
-      snapshot: options.snapshot,
-      selectedMeters: options.selectedMeters,
-      row: resolvedRow,
-      wiringCorrect: options.wiringCorrect,
-    })
+    const evidence = { ...options, row: resolvedRow }
+    if (trial) {
+      const check = checkStepMeasurements(project, nextState, step, evidence)
+      nextState = verifyRecordedTrial(
+        step,
+        nextState,
+        table,
+        resolvedRow,
+        [...measurements.map((m) => m.measurePoint), ...Object.keys(options.recordedCaptures ?? {})],
+        check.ok && trialSettingsMatch(trial, options.snapshot),
+      )
+    }
+    const completion = completeTaskStep(project, nextState, step.id, evidence)
     if (completion.ok) nextState = completion.state
     completionMessage = completion.message
   }
 
-  const nextSelectedRow =
-    options.advanceRow && table.rows > 1
+  const nextTrial = pendingTrial(currentTaskStep(project, nextState), nextState)
+  const nextSelectedRow = nextTrial
+    ? nextTrial.row - 1
+    : options.advanceRow && table.rows > 1
       ? findNextIncompleteRow(project, nextState, table.id, Math.min(resolvedRow + 1, table.rows - 1))
       : resolvedRow
 

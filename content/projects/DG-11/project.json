@@ -30,9 +30,10 @@
     {
       "id": "wire",
       "text": "断电按图搭建双向晶闸管调光电路：电源 U → L → LP1，LP2 → 晶闸管 MT2 → RC移相输入，移相电容节点 C → DB1，DB2 → 门极 G，晶闸管 MT1 → RC公共端 → N → 电源 N；交流电压表（500 V 档）先并联于灯泡两端 LP1–LP2，示波器 CH1 接“晶闸管 MT2”、CH2 接“移相电容节点 C”、GND 接“晶闸管 MT1”，点击“检查接线”。",
-      "measurePoints": ["u_lamp", "w_mt", "w_rc"],
+      "measurePoints": [],
       "checkWiring": true,
-      "dataTable": "dimmer_sweep"
+      "dataTable": "dimmer_sweep",
+      "wiringMeasurePoints": ["u_lamp", "w_mt", "w_rc"]
     },
     {
       "id": "bright",
@@ -45,7 +46,14 @@
       "id": "sweep",
       "text": "带电依次将移相电位器 RP 调至 10、50、100、180、260 kΩ，每档等待有效值稳定后记录灯泡电压 U_lamp 与示波器观察到的移相导通角变化（RP 增大时触发角推迟、导通角缩小、灯泡有效电压显著下降）。",
       "measurePoints": ["u_lamp"],
-      "dataTable": "dimmer_sweep"
+      "dataTable": "dimmer_sweep",
+      "trials": [
+        { "row": 1, "label": "移相电阻 10 kΩ", "settings": { "dim1.RP_DIM": 10000 } },
+        { "row": 2, "label": "移相电阻 50 kΩ", "settings": { "dim1.RP_DIM": 50000 } },
+        { "row": 3, "label": "移相电阻 100 kΩ", "settings": { "dim1.RP_DIM": 100000 } },
+        { "row": 4, "label": "移相电阻 180 kΩ", "settings": { "dim1.RP_DIM": 180000 } },
+        { "row": 5, "label": "移相电阻 260 kΩ", "settings": { "dim1.RP_DIM": 260000 } }
+      ]
     },
     {
       "id": "analyse",

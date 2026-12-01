@@ -31,7 +31,11 @@
       "measurePoints": ["u_in_diff", "u_out_diff"],
       "checkWiring": true,
       "expect": { "measurePoint": "u_out_diff", "min": 6.5, "max": 8.4 },
-      "dataTable": "wave_shaping"
+      "dataTable": "wave_shaping",
+      "trials": [
+        { "row": 1, "label": "暂态电容 0.01 µF", "settings": { "rlc1.SW_TAU_C": 0 } },
+        { "row": 2, "label": "暂态电容 0.1 µF", "settings": { "rlc1.SW_TAU_C": 1 }, "checkRange": false }
+      ]
     },
     {
       "id": "integrator",
@@ -44,7 +48,11 @@
       "measurePoints": ["u_in_int", "u_out_int"],
       "checkWiring": true,
       "expect": { "measurePoint": "u_out_int", "min": 0.38, "max": 0.65 },
-      "dataTable": "wave_shaping"
+      "dataTable": "wave_shaping",
+      "trials": [
+        { "row": 3, "label": "信号源 CH1 2000 Hz", "settings": { "ins-func-gen.ch1_freq": 2000 } },
+        { "row": 4, "label": "信号源 CH1 500 Hz", "settings": { "ins-func-gen.ch1_freq": 500 }, "checkRange": false }
+      ]
     },
     {
       "id": "analyse",

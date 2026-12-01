@@ -311,6 +311,21 @@ export function lintContent(root: string): LintIssue[] {
       })
     })
     p.reference.measurePoints.forEach((mp, i) => {
+      if (mp.indicator) {
+        const [instance, id] = mp.indicator.split('.')
+        const mod = p.modules.find((entry) => entry.instanceId === instance)
+        const indicator = mod && modules.get(mod.moduleId)?.indicators.find((entry) => entry.id === id)
+        if (
+          indicator?.kind !== 'led' ||
+          mp.between?.[0] !== `${instance}.${indicator.probe}` ||
+          mp.between[1] !== `${instance}.${indicator.common}`
+        )
+          issues.push({
+            file,
+            path: `reference.measurePoints[${i}].indicator`,
+            message: '板载电压指示的测点与公共端必须匹配',
+          })
+      }
       mp.between?.forEach((ref, j) => {
         checkRef(ref, `reference.measurePoints[${i}].between[${j}]`)
       })

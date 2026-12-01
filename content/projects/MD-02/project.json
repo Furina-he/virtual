@@ -33,7 +33,17 @@
       "text": "阶段 1（NPN 三极管 S9013 输出特性）：断电按图连接 CH1+→100kΩ左、100kΩ右→9013基极 B，CH2+ 经直流毫安表（20 mA 档）接 9013集电极 C，9013发射极 E 共接 CH1−/CH2−；直流电压表测 C–E，点击“检查接线”。上电固定 CH1 = 2.7 V（IB ≈ 20 µA）及 4.7 V（IB ≈ 40 µA），扫描 CH2 = 0.06、1、5、10 V 记录 U_CE 与 I_C。",
       "measurePoints": ["u_ce", "i_c"],
       "checkWiring": true,
-      "dataTable": "bjt_output"
+      "dataTable": "bjt_output",
+      "trials": [
+        { "row": 1, "label": "CH1 2.7 V、CH2 0.06 V", "settings": { "ins-dc-power.ch1_v": 2.7, "ins-dc-power.ch2_v": 0.06 } },
+        { "row": 2, "label": "CH1 2.7 V、CH2 1 V", "settings": { "ins-dc-power.ch1_v": 2.7, "ins-dc-power.ch2_v": 1 } },
+        { "row": 3, "label": "CH1 2.7 V、CH2 5 V", "settings": { "ins-dc-power.ch1_v": 2.7, "ins-dc-power.ch2_v": 5 } },
+        { "row": 4, "label": "CH1 2.7 V、CH2 10 V", "settings": { "ins-dc-power.ch1_v": 2.7, "ins-dc-power.ch2_v": 10 } },
+        { "row": 5, "label": "CH1 4.7 V、CH2 0.06 V", "settings": { "ins-dc-power.ch1_v": 4.7, "ins-dc-power.ch2_v": 0.06 } },
+        { "row": 6, "label": "CH1 4.7 V、CH2 1 V", "settings": { "ins-dc-power.ch1_v": 4.7, "ins-dc-power.ch2_v": 1 } },
+        { "row": 7, "label": "CH1 4.7 V、CH2 5 V", "settings": { "ins-dc-power.ch1_v": 4.7, "ins-dc-power.ch2_v": 5 } },
+        { "row": 8, "label": "CH1 4.7 V、CH2 10 V", "settings": { "ins-dc-power.ch1_v": 4.7, "ins-dc-power.ch2_v": 10 } }
+      ]
     },
     {
       "id": "jfet_out",
@@ -45,7 +55,13 @@
       ],
       "measurePoints": ["u_ds_j", "i_d_j"],
       "checkWiring": true,
-      "dataTable": "fet_transfer"
+      "dataTable": "fet_transfer",
+      "trials": [
+        { "row": 1, "label": "反向栅压 0 V", "settings": { "ins-dc-power.ch1_v": 0 } },
+        { "row": 2, "label": "反向栅压 -1 V", "settings": { "ins-dc-power.ch1_v": 1 } },
+        { "row": 3, "label": "反向栅压 -2 V", "settings": { "ins-dc-power.ch1_v": 2 } },
+        { "row": 4, "label": "反向栅压 -3.2 V", "settings": { "ins-dc-power.ch1_v": 3.2 } }
+      ]
     },
     {
       "id": "mos_out",
@@ -57,7 +73,12 @@
       ],
       "measurePoints": ["u_ds_m", "i_d_m"],
       "checkWiring": true,
-      "dataTable": "fet_transfer"
+      "dataTable": "fet_transfer",
+      "trials": [
+        { "row": 5, "label": "正向栅压 1.5 V", "settings": { "ins-dc-power.ch1_v": 1.5 } },
+        { "row": 6, "label": "正向栅压 2.5 V", "settings": { "ins-dc-power.ch1_v": 2.5 } },
+        { "row": 7, "label": "正向栅压 3 V", "settings": { "ins-dc-power.ch1_v": 3 } }
+      ]
     },
     {
       "id": "analyse",
@@ -71,7 +92,7 @@
     {
       "id": "bjt_output",
       "title": "S9013 共射输出特性测定记录（IB ≈ 20 µA / 40 µA）",
-      "rows": 4,
+      "rows": 8,
       "columns": [
         { "id": "u_ce", "title": "集射电压 U_CE", "unit": "V", "measurePoint": "u_ce", "captureSteps": ["bjt_out"] },
         { "id": "i_c", "title": "集电极电流 I_C", "unit": "A", "measurePoint": "i_c", "captureSteps": ["bjt_out"] }
@@ -84,7 +105,7 @@
     {
       "id": "fet_transfer",
       "title": "3DJ6（JFET）与 2N7000（MOSFET）转移特性记录（U_DS = 10 V）",
-      "rows": 4,
+      "rows": 7,
       "columns": [
         { "id": "u_gs", "title": "栅源电压 U_GS", "unit": "V" },
         { "id": "i_d_j", "title": "JFET 漏电流 I_D", "unit": "A", "measurePoint": "i_d_j", "captureSteps": ["jfet_out"] },

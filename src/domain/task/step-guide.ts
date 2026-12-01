@@ -19,11 +19,16 @@ import {
   resolveReferenceJack,
   type WiringIssue,
 } from '../wiring-check/index.ts'
+import type { FaultFlowState } from './fault-flow.ts'
 import type { MeasurementSnapshot } from './measurements.ts'
 import {
   allowsSequentialCapture,
   currentTaskStep,
+  measureColumn,
+  pendingFault,
+  pendingTrial,
   requiredMeasurements,
+  rowColumns,
   scopedReference,
   type TaskState,
   tableRowComplete,
@@ -111,6 +116,7 @@ export type StepExtraWireItem = {
   message: string
   shortMessage: string
   jacks: string[]
+  issueJacks?: string[]
   wireId?: string
   from?: GuideEndpoint
   to?: GuideEndpoint
@@ -185,6 +191,8 @@ export type StepActionKind =
   | 'connect-wire'
   | 'connect-probe'
   | 'adjust-instrument'
+  | 'open-controls'
+  | 'open-fault'
   | 'power-on'
   | 'record-reading'
   | 'fill-table'
@@ -204,6 +212,7 @@ export type StepPrimaryAction = {
   wireId?: string
   instrumentId?: string
   instrumentInstanceId?: string
+  control?: string
   locateTarget?: StepLocateTarget
 }
 
@@ -252,6 +261,7 @@ export type StepGuideInput = {
   instrumentSettings?: Readonly<Record<string, Record<string, unknown>>>
   /** 本步骤已通过真实仿真采集的测量点 ID 集合（用于单步多测点分时轮测）。 */
   capturedMeasurePoints?: ReadonlySet<string>
+  faultFlow?: FaultFlowState
   /** 可选：各测量仪表当前实时状态（仅检测 overload / error）。 */
   instrumentStatuses?: Readonly<Record<string, string>>
 }
@@ -423,11 +433,10 @@ function fallbackMeasurePointLabel(mp: MeasurePoint, input?: CheckInput): string
 /**
  * 为项目全部测量点生成面向学生的中文测项名映射（优先采用数据表列标题，绝不裸露内部 mp.id）。
  */
-export function measurePointLabelMap(project: Project, input?: CheckInput): Record<string, string> {
+export function measurePointLabelMap(project: Project, input?: CheckInput, step?: Step): Record<string, string> {
   const map: Record<string, string> = {}
-  const columns = project.dataTables.flatMap((table) => table.columns)
   for (const mp of project.reference.measurePoints) {
-    const col = columns.find((entry) => entry.measurePoint === mp.id)
+    const col = measureColumn(project, mp.id, step)
     map[mp.id] = col?.title ?? fallbackMeasurePointLabel(mp, input)
   }
   return map
@@ -723,7 +732,7 @@ function evaluateInstrumentSettingIssue(params: {
       severity: 'error',
       message: larger
         ? `${shortName}超量程（OL.），请调大至 ${larger.label ?? larger.id} 或更高档位`
-        : `${shortName}超量程（OL.），请调大量程`,
+        : (step.overloadHint?.text ?? `${shortName}已达最大量程，请降低输入并核对接线。`),
     }
   }
 
@@ -999,16 +1008,12 @@ function measureKindToGuideKind(kind: MeasurePoint['kind']): GuideLinkKind {
   return 'measure-voltage'
 }
 
-function findDirectWireId(wires: CheckInput['wires'], a?: string, b?: string): string | undefined {
-  if (!a || !b) return undefined
-  return wires.find((w) => (w.a === a && w.b === b) || (w.a === b && w.b === a))?.id
-}
-
-function findBypassPlainWire(
+function findPathWire(
   input: CheckInput,
   a: string,
   b: string,
   wired: Set<string>,
+  expected?: UnionFind<string>,
 ): CheckInput['wires'][number] | undefined {
   const direct = input.wires.find((w) => (w.a === a && w.b === b) || (w.a === b && w.b === a))
   if (direct) return direct
@@ -1035,6 +1040,16 @@ function findBypassPlainWire(
     }
   }
   for (const w of input.wires) addEdge(w.a, w.b, w)
+  if (expected) {
+    for (const { instanceId, instrument } of input.instruments) {
+      if (instrument.kind === 'galvanometer') continue
+      for (const [p, n] of instrument.measure?.series ?? []) {
+        const x = `${instanceId}.${p}`,
+          y = `${instanceId}.${n}`
+        if (wired.has(x) && wired.has(y)) addEdge(x, y)
+      }
+    }
+  }
 
   const prev = new Map<string, { from: string; wire?: CheckInput['wires'][number] }>()
   const visited = new Set<string>([a])
@@ -1062,7 +1077,8 @@ function findBypassPlainWire(
     input.instruments.filter((i) => i.instrument.measure !== undefined).map((i) => i.instanceId),
   )
   const isMeterJack = (jackRef: string) => meterOwners.has(jackRef.slice(0, jackRef.indexOf('.')))
-  return pathWires.find((w) => !isMeterJack(w.a) && !isMeterJack(w.b)) ?? pathWires[0]
+  const crossing = expected ? pathWires.filter((w) => expected.find(w.a) !== expected.find(w.b)) : pathWires
+  return crossing.find((w) => !isMeterJack(w.a) && !isMeterJack(w.b)) ?? crossing[0] ?? pathWires[0]
 }
 
 function missingRecordTableColumns(
@@ -1070,12 +1086,13 @@ function missingRecordTableColumns(
   taskState: TaskState,
   tableId: string | undefined,
   row: number,
+  step: Step,
 ): string[] {
   if (!tableId) return []
   const table = project.dataTables.find((t) => t.id === tableId)
   if (!table) return []
   const values = taskState.tables[tableId]?.[row]
-  return table.columns
+  return rowColumns(table, step)
     .filter((col) => {
       if (col.computed) return false
       const val = values?.[col.id]
@@ -1103,6 +1120,7 @@ export function deriveStepGuide({
   instrumentSettings,
   capturedMeasurePoints,
   instrumentStatuses,
+  faultFlow,
 }: StepGuideInput): StepGuide {
   const step = currentTaskStep(project, taskState)
   const totalSteps = project.steps.length
@@ -1135,6 +1153,9 @@ export function deriveStepGuide({
 
   const stepIndex = project.steps.findIndex((entry) => entry.id === step.id)
   const reqMeasureIds = requiredMeasurements(step)
+  const wiringIds = [...new Set([...reqMeasureIds, ...(step.wiringMeasurePoints ?? [])])]
+  const trial = pendingTrial(step, taskState)
+  const faultHint = pendingFault(step, faultFlow)
   const hasLaterWiringStep = project.steps.slice(stepIndex + 1).some((entry) => Boolean(entry.checkWiring))
   const isPrepareStep = !step.checkWiring && !step.referenceNets && reqMeasureIds.length === 0 && hasLaterWiringStep
   const isAnalyseStep =
@@ -1165,12 +1186,12 @@ export function deriveStepGuide({
   applyModuleInternals(internalsOnly, checkInput, wired)
   const expected = buildExpectedPartition(checkInput, ref.nets)
   const expectedOpenSockets = buildExpectedPartition(checkInput, ref.nets, currentSocketJacks)
-  const mpLabels = measurePointLabelMap(project, checkInput)
+  const mpLabels = measurePointLabelMap(project, checkInput, step)
   const stepTitle = summarizeStepTitle(project, step, stepIndex, mpLabels)
   const paramReminder = extractParamReminder(step.text)
 
   // 1. 拓扑分析（排除需由电流表串联闭合的支路，防止普通导线旁路电流表）
-  const seriesBranches = reqMeasureIds
+  const seriesBranches = wiringIds
     .map((id) => project.reference.measurePoints.find((entry) => entry.id === id))
     .filter((entry): entry is MeasurePoint => Boolean(entry?.branch))
     .map((entry) => entry.branch as [string, string])
@@ -1181,11 +1202,18 @@ export function deriveStepGuide({
   const extraIssues: WiringIssue[] = [...dangers, ...topoIssues.filter((issue) => issue.code === 'extra-connection')]
 
   const extraWires: StepExtraWireItem[] = extraIssues.map((issue, idx) => {
-    const jacks = issue.jacks
+    const [a, b] = issue.jacks
+    const wire =
+      issue.code === 'ammeter-across-source'
+        ? checkInput.wires.find((w) => w.a === a || w.b === a)
+        : a && b
+          ? findPathWire(effectiveInput, a, b, wired, expectedOpenSockets)
+          : undefined
+    const jacks = wire ? [wire.a, wire.b] : issue.jacks
     const isMeasureShort = Boolean(issue.shortedMeasurePointId)
     const from = jacks[0] ? resolveEndpoint(checkInput, jacks[0], instrumentCatalog) : undefined
     const to = jacks[1] ? resolveEndpoint(checkInput, jacks[1], instrumentCatalog) : undefined
-    const wireId = findDirectWireId(checkInput.wires, jacks[0], jacks[1])
+    const wireId = wire?.id
     const badges: EndpointBadge[] = jacks.slice(0, 2).map((jackRef) => ({
       jackRef,
       text: isMeasureShort ? '拆除短接线' : '多余连线',
@@ -1203,6 +1231,7 @@ export function deriveStepGuide({
       message: issue.message,
       shortMessage,
       jacks,
+      issueJacks: issue.jacks,
       ...(wireId ? { wireId } : {}),
       ...(from ? { from } : {}),
       ...(to ? { to } : {}),
@@ -1256,9 +1285,9 @@ export function deriveStepGuide({
   })
 
   // 2. 测量点物理合并去重 + 分时轮测与仪表端子分配
-  const stepMps = reqMeasureIds
+  const stepMps = wiringIds
     .map((id) => project.reference.measurePoints.find((entry) => entry.id === id))
-    .filter((entry): entry is MeasurePoint => Boolean(entry))
+    .filter((entry): entry is MeasurePoint => Boolean(entry && !entry.indicator))
 
   // 判断双通道示波器是否存在差分测点（同一步骤里有两个不同参考端的 waveform，如 MD-03 的 VCE = C − E）
   const waveGroupsByNeg = new Map<string, MeasurePoint[]>()
@@ -1942,7 +1971,7 @@ export function deriveStepGuide({
         : m.between
     if (!pair) continue
     const [a, b] = pair
-    const bypassWire = findBypassPlainWire(checkInput, a, b, wired)
+    const bypassWire = findPathWire(checkInput, a, b, wired)
     const wireA = bypassWire?.a ?? a
     const wireB = bypassWire?.b ?? b
     const from = resolveEndpoint(checkInput, wireA, instrumentCatalog)
@@ -2021,7 +2050,7 @@ export function deriveStepGuide({
     if (allowedTargetsByMeterJack.has(wire.a) && !reversedMeterJacks.has(wire.a)) candidates.push([wire.a, wire.b])
     if (allowedTargetsByMeterJack.has(wire.b) && !reversedMeterJacks.has(wire.b)) candidates.push([wire.b, wire.a])
     // 本步指导书明确要求拆除某闲置示波器通道表线（如“拆除示波器 CH2 表线”）时，标红提醒拆除
-    if (!isAnalyseStep && reqMeasureIds.length > 0) {
+    if (!isAnalyseStep && wiringIds.length > 0) {
       if (removedScopeJacks.has(wire.a) && !allowedTargetsByMeterJack.has(wire.a)) {
         candidates.push([wire.a, wire.b])
       }
@@ -2030,7 +2059,7 @@ export function deriveStepGuide({
       }
     }
     // 电流表从电流插座切到纯电压/波形测量步骤时（如 DG-05 i3 -> u-fa），自动提示拆除遗留在电流插座上的旧电流表线以恢复常闭
-    if (!isAnalyseStep && reqMeasureIds.length > 0 && !stepUsesCurrent) {
+    if (!isAnalyseStep && wiringIds.length > 0 && !stepUsesCurrent) {
       if (ammeterJackSet.has(wire.a) && !allowedTargetsByMeterJack.has(wire.a) && currentSocketJacks.has(wire.b)) {
         candidates.push([wire.a, wire.b])
       }
@@ -2106,10 +2135,20 @@ export function deriveStepGuide({
   const queuedMeasures = measurements.filter((item) => item.deferred && !item.captured)
   const reversedMeasures = activeMeasurements.filter((item) => item.status === 'reversed')
   const capturedCount = measurements.filter((item) => item.captured).length
+  const trialTable = trial && project.dataTables.find((t) => t.id === step.dataTable)
   const missingTableColumns =
-    step.recordTable && !tableRowComplete(project, taskState, step.recordTable, selectedRow)
-      ? missingRecordTableColumns(project, taskState, step.recordTable, selectedRow)
-      : []
+    trialTable && reqMeasureIds.every((id) => capturedMeasurePoints?.has(id))
+      ? rowColumns(trialTable, step)
+          .filter(
+            (c) =>
+              !c.measurePoint &&
+              !c.computed &&
+              typeof taskState.tables[trialTable.id]?.[selectedRow]?.[c.id] !== 'number',
+          )
+          .map((c) => c.title)
+      : step.recordTable && !tableRowComplete(project, taskState, step.recordTable, selectedRow, step)
+        ? missingRecordTableColumns(project, taskState, step.recordTable, selectedRow, step)
+        : []
 
   if (unplacedInstruments.length > 0) {
     readinessItems.push({
@@ -2192,6 +2231,8 @@ export function deriveStepGuide({
     })
   }
 
+  if (faultHint) readinessItems.push({ id: 'fault', label: faultHint, ok: false })
+  if (trial) readinessItems.push({ id: 'trial', label: `第 ${trial.row} 行：${trial.label}`, ok: false })
   const allReady = readinessItems.every((item) => item.ok)
 
   // 找到当前第一个未连的接表线（用于单根聚焦接表）
@@ -2376,15 +2417,26 @@ export function deriveStepGuide({
     }
   } else if (settingIssues[0]) {
     const issue = settingIssues[0]
+    const control = step.overloadHint?.text === issue.message ? step.overloadHint.control : undefined
     action = {
-      kind: 'adjust-instrument',
+      kind: control ? 'open-controls' : 'adjust-instrument',
       tone: issue.severity === 'error' ? 'destructive' : 'warning',
       title: `调整 ${compactDeviceName(issue.instrumentName)}`,
       detail: issue.message,
       hudSummary: issue.message,
-      ctaLabel: '打开该表',
+      ctaLabel: control ? '打开模块控件' : '打开该表',
+      ...(control ? { control } : {}),
       instrumentId: issue.instrumentId,
       instrumentInstanceId: issue.instanceId,
+    }
+  } else if (faultHint) {
+    action = {
+      kind: 'open-fault',
+      tone: 'warning',
+      title: '继续排故实训',
+      detail: faultHint,
+      hudSummary: faultHint,
+      ctaLabel: '打开排故面板',
     }
   } else if (reqMeasureIds.length > 0 && !powered && !(isSequentialStep && capturedCount === measurements.length)) {
     action = {
@@ -2398,15 +2450,26 @@ export function deriveStepGuide({
   } else if (
     powered &&
     reqMeasureIds.length > 0 &&
-    (queuedMeasures.length > 0 || hasUnrecordedColumn || (isSequentialStep && capturedCount < measurements.length))
+    (queuedMeasures.length > 0 ||
+      hasUnrecordedColumn ||
+      (trial && !missingTableColumns.length) ||
+      (!isSequentialStep && reqMeasureIds.some((id) => !capturedMeasurePoints?.has(id))) ||
+      (isSequentialStep && capturedCount < measurements.length))
   ) {
-    const activeNames = activeMeasurements.map((m) => m.title).join('、')
+    const activeNames =
+      activeMeasurements.map((m) => m.title).join('、') || reqMeasureIds.map((id) => mpLabels[id]).join('、')
     const seqSuffix = isSequentialStep ? `（${capturedCount}/${measurements.length}）` : ''
     action = {
       kind: 'record-reading',
       tone: 'primary',
       title: `记录真实读数${seqSuffix}`,
-      detail: paramReminder ? `${activeNames} · ${paramReminder}` : `当前已接通：${activeNames}`,
+      detail: trial
+        ? `第 ${trial.row} 行：${trial.label}`
+        : reqMeasureIds.some((id) => project.reference.measurePoints.find((mp) => mp.id === id)?.indicator)
+          ? step.text
+          : paramReminder
+            ? `${activeNames} · ${paramReminder}`
+            : `当前已接通：${activeNames}`,
       hudSummary: `已上电，点击记录「${activeNames}」读数${seqSuffix}`,
       ...(isSequentialStep ? { progressText: `${capturedCount}/${measurements.length}` } : {}),
       ctaLabel: '记录当前读数',
@@ -2511,6 +2574,10 @@ export function buildDiagnosticHighlight(issue: WiringIssue, guide?: StepGuide):
   }
 
   if (issue.code === 'extra-connection' || isDanger) {
+    const wire = guide?.wires.extra.find(
+      (item) => item.code === issue.code && item.issueJacks?.join('|') === issue.jacks.join('|'),
+    )
+    if (wire) return { ...wire.highlight, source }
     const tone: EndpointBadgeTone = 'destructive'
     const text = issue.shortedMeasurePointId
       ? '拆短线·改接表'

@@ -29,9 +29,10 @@
     {
       "id": "wire",
       "text": "断电按图串联 RLC 回路：信号发生器 CH1 → Rs1、Rs2 → L1、L2 → C1、C2 → 信号发生器 GND；将交流毫伏表（切换至 3 V 档防超量程）并联接于电容两端 C1–C2，点击“检查接线”。",
-      "measurePoints": ["u_c"],
+      "measurePoints": [],
       "checkWiring": true,
-      "dataTable": "resonance_curve"
+      "dataTable": "resonance_curve",
+      "wiringMeasurePoints": ["u_c"]
     },
     {
       "id": "peak",
@@ -44,7 +45,16 @@
       "id": "sweep",
       "text": "依次在 2500、3500、4500、5033、5600、6800、8500 Hz 扫频并记录 U_C 至“RLC 串联谐振频率扫描记录”表；随后可将 Rs 切至 150 Ω（低 Q 档）对比谐振峰值下降、通频带变宽的规律。",
       "measurePoints": ["u_c"],
-      "dataTable": "resonance_curve"
+      "dataTable": "resonance_curve",
+      "trials": [
+        { "row": 1, "label": "信号源 CH1 2500 Hz", "settings": { "ins-func-gen.ch1_freq": 2500 } },
+        { "row": 2, "label": "信号源 CH1 3500 Hz", "settings": { "ins-func-gen.ch1_freq": 3500 } },
+        { "row": 3, "label": "信号源 CH1 4500 Hz", "settings": { "ins-func-gen.ch1_freq": 4500 } },
+        { "row": 4, "label": "信号源 CH1 5033 Hz", "settings": { "ins-func-gen.ch1_freq": 5033 } },
+        { "row": 5, "label": "信号源 CH1 5600 Hz", "settings": { "ins-func-gen.ch1_freq": 5600 } },
+        { "row": 6, "label": "信号源 CH1 6800 Hz", "settings": { "ins-func-gen.ch1_freq": 6800 } },
+        { "row": 7, "label": "信号源 CH1 8500 Hz", "settings": { "ins-func-gen.ch1_freq": 8500 } }
+      ]
     },
     {
       "id": "analyse",

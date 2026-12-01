@@ -26,9 +26,10 @@
     {
       "id": "wire",
       "text": "断电连接 ±12 V 供电至“+12V 电源”/“−12V 电源”/“公共地 1”，短接“+12V 电源”→“文氏桥供电入”；示波器 CH1 接“文氏桥输出 Uo”、CH2 接“文氏桥选频 P”、GND 接公共地 2，点击“检查接线”。",
-      "measurePoints": ["f_wien", "u_wien_vpp"],
+      "measurePoints": [],
       "checkWiring": true,
-      "dataTable": "wien_osc"
+      "dataTable": "wien_osc",
+      "wiringMeasurePoints": ["f_wien", "u_wien_vpp"]
     },
     {
       "id": "startup_stab",

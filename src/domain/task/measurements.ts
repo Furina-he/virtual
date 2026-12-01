@@ -34,6 +34,8 @@ export type MeasurementSnapshot = {
   current: boolean
   plan: MeasurementPlan
   readings: Readonly<Record<string, ReadingValue>>
+  indicatorVoltages?: Readonly<Record<string, number>>
+  settings?: Readonly<Record<string, unknown>>
   waveforms?: readonly WaveformReading[]
 }
 export type CapturedMeasurement = {
@@ -155,6 +157,33 @@ export function captureMeasurePoint(
   const displayName = measurePointLabel || point.id
   if (!snapshot?.current)
     return { ok: false, reason: 'not-current', message: '当前读数尚未就绪，请等待仿真更新后再记录。' }
+  if (point.indicator && (!selectedInstanceId || selectedInstanceId === point.indicator)) {
+    const [owner, channel] = point.indicator.split('.')
+    const led = snapshot.plan.checkInput.modules
+      .find((m) => m.instanceId === owner)
+      ?.module.indicators.find((i) => i.id === channel && i.kind === 'led')
+    const value = snapshot.indicatorVoltages?.[point.indicator]
+    if (
+      led?.kind !== 'led' ||
+      point.between?.[0] !== `${owner}.${led.probe}` ||
+      point.between[1] !== `${owner}.${led.common}` ||
+      typeof value !== 'number' ||
+      !Number.isFinite(value)
+    )
+      return { ok: false, reason: 'unavailable', message: `请上电并等待「${displayName}」的板载电压采样。` }
+    return {
+      ok: true,
+      measurement: {
+        measurePoint: point.id,
+        instanceId: owner as string,
+        channelId: channel,
+        displayValueSI: value,
+        referenceValueSI: value,
+        reversed: false,
+      },
+      message: `已取得「${displayName}」的板载端电压。`,
+    }
+  }
   if (point.kind === 'waveform') {
     if (!snapshot.waveforms)
       return { ok: false, reason: 'unsupported', message: '当前快照未提供示波器采样，不能记录波形测量。' }

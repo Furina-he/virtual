@@ -27,16 +27,22 @@
     {
       "id": "wire",
       "text": "断电按图闭合充电主回路：CH1+→+12V 输入、锂电池负极 B−→MOS 漏极 D、CH1−→GND 1；直流毫安表（200 mA 档或 2000 mA 档）串入充电电流插座 I+/I−，直流电压表（20 V 档）跨接锂电池两端 B+/B−，点击“检查接线”。",
-      "measurePoints": ["i_chg", "u_bat"],
+      "measurePoints": [],
       "checkWiring": true,
-      "dataTable": "cc_charger"
+      "dataTable": "cc_charger",
+      "wiringMeasurePoints": ["i_chg", "u_bat"]
     },
     {
       "id": "cc_sweep",
       "text": "恒流档位标定：上电依次切换“恒流设定档位”为 50 mA（Rs=13.6 Ω）、100 mA（Rs=6.8 Ω）、200 mA（Rs=3.4 Ω），每档分别记入设定值、实测充电电流 I_chg 与取样电阻端电压 U_S（约 0.68 V）。",
       "measurePoints": ["i_chg", "u_bat"],
       "expect": { "measurePoint": "i_chg", "min": 0.042, "max": 0.22 },
-      "dataTable": "cc_charger"
+      "dataTable": "cc_charger",
+      "trials": [
+        { "row": 1, "label": "恒流设定 50 mA", "settings": { "chg1.I_SET": 0 } },
+        { "row": 2, "label": "恒流设定 100 mA", "settings": { "chg1.I_SET": 1 } },
+        { "row": 3, "label": "恒流设定 200 mA", "settings": { "chg1.I_SET": 2 } }
+      ]
     },
     {
       "id": "bat_charge_observe",

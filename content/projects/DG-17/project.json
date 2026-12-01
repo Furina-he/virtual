@@ -29,7 +29,12 @@
       "measurePoints": ["u_ind", "i_ind"],
       "checkWiring": true,
       "expect": { "measurePoint": "i_ind", "min": 0.135, "max": 0.155 },
-      "dataTable": "inductance_meas"
+      "dataTable": "inductance_meas",
+      "trials": [
+        { "row": 1, "label": "交流相电压 12 V", "settings": { "ins-ac-power.u_phase": 12 }, "checkRange": false },
+        { "row": 2, "label": "交流相电压 24 V", "settings": { "ins-ac-power.u_phase": 24 } },
+        { "row": 3, "label": "交流相电压 36 V", "settings": { "ins-ac-power.u_phase": 36 }, "checkRange": false }
+      ]
     },
     {
       "id": "turnoff_spike",
@@ -40,7 +45,12 @@
       ],
       "measurePoints": ["v_spike"],
       "checkWiring": true,
-      "dataTable": "spike_compare"
+      "dataTable": "spike_compare",
+      "trials": [
+        { "row": 1, "label": "无抑制", "settings": { "rlc1.SW_SUPP": 0 } },
+        { "row": 2, "label": "续流二极管", "settings": { "rlc1.SW_SUPP": 1 } },
+        { "row": 3, "label": "RC 吸收", "settings": { "rlc1.SW_SUPP": 2 } }
+      ]
     },
     {
       "id": "analyse",

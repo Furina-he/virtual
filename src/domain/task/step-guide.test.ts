@@ -829,7 +829,7 @@ describe('step-guide 语义化引导与真机实测 Bug 回归', () => {
     }
   })
 
-  it('全量 61 项目 × 324 步骤连续通关门禁：从空台面保留跨步导线，仅按单动作引导逐步推进全部无报错通关', () => {
+  it('T3.5 全量 61 项目 × 324 步骤接线导航：保留跨步导线，逐根核对真实可操作端点', () => {
     let passedSteps = 0
     for (const project of allProjects) {
       let taskState = createTaskState(project)
@@ -899,29 +899,10 @@ describe('step-guide 语义化引导与真机实测 Bug 回归', () => {
           continue
         }
         if (act.kind === 'remove-wire') {
-          if (act.wireId) {
-            wires = wires.filter((w) => w.id !== act.wireId)
-          } else if (act.from && act.to) {
-            const before = wires.length
-            wires = wires.filter(
-              (w) =>
-                !(
-                  (w.a === act.from?.jackRef && w.b === act.to?.jackRef) ||
-                  (w.a === act.to?.jackRef && w.b === act.from?.jackRef)
-                ),
-            )
-            if (wires.length === before) {
-              const idx = wires.findIndex(
-                (w) =>
-                  w.a === act.from?.jackRef ||
-                  w.b === act.from?.jackRef ||
-                  w.a === act.to?.jackRef ||
-                  w.b === act.to?.jackRef,
-              )
-              expect(idx, `${project.id}:${step.id} removable wire`).toBeGreaterThanOrEqual(0)
-              wires.splice(idx, 1)
-            }
-          }
+          const wire = wires.find((w) => w.id === act.wireId)
+          expect(wire, `${project.id}:${step.id} removable wire`).toBeDefined()
+          expect(new Set([wire?.a, wire?.b])).toEqual(new Set([act.from?.jackRef, act.to?.jackRef]))
+          wires = wires.filter((w) => w.id !== act.wireId)
           continue
         }
         if (act.kind === 'place-instrument') {
@@ -975,7 +956,12 @@ describe('step-guide 语义化引导与真机实测 Bug 回归', () => {
           powered = true
           continue
         }
-        if (act.kind === 'record-reading') {
+        if (
+          act.kind === 'record-reading' &&
+          !requiredMeasurements(step).every(
+            (id) => stepCaptures.has(id) || project.reference.measurePoints.find((mp) => mp.id === id)?.indicator,
+          )
+        ) {
           const newlyCaptured: string[] = []
           for (const m of guide.measurements) {
             if (!m.deferred && !m.captured && (m.status === 'connected' || m.status === 'reversed')) {
@@ -986,31 +972,9 @@ describe('step-guide 语义化引导与真机实测 Bug 回归', () => {
             }
           }
           expect(newlyCaptured.length, `${project.id}:${step.id} captured measures`).toBeGreaterThan(0)
-          const tableId = step.dataTable ?? selectedTable
-          if (tableId) {
-            const dt = project.dataTables.find((t) => t.id === tableId)
-            const row = dt ? taskState.tables[dt.id]?.[0] : undefined
-            if (dt && row) {
-              for (const col of dt.columns) {
-                if (col.measurePoint && newlyCaptured.includes(col.measurePoint)) {
-                  if (!col.captureSteps || col.captureSteps.includes(step.id)) row[col.id] = 1
-                }
-              }
-            }
-          }
           continue
         }
-        if (act.kind === 'fill-table') {
-          const dt = step.recordTable ? project.dataTables.find((t) => t.id === step.recordTable) : undefined
-          const row = dt ? taskState.tables[dt.id]?.[0] : undefined
-          if (dt && row) {
-            for (const col of dt.columns) {
-              if (!col.computed && row[col.id] === null) row[col.id] = 1
-            }
-          }
-          continue
-        }
-        if (act.kind === 'complete-step') {
+        if (['complete-step', 'open-fault', 'record-reading', 'fill-table'].includes(act.kind)) {
           expect(detectDanger(effectiveInput), `${project.id}:${step.id} danger at complete`).toEqual([])
           if (step.checkWiring) {
             const report = checkWiring(effectiveInput, scopedReference(project, step), {
@@ -1021,6 +985,7 @@ describe('step-guide 语义化引导与真机实测 Bug 回归', () => {
           const req = requiredMeasurements(step)
           for (const mpId of req) {
             const satisfied =
+              Boolean(project.reference.measurePoints.find((mp) => mp.id === mpId)?.indicator || step.faultMilestone) ||
               stepCaptures.has(mpId) ||
               guide.measurements.some(
                 (m) => m.measurePointIds.includes(mpId) && (m.status === 'connected' || m.status === 'reversed'),

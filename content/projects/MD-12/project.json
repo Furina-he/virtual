@@ -27,9 +27,10 @@
     {
       "id": "wire",
       "text": "断电按图连接：直流电源 CH1+→+9V 电源、CH1−→GND 1；信号发生器 CH1→音频输入 IN、GND→GND 2；直流电压表测功放输出脚 5 对 GND 1 静态电位；示波器 CH1 接音量抽头 IN+、CH2 接扬声器输出 +、GND 接扬声器输出 −，点击“检查接线”。",
-      "measurePoints": ["u_out_dc", "u_spk_vpp"],
+      "measurePoints": [],
       "checkWiring": true,
-      "dataTable": "lm386_gain"
+      "dataTable": "lm386_gain",
+      "wiringMeasurePoints": ["u_out_dc", "u_spk_vpp"]
     },
     {
       "id": "gain_20",

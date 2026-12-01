@@ -39,7 +39,11 @@
       "id": "fa_1bit",
       "text": "上电，依次拨动逻辑开关 K0/K1/K2 验证 74LS183 全部 8 组 (A,B,Ci) 组合，并重点测记 (1,1,0)（S=0,Co=1）与 (1,1,1)（S=1,Co=1）。",
       "measurePoints": ["u_fas", "u_faco"],
-      "dataTable": "adder_test"
+      "dataTable": "adder_test",
+      "trials": [
+        { "row": 1, "label": "K0=1、K1=1、K2=0", "settings": { "ar1.SW_K0": 1, "ar1.SW_K1": 1, "ar1.SW_K2": 0 } },
+        { "row": 2, "label": "K0=1、K1=1、K2=1", "settings": { "ar1.SW_K0": 1, "ar1.SW_K1": 1, "ar1.SW_K2": 1 } }
+      ]
     },
     {
       "id": "fa_4bit",

@@ -48,7 +48,12 @@
       "id": "addr_sweep",
       "text": "依次切换地址 CBA = 011 (3)、101 (5)、111 (7)，验证 74LS138 对应译码端唯一拉低、74LS151 输出奇校验（3→L、5→L、7→H）且 74LS153 输出 A⊕B（3→L、5→H、7→L）。",
       "measurePoints": ["u_y0", "u_y3", "u_y5", "u_y7", "u_m151", "u_m153"],
-      "dataTable": "msi_truth"
+      "dataTable": "msi_truth",
+      "trials": [
+        { "row": 2, "label": "K0=1、K1=1、K2=0、K3=1", "settings": { "msi1.SW_K0": 1, "msi1.SW_K1": 1, "msi1.SW_K2": 0, "msi1.SW_K3": 1 } },
+        { "row": 3, "label": "K0=1、K1=0、K2=1、K3=1", "settings": { "msi1.SW_K0": 1, "msi1.SW_K1": 0, "msi1.SW_K2": 1, "msi1.SW_K3": 1 } },
+        { "row": 4, "label": "K0=1、K1=1、K2=1、K3=1", "settings": { "msi1.SW_K0": 1, "msi1.SW_K1": 1, "msi1.SW_K2": 1, "msi1.SW_K3": 1 } }
+      ]
     },
     {
       "id": "fault_drill",

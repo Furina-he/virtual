@@ -36,9 +36,10 @@
     {
       "id": "wire",
       "text": "断电搭建中心抽头对称正负稳压电源：交流 U/N → 变压器原边 220V+/220V−，副边 15V A/B → 整流桥 ~1/~2，副边中心抽头 0V → 公共地 GND；桥式 +Ui → 7812 输入，−Ui → 7912 输入，+12V 输出 → 可调负载 RL；直流电压表接 +12V/GND，数字万用表（20 V 直流档）接 −12V/GND，点击“检查接线”。",
-      "measurePoints": ["u_pos", "u_neg"],
+      "measurePoints": [],
       "checkWiring": true,
-      "dataTable": "dual_supply"
+      "dataTable": "dual_supply",
+      "wiringMeasurePoints": ["u_pos", "u_neg"]
     },
     {
       "id": "dual_no_load",
@@ -53,7 +54,11 @@
       "text": "负载调整率与纹波抑制测试：带电将正电源“直流负载电阻 RL”依次切换为“轻载 (240 Ω，50 mA)”与“满载 (120 Ω，100 mA)”，记录各档 +12V 实际电压并计算负载调整率（ΔUo / Uo0 < 1%）；用示波器 AC 耦合对比整流端与稳压端纹波。",
       "measurePoints": ["u_pos"],
       "expect": { "measurePoint": "u_pos", "min": 11.75, "max": 12.2 },
-      "dataTable": "dual_supply"
+      "dataTable": "dual_supply",
+      "trials": [
+        { "row": 2, "label": "轻载 240 Ω", "settings": { "reg1.SW_RLOAD": 1 } },
+        { "row": 3, "label": "满载 120 Ω", "settings": { "reg1.SW_RLOAD": 2 } }
+      ]
     },
     {
       "id": "analyse",

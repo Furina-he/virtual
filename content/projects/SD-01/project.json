@@ -42,13 +42,20 @@
       "text": "保持逻辑开关 K0=0、逻辑开关 K1=0，上电观察模块控件区 6 路门输出 H/L 指示，并用直流电压表或万用表依次测量并记录输入 (0,0) 下各门输出直流电平（高电平约 3.4 V，低电平约 0 V）。",
       "measurePoints": ["u_nand", "u_nor", "u_not", "u_and", "u_or", "u_xor"],
       "expect": { "measurePoint": "u_nand", "min": 2.7, "max": 4.2 },
-      "dataTable": "gate_truth"
+      "dataTable": "gate_truth",
+      "trials": [
+        { "row": 1, "label": "K0=0、K1=0", "settings": { "dg1.SW_K0": 0, "dg1.SW_K1": 0 } }
+      ]
     },
     {
       "id": "state_01_10",
       "text": "依次切换 (逻辑开关 K0, 逻辑开关 K1) 为 (0,1) 与 (1,0)，验证 74LS08/32/86/00/02/04 输出电平与真值表一致，填入第 2、3 行。",
       "measurePoints": ["u_nand", "u_nor", "u_not", "u_and", "u_or", "u_xor"],
-      "dataTable": "gate_truth"
+      "dataTable": "gate_truth",
+      "trials": [
+        { "row": 2, "label": "K0=0、K1=1", "settings": { "dg1.SW_K0": 0, "dg1.SW_K1": 1 } },
+        { "row": 3, "label": "K0=1、K1=0", "settings": { "dg1.SW_K0": 1, "dg1.SW_K1": 0 } }
+      ]
     },
     {
       "id": "state_11",
@@ -56,7 +63,10 @@
       "measurePoints": ["u_nand", "u_nor", "u_not", "u_and", "u_or", "u_xor"],
       "expect": { "measurePoint": "u_and", "min": 2.7, "max": 4.2 },
       "recordTable": "gate_truth",
-      "dataTable": "gate_truth"
+      "dataTable": "gate_truth",
+      "trials": [
+        { "row": 4, "label": "K0=1、K1=1", "settings": { "dg1.SW_K0": 1, "dg1.SW_K1": 1 } }
+      ]
     }
   ],
   "dataTables": [

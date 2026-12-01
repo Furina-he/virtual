@@ -31,20 +31,23 @@
       "id": "draw-fault",
       "text": "打开右侧“排故”面板，按预设或随机方式抽取故障题目，阅读故障现象，然后上电观察。",
       "measurePoints": [],
-      "dataTable": "fault_points"
+      "dataTable": "fault_points",
+      "faultMilestone": "drawn"
     },
     {
       "id": "measure-locate",
       "text": "使用直流电压表、万用表或示波器测量 B、C、E 静态电位或输出波形，在排故面板点击“记录排故测量”，对比正常静态工作点（UB≈3.29 V、UC≈5.87 V、UE≈2.60 V）定位故障元件与故障类型。",
       "measurePoints": ["uc"],
-      "dataTable": "fault_points"
+      "dataTable": "fault_points",
+      "faultMilestone": "measured"
     },
     {
       "id": "repair-verify",
       "text": "在排故面板提交疑似故障位号与故障类型，经系统判定通过后先断电点击“更换元件/修复”，再重新上电测量 UC 等关键点并点击“上电验证并结项”。",
       "measurePoints": ["uc"],
       "expect": { "measurePoint": "uc", "min": 5.2, "max": 6.6 },
-      "dataTable": "fault_points"
+      "dataTable": "fault_points",
+      "faultMilestone": "verified"
     }
   ],
   "dataTables": [

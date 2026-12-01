@@ -917,17 +917,19 @@ describe('正式项目配置真实任务入口回归测试（MD-05 / MD-03 / SD-
       runtime.snapshot.mockReturnValue({
         current: true,
         plan: buildMeasurementPlan(inp, true, `sd01-${jack}`),
+        settings: { 'dg1.SW_K0': 0, 'dg1.SW_K1': 0 },
         readings: { 'ins-dc-voltmeter': { status: 'ok', value } },
       })
       return recordTaskReadings(sd01)
     }
 
-    // P2-01：第 1 行仅记录 u_nand（1 项），切到第 2 行记录其余 5 项 -> 不可拼成 state_00 完成！
-    expect(recordGate('dg1.Y_NAND', 3.4)).toBe(true)
+    // 越界的真实电压留在表中，轮测必须回到该测点重新记录。
+    expect(recordGate('dg1.Y_NAND', 0)).toBe(true)
     expect(taskStore.getState().selectedRow).toBe(0)
-    expect(taskStore.getState().task.tables.gate_truth?.[0]?.u_nand).toBe(3.4)
+    expect(taskStore.getState().task.tables.gate_truth?.[0]?.u_nand).toBe(0)
 
     expect(selectTaskRow(sd01, 1)).toBe(true)
+    expect(recordGate('dg1.Y_NOR', 3.4)).toBe(false)
     for (const [jack, val] of [
       ['dg1.Y_NOR', 3.4],
       ['dg1.Y_NOT', 3.4],
@@ -936,15 +938,15 @@ describe('正式项目配置真实任务入口回归测试（MD-05 / MD-03 / SD-
       ['dg1.Y_XOR', 0.1],
     ] as const) {
       expect(recordGate(jack, val)).toBe(true)
-      expect(taskStore.getState().selectedRow).toBe(1)
+      expect(taskStore.getState().selectedRow).toBe(0)
     }
     expect(taskStore.getState().task.completedSteps).toEqual(['prepare', 'wire'])
     expect(completeCurrentTaskStep(sd01)).toBe(false)
 
-    // 在第 2 行补测 u_nand 后，第 2 行集齐全部 6 项真实读数 -> state_00 正常完成并推进到下一未填行
+    // 在原行重测合格的 NAND 电压后才进入下一工况。
     expect(recordGate('dg1.Y_NAND', 3.4)).toBe(true)
     expect(taskStore.getState().task.completedSteps).toEqual(['prepare', 'wire', 'state_00'])
-    expect(taskStore.getState().task.tables.gate_truth?.[1]).toEqual({
+    expect(taskStore.getState().task.tables.gate_truth?.[0]).toEqual({
       u_nand: 3.4,
       u_nor: 3.4,
       u_not: 3.4,
@@ -952,7 +954,7 @@ describe('正式项目配置真实任务入口回归测试（MD-05 / MD-03 / SD-
       u_or: 0.1,
       u_xor: 0.1,
     })
-    expect(taskStore.getState().selectedRow).toBe(2)
+    expect(taskStore.getState().selectedRow).toBe(1)
   })
 
   it('DG-05：正式配置通过 recordTaskReadings 写入当前选中的基尔霍夫表并推进步骤（P2-03）', () => {

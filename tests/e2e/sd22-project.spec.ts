@@ -103,7 +103,7 @@ test('SD-22 36 个真实 GLB 插孔、六项指导书、原创原理图和双模
   await expect(guide).toContainText('消防车')
   await expect(guide).toContainText('缓冲')
   await expect(guide).toContainText('TLV9001')
-  await expect(guide).toContainText('未完成')
+  await expect(guide).toContainText('连续变调的三个频段')
 
   await page.getByRole('tab', { name: '原理图', exact: true }).click()
   const image = page.getByRole('img', { name: 'SD-22 原理图', exact: true })

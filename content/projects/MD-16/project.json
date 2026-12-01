@@ -28,9 +28,10 @@
     {
       "id": "wire",
       "text": "断电按图连接 +5 V 供电（+5V →“+5V 电源”，5V− →“GND 1”）；固定直流电压表测“气敏采样 Vs”与“GND 1”，数字万用表直流 20 V 档测“比较器输出 Vo”与“GND 2”，点击“检查接线”。",
-      "measurePoints": ["u_vs", "u_cmp"],
+      "measurePoints": [],
       "checkWiring": true,
-      "dataTable": "smoke_alarm"
+      "dataTable": "smoke_alarm",
+      "wiringMeasurePoints": ["u_vs", "u_cmp"]
     },
     {
       "id": "clean_air",
@@ -46,7 +47,12 @@
       "measurePoints": ["u_vs", "u_cmp"],
       "expect": { "measurePoint": "u_vs", "min": 2.8, "max": 4.2 },
       "expects": [{ "measurePoint": "u_cmp", "min": 2.4, "max": 5.0 }],
-      "dataTable": "smoke_alarm"
+      "dataTable": "smoke_alarm",
+      "trials": [
+        { "row": 2, "label": "烟雾浓度 200 ppm", "settings": { "smk1.SMOKE_PPM": 200 }, "checkRange": false },
+        { "row": 3, "label": "烟雾浓度 500 ppm", "settings": { "smk1.SMOKE_PPM": 500 } },
+        { "row": 4, "label": "烟雾浓度 1000 ppm", "settings": { "smk1.SMOKE_PPM": 1000 } }
+      ]
     },
     {
       "id": "analyse",

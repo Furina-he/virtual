@@ -36,7 +36,12 @@
       "text": "将固定直流电压表（20 V 档）并联至 RC1（+）与 RC2（−）。上电依次切换输入内阻 10 MΩ、10 kΩ、1 kΩ，在“电压表输入内阻引起的加载测量误差”表中填入对应内阻、记录实测 U_RC 并填入理论开路电压 10 V 计算相对误差。",
       "measurePoints": ["u_rc"],
       "expect": { "measurePoint": "u_rc", "min": 3.6, "max": 10.1 },
-      "dataTable": "meter_error"
+      "dataTable": "meter_error",
+      "trials": [
+        { "row": 1, "label": "电压表内阻 10 MΩ", "settings": { "ins-dc-voltmeter.internalR": 10000000 } },
+        { "row": 2, "label": "电压表内阻 10 kΩ", "settings": { "ins-dc-voltmeter.internalR": 10000 } },
+        { "row": 3, "label": "电压表内阻 1 kΩ", "settings": { "ins-dc-voltmeter.internalR": 1000 } }
+      ]
     },
     {
       "id": "range_polarity",
@@ -49,7 +54,11 @@
       "text": "先断电并拆除电压表表线，将固定直流毫安表串入电流插座 I+ / I−，分别在 2 mA 档（内阻 100 Ω）与 20 mA 档（内阻 10 Ω）下上电记录回路电流 I 至“直流毫安表不同量程内阻误差对比”表，比较量程内阻与分辨率权衡。",
       "measurePoints": ["i_loop"],
       "expect": { "measurePoint": "i_loop", "min": 0.00095, "max": 0.00105 },
-      "dataTable": "current_range"
+      "dataTable": "current_range",
+      "trials": [
+        { "row": 1, "label": "毫安表 2 mA 档", "settings": { "ins-dc-ammeter.range": "r2m" } },
+        { "row": 2, "label": "毫安表 20 mA 档", "settings": { "ins-dc-ammeter.range": "r20m" } }
+      ]
     },
     {
       "id": "multimeter_passive",

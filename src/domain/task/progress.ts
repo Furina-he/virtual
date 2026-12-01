@@ -1,16 +1,19 @@
 import { evaluateFormula, formulaColumns } from '../../shared/formula.ts'
-import type { Project, Step } from '../../shared/schema/project.ts'
+import type { DataTable, Project, Step } from '../../shared/schema/project.ts'
+import type { FaultFlowState } from './fault-flow.ts'
 import { type CapturedMeasurement, captureMeasurePoint, type MeasurementSnapshot, tableValue } from './measurements.ts'
 
 export type TaskState = {
   completedSteps: string[]
   tables: Record<string, Record<string, number | null>[]>
+  verifiedRows?: Record<string, number[]>
 }
 export type CompletionEvidence = {
   snapshot?: MeasurementSnapshot
   /** A fresh check report for the current graph; this can be supplied while the bench is powered off. */
   wiringCorrect?: boolean
   row?: number
+  faultFlow?: FaultFlowState
   selectedMeters?: Readonly<Record<string, string>>
   /** Disable per-cell advancement when the renderer records a batch and completes its current step once. */
   advance?: boolean
@@ -43,18 +46,37 @@ export function currentTaskStep(project: Project, state: TaskState): Step | unde
 
 export function scopedReference(project: Project, step?: Step): Project['reference'] {
   const reference = step?.referenceNets ? { ...project.reference, nets: step.referenceNets } : project.reference
-  if (step?.measurePoints === undefined) {
+  if (step?.measurePoints === undefined && !step?.wiringMeasurePoints) {
     if (step || !project.steps.some((item) => item.measurePoints !== undefined)) return reference
     return { ...reference, measurePoints: [] }
   }
-  const required = new Set(requiredMeasurements(step))
+  const required = new Set([...requiredMeasurements(step), ...(step?.wiringMeasurePoints ?? [])])
   return {
     ...reference,
     measurePoints: reference.measurePoints.filter((point) => required.has(point.id)),
   }
 }
 
-export function tableRowComplete(project: Project, state: TaskState, tableId: string, row = 0): boolean {
+export function rowColumns(table: DataTable, step?: Step) {
+  if (!step || table.rows === 1 || !requiredMeasurements(step).length) return table.columns
+  const active = new Set(requiredMeasurements(step))
+  const excluded = new Set(
+    table.columns
+      .filter(
+        (c) => c.measurePoint && (c.captureSteps ? !c.captureSteps.includes(step.id) : !active.has(c.measurePoint)),
+      )
+      .map((c) => c.id),
+  )
+  // A derived column may itself feed another derived column.
+  for (let size = -1; size !== excluded.size; ) {
+    size = excluded.size
+    for (const col of table.columns)
+      if (col.computed && formulaColumns(col.computed).some((id) => excluded.has(id))) excluded.add(col.id)
+  }
+  return table.columns.filter((c) => !excluded.has(c.id))
+}
+
+export function tableRowComplete(project: Project, state: TaskState, tableId: string, row = 0, step?: Step): boolean {
   const table = project.dataTables.find((item) => item.id === tableId)
   const values = state.tables[tableId]?.[row]
   return Boolean(
@@ -63,7 +85,9 @@ export function tableRowComplete(project: Project, state: TaskState, tableId: st
       row >= 0 &&
       row < table.rows &&
       values &&
-      table.columns.every((column) => typeof values[column.id] === 'number' && Number.isFinite(values[column.id])),
+      rowColumns(table, step).every(
+        (column) => typeof values[column.id] === 'number' && Number.isFinite(values[column.id]),
+      ),
   )
 }
 
@@ -140,10 +164,75 @@ export function requiredMeasurements(step?: Step): string[] {
     : []
 }
 
-function measurePointTitle(project: Project, pointId: string): string {
+export function measureColumn(
+  project: Project,
+  pointId: string,
+  step?: Step,
+  tableId = step?.dataTable ?? step?.recordTable,
+) {
+  const matches = (col: DataTable['columns'][number]) =>
+    col.measurePoint === pointId && (!step || !col.captureSteps || col.captureSteps.includes(step.id))
   return (
-    project.dataTables.flatMap((table) => table.columns).find((col) => col.measurePoint === pointId)?.title ?? pointId
+    project.dataTables.find((table) => table.id === tableId)?.columns.find(matches) ??
+    project.dataTables.flatMap((table) => table.columns).find(matches)
   )
+}
+
+export function pendingTrial(step: Step | undefined, state: TaskState) {
+  return step?.trials?.find((trial) => !state.verifiedRows?.[step.id]?.includes(trial.row))
+}
+
+export function trialSettingsMatch(trial: NonNullable<Step['trials']>[number], snapshot?: MeasurementSnapshot) {
+  return Boolean(
+    snapshot?.current &&
+      Object.entries(trial.settings ?? {}).every(([key, value]) => snapshot.settings?.[key] === value) &&
+      Object.entries(trial.levels ?? {}).every(([ref, high]) => {
+        const led = snapshot.plan.leds.find((item) => `${item.instanceId}.${item.indicatorId}` === ref)
+        const voltage = snapshot.indicatorVoltages?.[ref]
+        return led && typeof voltage === 'number' && Number.isFinite(voltage) && voltage >= led.threshold === high
+      }),
+  )
+}
+
+export function verifyRecordedTrial(
+  step: Step,
+  state: TaskState,
+  table: DataTable,
+  row: number,
+  captured: readonly string[],
+  accepted: boolean,
+): TaskState {
+  const trial = step.trials?.find((item) => item.row === row + 1)
+  if (!trial || step.dataTable !== table.id) return state
+  const verified = (state.verifiedRows?.[step.id] ?? []).filter((n) => n !== trial.row)
+  const values = state.tables[table.id]?.[row]
+  const manualReady = rowColumns(table, step)
+    .filter((c) => !c.measurePoint && !c.computed)
+    .every((c) => typeof values?.[c.id] === 'number')
+  if (accepted && manualReady && requiredMeasurements(step).every((id) => captured.includes(id)))
+    verified.push(trial.row)
+  return { ...state, verifiedRows: { ...state.verifiedRows, [step.id]: verified } }
+}
+
+export function measurementInRange(step: Step, capture: CapturedMeasurement, row: number) {
+  if (!Number.isFinite(capture.referenceValueSI)) return false
+  return (
+    step.trials?.find((trial) => trial.row === row + 1)?.checkRange === false ||
+    expectations(step).every(
+      (range) =>
+        range.measurePoint !== capture.measurePoint ||
+        (capture.referenceValueSI >= range.min && capture.referenceValueSI <= range.max),
+    )
+  )
+}
+
+export function pendingFault(step: Step, fault?: FaultFlowState): string | undefined {
+  if (!step.faultMilestone) return undefined
+  if (!fault?.activeFaultId || fault.stage === 'idle') return '断电后在排故面板抽取故障题目。'
+  if (step.faultMilestone === 'measured' && !fault.measurementCount) return '在排故面板观察故障现象并记录一次实测。'
+  if (step.faultMilestone === 'verified' && fault.stage !== 'completed')
+    return '在排故面板定位故障、断电修复并上电复测结项。'
+  return undefined
 }
 
 /**
@@ -160,7 +249,7 @@ export function allowsSequentialCapture(project: Project, step?: Step): boolean 
     .map((id) => project.reference.measurePoints.find((item) => item.id === id))
     .filter((item): item is NonNullable<typeof item> => Boolean(item))
   if (points.length !== reqIds.length) return false
-  if (points.some((point) => point.kind === 'waveform' || point.kind === 'power')) return false
+  if (points.some((point) => point.kind === 'waveform' || point.kind === 'power' || point.indicator)) return false
   const buckets = new Map<string, Set<string>>()
   for (const point of points) {
     const bucketKey = `${point.kind}|${point.mode ?? ''}`
@@ -172,23 +261,20 @@ export function allowsSequentialCapture(project: Project, step?: Step): boolean 
   return [...buckets.values()].some((locations) => locations.size >= 2)
 }
 
-export function completeTaskStep(
+export function checkStepMeasurements(
   project: Project,
   state: TaskState,
-  stepId: string,
+  step: Step,
   evidence: CompletionEvidence = {},
 ): TaskUpdate {
-  const step = currentTaskStep(project, state)
-  if (!step || step.id !== stepId) return failure(state, '请先完成当前步骤，不能跳过或重复完成步骤。')
   if (step.checkWiring && evidence.wiringCorrect !== true)
     return failure(state, '请检查当前接线，确认电路和本步骤测量点连接正确后再继续。')
-  const ranges = expectations(step)
   const reqIds = requiredMeasurements(step)
   const allowSequentialCapture = allowsSequentialCapture(project, step)
   for (const id of reqIds) {
     const point = project.reference.measurePoints.find((item) => item.id === id)
     if (!point) return failure(state, `当前步骤引用的测量点 ${id} 不存在。`)
-    const title = measurePointTitle(project, id)
+    const title = measureColumn(project, id, step)?.title ?? '当前测点'
     const capture = captureMeasurePoint(evidence.snapshot, point, evidence.selectedMeters?.[id], title)
     let measurement: CapturedMeasurement | undefined
     if (capture.ok) {
@@ -203,16 +289,29 @@ export function completeTaskStep(
     } else {
       return failure(state, capture.message)
     }
-    if (
-      ranges.some(
-        (range) =>
-          range.measurePoint === id &&
-          (measurement.referenceValueSI < range.min || measurement.referenceValueSI > range.max),
-      )
-    )
-      return failure(state, '当前实测读数尚未满足步骤范围，请检查设置与接线，不要改填预期数值。')
+    if (!measurementInRange(step, measurement, evidence.row ?? 0))
+      return failure(state, `「${title}」的当前实测读数尚未满足步骤范围，请核对设置并重新记录。`)
   }
-  if (step.recordTable && !tableRowComplete(project, state, step.recordTable, evidence.row ?? 0))
+  return { ok: true, state, message: '', warnings: [] }
+}
+
+export function completeTaskStep(
+  project: Project,
+  state: TaskState,
+  stepId: string,
+  evidence: CompletionEvidence = {},
+): TaskUpdate {
+  const step = currentTaskStep(project, state)
+  if (!step || step.id !== stepId) return failure(state, '请先完成当前步骤，不能跳过或重复完成步骤。')
+  const fault = pendingFault(step, evidence.faultFlow)
+  if (fault) return failure(state, fault)
+  const pending = pendingTrial(step, state)
+  if (pending) return failure(state, `请记录第 ${pending.row} 行：${pending.label}。`)
+  if (!step.trials) {
+    const check = checkStepMeasurements(project, state, step, evidence)
+    if (!check.ok) return check
+  }
+  if (step.recordTable && !tableRowComplete(project, state, step.recordTable, evidence.row ?? 0, step))
     return failure(state, '请先填写本步骤要求的数据表行，保留真实测量结果。')
   return {
     ok: true,

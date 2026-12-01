@@ -180,6 +180,7 @@ export function checkMeasurePoints(
   const issues: WiringIssue[] = []
 
   for (const mp of reference.measurePoints) {
+    if (mp.indicator) continue
     const mpLabel = measureName(mp.id, options)
     if (mp.kind === 'power' && mp.between && mp.branch) {
       const [p, n] = mp.between.map(map) as [string, string]

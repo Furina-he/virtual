@@ -30,9 +30,10 @@
     {
       "id": "wire",
       "text": "断电按图连接供电与信号源：CH1+→+12V、CH1−→GND 1，信号源 CH1→Us、GND→GND 2；示波器 CH1 接 Ui、CH2 接 Uo、GND 接 GND 2，点击“检查接线”。",
-      "measurePoints": ["ui_vpp", "uo_vpp"],
+      "measurePoints": [],
       "checkWiring": true,
-      "dataTable": "fb_compare"
+      "dataTable": "fb_compare",
+      "wiringMeasurePoints": ["ui_vpp", "uo_vpp"]
     },
     {
       "id": "open_loop",
@@ -44,7 +45,11 @@
       "id": "neg_feedback",
       "text": "工况 2（引入电压串联负反馈）：依次切换“电压串联负反馈深度”至“浅负反馈 (Rf=6.8kΩ)”与“深负反馈 (Rf=2.2kΩ)”，并将信号源幅值适当增大至 0.1 Vpp，记录闭环增益 Auf（分别降至约 55 与 21，贴近 1 + Rf/Re1a）；随后将频率提高至 50 kHz 对比开环与闭环高频衰减，验证负反馈展宽通频带。",
       "measurePoints": ["ui_vpp", "uo_vpp"],
-      "dataTable": "fb_compare"
+      "dataTable": "fb_compare",
+      "trials": [
+        { "row": 2, "label": "浅负反馈", "settings": { "fb1.SW_FB": 2 } },
+        { "row": 3, "label": "深负反馈", "settings": { "fb1.SW_FB": 1 } }
+      ]
     },
     {
       "id": "analyse",

@@ -27,9 +27,10 @@
     {
       "id": "wire",
       "text": "断电按图连接 ±12 V 供电至“+12V 电源”/“−12V 电源”/“公共地 1”，并由“+12V 电源”短接至“函数区供电入”；示波器 CH1 接方波输出 SQ、CH2 接三角/锯齿 TRI、GND 接公共地 2，点击“检查接线”。",
-      "measurePoints": ["f_sq", "u_tri_vpp"],
+      "measurePoints": [],
       "checkWiring": true,
-      "dataTable": "wave_gen"
+      "dataTable": "wave_gen",
+      "wiringMeasurePoints": ["f_sq", "u_tri_vpp"]
     },
     {
       "id": "sq_tri",
@@ -37,7 +38,12 @@
       "measurePoints": ["f_sq", "u_tri_vpp"],
       "expect": { "measurePoint": "f_sq", "min": 420, "max": 2300 },
       "expects": [{ "measurePoint": "u_tri_vpp", "min": 9.5, "max": 13.0 }],
-      "dataTable": "wave_gen"
+      "dataTable": "wave_gen",
+      "trials": [
+        { "row": 1, "label": "积分电阻 30 kΩ", "settings": { "oa1.R_FG_FREQ": 30 } },
+        { "row": 2, "label": "积分电阻 15 kΩ", "settings": { "oa1.R_FG_FREQ": 15 } },
+        { "row": 3, "label": "积分电阻 8 kΩ", "settings": { "oa1.R_FG_FREQ": 8 } }
+      ]
     },
     {
       "id": "sawtooth",

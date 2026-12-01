@@ -41,6 +41,9 @@ type WatchedRefs = {
   activeFault: string | null
   completedSteps: unknown
   tables: unknown
+  verifiedRows: unknown
+  stepCaptures: unknown
+  faultStage: string
   answers: unknown
   guideMode: string
   faultHistoryLen: number
@@ -60,6 +63,9 @@ function captureWatchedRefs(projectId: string): WatchedRefs {
     activeFault: c.activeFault ?? null,
     completedSteps: match ? t.task.completedSteps : null,
     tables: match ? t.task.tables : null,
+    verifiedRows: match ? t.task.verifiedRows : null,
+    stepCaptures: match ? t.stepCaptures : null,
+    faultStage: match ? t.faultFlow.stage : 'idle',
     answers: match ? t.answers : null,
     guideMode: match ? t.guideMode : 'guided',
     faultHistoryLen: match ? t.faultFlow.history.length : 0,
@@ -78,6 +84,9 @@ function sameWatchedRefs(a: WatchedRefs | null, b: WatchedRefs): boolean {
     a.activeFault === b.activeFault &&
     a.completedSteps === b.completedSteps &&
     a.tables === b.tables &&
+    a.verifiedRows === b.verifiedRows &&
+    a.stepCaptures === b.stepCaptures &&
+    a.faultStage === b.faultStage &&
     a.answers === b.answers &&
     a.guideMode === b.guideMode &&
     a.faultHistoryLen === b.faultHistoryLen &&
@@ -97,6 +106,9 @@ function persistenceFingerprint(projectId: string): string {
     c.activeFault ?? null,
     t.projectId === projectId ? t.task.completedSteps : [],
     t.projectId === projectId ? t.task.tables : {},
+    t.projectId === projectId ? t.task.verifiedRows : {},
+    t.projectId === projectId ? t.stepCaptures : {},
+    t.projectId === projectId ? t.faultFlow.stage : 'idle',
     t.projectId === projectId ? t.answers : {},
     t.projectId === projectId ? t.guideMode : 'guided',
     t.projectId === projectId ? t.faultFlow.history.length : 0,

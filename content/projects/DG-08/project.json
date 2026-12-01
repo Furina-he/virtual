@@ -59,7 +59,12 @@
       "text": "非线性对比（K3=1 切入二极管 VD1）：依次在（K1=1, K2=0）、（K1=0, K2=1）、（K1=1, K2=1）三种状态下测量 I1、I2、I3 与 U_AD 并记入“非线性叠加反例”表，验证含二极管非线性支路时叠加定理不再成立。",
       "measurePoints": ["u_ad"],
       "expect": { "measurePoint": "u_ad", "min": 0.5, "max": 4.5 },
-      "dataTable": "superposition_nonlinear"
+      "dataTable": "superposition_nonlinear",
+      "trials": [
+        { "row": 1, "label": "K1=1、K2=0、K3=1", "settings": { "dc1.K1": 1, "dc1.K2": 0, "dc1.K3": 1 } },
+        { "row": 2, "label": "K1=0、K2=1、K3=1", "settings": { "dc1.K1": 0, "dc1.K2": 1, "dc1.K3": 1 } },
+        { "row": 3, "label": "K1=1、K2=1、K3=1", "settings": { "dc1.K1": 1, "dc1.K2": 1, "dc1.K3": 1 } }
+      ]
     },
     {
       "id": "analyse",

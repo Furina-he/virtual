@@ -240,11 +240,13 @@ function TaskCellInput({
     setError(null)
     setDraft(formatTaskCellValue(parsed.value))
   }
-  const captureLabel = capture
-    ? `来自 ${sourceTitle ?? '仪表'}${capture.channelId ? ` ${capture.channelId}` : ''} · ${formatEngineeringValue(capture.referenceValueSI, siUnit)}`
-    : ''
+  const source =
+    point?.indicator && capture && point.indicator === `${capture.instanceId}.${capture.channelId}`
+      ? `板载指示 ${column.title}`
+      : `${sourceTitle ?? '仪表'}${capture?.channelId ? ` ${capture.channelId}` : ''}`
+  const captureLabel = capture ? `来自 ${source} · ${formatEngineeringValue(capture.referenceValueSI, siUnit)}` : ''
   const captureTitle = capture
-    ? `来自 ${sourceTitle ?? capture.instanceId}${capture.channelId ? `.${capture.channelId}` : ''} · 原始显示 ${formatTaskCellValue(capture.displayValueSI)} ${siUnit}，参考方向 ${formatTaskCellValue(capture.referenceValueSI)} ${siUnit}`
+    ? `来自 ${source} · 原始显示 ${formatTaskCellValue(capture.displayValueSI)} ${siUnit}，参考方向 ${formatTaskCellValue(capture.referenceValueSI)} ${siUnit}`
     : ''
   const describedBy = [error ? errorId : '', capture ? captureId : ''].filter(Boolean).join(' ') || undefined
   return (
@@ -627,7 +629,6 @@ export function TaskStepsPanel({
   if (!project) return <p className="p-3 text-sm text-muted-foreground">当前未选择有效实训项目。</p>
   const completed = initialized ? state.task.completedSteps : []
   const stepViews = initialized ? buildStepViewList(project, state.task, state.focusedStepId) : []
-  const mpLabels = measurePointLabelMap(project)
 
   const activeGuide =
     policy.showProcessHints && current && stepGuide && stepGuide.step?.id === current.id ? stepGuide : undefined
@@ -1045,7 +1046,12 @@ export function TaskStepsPanel({
           const active = step.status === 'current'
           const projectStep = project.steps[step.index]
           const shortTitle = projectStep
-            ? summarizeStepTitle(project, projectStep, step.index, mpLabels)
+            ? summarizeStepTitle(
+                project,
+                projectStep,
+                step.index,
+                measurePointLabelMap(project, undefined, projectStep),
+              )
             : `步骤 ${step.index + 1}`
           const showExpandedText = !policy.showProcessHints ? step.focused || active : step.focused && !active
           return (
@@ -1058,7 +1064,7 @@ export function TaskStepsPanel({
             >
               <button
                 type="button"
-                aria-label={`${step.index + 1}. ${step.id}`}
+                aria-label={`${step.index + 1}. ${shortTitle}`}
                 onClick={() => focusTaskStep(project, step.id)}
                 className="flex w-full items-center gap-2 text-left text-xs focus-visible:outline-1"
               >

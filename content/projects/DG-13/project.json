@@ -31,7 +31,14 @@
       "text": "阶段 1a（电感感抗频率特性）：断电按图连接信号发生器 CH1→Rs1、Rs2→L1、L2→信号发生器 GND；交流毫伏表测 L1–L2 两端电压 U_L（并在 Rs 两端核对电流），点击“检查接线”。上电依次扫频 500、1000、2000、4000、8000 Hz，记录电感电压 U_L 随频率升高而增大的感抗特性。",
       "measurePoints": ["u_l"],
       "checkWiring": true,
-      "dataTable": "impedance_freq"
+      "dataTable": "impedance_freq",
+      "trials": [
+        { "row": 1, "label": "信号源 CH1 500 Hz", "settings": { "ins-func-gen.ch1_freq": 500 } },
+        { "row": 2, "label": "信号源 CH1 1000 Hz", "settings": { "ins-func-gen.ch1_freq": 1000 } },
+        { "row": 3, "label": "信号源 CH1 2000 Hz", "settings": { "ins-func-gen.ch1_freq": 2000 } },
+        { "row": 4, "label": "信号源 CH1 4000 Hz", "settings": { "ins-func-gen.ch1_freq": 4000 } },
+        { "row": 5, "label": "信号源 CH1 8000 Hz", "settings": { "ins-func-gen.ch1_freq": 8000 } }
+      ]
     },
     {
       "id": "impedance_c",
@@ -43,7 +50,14 @@
       ],
       "measurePoints": ["u_c"],
       "checkWiring": true,
-      "dataTable": "impedance_freq"
+      "dataTable": "impedance_freq",
+      "trials": [
+        { "row": 1, "label": "信号源 CH1 500 Hz", "settings": { "ins-func-gen.ch1_freq": 500 } },
+        { "row": 2, "label": "信号源 CH1 1000 Hz", "settings": { "ins-func-gen.ch1_freq": 1000 } },
+        { "row": 3, "label": "信号源 CH1 2000 Hz", "settings": { "ins-func-gen.ch1_freq": 2000 } },
+        { "row": 4, "label": "信号源 CH1 4000 Hz", "settings": { "ins-func-gen.ch1_freq": 4000 } },
+        { "row": 5, "label": "信号源 CH1 8000 Hz", "settings": { "ins-func-gen.ch1_freq": 8000 } }
+      ]
     },
     {
       "id": "rectifier_filter",
@@ -54,7 +68,12 @@
       ],
       "measurePoints": ["u_dc", "u_rip"],
       "checkWiring": true,
-      "dataTable": "filter_compare"
+      "dataTable": "filter_compare",
+      "trials": [
+        { "row": 1, "label": "无滤波", "settings": { "rlc1.SW_FILT": 0 } },
+        { "row": 2, "label": "电容滤波", "settings": { "rlc1.SW_FILT": 1 } },
+        { "row": 3, "label": "π 型 LC 滤波", "settings": { "rlc1.SW_FILT": 2 } }
+      ]
     },
     {
       "id": "analyse",

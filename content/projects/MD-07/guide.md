@@ -4,7 +4,7 @@
 
 ## 实训原理
 
-在正常供电（$V_{CC}=12\text{ V}$、$R_W=22\text{ k}\Omega$、$K_{CE}$ 闭合）条件下，实验板 `mod-analog-amp` 的基准静态工作点为：
+在正常供电（$V_{CC}=12\text{ V}$、$R_W=22\text{ k}\Omega$、$K_{CE}$ 闭合）条件下，实验板 共射极单管放大器实验板 的基准静态工作点为：
 
 $$U_B \approx 3.29\text{ V},\qquad U_E \approx 2.60\text{ V},\qquad U_C \approx 5.87\text{ V},\qquad U_{CE} \approx 3.27\text{ V}.$$
 
@@ -12,23 +12,23 @@ $$U_B \approx 3.29\text{ V},\qquad U_E \approx 2.60\text{ V},\qquad U_C \approx 
 
 | 故障编号 | 故障元件与类型 | 典型静态/动态特征 | 定位判据 |
 |----------|----------------|-------------------|----------|
-| `f-rb1-open` | `RB1` 开路 | $U_B \approx 0\text{ V}$，$U_E \approx 0\text{ V}$，$U_C \approx 12\text{ V}$ | 上偏置断路，三极管截止 |
-| `f-rb2-open` | `RB2` 开路 | $U_B \approx 4.20\text{ V}$，$U_E \approx 3.51\text{ V}$，$U_C \approx 3.56\text{ V}$ | 下偏置断路，基极电流过大致深度饱和（$U_B - U_E \approx 0.69\text{ V}$） |
-| `f-rc-short` | `RC` 短路 | $U_B \approx 3.29\text{ V}$，$U_E \approx 2.60\text{ V}$，$U_C \approx 12.0\text{ V}$ | 偏置与发射极电流正常，$C$ 被直接钳位至 $V_{CC}$ |
-| `f-re-drift` | `RE` 漂移至 $10\text{ k}\Omega$ | $U_B \approx 3.75\text{ V}$，$U_E \approx 3.08\text{ V}$，$U_C \approx 11.27\text{ V}$ | $U_{BE} \approx 0.67\text{ V}$ 导通正常，但 $I_C \approx 0.30\text{ mA}$ 远低于正常值 |
-| `f-vt1-dead` | `QVT1` C-E 击穿损坏 | $U_B \approx 3.87\text{ V}$，$U_C \approx U_E \approx 3.53\text{ V}$ | $U_C \approx U_E = \frac{R_E}{R_C+R_E}V_{CC}$，且 $U_B = \frac{R_{B2}}{R_W+R_{B1}+R_{B2}}V_{CC}$ |
-| `f-c2-open` | `C2` 开路 | $U_B, U_C, U_E$ 与 $C$ 点交流波形正常，$U_o$ 无输出 | 直流工作点与集电极放大正常，交流信号在 $C \to U_o$ 耦合处中断 |
+| f-rb1-open | `RB1` 开路 | $U_B \approx 0\text{ V}$，$U_E \approx 0\text{ V}$，$U_C \approx 12\text{ V}$ | 上偏置断路，三极管截止 |
+| f-rb2-open | `RB2` 开路 | $U_B \approx 4.20\text{ V}$，$U_E \approx 3.51\text{ V}$，$U_C \approx 3.56\text{ V}$ | 下偏置断路，基极电流过大致深度饱和（$U_B - U_E \approx 0.69\text{ V}$） |
+| f-rc-short | `RC` 短路 | $U_B \approx 3.29\text{ V}$，$U_E \approx 2.60\text{ V}$，$U_C \approx 12.0\text{ V}$ | 偏置与发射极电流正常，$C$ 被直接钳位至 $V_{CC}$ |
+| f-re-drift | `RE` 漂移至 $10\text{ k}\Omega$ | $U_B \approx 3.75\text{ V}$，$U_E \approx 3.08\text{ V}$，$U_C \approx 11.27\text{ V}$ | $U_{BE} \approx 0.67\text{ V}$ 导通正常，但 $I_C \approx 0.30\text{ mA}$ 远低于正常值 |
+| f-vt1-dead | `QVT1` C-E 击穿损坏 | $U_B \approx 3.87\text{ V}$，$U_C \approx U_E \approx 3.53\text{ V}$ | $U_C \approx U_E = \frac{R_E}{R_C+R_E}V_{CC}$，且 $U_B = \frac{R_{B2}}{R_W+R_{B1}+R_{B2}}V_{CC}$ |
+| f-c2-open | `C2` 开路 | $U_B, U_C, U_E$ 与 $C$ 点交流波形正常，$U_o$ 无输出 | 直流工作点与集电极放大正常，交流信号在 $C \to U_o$ 耦合处中断 |
 
 ## 器材清单
 
-- 共射极单管放大器实验板：实例 `amp1`（挂载于 `SLOT_BOX_L1`）。
-- 固定直流稳压电源 CH1：设 $12\text{ V}$，正端接 `AMP_VCC`，负端接 `AMP_GND1`。
-- 固定直流数字电压表或台式数字万用表：用于测量 `AMP_UB`、`AMP_UC`、`AMP_UE` 对地直流电位。
+- 共射极单管放大器实验板，位于左侧 L1 模块位。
+- 固定直流稳压电源 CH1：设 $12\text{ V}$，正端接 +12V，负端接 GND。
+- 固定直流数字电压表或台式数字万用表：用于测量 B、C、E 对地直流电位。
 - 双通道函数信号发生器与双通道数字示波器：排查耦合电容开路等动态故障时使用。
 
 ## 实训步骤
 
-1. **连接供电与测试表线**：保持断电，将电源 CH1（$12\text{ V}$）正负端接 `AMP_VCC` 与 `AMP_GND1`；电位器 $R_W$ 置于 $22\text{ k}\Omega$，$K_{CE}$ 闭合。
+1. **连接供电与测试表线**：保持断电，将电源 CH1（$12\text{ V}$）正负端接 +12V 与 GND；电位器 $R_W$ 置于 $22\text{ k}\Omega$，$K_{CE}$ 闭合。
 2. **抽取故障并观察现象**：在右侧“排故”标签页选择“系统预设”或“随机抽题”，点击“开始排故”注入故障，上电观察故障现象描述与仪表异常读数。
 3. **测量定位与提交判定**：用直流电压表或示波器测量 $U_B$、$U_C$、$U_E$ 或输出波形，在排故面板点击“记录排故测量”（系统自动统计测量次数），选定疑似故障元件位号与故障类型后点击“提交故障判定”。
 4. **更换修复与上电验证**：判定通过后，**先断电**并点击“更换元件/修复”撤除故障注入；随后重新上电，用电压表测量 $U_C$（或对应验证测点）确认恢复正常范围（$U_C \approx 5.87\text{ V}$），点击“上电验证并结项”。

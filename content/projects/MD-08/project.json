@@ -35,23 +35,35 @@
     {
       "id": "wire",
       "text": "断电按图连接：交流电源 U/N → 变压器原边 220V+/220V−，副边 15V A → 交流输入 ~1，副边 0V CT → 交流输入 ~2（副边悬空输入整流桥）；桥式负输出 −Ui → 公共地 GND；桥式正输出 +Ui → LM317 输入端，LM317 可调输出 → 可调负载端 RL；直流电压表并接 +Ui/GND，示波器 CH1 接半波 HW、CH2 接桥式 +Ui、GND 接 GND2，点击“检查接线”。",
-      "measurePoints": ["u_rect", "u_ripple"],
+      "measurePoints": [],
       "checkWiring": true,
-      "dataTable": "rect_filter"
+      "dataTable": "rect_filter",
+      "wiringMeasurePoints": ["u_rect", "u_ripple"]
     },
     {
       "id": "rect_filter",
       "text": "整流与三级电容滤波对比：上电观察无滤波时半波（50 Hz 脉动）与全波桥式（100 Hz 脉动，均值约为半波 2 倍）波形差异；随后带电依次将“滤波电容容量”切至 0 µF、100 µF、470 µF、1000 µF，记录直流均值 U_rect（由约 13 V 升至约 19.5 V）与纹波峰峰值显著压缩。",
       "measurePoints": ["u_rect", "u_ripple"],
       "expect": { "measurePoint": "u_rect", "min": 11.0, "max": 22.0 },
-      "dataTable": "rect_filter"
+      "dataTable": "rect_filter",
+      "trials": [
+        { "row": 1, "label": "滤波电容 0 µF", "settings": { "reg1.SW_CFILT": 0 } },
+        { "row": 2, "label": "滤波电容 100 µF", "settings": { "reg1.SW_CFILT": 1 } },
+        { "row": 3, "label": "滤波电容 470 µF", "settings": { "reg1.SW_CFILT": 2 } },
+        { "row": 4, "label": "滤波电容 1000 µF", "settings": { "reg1.SW_CFILT": 3 } }
+      ]
     },
     {
       "id": "lm317_reg",
       "text": "LM317 可调三端稳压：保持滤波电容 470 µF，将直流电压表与示波器 CH2（AC 耦合）改接 LM317 可调输出端与 GND；带电依次将“LM317 调压电阻 R2”调至 400 Ω（约 3.35 V）、1200 Ω（约 7.56 V）、2000 Ω（约 11.77 V），验证 Vo = 1.25(1 + R2/240) 及 > 40 dB 纹波抑制。",
       "measurePoints": ["u_317"],
       "expect": { "measurePoint": "u_317", "min": 2.0, "max": 13.5 },
-      "dataTable": "lm317_sweep"
+      "dataTable": "lm317_sweep",
+      "trials": [
+        { "row": 1, "label": "调压电阻 400 Ω", "settings": { "reg1.R317_ADJ": 400 } },
+        { "row": 2, "label": "调压电阻 1200 Ω", "settings": { "reg1.R317_ADJ": 1200 } },
+        { "row": 3, "label": "调压电阻 2000 Ω", "settings": { "reg1.R317_ADJ": 2000 } }
+      ]
     },
     {
       "id": "analyse",

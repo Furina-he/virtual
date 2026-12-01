@@ -58,7 +58,6 @@ import { qualityPreset, useQuality } from '@/three/quality-store'
 import { formatRealtimeRatio } from '../../../domain/measurement/pace'
 import { buildMeasurementPlan } from '../../../domain/measurement/plan'
 import {
-  allowsSequentialCapture,
   assembleLabReport,
   currentTaskStep,
   deriveStepGuide,
@@ -78,7 +77,7 @@ import { InstrumentCabinet } from './instrument-cabinet'
 import { InstrumentDock } from './instrument-dock'
 import { InstrumentPlacementProvider } from './instrument-placement'
 import { LiveReadingsBar } from './live-readings-bar'
-import { ModuleProperties, resetModuleSelection } from './module-controls'
+import { ModuleProperties, moduleSelection, resetModuleSelection, selectModuleControl } from './module-controls'
 import { findProject, instrumentCatalog, moduleCatalog, projectGuide } from './practice-content'
 import { TaskChartsPanel } from './task-charts'
 import { completeCurrentTaskStep, recordTaskReadings, TaskDataPanel, TaskStepsPanel } from './task-panel'
@@ -242,7 +241,7 @@ function TopBar({
       }
       const { reference, deferredCount } = scopedManualCheckReference(project, activeStep, stepGuide)
       const report = checkWiring(plan.checkInput, reference, {
-        measurePointLabels: measurePointLabelMap(project, plan.checkInput),
+        measurePointLabels: measurePointLabelMap(project, plan.checkInput, activeStep),
       })
       const issues = danger.length ? danger : report.issues
       const message = danger.length
@@ -635,6 +634,7 @@ export function Workbench() {
   const selectedTable = useTask((state) => state.selectedTable)
   const selectedRow = useTask((state) => state.selectedRow)
   const stepCaptures = useTask((state) => state.stepCaptures)
+  const faultFlow = useTask((state) => state.faultFlow)
   const resetVersion = useTask((state) => state.resetVersion)
   const presentationMode = useSettings((state) => state.presentationMode)
   const task = useTask((state) => (state.projectId === project?.id ? state.task : undefined))
@@ -691,7 +691,7 @@ export function Workbench() {
   )
   const activeRow = Math.min(selectedRow, activeTableRows - 1)
   const capturedMeasurePoints = useMemo(() => {
-    if (!project || !activeStep || !allowsSequentialCapture(project, activeStep)) return undefined
+    if (!project || !activeStep) return undefined
     const entries = stepCaptures[stepCaptureKey(activeStep.id, activeTableId || undefined, activeRow)]
     return entries ? new Set(Object.keys(entries)) : undefined
   }, [project, activeStep, activeTableId, activeRow, stepCaptures])
@@ -701,7 +701,7 @@ export function Workbench() {
   }, [project, task, activeStep])
   const seriesBranches = useMemo(() => {
     if (!project || !activeStep) return []
-    const req = requiredMeasurements(activeStep)
+    const req = [...requiredMeasurements(activeStep), ...(activeStep.wiringMeasurePoints ?? [])]
     if (req.length > 0) {
       return req.flatMap((id) => {
         const mp = project.reference.measurePoints.find((entry) => entry.id === id)
@@ -729,6 +729,7 @@ export function Workbench() {
       instrumentSettings,
       capturedMeasurePoints,
       instrumentStatuses,
+      faultFlow,
     })
   }, [
     project,
@@ -740,6 +741,7 @@ export function Workbench() {
     instrumentSettings,
     capturedMeasurePoints,
     instrumentStatuses,
+    faultFlow,
   ])
   const recommendedCabinetInstruments = useMemo(() => {
     if (guideMode !== 'guided' || !stepGuide) return []
@@ -808,6 +810,17 @@ export function Workbench() {
       case 'adjust-instrument': {
         if (action.instrumentInstanceId) handleFocusBenchInstrument(action.instrumentInstanceId)
         else if (action.instrumentId) handleFocusInstrumentCabinet(action.instrumentId)
+        break
+      }
+      case 'open-fault': {
+        rightRef.current?.expand()
+        moduleSelection.setState({ tab: 'fault' })
+        break
+      }
+      case 'open-controls': {
+        rightRef.current?.expand()
+        const [instance, control] = action.control?.split('.') ?? []
+        if (instance && control) selectModuleControl(instance, control)
         break
       }
       case 'record-reading': {

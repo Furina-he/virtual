@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { Instrument, Module, Project } from '../../shared/schema/index.ts'
 import { getInstrumentDefaults } from '../instruments/index.ts'
 import { buildMeasurementPlan } from '../measurement/plan.ts'
+import { createFaultFlowState, startFaultSession } from './fault-flow.ts'
 import {
   buildStepViewList,
   canToggleReferenceOverlay,
@@ -99,7 +100,10 @@ describe('T1.5 TSK-01/TSK-03/TSK-07/WIR-08 步骤引导、多行数据表记录�
     expect(initialViews[1]?.status).toBe('pending')
 
     state = completeTaskStep(md07, state, 'wire', { wiringCorrect: true }).state
-    state = completeTaskStep(md07, state, 'draw-fault').state
+    expect(completeTaskStep(md07, state, 'draw-fault').ok).toBe(false)
+    state = completeTaskStep(md07, state, 'draw-fault', {
+      faultFlow: startFaultSession(md07, createFaultFlowState(), { powered: false }).state,
+    }).state
     const progressedViews = buildStepViewList(md07, state)
     expect(progressedViews[0]?.status).toBe('completed')
     expect(progressedViews[1]?.status).toBe('completed')
@@ -116,7 +120,9 @@ describe('T1.5 TSK-01/TSK-03/TSK-07/WIR-08 步骤引导、多行数据表记录�
   it('TSK-03 支持多行数据表下一空行自动定位、连续快捷记录、多来源歧义提示与合理性超界校验', () => {
     let state = createTaskState(md07)
     state = completeTaskStep(md07, state, 'wire', { wiringCorrect: true }).state
-    state = completeTaskStep(md07, state, 'draw-fault').state
+    state = completeTaskStep(md07, state, 'draw-fault', {
+      faultFlow: startFaultSession(md07, createFaultFlowState(), { powered: false }).state,
+    }).state
 
     expect(findNextIncompleteRow(md07, state, 'fault_points', 0)).toBe(0)
 

@@ -71,7 +71,7 @@ test('T1.5 TSK-01/03/07 WIR-08 引导/自主模式切换联动 3D 参考虚线�
 
     await stepsPanel(page).getByRole('button', { name: '完成当前步骤', exact: true }).click()
     await expect(stepsPanel(page)).toHaveAttribute('data-current-step', 'draw-fault')
-    await stepsPanel(page).getByRole('button', { name: '1. wire', exact: true }).click()
+    await stepsPanel(page).locator('[data-step-id="wire"] button').click()
     await expect(stepsPanel(page)).toHaveAttribute('data-focused-step', 'wire')
 
     // 填写思考题作答

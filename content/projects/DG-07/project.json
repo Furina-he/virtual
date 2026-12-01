@@ -30,7 +30,14 @@
       "checkWiring": true,
       "measurePoints": ["u_load", "i_load"],
       "expect": { "measurePoint": "u_load", "min": 3.0, "max": 9.8 },
-      "dataTable": "vs_char"
+      "dataTable": "vs_char",
+      "trials": [
+        { "row": 1, "label": "电阻箱 50 Ω", "settings": { "comp1.RBOX": 50 } },
+        { "row": 2, "label": "电阻箱 100 Ω", "settings": { "comp1.RBOX": 100 } },
+        { "row": 3, "label": "电阻箱 200 Ω", "settings": { "comp1.RBOX": 200 } },
+        { "row": 4, "label": "电阻箱 500 Ω", "settings": { "comp1.RBOX": 500 } },
+        { "row": 5, "label": "电阻箱 2000 Ω", "settings": { "comp1.RBOX": 2000 } }
+      ]
     },
     {
       "id": "current_source",
@@ -43,7 +50,14 @@
       "checkWiring": true,
       "measurePoints": ["u_load", "i_load"],
       "expect": { "measurePoint": "u_load", "min": 3.0, "max": 9.8 },
-      "dataTable": "cs_char"
+      "dataTable": "cs_char",
+      "trials": [
+        { "row": 1, "label": "电阻箱 50 Ω", "settings": { "comp1.RBOX": 50 } },
+        { "row": 2, "label": "电阻箱 100 Ω", "settings": { "comp1.RBOX": 100 } },
+        { "row": 3, "label": "电阻箱 200 Ω", "settings": { "comp1.RBOX": 200 } },
+        { "row": 4, "label": "电阻箱 500 Ω", "settings": { "comp1.RBOX": 500 } },
+        { "row": 5, "label": "电阻箱 2000 Ω", "settings": { "comp1.RBOX": 2000 } }
+      ]
     },
     {
       "id": "analyse",

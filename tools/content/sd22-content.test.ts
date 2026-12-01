@@ -664,16 +664,14 @@ describe('SD-22 approved two-mode content and evidence contracts', () => {
     expect(result.state.tables.ambulance?.[0]?.['f-tone-low']).toBe(1023.436)
   })
 
-  it('states independent estimated modelling, preserved diagnosis and unfinished runtime acceptance', () => {
+  it('TSK-02 explains both measurements, buffering, and the limits of the device model', () => {
     expect(guide).toContain('不是 TI SPICE 模型或厂商最坏条件保证')
     expect(guide).toContain('原型停振诊断补充')
     expect(guide).toContain('不能宣称严格对应同一瞬间')
-    expect(guide).toContain('应用集成未完成')
-    expect(guide).toContain('应用集成验收未完成')
-    expect(guide).toContain('0.175/0.137')
-    expect(guide).toContain('3/17')
+    expect(guide).toContain('交替出现的两个音调')
+    expect(guide).toContain('连续变调的三个频段')
     expect(guide).toContain('不剪裁样本、不自动删除启动')
-    expect(project.validation?.limitations.join(' ')).toContain('正式双模式实时性能')
+    expect(project.validation).toBeUndefined()
     expect(guide).not.toContain('缓冲修订待审批')
   })
 })

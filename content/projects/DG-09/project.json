@@ -50,7 +50,14 @@
       "checkWiring": true,
       "measurePoints": ["u_th", "i_th"],
       "expect": { "measurePoint": "u_th", "min": 1.8, "max": 7.2 },
-      "dataTable": "thevenin_load"
+      "dataTable": "thevenin_load",
+      "trials": [
+        { "row": 1, "label": "电阻箱 200 Ω", "settings": { "comp1.RBOX": 200 } },
+        { "row": 2, "label": "电阻箱 500 Ω", "settings": { "comp1.RBOX": 500 } },
+        { "row": 3, "label": "电阻箱 720 Ω", "settings": { "comp1.RBOX": 720 } },
+        { "row": 4, "label": "电阻箱 1000 Ω", "settings": { "comp1.RBOX": 1000 } },
+        { "row": 5, "label": "电阻箱 2000 Ω", "settings": { "comp1.RBOX": 2000 } }
+      ]
     },
     {
       "id": "cu50_bridge",
@@ -64,7 +71,15 @@
       "checkWiring": true,
       "measurePoints": ["u_bridge"],
       "expect": { "measurePoint": "u_bridge", "min": -0.002, "max": 0.12 },
-      "dataTable": "cu50_temp"
+      "dataTable": "cu50_temp",
+      "trials": [
+        { "row": 1, "label": "Cu50 温度 0 ℃", "settings": { "comp1.T_CU50": 0 } },
+        { "row": 2, "label": "Cu50 温度 20 ℃", "settings": { "comp1.T_CU50": 20 } },
+        { "row": 3, "label": "Cu50 温度 40 ℃", "settings": { "comp1.T_CU50": 40 } },
+        { "row": 4, "label": "Cu50 温度 60 ℃", "settings": { "comp1.T_CU50": 60 } },
+        { "row": 5, "label": "Cu50 温度 80 ℃", "settings": { "comp1.T_CU50": 80 } },
+        { "row": 6, "label": "Cu50 温度 100 ℃", "settings": { "comp1.T_CU50": 100 } }
+      ]
     },
     {
       "id": "analyse",

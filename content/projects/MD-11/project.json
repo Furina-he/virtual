@@ -27,9 +27,10 @@
     {
       "id": "wire",
       "text": "断电按图接好 OTL 电源、1 kHz 激励信号、直流电压表（测中点电压 K 与 GND 1）及示波器（CH1 接输入 IN、CH2 接扬声器输出 +、GND 接扬声器输出 −），点击“检查接线”。",
-      "measurePoints": ["u_mid", "u_spk_vpp"],
+      "measurePoints": [],
       "checkWiring": true,
-      "dataTable": "otl_fault_log"
+      "dataTable": "otl_fault_log",
+      "wiringMeasurePoints": ["u_mid", "u_spk_vpp"]
     },
     {
       "id": "baseline",
@@ -43,7 +44,8 @@
       "id": "troubleshoot",
       "text": "六步排故实训：切换至右栏“排故”面板抽取或选择故障点（共 6 项典型故障），依次执行：观察异常现象 → 上电测量中点/偏置/输出节点 → 提交故障元件与类型判定 → 断电修复元件 → 上电复测验证结项。",
       "measurePoints": ["u_mid", "u_spk_vpp"],
-      "dataTable": "otl_fault_log"
+      "dataTable": "otl_fault_log",
+      "faultMilestone": "verified"
     },
     {
       "id": "analyse",

@@ -28,9 +28,10 @@
     {
       "id": "wire",
       "text": "断电按图连接：±12 V 供电接“+12V 电源”/“−12V 电源”/“公共地 1”，“比较器参考 Vr”接公共地 2（构成过零比较器），信号源 CH1 接“比较器输入 Ui”、GND 接公共地 2；示波器 CH1 接“比较器输入 Ui”（X 轴）、CH2 接“比较器输出 Uo”（Y 轴）、GND 接公共地 2，点击“检查接线”。",
-      "measurePoints": ["u_cmp_out"],
+      "measurePoints": [],
       "checkWiring": true,
-      "dataTable": "cmp_transfer"
+      "dataTable": "cmp_transfer",
+      "wiringMeasurePoints": ["u_cmp_out"]
     },
     {
       "id": "zero_crossing",

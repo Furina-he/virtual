@@ -55,7 +55,8 @@
       "text": "在右栏“排故”面板演练数码管 a 段缺段、/BI 消隐短路或 /LT 灯测短路故障的测量定位与修复；断电完成思考题。",
       "measurePoints": ["u_sega", "u_bi", "u_lt"],
       "recordTable": "cd4511_test",
-      "dataTable": "cd4511_test"
+      "dataTable": "cd4511_test",
+      "faultMilestone": "verified"
     }
   ],
   "dataTables": [

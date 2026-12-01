@@ -37,9 +37,10 @@
     {
       "id": "build_wire",
       "text": "断电自主搭建 ±12 V 供电与函数发生区供电跳线（“+12V 电源”→“函数区供电入”）；放上双通道示波器，先将 CH1 接方波 SQ（测频）、CH2 接正弦整形 SIN（测正弦幅值）、GND 接公共地 2，点击“检查接线”。",
-      "measurePoints": ["f_out", "u_sin_vpp"],
+      "measurePoints": [],
       "checkWiring": true,
-      "dataTable": "comp_result"
+      "dataTable": "comp_result",
+      "wiringMeasurePoints": ["f_out", "u_sin_vpp"]
     },
     {
       "id": "tune_verify_sq_sin",

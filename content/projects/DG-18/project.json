@@ -61,7 +61,13 @@
       "measurePoints": ["u_sec", "i_im1"],
       "checkWiring": true,
       "expect": { "measurePoint": "u_sec", "min": 31, "max": 37 },
-      "dataTable": "xfmr_load"
+      "dataTable": "xfmr_load",
+      "trials": [
+        { "row": 1, "label": "空载", "settings": { "xf1.SW_TLOAD": 0 } },
+        { "row": 2, "label": "负载 100 Ω", "settings": { "xf1.SW_TLOAD": 1 } },
+        { "row": 3, "label": "负载 50 Ω", "settings": { "xf1.SW_TLOAD": 2 } },
+        { "row": 4, "label": "负载 25 Ω", "settings": { "xf1.SW_TLOAD": 3 } }
+      ]
     },
     {
       "id": "analyse",

@@ -31,7 +31,8 @@
       "checkWiring": true,
       "measurePoints": ["i_g"],
       "expect": { "measurePoint": "i_g", "min": -0.000002, "max": 0.000002 },
-      "dataTable": "bridge_balance"
+      "dataTable": "bridge_balance",
+      "overloadHint": { "control": "comp1.RBOX", "text": "检流计超量程，请调节十进制电阻箱使电桥接近平衡，再微调至指零。" }
     },
     {
       "id": "bridge_cold",
@@ -45,7 +46,8 @@
       "checkWiring": true,
       "measurePoints": ["i_g"],
       "expect": { "measurePoint": "i_g", "min": -0.000002, "max": 0.000002 },
-      "dataTable": "bridge_balance"
+      "dataTable": "bridge_balance",
+      "overloadHint": { "control": "comp1.RBOX", "text": "检流计超量程，请调节十进制电阻箱使电桥接近平衡，再微调至指零。" }
     },
     {
       "id": "hot_lamp",
@@ -58,7 +60,15 @@
       "checkWiring": true,
       "measurePoints": ["u_el", "i_el"],
       "expect": { "measurePoint": "i_el", "min": 0.025, "max": 0.11 },
-      "dataTable": "filament_temp"
+      "dataTable": "filament_temp",
+      "trials": [
+        { "row": 1, "label": "CH1 2 V", "settings": { "ins-dc-power.ch1_v": 2 } },
+        { "row": 2, "label": "CH1 4 V", "settings": { "ins-dc-power.ch1_v": 4 } },
+        { "row": 3, "label": "CH1 6 V", "settings": { "ins-dc-power.ch1_v": 6 } },
+        { "row": 4, "label": "CH1 8 V", "settings": { "ins-dc-power.ch1_v": 8 } },
+        { "row": 5, "label": "CH1 10 V", "settings": { "ins-dc-power.ch1_v": 10 } },
+        { "row": 6, "label": "CH1 12 V", "settings": { "ins-dc-power.ch1_v": 12 } }
+      ]
     },
     {
       "id": "analyse",
