@@ -21,27 +21,27 @@
   "steps": [
     {
       "id": "prepare",
-      "text": "保持断电，拖放双通道函数信号发生器与双通道数字示波器；将双路直流电源接成 ±12 V 双电源（CH1 = 12 V，CH2 = 12 V），信号源 CH1 设 200 Hz、10 Vpp 三角波（用于扫出完整传输特性），比较器反馈模式 SW_CMP_MODE 先置“单限 / 过零比较”。",
+      "text": "保持断电，拖放双通道函数信号发生器与双通道数字示波器；将双路直流电源接成 ±12 V 双电源（CH1 = 12 V，CH2 = 12 V），信号源 CH1 设 200 Hz、10 Vpp 三角波（用于扫出完整传输特性），比较器反馈模式“比较器反馈模式”先置“单限 / 过零比较”。",
       "measurePoints": [],
       "dataTable": "cmp_transfer"
     },
     {
       "id": "wire",
-      "text": "断电按图连接：±12 V 供电接 OA_VP/OA_VM/OA_GND1，比较器参考端 CMP_VREF 接 GND2（构成过零比较器），信号源 CH1 接比较器输入 CMP_IN、GND 接 GND2；示波器 CH1 接 CMP_IN（X 轴）、CH2 接 CMP_OUT（Y 轴）、GND 接 GND2，点击“检查接线”。",
+      "text": "断电按图连接：±12 V 供电接“+12V 电源”/“−12V 电源”/“公共地 1”，“比较器参考 Vr”接公共地 2（构成过零比较器），信号源 CH1 接“比较器输入 Ui”、GND 接公共地 2；示波器 CH1 接“比较器输入 Ui”（X 轴）、CH2 接“比较器输出 Uo”（Y 轴）、GND 接公共地 2，点击“检查接线”。",
       "measurePoints": ["u_cmp_out"],
       "checkWiring": true,
       "dataTable": "cmp_transfer"
     },
     {
       "id": "zero_crossing",
-      "text": "过零与单限比较器传输特性：上电在 Y-T 模式下观察输入过零时输出在约 +10.5 V 与 −11.95 V 间陡峭翻转（Vpp ≈ 22.4 V）；将示波器切换至 X-Y 模式，观察垂直单线阶跃型电压传输特性（回差 ΔU = 0 V），记录第 1 行；另可将 CMP_VREF 改接 2 V 直流参考观察翻转阈值平移。",
+      "text": "过零与单限比较器传输特性：上电在 Y-T 模式下观察输入过零时输出在约 +10.5 V 与 −11.95 V 间陡峭翻转（Vpp ≈ 22.4 V）；将示波器切换至 X-Y 模式，观察垂直单线阶跃型电压传输特性（回差 ΔU = 0 V），记录第 1 行；另可将“比较器参考 Vr”改接 2 V 直流参考观察翻转阈值平移。",
       "measurePoints": ["u_cmp_out"],
       "expect": { "measurePoint": "u_cmp_out", "min": 20.0, "max": 24.0 },
       "dataTable": "cmp_transfer"
     },
     {
       "id": "hysteresis",
-      "text": "滞回（施密特）比较器传输特性：保持 200 Hz 10 Vpp 三角波输入，带电将 SW_CMP_MODE 切至“滞回比较器 (±2.2 V)”引入正反馈（R1=10 kΩ, R2=40 kΩ）；在示波器 X-Y 模式下清晰观测闭合矩形滞回传输特性环（上门限约 +2.1 V、下门限约 −2.4 V，窗口宽度 ΔU ≈ 4.5 V），记录第 2 行。",
+      "text": "滞回（施密特）比较器传输特性：保持 200 Hz 10 Vpp 三角波输入，带电将“比较器反馈模式”切至“滞回比较器 (±2.2 V)”引入正反馈（R1=10 kΩ, R2=40 kΩ）；在示波器 X-Y 模式下清晰观测闭合矩形滞回传输特性环（上门限约 +2.1 V、下门限约 −2.4 V，窗口宽度 ΔU ≈ 4.5 V），记录第 2 行。",
       "measurePoints": ["u_cmp_out"],
       "expect": { "measurePoint": "u_cmp_out", "min": 20.0, "max": 24.0 },
       "dataTable": "cmp_transfer"

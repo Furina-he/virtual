@@ -32,14 +32,14 @@
     },
     {
       "id": "wire",
-      "text": "断电连接 +5V/GND，并将 K0→SEL_A、K1→SEL_B、K2→SEL_C、K3→DEC_G1，点击“检查接线”。",
+      "text": "断电连接 +5V/GND，并将 K0→地址输入 A、K1→地址输入 B、K2→地址输入 C、K3→138 使能 G1，点击“检查接线”。",
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "msi_truth"
     },
     {
       "id": "addr_000",
-      "text": "保持 SW_K3=1（G1=1 使能）、CBA=000，上电确认 /Y0=L（<0.5 V），/Y3//Y5//Y7=H，151 Y=L、153 1Y=L，记录第 1 行。",
+      "text": "保持逻辑开关 K3=1（G1=1 使能）、CBA=000，上电确认 /Y0=L（<0.5 V），/Y3//Y5//Y7=H，151 Y=L、153 1Y=L，记录第 1 行。",
       "measurePoints": ["u_y0", "u_y3", "u_y5", "u_y7", "u_m151", "u_m153"],
       "expect": { "measurePoint": "u_y0", "min": -0.2, "max": 0.5 },
       "dataTable": "msi_truth"
@@ -52,7 +52,7 @@
     },
     {
       "id": "fault_drill",
-      "text": "验证 SW_K3=0（G1=0）时 74LS138 输出全高；可选在右栏“排故”面板抽取使能/选通故障进行定位修复演练；断电完成思考题。",
+      "text": "验证逻辑开关 K3=0（G1=0）时 74LS138 输出全高；可选在右栏“排故”面板抽取使能/选通故障进行定位修复演练；断电完成思考题。",
       "measurePoints": ["u_y0", "u_m151", "u_m153"],
       "recordTable": "msi_truth",
       "dataTable": "msi_truth"

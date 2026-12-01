@@ -28,19 +28,78 @@
     ]
   },
   "steps": [
-    { "id": "prepare", "text": "阅读指导和原理图。本切片采用独立的 NPN_3DG6_EST 估计模型（β约60），不是 S9013。保持断电，RW恢复22 kΩ、CE接入；将信号源CH1输出关闭，CH2输出关闭。", "measurePoints": [], "dataTable": "static" },
-    { "id": "wire", "text": "从仪表柜拖入信号发生器和示波器。电源CH1设12 V并接AMP_VCC/GND1；信号源CH1接Us、GND接GND2，先保持输出关。两GND孔板内相连。检查电源与输入源接线，静态测量时示波器信号线不接B/C/E。", "measurePoints": [], "checkWiring": true, "dataTable": "static" },
-    { "id": "static-vcc", "text": "固定电压表用20 V档、10 MΩ输入内阻，正端接+12V、负端接GND1。上电后记录实际VCC；不直接把设定值填入数据表。移动表线前先断电。", "measurePoints": ["vcc"], "dataTable": "static" },
-    { "id": "static-b", "text": "断电并移除原两根表线，电压表正端接B、负端仍接GND1。保持20 V档与10 MΩ，重新上电并记录UB。", "measurePoints": ["ub"], "dataTable": "static" },
-    { "id": "static-c", "text": "断电后将电压表正端移到C、负端接GND1，上电并记录UC。信号源仍不输出，示波器信号输入保持不接线。", "measurePoints": ["uc"], "dataTable": "static" },
-    { "id": "static-e", "text": "断电后将电压表正端移到E、负端接GND1，用20 V档上电记录UE。表格据真实分次电压计算UCE与RC压降法IC估算，解释表内阻和分辨率影响。", "measurePoints": ["ue"], "dataTable": "static", "recordTable": "static" },
-    { "id": "gain", "text": "断电并拆除固定电压表两根表线。Uo与RL用外接短线接通；示波器CH1接Ui、CH2接Uo、GND接GND2。两通道DC耦合，信号源正弦1 kHz、0.1 Vpp、偏置0并开输出；RW22 kΩ、CE接入。上电待稳定，记录实际频率/Ui/Uo Vpp并计算幅值增益，观察真实反相波形而不预填负号。", "measurePoints": ["signal_frequency", "ui_vpp", "uo_vpp"], "dataTable": "gain", "recordTable": "gain" },
-    { "id": "ri", "text": "断电后CH1改接Us、CH2改接Ui，地线仍接GND2。保持RW22 kΩ和CE接入，信号源改为5 kHz、0.1 Vpp；建议20 μs/div。待稳定后记录两端Vpp和实际频率，以已知串联R1=5.1 kΩ计算幅度法输入电阻估算；不要把相量差当精确纯电阻结论。", "measurePoints": ["signal_frequency", "us_vpp", "ui_vpp"], "dataTable": "ri", "recordTable": "ri" },
-    { "id": "ro-open", "text": "保持5 kHz、0.1 Vpp、RW22 kΩ、CE接入。断电后拆除Uo与RL短线，CH1接Ui、CH2接Uo。上电记录本阶段Ui/Uo和频率；1 MΩ示波器是近似空载，不是无限大阻抗。本次不得覆盖带载列。", "measurePoints": ["signal_frequency", "ui_vpp", "uo_vpp"], "dataTable": "ro" },
-    { "id": "ro-load", "text": "断电后仅把Uo与RL孔用短线接通，保持其余设置和两通道测量位置不变。重新上电记录带载Ui/Uo与频率。以RL=2.4 kΩ及两次实测归一化增益计算Ro估算；确认空载列保留。", "measurePoints": ["signal_frequency", "ui_vpp", "uo_vpp"], "dataTable": "ro", "recordTable": "ro" },
-    { "id": "cutoff", "text": "断电将示波器CH1接C、CH2接E，GND仍接板GND2，真实RL保持接入；不要把地夹接E。两通道DC耦合，CH1用2 V/div与-3 div位移、CH2用1 V/div，避免显示范围截断。信号源1 kHz、2 Vpp，RW改100 kΩ、CE接入；待新参数采样稳定后记录C频率/Vpp，以及同步CH1-CH2所得VCE的最小/最大/均值，观察截止平顶。仅把RW调100 kΩ不会使无信号直流IC为零。", "measurePoints": ["collector_frequency", "uc_vpp", "vce_min", "vce_max", "vce_mean"], "dataTable": "distortion" },
-    { "id": "saturation", "text": "保持CH1接C、CH2接E、GND接板GND2，两路DC耦合与真实RL负载。信号源改1 kHz、1 Vpp，RW调18 kΩ、CE仍接入。观察饱和削顶，待稳定记录本阶段C频率/Vpp与同步差分VCE各量，不覆盖截止列。VCE=VC-VE来自同一时刻的两路实测，不是C对地电压，也不是历史UE减当前C。", "measurePoints": ["collector_frequency", "uc_vpp", "vce_min", "vce_max", "vce_mean"], "dataTable": "distortion", "recordTable": "distortion" },
-    { "id": "analyse", "text": "断电并核对五张表。说明幅值增益与相位、Ri/Ro幅度法和仪表加载、截止/饱和与显示量程截断的区别；指出3DG6估计模型和缺少模拟主板/交流毫伏表的正式验收边界。保留真实测量结果与记录来源，不改填理论值。", "measurePoints": [], "dataTable": "distortion", "recordTable": "distortion" }
+    { "id": "prepare", "text": "阅读指导和原理图，保持断电；将偏置电位器 RW 设为 22 kΩ、发射极旁路 CE 设为接入；函数信号发生器 CH1、CH2 输出均保持关闭。", "measurePoints": [], "dataTable": "static" },
+    { "id": "wire", "text": "放上函数信号发生器和示波器。电源 CH1 设 12 V 接 +12V / GND；信号源 CH1 接 Us、GND 接另一 GND 孔（两 GND 孔板内相连），先保持输出关闭；静态测量前示波器不接 B/C/E，点击“检查接线”。", "measurePoints": [], "checkWiring": true, "dataTable": "static" },
+    { "id": "static-vcc", "text": "固定直流电压表用 20 V 档、10 MΩ 输入内阻，正端接 +12V、负端接 GND。上电后记录实际 VCC；移动表线前先断电。", "measurePoints": ["vcc"], "dataTable": "static" },
+    { "id": "static-b", "text": "断电并移走原正端表线，将电压表正端接 B、负端接 GND。保持 20 V 档与 10 MΩ，重新上电并记录 UB。", "measurePoints": ["ub"], "dataTable": "static" },
+    { "id": "static-c", "text": "断电后将电压表正端移到 C、负端接 GND，上电并记录 UC。信号源保持关闭，示波器探头保持不接线。", "measurePoints": ["uc"], "dataTable": "static" },
+    { "id": "static-e", "text": "断电后将电压表正端移到 E、负端接 GND，用 20 V 档上电记录 UE。表格将按实测分次电压自动计算 UCE 与 RC 压降法 IC 估算。", "measurePoints": ["ue"], "dataTable": "static", "recordTable": "static" },
+    {
+      "id": "gain",
+      "text": "断电并拆除固定电压表表线。用导线接通 Uo 与 RL；示波器 CH1 接 Ui、CH2 接 Uo、GND 接 GND（两通道 DC 耦合）。信号源设为正弦 1 kHz、0.1 Vpp、偏置 0 并开启输出，保持 RW=22 kΩ、CE 接入。上电待波形稳定后记录频率与 Ui/Uo Vpp，观察反相放大波形。",
+      "measurePoints": ["signal_frequency", "ui_vpp", "uo_vpp"],
+      "referenceNets": [
+        ["ins-dc-power.CH1P", "amp1.AMP_VCC"],
+        ["ins-dc-power.CH1N", "amp1.AMP_GND1", "amp1.AMP_GND2", "ins-func-gen.GND"],
+        ["ins-func-gen.CH1", "amp1.AMP_US"],
+        ["amp1.AMP_UO", "amp1.AMP_RL"]
+      ],
+      "dataTable": "gain",
+      "recordTable": "gain"
+    },
+    {
+      "id": "ri",
+      "text": "断电后将示波器 CH1 改接 Us、CH2 改接 Ui，GND 保持接板地（Uo 与 RL 保持接通）。保持 RW=22 kΩ、CE 接入，信号源改为 5 kHz、0.1 Vpp，示波器建议 20 µs/div。待稳定后记录两端 Vpp 与频率，由串联 5.1 kΩ 电阻估算输入电阻 Ri。",
+      "measurePoints": ["signal_frequency", "us_vpp", "ui_vpp"],
+      "referenceNets": [
+        ["ins-dc-power.CH1P", "amp1.AMP_VCC"],
+        ["ins-dc-power.CH1N", "amp1.AMP_GND1", "amp1.AMP_GND2", "ins-func-gen.GND"],
+        ["ins-func-gen.CH1", "amp1.AMP_US"],
+        ["amp1.AMP_UO", "amp1.AMP_RL"]
+      ],
+      "dataTable": "ri",
+      "recordTable": "ri"
+    },
+    { "id": "ro-open", "text": "保持 5 kHz、0.1 Vpp、RW=22 kΩ、CE 接入。断电后拆除 Uo 与 RL 短线，将示波器 CH1 接 Ui、CH2 接 Uo。上电记录空载 Ui/Uo 与频率（此时仅接入示波器 1 MΩ 输入电阻，近似空载）。", "measurePoints": ["signal_frequency", "ui_vpp", "uo_vpp"], "dataTable": "ro" },
+    {
+      "id": "ro-load",
+      "text": "断电后用导线重新接通 Uo 与 RL，保持其余设置与示波器接线不变。重新上电记录带载 Ui/Uo 与频率，由 RL=2.4 kΩ 及空载/带载归一化增益计算输出电阻 Ro。",
+      "measurePoints": ["signal_frequency", "ui_vpp", "uo_vpp"],
+      "referenceNets": [
+        ["ins-dc-power.CH1P", "amp1.AMP_VCC"],
+        ["ins-dc-power.CH1N", "amp1.AMP_GND1", "amp1.AMP_GND2", "ins-func-gen.GND"],
+        ["ins-func-gen.CH1", "amp1.AMP_US"],
+        ["amp1.AMP_UO", "amp1.AMP_RL"]
+      ],
+      "dataTable": "ro",
+      "recordTable": "ro"
+    },
+    {
+      "id": "cutoff",
+      "text": "断电后将示波器 CH1 接 C、CH2 接 E、GND 保持接板地（切勿把地夹接 E），保持 Uo 与 RL 接通。两通道 DC 耦合，建议 CH1 用 2 V/div（-3 div 位移）、CH2 用 1 V/div 防止显示截断。信号源设 1 kHz、2 Vpp，RW 调至 100 kΩ、CE 接入；上电待稳定后记录 C 频率/Vpp 及同步差分 VCE 极值与均值，观察截止失真平顶。",
+      "measurePoints": ["collector_frequency", "uc_vpp", "vce_min", "vce_max", "vce_mean"],
+      "referenceNets": [
+        ["ins-dc-power.CH1P", "amp1.AMP_VCC"],
+        ["ins-dc-power.CH1N", "amp1.AMP_GND1", "amp1.AMP_GND2", "ins-func-gen.GND"],
+        ["ins-func-gen.CH1", "amp1.AMP_US"],
+        ["amp1.AMP_UO", "amp1.AMP_RL"]
+      ],
+      "dataTable": "distortion"
+    },
+    {
+      "id": "saturation",
+      "text": "保持 CH1 接 C、CH2 接 E、GND 接板地及 Uo–RL 负载接通，两通道保持 DC 耦合。信号源改为 1 kHz、1 Vpp，RW 调至 18 kΩ、CE 接入。待波形稳定后观察饱和削顶并记录 C 频率/Vpp 与同步差分 VCE 各量。",
+      "measurePoints": ["collector_frequency", "uc_vpp", "vce_min", "vce_max", "vce_mean"],
+      "referenceNets": [
+        ["ins-dc-power.CH1P", "amp1.AMP_VCC"],
+        ["ins-dc-power.CH1N", "amp1.AMP_GND1", "amp1.AMP_GND2", "ins-func-gen.GND"],
+        ["ins-func-gen.CH1", "amp1.AMP_US"],
+        ["amp1.AMP_UO", "amp1.AMP_RL"]
+      ],
+      "dataTable": "distortion",
+      "recordTable": "distortion"
+    },
+    { "id": "analyse", "text": "断电并核对五张数据表，总结幅值增益与反相特性、输入/输出电阻幅度法测量与仪表加载影响，以及截止/饱和失真与示波器显示截断的区别，完成思考题。", "measurePoints": [], "dataTable": "distortion", "recordTable": "distortion" }
   ],
   "dataTables": [
     {

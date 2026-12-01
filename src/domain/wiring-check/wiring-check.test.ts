@@ -197,6 +197,102 @@ describe('接线检查', () => {
     expect(r.measurementsOk).toBe(true)
     expect(r.issues).toEqual([])
   })
+
+  it('双通道示波器差分测量（CH1/CH2 接被测两端且 GND 接地）通过校验，未接地时报错', () => {
+    const amp = Module.parse(load('content/modules/mod-analog-amp/module.json'))
+    const fg = ins('ins-func-gen')
+    const scope = ins('ins-oscilloscope')
+    const md03 = Project.parse(load('content/projects/MD-03/project.json'))
+    const cutoffStep = md03.steps.find((s) => s.id === 'cutoff')
+    expect(cutoffStep).toBeDefined()
+    const diffRef: Project['reference'] = {
+      nets: cutoffStep?.referenceNets ?? md03.reference.nets,
+      measurePoints: md03.reference.measurePoints.filter((mp) => cutoffStep?.measurePoints?.includes(mp.id)),
+    }
+    const baseWires = [
+      { a: 'ins-dc-power.CH1P', b: 'amp1.AMP_VCC' },
+      { a: 'ins-dc-power.CH1N', b: 'amp1.AMP_GND1' },
+      { a: 'fg1.GND', b: 'amp1.AMP_GND2' },
+      { a: 'fg1.CH1', b: 'amp1.AMP_US' },
+      { a: 'amp1.AMP_UO', b: 'amp1.AMP_RL' },
+      { a: 'scope1.CH1', b: 'amp1.AMP_UC' },
+      { a: 'scope1.CH2', b: 'amp1.AMP_UE' },
+    ]
+    const makeDiffInput = (wires: { a: string; b: string }[]): CheckInput => ({
+      modules: [{ instanceId: 'amp1', module: amp }],
+      instruments: [
+        { instanceId: 'ins-dc-power', instrument: psu },
+        { instanceId: 'fg1', instrument: fg },
+        { instanceId: 'scope1', instrument: scope },
+      ],
+      wires,
+    })
+
+    const ok = checkWiring(makeDiffInput([...baseWires, { a: 'scope1.GND', b: 'amp1.AMP_GND2' }]), diffRef)
+    expect(ok.issues).toEqual([])
+    expect(ok.measurementsOk).toBe(true)
+
+    const missingGnd = checkWiring(makeDiffInput(baseWires), diffRef)
+    expect(missingGnd.measurementsOk).toBe(false)
+    expect(codes(missingGnd.issues)).toContain('measure-missing')
+
+    // 地夹仅接到闲置电压表的悬空插孔上（未连通本阶段参考地）不能误判通过
+    const floatingGnd = checkWiring(
+      {
+        modules: [{ instanceId: 'amp1', module: amp }],
+        instruments: [
+          { instanceId: 'ins-dc-power', instrument: psu },
+          { instanceId: 'ins-dc-voltmeter', instrument: vm },
+          { instanceId: 'fg1', instrument: fg },
+          { instanceId: 'scope1', instrument: scope },
+        ],
+        wires: [...baseWires, { a: 'scope1.GND', b: 'ins-dc-voltmeter.POS' }],
+      },
+      diffRef,
+    )
+    expect(floatingGnd.measurementsOk).toBe(false)
+    expect(codes(floatingGnd.issues)).toContain('measure-missing')
+  })
+
+  it('DG-17 差分接法下示波器地夹接悬空闲置表孔必报错，改接参考地后通过（P2-05）', () => {
+    const rlc = Module.parse(load('content/modules/mod-rlc-transient/module.json'))
+    const scope = ins('ins-oscilloscope')
+    const dg17 = Project.parse(load('content/projects/DG-17/project.json'))
+    const spikeStep = dg17.steps.find((s) => s.id === 'turnoff_spike')
+    expect(spikeStep).toBeDefined()
+    const spikeRef: Project['reference'] = {
+      nets: spikeStep?.referenceNets ?? dg17.reference.nets,
+      measurePoints: dg17.reference.measurePoints.filter((mp) => spikeStep?.measurePoints?.includes(mp.id)),
+    }
+    const baseWires = [
+      { a: 'ins-dc-power.CH1P', b: 'rlc1.IND_IN' },
+      { a: 'rlc1.IND_2', b: 'ins-dc-power.CH1N' },
+      { a: 'scope1.CH1', b: 'rlc1.IND_1' },
+      { a: 'scope1.CH2', b: 'rlc1.IND_2' },
+    ]
+    const makeSpikeInput = (wires: { a: string; b: string }[]): CheckInput => ({
+      modules: [{ instanceId: 'rlc1', module: rlc }],
+      instruments: [
+        { instanceId: 'ins-dc-power', instrument: psu },
+        { instanceId: 'ins-dc-voltmeter', instrument: vm },
+        { instanceId: 'scope1', instrument: scope },
+      ],
+      wires,
+    })
+
+    // 地夹接在闲置电压表悬空正端 -> 必须报 measure-missing
+    const floating = checkWiring(
+      makeSpikeInput([...baseWires, { a: 'scope1.GND', b: 'ins-dc-voltmeter.POS' }]),
+      spikeRef,
+    )
+    expect(floating.measurementsOk).toBe(false)
+    expect(codes(floating.issues)).toContain('measure-missing')
+
+    // 地夹改接本阶段参考地（CH1N） -> 通过校验
+    const grounded = checkWiring(makeSpikeInput([...baseWires, { a: 'scope1.GND', b: 'ins-dc-power.CH1N' }]), spikeRef)
+    expect(grounded.issues).toEqual([])
+    expect(grounded.measurementsOk).toBe(true)
+  })
 })
 
 describe('危险接法', () => {

@@ -233,8 +233,14 @@ export function QuickTargetWiringDock({
                       data-quick-target-rec-jack={jack.ref}
                       title={`${jack.deviceName} · ${jack.label}（${jack.id}）· ${suggestion.reason}`}
                       className={cn(
-                        'h-auto w-full justify-start gap-1.5 px-2 py-1 text-left text-xs',
-                        isMeasure ? 'border-warning/60' : 'border-primary/50',
+                        'h-auto w-full justify-start gap-1.5 px-2 py-1.5 text-left text-xs',
+                        suggestion.primary
+                          ? isMeasure
+                            ? 'border-warning bg-warning/10'
+                            : 'border-primary bg-primary/10'
+                          : isMeasure
+                            ? 'border-warning/60'
+                            : 'border-primary/50',
                       )}
                       onMouseEnter={() => useBenchView.getState().setHover({ hoveredJack: jack.ref })}
                       onFocus={() => useBenchView.getState().setHover({ hoveredJack: jack.ref })}
@@ -262,8 +268,20 @@ export function QuickTargetWiringDock({
                         <Cable className="size-3 shrink-0 text-primary" />
                       )}
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate font-medium text-foreground">
-                          {jack.deviceName} · {jack.label}
+                        <span className="flex items-center gap-1 font-medium text-foreground">
+                          <span className="truncate">
+                            {jack.deviceName} · {jack.label}
+                          </span>
+                          {suggestion.primary && (
+                            <span
+                              className={cn(
+                                'shrink-0 rounded-sm px-1 py-0.5 text-xs leading-none font-medium',
+                                isMeasure ? 'bg-warning/20 text-warning' : 'bg-primary text-primary-foreground',
+                              )}
+                            >
+                              目标
+                            </span>
+                          )}
                         </span>
                         <span className="block truncate text-muted-foreground">{suggestion.reason}</span>
                       </span>

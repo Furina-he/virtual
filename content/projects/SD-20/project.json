@@ -29,14 +29,14 @@
     },
     {
       "id": "wire",
-      "text": "断电接线：+5V→VCC、GND→GND、XTAL_OUT→C4060_PHI、K_MR→C4060_MR、C4060_Q14→FF_CP、FF_NQ→FF_D，点击“检查接线”。",
+      "text": "断电接线：+5V→+5V 电源、GND→GND、32768 Hz 晶振输出→CD4060 时钟 PHI_I、清零开关 K_MR→CD4060 清零 MR、Q14 (2 Hz)→74LS74 时钟 CP、74LS74 反相 /Q→74LS74 数据 D，点击“检查接线”。",
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "sec_test"
     },
     {
       "id": "verify_chain",
-      "text": "将示波器 CH1 接 C4060_Q14 (2 Hz)、CH2 接 FF_Q (1 Hz)、GND 接 sec1.GND（关闭示波器内置信号源，设时基 500 ms/div）；上电观察实时 1 Hz 秒脉冲 LED 以每秒一次节奏规律闪烁（SIM-11），实测 f_Q14 ≈ 2.00 Hz、f_1Hz ≈ 1.00 Hz，记录数据。",
+      "text": "将示波器 CH1 接“Q14 (2 Hz)”、CH2 接“1 Hz 秒脉冲 Q”、GND 接“公共地 GND”（关闭示波器内置信号源，设时基 500 ms/div）；上电观察实时 1 Hz 秒脉冲 LED 以每秒一次节奏规律闪烁，实测 f_Q14 ≈ 2.00 Hz、f_1Hz ≈ 1.00 Hz，记录数据。",
       "measurePoints": ["f_q14", "f_1hz"],
       "expect": { "measurePoint": "f_1hz", "min": 0.94, "max": 1.06 },
       "recordTable": "sec_test",
@@ -44,7 +44,7 @@
     },
     {
       "id": "mr_check",
-      "text": "可切换 SW_MR 至“清零复位 (1)”验证分频链立即停振清零，复归“正常分频 (0)”恢复 1 Hz 脉冲输出；断电并完成思考题。",
+      "text": "可切换“CD4060 清零开关 MR”至“清零复位 (1)”验证分频链立即停振清零，复归“正常分频 (0)”恢复 1 Hz 脉冲输出；断电并完成思考题。",
       "measurePoints": ["f_q14", "f_1hz"],
       "dataTable": "sec_test"
     }

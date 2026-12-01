@@ -31,28 +31,28 @@
     },
     {
       "id": "wire",
-      "text": "断电连接 +5V/GND，并将 K0→E_I1、K1→E_I4、K2→E_I7、K3→E_EI，点击“检查接线”。",
+      "text": "断电连接 +5V/GND，并将 K0→148 输入 /I1、K1→148 输入 /I4、K2→148 输入 /I7、K3→148 使能 /EI，点击“检查接线”。",
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "enc_truth"
     },
     {
       "id": "disabled",
-      "text": "保持 SW_K3=1（/EI=1 禁能），上电观察 /A2~/A0、/GS、/EO 全部为高电平（≈3.4 V），记录第 1 行。",
+      "text": "保持逻辑开关 K3=1（/EI=1 禁能），上电观察 /A2~/A0、/GS、/EO 全部为高电平（≈3.4 V），记录第 1 行。",
       "measurePoints": ["u_a2", "u_a1", "u_a0", "u_gs", "u_eo"],
       "expect": { "measurePoint": "u_eo", "min": 2.7, "max": 4.2 },
       "dataTable": "enc_truth"
     },
     {
       "id": "idle_and_single",
-      "text": "置 SW_K0=1、SW_K1=1、SW_K2=1、SW_K3=0（/EI=0 且无输入请求），确认 /EO=L、/GS=H；随后利用 ENC_EXT 旋钮与 SW_K0/K1 分别单路拉低 /I0~/I6，核对反码输出。",
+      "text": "置逻辑开关 K0=1、逻辑开关 K1=1、逻辑开关 K2=1、逻辑开关 K3=0（/EI=0 且无输入请求），确认 /EO=L、/GS=H；随后利用“148 辅助编码请求”旋钮与逻辑开关 K0/K1 分别单路拉低 /I0~/I6，核对反码输出。",
       "measurePoints": ["u_a2", "u_a1", "u_a0", "u_gs", "u_eo"],
       "expect": { "measurePoint": "u_eo", "min": -0.2, "max": 0.5 },
       "dataTable": "enc_truth"
     },
     {
       "id": "priority",
-      "text": "保持 SW_K3=0，同时将 SW_K0=0（/I1=0）、SW_K1=0（/I4=0）与 SW_K2=0（/I7=0），验证最高优先级 /I7 屏蔽低位请求，/A2/A1/A0 输出全低（000）、/GS=0、/EO=1；断电记录并完成思考题。",
+      "text": "保持逻辑开关 K3=0，同时将逻辑开关 K0=0（/I1=0）、逻辑开关 K1=0（/I4=0）与逻辑开关 K2=0（/I7=0），验证最高优先级 /I7 屏蔽低位请求，/A2/A1/A0 输出全低（000）、/GS=0、/EO=1；断电记录并完成思考题。",
       "measurePoints": ["u_a2", "u_a1", "u_a0", "u_gs", "u_eo"],
       "expect": { "measurePoint": "u_gs", "min": -0.2, "max": 0.5 },
       "recordTable": "enc_truth",

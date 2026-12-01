@@ -32,21 +32,21 @@
     },
     {
       "id": "wire",
-      "text": "断电连接 +5V/GND，把 K0~K3 接至 CD_A~CD_D、K4→CD_LT、K5→CD_BI、GND→CD_LE（透明模式），点击“检查接线”。",
+      "text": "断电连接 +5V/GND，把 K0~K3 接至 4511 输入 A~D、K4→4511 灯测 /LT、K5→4511 消隐 /BI、GND→4511 锁存 LE（透明模式），点击“检查接线”。",
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "cd4511_test"
     },
     {
       "id": "decode_0_9",
-      "text": "保持 SW_K4=1（/LT=1）、SW_K5=1（/BI=1），上电拨动 SW_K0~K3 从 0000 到 1001 观察 3D 与右栏数码管依次显示 0~9，并测记显示 0 时 a 段驱动电压 u_sega（约 3.2 V）；拨至 1010 (10) 验证非法 BCD 自动消隐。",
+      "text": "保持逻辑开关 K4=1（/LT=1）、逻辑开关 K5=1（/BI=1），上电拨动逻辑开关 K0~K3 从 0000 到 1001 观察 3D 与右栏数码管依次显示 0~9，并测记显示 0 时 a 段驱动电压 U_a（约 3.2 V）；拨至 1010 (10) 验证非法 BCD 自动消隐。",
       "measurePoints": ["u_vcc", "u_sega", "u_bi", "u_lt"],
       "expect": { "measurePoint": "u_sega", "min": 2.4, "max": 4.0 },
       "dataTable": "cd4511_test"
     },
     {
       "id": "lt_bi_le",
-      "text": "验证控制端：置 SW_K4=0（/LT=0）确认即使 /BI=0 数码管仍全亮显示 8；恢复 SW_K4=1 后置 SW_K5=0（/BI=0）确认全灭；如需验证 LE 锁存，可断电将 CD_LE 改接 VCC 观察显示锁存保持。",
+      "text": "验证控制端：置逻辑开关 K4=0（/LT=0）确认即使 /BI=0 数码管仍全亮显示 8；恢复逻辑开关 K4=1 后置逻辑开关 K5=0（/BI=0）确认全灭；如需验证 LE 锁存，可断电将 4511 锁存 LE 改接 +5V 电源 观察显示锁存保持。",
       "measurePoints": ["u_sega", "u_bi", "u_lt"],
       "dataTable": "cd4511_test"
     },

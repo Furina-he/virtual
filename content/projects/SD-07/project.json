@@ -32,28 +32,28 @@
     },
     {
       "id": "wire",
-      "text": "断电连接 +5V/GND，按原理图将 K0 接各置位端（RS_S/D_PRE/JK_PRE）、K1 接各复位端（RS_R/D_CLR/JK_CLR）、K2 接 D_D/JK_J、K3 接 JK_K、CP_MAN 接 D_CP/JK_CP，点击“检查接线”。",
+      "text": "断电连接 +5V/GND，按原理图将 K0 接各置位端（RS 置位 /S/74 置位 /PRE/112 置位 /PRE）、K1 接各复位端（RS 复位 /R/74 复位 /CLR/112 复位 /CLR）、K2 接 74 数据 D/112 输入 J、K3 接 112 输入 K、单次脉冲 CP 接 74 时钟 CP/112 时钟 /CP，点击“检查接线”。",
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "ff_test"
     },
     {
       "id": "test_rs_async",
-      "text": "上电，先拨 SW_K0=0 再回 1（/S 负脉冲）确认 RS_Q=H、D_Q=H、JK_Q=H；再拨 SW_K1=0 再回 1（/R 负脉冲）确认三者全部复位为 L，记录电压。",
+      "text": "上电，先拨逻辑开关 K0=0 再回 1（/S 负脉冲）确认 RS 输出 Q=H、74 输出 Q=H、112 输出 Q=H；再拨逻辑开关 K1=0 再回 1（/R 负脉冲）确认三者全部复位为 L，记录电压。",
       "measurePoints": ["u_rs_q", "u_d_q", "u_jk_q"],
       "expect": { "measurePoint": "u_d_q", "min": -0.2, "max": 0.5 },
       "dataTable": "ff_test"
     },
     {
       "id": "test_edge",
-      "text": "保持 SW_K0=1、SW_K1=1，置 SW_K2=1、SW_K3=1（D=1, J=K=1）：将单次脉冲 CP_BTN 从 0 拨至 1，观察 74LS74 在上升沿立即置 1（D_Q=H），而 74LS112 尚未翻转；再将 CP_BTN 从 1 拨回 0，观察 74LS112 在下降沿翻转（JK_Q=H）。",
+      "text": "保持逻辑开关 K0=1、逻辑开关 K1=1，置逻辑开关 K2=1、逻辑开关 K3=1（D=1, J=K=1）：将“单次脉冲按键 CP”从 0 拨至 1，观察 74LS74 在上升沿立即置 1（74 输出 Q=H），而 74LS112 尚未翻转；再将“单次脉冲按键 CP”从 1 拨回 0，观察 74LS112 在下降沿翻转（112 输出 Q=H）。",
       "measurePoints": ["u_d_q", "u_jk_q"],
       "expect": { "measurePoint": "u_jk_q", "min": 2.7, "max": 4.2 },
       "dataTable": "ff_test"
     },
     {
       "id": "test_div2",
-      "text": "断电将 JK_CP 改接连续脉冲 CLK_OUT（设 CLK_RATE=10 Hz），接示波器 CH1→CLK_OUT、CH2→JK_Q、GND→GND（时基 0.2 s/div），保持 J=K=1 上电验证 T' 二分频（f_JK ≈ 5 Hz）；断电完成思考题。",
+      "text": "断电将 112 时钟 /CP 改接连续脉冲 CLK（设“连续脉冲频率”=10 Hz），接示波器 CH1→连续脉冲 CLK、CH2→112 输出 Q、GND→GND（时基 0.2 s/div），保持 J=K=1 上电验证 T' 二分频（f_JK ≈ 5 Hz）；断电完成思考题。",
       "measurePoints": ["f_clk", "f_jk_q"],
       "referenceNets": [
         ["ins-dc-power.V5P", "ff1.VCC"],

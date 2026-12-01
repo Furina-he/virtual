@@ -39,20 +39,18 @@ test('T1.5 TSK-01/03/07 WIR-08 引导/自主模式切换联动 3D 参考虚线�
     await viewport(page).getByRole('button', { name: '参考接线', exact: true }).click()
     await expect(viewport(page)).toHaveAttribute('data-reference-guide', 'on')
 
-    // 核对引导模式过程提示与结构化定位列表可见（文案已净化为中文测项名）
+    // 核对引导模式单动作导航卡与定位容器可见（文案已净化为中文）
     await expect(stepsPanel(page)).toHaveAttribute('data-guide-mode', 'guided')
-    const measureHint = stepsPanel(page).locator('[data-step-hint="measure-locate"]')
-    await expect(measureHint).toHaveAttribute('data-measure-points', 'uc')
-    await expect(measureHint).toContainText('需测项：')
+    await expect(stepsPanel(page).locator('[data-guided-action-card]')).toBeVisible()
     await expect(stepsPanel(page).locator('[data-step-locate-list]')).toBeVisible()
 
-    // 点击顶栏切换为“自主模式” -> 3D 参考虚线、微提示条、步骤过程测点提示与定位列表全部隐藏
+    // 点击顶栏切换为“自主模式” -> 3D 参考虚线、微提示条、单动作导航卡与定位列表全部隐藏
     await page.getByRole('button', { name: '切换引导或自主模式', exact: true }).click()
     await expect(viewport(page)).toHaveAttribute('data-guide-mode', 'free')
     await expect(viewport(page)).toHaveAttribute('data-reference-guide', 'off')
     await expect(viewport(page).locator('[data-guided-step-bar]')).toHaveCount(0)
     await expect(viewport(page).locator('[data-guide-mode-notice]')).toContainText('自主模式')
-    await expect(stepsPanel(page).locator('[data-step-hint="measure-locate"]')).toHaveCount(0)
+    await expect(stepsPanel(page).locator('[data-guided-action-card]')).toHaveCount(0)
     await expect(stepsPanel(page).locator('[data-step-locate-list]')).toHaveCount(0)
 
     // 在自主模式下点击“参考接线”按钮，保持 off 并给出状态提示

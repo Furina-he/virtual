@@ -36,14 +36,14 @@
     },
     {
       "id": "build_wire",
-      "text": "断电自主搭建 ±12 V 供电与函数发生区供电跳线（OA_VP→FG_EN）；拖放双通道示波器，先将 CH1 接方波 SQ（测频）、CH2 接正弦整形 SIN（测正弦幅值）、GND 接 GND2，点击“检查接线”。",
+      "text": "断电自主搭建 ±12 V 供电与函数发生区供电跳线（“+12V 电源”→“函数区供电入”）；放上双通道示波器，先将 CH1 接方波 SQ（测频）、CH2 接正弦整形 SIN（测正弦幅值）、GND 接公共地 2，点击“检查接线”。",
       "measurePoints": ["f_out", "u_sin_vpp"],
       "checkWiring": true,
       "dataTable": "comp_result"
     },
     {
       "id": "tune_verify_sq_sin",
-      "text": "在线精调与首轮指标核验：上电保持对称模式（SW_FG_SYM = 对称），自主调节频率电阻 R_FG_FREQ（理论初值约 10 kΩ，结合 LM324 压摆率实调至约 8~9 kΩ 使 f ≈ 1500 Hz）与正弦幅值电位器 R_FG_AMP（约 70%~80% 使 U_sin ≈ 4.0 Vpp），点击“核验竞赛指标”锁定频率与正弦波达标并记入验收表。",
+      "text": "在线精调与首轮指标核验：上电保持对称模式（“波形对称性切换” = 对称），自主调节“函数发生器频率电阻”（理论初值约 10 kΩ，结合 LM324 压摆率实调至约 8~9 kΩ 使 f ≈ 1500 Hz）与正弦“正弦整形幅值调节”（约 70%~80% 使 U_sin ≈ 4.0 Vpp），点击“核验竞赛指标”锁定频率与正弦波达标并记入验收表。",
       "measurePoints": ["f_out", "u_sin_vpp"],
       "expect": { "measurePoint": "f_out", "min": 1350, "max": 1650 },
       "expects": [{ "measurePoint": "u_sin_vpp", "min": 3.4, "max": 4.6 }],

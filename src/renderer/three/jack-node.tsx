@@ -1,4 +1,4 @@
-import type { GuideMode } from '@domain/task'
+import type { GuideMode, HighlightSpec } from '@domain/task'
 import { Html } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import { useEffect } from 'react'
@@ -40,6 +40,7 @@ export function JackNode3D({
   warningColor,
   destructiveColor,
   guideMode = 'guided',
+  autoHighlight,
   stackCount,
   pending,
 }: {
@@ -50,6 +51,7 @@ export function JackNode3D({
   warningColor?: Color
   destructiveColor?: Color
   guideMode?: GuideMode
+  autoHighlight?: HighlightSpec
   stackCount: number
   pending: boolean
 }) {
@@ -60,18 +62,24 @@ export function JackNode3D({
   const highlightedLink = useBenchView((state) => state.highlightedLink)
   const pulsing = useBenchView((state) => state.pulsingJack === globalId)
 
-  const linkVisible = Boolean(highlightedLink) && !(guideMode === 'free' && highlightedLink?.source === 'step')
+  const effectiveLink =
+    highlightedLink && !(guideMode === 'free' && highlightedLink.source === 'step')
+      ? highlightedLink
+      : guideMode === 'guided'
+        ? (autoHighlight ?? null)
+        : null
+  const linkVisible = Boolean(effectiveLink)
   const matchedBadge = linkVisible
-    ? highlightedLink?.endpointBadges?.find((badge) => badge.jackRef === globalId)
+    ? effectiveLink?.endpointBadges?.find((badge) => badge.jackRef === globalId)
     : undefined
   const matchedMeterProbe = linkVisible
-    ? highlightedLink?.probeGuides?.find((probe) => probe.meterJack === globalId)
+    ? effectiveLink?.probeGuides?.find((probe) => probe.meterJack === globalId)
     : undefined
-  const inLinkJacks = linkVisible && Boolean(highlightedLink?.jacks.includes(globalId))
+  const inLinkJacks = linkVisible && Boolean(effectiveLink?.jacks.includes(globalId))
   const diagnosticHighlighted = inLinkJacks || Boolean(matchedMeterProbe) || pulsing
 
-  const isMeasureKind = Boolean(linkVisible && highlightedLink?.kind?.startsWith('measure-'))
-  const isRemoveKind = Boolean(linkVisible && highlightedLink?.kind === 'wire-remove')
+  const isMeasureKind = Boolean(linkVisible && effectiveLink?.kind?.startsWith('measure-'))
+  const isRemoveKind = Boolean(linkVisible && effectiveLink?.kind === 'wire-remove')
   const ringColor =
     matchedBadge?.tone === 'destructive' || (inLinkJacks && isRemoveKind)
       ? (destructiveColor ?? color)

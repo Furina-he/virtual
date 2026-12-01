@@ -1,4 +1,10 @@
-export { type CheckWiringOptions, checkMeasurePoints, checkTopology, checkWiring } from './check.ts'
+export {
+  type CheckWiringOptions,
+  checkMeasurePoints,
+  checkTopology,
+  checkWiring,
+  differentialScopeGroundRoots,
+} from './check.ts'
 export {
   type CheckInput,
   placedJackSet,

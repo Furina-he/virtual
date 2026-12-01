@@ -22,7 +22,7 @@
   "steps": [
     {
       "id": "wire",
-      "text": "保持断电，将直流稳压电源 CH1 设为 12 V，正端接 AMP_VCC、负端接 AMP_GND1；RW 保持 22 kΩ、CE 接入。如需动态排故可外接 Uo↔RL 短线并接入信号发生器与示波器。",
+      "text": "保持断电，将直流稳压电源 CH1 设为 12 V，正端接 +12V、负端接 GND；偏置电位器 RW 保持 22 kΩ、发射极旁路 CE 接入。如需动态排故可外接 Uo ↔ RL 短线并接入信号发生器与示波器。",
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "fault_points"

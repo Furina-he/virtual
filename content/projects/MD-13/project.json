@@ -28,7 +28,7 @@
     },
     {
       "id": "inverting",
-      "text": "阶段 1（反相比例放大，Av = −Rf/R1 = −2）：断电接 ±12 V 双电源至 OA_VP/OA_VM/OA_GND1，反馈端 RF→UO1，同相入 PIN→GND2，信号源 CH1→IN1、GND→GND2；示波器 CH1 接 IN1、CH2 接 UO1、GND 接 GND2，点击“检查接线”。上电验证反相输出约 4.0 Vpp（误差 ≤ 1%），增大输入至 14 Vpp 观察正负轨饱和削顶。",
+      "text": "阶段 1（反相比例放大，Av = −Rf/R1 = −2）：断电接 ±12 V 双电源至“+12V 电源”/“−12V 电源”/“公共地 1”，反馈端 RF → UO1，同相入 PIN → 公共地 2，信号源 CH1 → IN1、GND → 公共地 2；示波器 CH1 接 IN1、CH2 接 UO1、GND 接公共地 2，点击“检查接线”。上电验证反相输出约 4.0 Vpp（误差 ≤ 1%），增大输入至 14 Vpp 观察正负轨饱和削顶。",
       "measurePoints": ["u_in1", "u_out_vpp"],
       "checkWiring": true,
       "expect": { "measurePoint": "u_out_vpp", "min": 3.85, "max": 4.15 },
@@ -36,7 +36,7 @@
     },
     {
       "id": "non_inverting",
-      "text": "阶段 2（同相比例放大，Av = 1 + Rf/R1 = +3）：断电改接 IN1→GND2，信号源 CH1→同相端 IN+（oa1.OA1_P），保持 RF→UO1，点击“检查接线”。上电验证 2 Vpp 输入时同相输出约 6.0 Vpp。",
+      "text": "阶段 2（同相比例放大，Av = 1 + Rf/R1 = +3）：断电改接 IN1 → 公共地 2，信号源 CH1 →“运放1 同相端 (+)”，保持 RF → UO1，点击“检查接线”。上电验证 2 Vpp 输入时同相输出约 6.0 Vpp。",
       "referenceNets": [
         ["ins-dc-power.CH1P", "oa1.OA_VP"],
         ["ins-dc-power.CH1N", "ins-dc-power.CH2P", "oa1.OA_GND1", "oa1.OA_GND2", "oa1.OA1_IN1", "ins-func-gen.GND"],

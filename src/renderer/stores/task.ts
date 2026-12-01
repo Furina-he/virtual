@@ -3,8 +3,10 @@ import { createStore } from 'zustand/vanilla'
 import type { ResolvedInstrument } from '../../domain/instruments'
 import { buildMeasurementPlan } from '../../domain/measurement/plan'
 import {
+  allowsSequentialCapture,
   type CapturedMeasurement,
   type CompetitionState,
+  captureMeasurePoint,
   completeTaskStep,
   createCompetitionState,
   createFaultFlowState,
@@ -69,6 +71,8 @@ export type TaskUiState = {
   noticeDetail: string | null
   warnings: string[]
   captures: Record<string, CapturedMeasurement>
+  /** 按步骤聚合的真实仿真采集缓存（用于单步多测点分时轮测，绝不混入手动填写值）。 */
+  stepCaptures: Record<string, Record<string, CapturedMeasurement>>
   screenshots: ReportScreenshot[]
   faultFlow: FaultFlowState
   competition: CompetitionState
@@ -89,6 +93,7 @@ export const taskStore = createStore<TaskUiState>()(() => ({
   noticeDetail: null,
   warnings: [],
   captures: {},
+  stepCaptures: {},
   screenshots: [],
   faultFlow: createFaultFlowState(),
   competition: createCompetitionState(),
@@ -104,6 +109,18 @@ export function useTask<T>(selector: (state: TaskUiState) => T): T {
 
 export function taskCellKey(tableId: string, row: number, columnId: string): string {
   return JSON.stringify([tableId, row, columnId])
+}
+
+/** 按步骤 + 数据表 + 行号隔离真实仿真采数缓存，防止跨行拼接或串用。 */
+export function stepCaptureKey(stepId: string, tableId: string | undefined, row: number): string {
+  return JSON.stringify([stepId, tableId ?? '', row])
+}
+
+function rowHasRecordedValues(task: TaskState, tableId: string | undefined, row: number): boolean {
+  if (!tableId) return false
+  const values = task.tables[tableId]?.[row]
+  if (!values) return false
+  return Object.values(values).some((val) => typeof val === 'number' && Number.isFinite(val))
 }
 
 export function formatTaskCellValue(value: number | null): string {
@@ -132,6 +149,7 @@ export function resetTask(project?: Project, defaultGuideMode: GuideMode = 'guid
     noticeDetail: null,
     warnings: [],
     captures: {},
+    stepCaptures: {},
     screenshots: [],
     faultFlow: createFaultFlowState(),
     competition: createCompetitionState(project?.competition),
@@ -246,9 +264,21 @@ export function writeTaskCell(
   }
   const captures = { ...state.captures }
   delete captures[taskCellKey(tableId, row, columnId)]
+  const activeStep = currentTaskStep(project, update.state)
+  const editedColumn = project.dataTables.find((t) => t.id === tableId)?.columns.find((col) => col.id === columnId)
+  let stepCaptures = state.stepCaptures
+  if (activeStep && editedColumn?.measurePoint) {
+    const key = stepCaptureKey(activeStep.id, tableId, row)
+    if (stepCaptures[key]?.[editedColumn.measurePoint]) {
+      const nextForStep = { ...stepCaptures[key] }
+      delete nextForStep[editedColumn.measurePoint]
+      stepCaptures = { ...stepCaptures, [key]: nextForStep }
+    }
+  }
   taskStore.setState({
     task: update.state,
     captures,
+    stepCaptures,
     notice: update.message,
     warnings: sanityWarnings(project, update.state),
   })
@@ -337,35 +367,61 @@ export function recordTaskReadings(project: Project): boolean {
   const state = taskStore.getState()
   const step = currentTaskStep(project, state.task)
   const table = project.dataTables.find((item) => item.id === (step?.dataTable ?? state.selectedTable))
-  if (!table) {
+  const required = requiredMeasurements(step)
+  if (!table && !required.length) {
     taskStore.setState({ notice: '当前项目没有可记录的数据表，请选择已配置的数据表。' })
     return false
   }
-  const row = Math.min(state.selectedRow, table.rows - 1)
+  const row = table ? Math.min(state.selectedRow, table.rows - 1) : 0
   const snapshot = currentMeasurementSnapshot(requestedWindowSeconds(project, step))
   const meters = selectedMeters(project, state.selectedSource)
-  const required = requiredMeasurements(step)
+  const captureKey = step ? stepCaptureKey(step.id, table?.id, row) : undefined
+  const storeSequential = Boolean(step && allowsSequentialCapture(project, step))
   let task = state.task
   const captures = { ...state.captures }
+  const stepCaptures = { ...state.stepCaptures }
+  const currentStepCaptures = captureKey && storeSequential ? { ...(stepCaptures[captureKey] ?? {}) } : undefined
   const successful: CapturedMeasurement[] = []
   const failures = new Map<string, string>()
-  for (const column of table.columns) {
-    if (!column.measurePoint) continue
-    if (column.captureSteps && (!step || !column.captureSteps.includes(step.id))) continue
-    const update = recordCurrentReading(project, task, table.id, row, column.id, {
-      snapshot,
-      selectedMeters: meters,
-      row,
-      advance: false,
-    })
-    if (!update.ok || !update.measurement) {
-      failures.set(column.measurePoint, update.message)
-      continue
+  const activeBoundMeasurePoints = new Set<string>()
+  if (table) {
+    for (const column of table.columns) {
+      if (!column.measurePoint) continue
+      if (column.captureSteps && (!step || !column.captureSteps.includes(step.id))) continue
+      activeBoundMeasurePoints.add(column.measurePoint)
+      const update = recordCurrentReading(project, task, table.id, row, column.id, {
+        snapshot,
+        selectedMeters: meters,
+        row,
+        advance: false,
+      })
+      if (!update.ok || !update.measurement) {
+        failures.set(column.measurePoint, update.message)
+        continue
+      }
+      task = update.state
+      successful.push(update.measurement)
+      captures[taskCellKey(table.id, row, column.id)] = update.measurement
+      if (currentStepCaptures) currentStepCaptures[update.measurement.measurePoint] = update.measurement
     }
-    task = update.state
-    successful.push(update.measurement)
-    captures[taskCellKey(table.id, row, column.id)] = update.measurement
   }
+  // 支持无绑定表列的必需测量点（如 MD-05 static_check 的 v_mic/v_c1/v_c2）直接采集真实仿真读数并纳入步骤轮测证据
+  if (step && required.length > 0) {
+    const mpLabels = measurePointLabelMap(project, snapshot?.plan.checkInput)
+    for (const mpId of required) {
+      if (activeBoundMeasurePoints.has(mpId)) continue
+      const point = project.reference.measurePoints.find((item) => item.id === mpId)
+      if (!point) continue
+      const captured = captureMeasurePoint(snapshot, point, meters?.[mpId], mpLabels[mpId] ?? mpId)
+      if (!captured.ok) {
+        failures.set(mpId, captured.message)
+        continue
+      }
+      successful.push(captured.measurement)
+      if (currentStepCaptures) currentStepCaptures[mpId] = captured.measurement
+    }
+  }
+  if (captureKey && currentStepCaptures) stepCaptures[captureKey] = currentStepCaptures
   if (!successful.length) {
     const preferred = required.map((id) => failures.get(id)).find(Boolean)
     taskStore.setState({
@@ -382,20 +438,34 @@ export function recordTaskReadings(project: Project): boolean {
       selectedMeters: meters,
       row,
       wiringCorrect: wiring?.correct,
+      recordedCaptures: captureKey && storeSequential ? stepCaptures[captureKey] : undefined,
     })
     if (completion.ok) task = completion.state
     completionMessage = `${completion.message}${wiring && !wiring.correct ? wiring.messages.join(' ') : ''}`
   }
   const nextStep = currentTaskStep(project, task)
-  const nextTable = nextStep?.dataTable ?? table.id
-  const nextRows = project.dataTables.find((entry) => entry.id === nextTable)?.rows ?? table.rows
+  const nextTable = nextStep?.dataTable ?? table?.id ?? state.selectedTable
+  const nextTableDef = project.dataTables.find((entry) => entry.id === nextTable)
+  const nextRows = nextTableDef?.rows ?? table?.rows ?? 1
+  const stepAdvanced = Boolean(step && nextStep?.id !== step.id)
+  const shouldAdvanceRow =
+    stepAdvanced &&
+    Boolean(table && nextTable === table.id) &&
+    nextRows > 1 &&
+    required.length > 0 &&
+    requiredMeasurements(nextStep).length > 0 &&
+    rowHasRecordedValues(task, nextTable, row)
+  const nextSelectedRow = shouldAdvanceRow
+    ? findNextIncompleteRow(project, task, nextTable, Math.min(row + 1, nextRows - 1))
+    : Math.min(row, nextRows - 1)
   const feedbackEntries = successful.map((capture) => captureFeedback(project, snapshot, capture, table))
   taskStore.setState({
     task,
     focusedStepId: nextStep?.id ?? project.steps.at(-1)?.id ?? state.focusedStepId,
     selectedTable: nextTable,
-    selectedRow: Math.min(row, nextRows - 1),
+    selectedRow: nextSelectedRow,
     captures,
+    stepCaptures,
     notice: `已记录 ${successful.length} 项：${feedbackEntries.map((entry) => entry.summary).join('；')}。${completionMessage}`,
     noticeDetail: feedbackEntries.map((entry) => entry.detail).join('\n'),
     warnings: sanityWarnings(project, task),
@@ -411,22 +481,38 @@ export function completeCurrentTaskStep(project: Project): boolean {
     taskStore.setState({ notice: '本项目的配置步骤已完成。' })
     return false
   }
+  const currentTableId = step.dataTable ?? state.selectedTable
+  const currentTableRows = project.dataTables.find((entry) => entry.id === currentTableId)?.rows ?? 1
+  const currentRow = Math.min(state.selectedRow, currentTableRows - 1)
+  const captureKey = stepCaptureKey(step.id, currentTableId || undefined, currentRow)
   const snapshot = currentMeasurementSnapshot(requestedWindowSeconds(project, step))
   const wiring = step.checkWiring ? freshWiring(project, step) : undefined
   const update = completeTaskStep(project, state.task, step.id, {
     snapshot,
     selectedMeters: selectedMeters(project, state.selectedSource),
-    row: state.selectedRow,
+    row: currentRow,
     wiringCorrect: wiring?.correct,
+    recordedCaptures: allowsSequentialCapture(project, step) ? state.stepCaptures[captureKey] : undefined,
   })
   const nextStep = currentTaskStep(project, update.state)
   const nextTable = nextStep?.dataTable ?? state.selectedTable
   const nextRows = project.dataTables.find((entry) => entry.id === nextTable)?.rows ?? 1
+  const shouldAdvanceRow =
+    update.ok &&
+    nextStep?.id !== step.id &&
+    nextTable === currentTableId &&
+    nextRows > 1 &&
+    requiredMeasurements(step).length > 0 &&
+    requiredMeasurements(nextStep).length > 0 &&
+    rowHasRecordedValues(update.state, nextTable, currentRow)
+  const nextSelectedRow = shouldAdvanceRow
+    ? findNextIncompleteRow(project, update.state, nextTable, Math.min(currentRow + 1, nextRows - 1))
+    : Math.min(currentRow, nextRows - 1)
   taskStore.setState({
     task: update.state,
     focusedStepId: update.ok ? (nextStep?.id ?? project.steps.at(-1)?.id ?? state.focusedStepId) : state.focusedStepId,
     selectedTable: nextTable,
-    selectedRow: Math.min(state.selectedRow, nextRows - 1),
+    selectedRow: nextSelectedRow,
     leftTab: 'steps',
     notice: `${update.message}${wiring && !wiring.correct ? wiring.messages.join(' ') : ''}`,
     noticeDetail: null,
@@ -654,6 +740,7 @@ export function restoreTaskFromSave(project: Project, save: SaveFile, noticeMess
     notice: noticeMessage ?? '已恢复存档进度，当前处于断电状态。',
     warnings: sanityWarnings(project, restored),
     captures: {},
+    stepCaptures: {},
     guideMode,
     competition: createCompetitionState(project.competition),
     focusedStepId: nextStep?.id ?? project.steps.at(-1)?.id ?? null,

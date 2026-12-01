@@ -28,7 +28,7 @@
     },
     {
       "id": "resistor",
-      "text": "阶段 1（线性电阻 RA=1 kΩ）：连接 CH1+ → I进，I出 → RA1，RA2 → CH1−；电压表并联 RA1/RA2，毫安表串入 I+/I− 并检查接线。上电依次设 CH1 = 2、4、6、8、10 V，逐点记录 U、I 至 vi_resistor 表。",
+      "text": "阶段 1（线性电阻 RA=1 kΩ）：连接 CH1+ → I进，I出 → RA1，RA2 → CH1−；电压表并联 RA1/RA2，毫安表串入 I+/I− 并检查接线。上电依次设 CH1 = 2、4、6、8、10 V，逐点记录 U、I 至“线性电阻伏安特性”表。",
       "checkWiring": true,
       "measurePoints": ["u_ra", "i_dut"],
       "expect": { "measurePoint": "i_dut", "min": 0.0018, "max": 0.011 },
@@ -36,7 +36,7 @@
     },
     {
       "id": "lamp",
-      "text": "阶段 2（白炽灯 EL1 12 V/0.1 A）：断电改接 I出 → EL1，EL2 → CH1−，电压表改并 EL1/EL2，检查接线。上电依次设 CH1 = 2、4、6、8、10、12 V，逐点记录至 vi_lamp 表，观察冷热态斜率变缓的非线性特性。",
+      "text": "阶段 2（白炽灯 EL1 12 V/0.1 A）：断电改接 I出 → EL1，EL2 → CH1−，电压表改并 EL1/EL2，检查接线。上电依次设 CH1 = 2、4、6、8、10、12 V，逐点记录至“白炽灯伏安特性”表，观察冷热态斜率变缓的非线性特性。",
       "referenceNets": [
         ["ins-dc-power.CH1P", "comp1.IM_IN"],
         ["comp1.IM_OUT", "comp1.EL_1"],
@@ -49,7 +49,7 @@
     },
     {
       "id": "diode",
-      "text": "阶段 3（1N4007 正向特性）：断电串入 220 Ω 限流电阻连接 CH1+ → RL1，RL2 → I进，I出 → VD+，VD− → CH1−，电压表并 VD+/VD−，检查接线。上电依次设 CH1 = 0.5、0.7、1.0、2.0、5.0、10.0 V，记录至 vi_diode 表。",
+      "text": "阶段 3（1N4007 正向特性）：断电串入 220 Ω 限流电阻连接 CH1+ → RL1，RL2 → I进，I出 → VD+，VD− → CH1−，电压表并 VD+/VD−，检查接线。上电依次设 CH1 = 0.5、0.7、1.0、2.0、5.0、10.0 V，记录至“整流二极管正向伏安特性”表。",
       "referenceNets": [
         ["ins-dc-power.CH1P", "comp1.RLIM_1"],
         ["comp1.RLIM_2", "comp1.IM_IN"],
@@ -63,7 +63,7 @@
     },
     {
       "id": "zener",
-      "text": "阶段 4（2CW51 稳压管反向击穿特性）：断电改为反偏接法 CH1+ → RL1，RL2 → I进，I出 → VZ−，VZ+ → CH1−，电压表正端接 VZ−、负端接 VZ+，检查接线。上电依次设 CH1 = 1、2、3、4、5、6 V，记录至 vi_zener 表，观察约 3.3 V 稳压拐点。",
+      "text": "阶段 4（2CW51 稳压管反向击穿特性）：断电改为反偏接法 CH1+ → RL1，RL2 → I进，I出 → VZ−，VZ+ → CH1−，电压表正端接 VZ−、负端接 VZ+，检查接线。上电依次设 CH1 = 1、2、3、4、5、6 V，记录至“稳压管反向击穿特性”表，观察约 3.3 V 稳压拐点。",
       "referenceNets": [
         ["ins-dc-power.CH1P", "comp1.RLIM_1"],
         ["comp1.RLIM_2", "comp1.IM_IN"],

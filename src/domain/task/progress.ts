@@ -14,6 +14,8 @@ export type CompletionEvidence = {
   selectedMeters?: Readonly<Record<string, string>>
   /** Disable per-cell advancement when the renderer records a batch and completes its current step once. */
   advance?: boolean
+  /** Real ngspice-captured readings recorded during this step (for multi-point sequential probing such as SD-01~08). */
+  recordedCaptures?: Readonly<Record<string, CapturedMeasurement>>
 }
 export type TaskUpdate = {
   ok: boolean
@@ -138,6 +140,38 @@ export function requiredMeasurements(step?: Step): string[] {
     : []
 }
 
+function measurePointTitle(project: Project, pointId: string): string {
+  return (
+    project.dataTables.flatMap((table) => table.columns).find((col) => col.measurePoint === pointId)?.title ?? pointId
+  )
+}
+
+/**
+ * 判断某步骤是否属于“单表分时轮测”场景（零项目编号分支）：
+ * - 不带 `checkWiring: true`（带接线检查的步骤要求全部测点同时接好）；
+ * - 不含波形（示波器同步多通道）或功率测点（禁止将不同工况/频率的波形读数拼接成同一组增益/失真结论）；
+ * - 同一标量测量类型与模式（如 `voltage|dcv` 或 `current|dca`）下存在 ≥ 2 个不同物理测点位置。
+ */
+export function allowsSequentialCapture(project: Project, step?: Step): boolean {
+  if (!step || step.checkWiring) return false
+  const reqIds = requiredMeasurements(step)
+  if (reqIds.length <= 1) return false
+  const points = reqIds
+    .map((id) => project.reference.measurePoints.find((item) => item.id === id))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item))
+  if (points.length !== reqIds.length) return false
+  if (points.some((point) => point.kind === 'waveform' || point.kind === 'power')) return false
+  const buckets = new Map<string, Set<string>>()
+  for (const point of points) {
+    const bucketKey = `${point.kind}|${point.mode ?? ''}`
+    const locationKey = `${(point.between ?? []).join(',')}|${(point.branch ?? []).join(',')}`
+    const locations = buckets.get(bucketKey) ?? new Set<string>()
+    locations.add(locationKey)
+    buckets.set(bucketKey, locations)
+  }
+  return [...buckets.values()].some((locations) => locations.size >= 2)
+}
+
 export function completeTaskStep(
   project: Project,
   state: TaskState,
@@ -149,16 +183,31 @@ export function completeTaskStep(
   if (step.checkWiring && evidence.wiringCorrect !== true)
     return failure(state, '请检查当前接线，确认电路和本步骤测量点连接正确后再继续。')
   const ranges = expectations(step)
-  for (const id of requiredMeasurements(step)) {
+  const reqIds = requiredMeasurements(step)
+  const allowSequentialCapture = allowsSequentialCapture(project, step)
+  for (const id of reqIds) {
     const point = project.reference.measurePoints.find((item) => item.id === id)
     if (!point) return failure(state, `当前步骤引用的测量点 ${id} 不存在。`)
-    const capture = captureMeasurePoint(evidence.snapshot, point, evidence.selectedMeters?.[id])
-    if (!capture.ok) return failure(state, capture.message)
+    const title = measurePointTitle(project, id)
+    const capture = captureMeasurePoint(evidence.snapshot, point, evidence.selectedMeters?.[id], title)
+    let measurement: CapturedMeasurement | undefined
+    if (capture.ok) {
+      measurement = capture.measurement
+    } else if (
+      allowSequentialCapture &&
+      (capture.reason === 'not-connected' || capture.reason === 'not-current') &&
+      evidence.recordedCaptures?.[id]?.measurePoint === id &&
+      Number.isFinite(evidence.recordedCaptures[id].referenceValueSI)
+    ) {
+      measurement = evidence.recordedCaptures[id]
+    } else {
+      return failure(state, capture.message)
+    }
     if (
       ranges.some(
         (range) =>
           range.measurePoint === id &&
-          (capture.measurement.referenceValueSI < range.min || capture.measurement.referenceValueSI > range.max),
+          (measurement.referenceValueSI < range.min || measurement.referenceValueSI > range.max),
       )
     )
       return failure(state, '当前实测读数尚未满足步骤范围，请检查设置与接线，不要改填预期数值。')
@@ -187,7 +236,7 @@ export function recordCurrentReading(
     return failure(state, '该列不属于当前测量阶段，保留已记录的数据。')
   const point = project.reference.measurePoints.find((item) => item.id === column?.measurePoint)
   if (!column || !point) return failure(state, '该列未绑定可记录的测量点，请手动填写或选择其他列。')
-  const capture = captureMeasurePoint(evidence.snapshot, point, evidence.selectedMeters?.[point.id])
+  const capture = captureMeasurePoint(evidence.snapshot, point, evidence.selectedMeters?.[point.id], column.title)
   if (!capture.ok) return failure(state, capture.message)
   const value = tableValue(point, capture.measurement, column.unit)
   if (value === undefined) return failure(state, '数据列的单位与测量点不符，不能自动记录。')
@@ -201,7 +250,7 @@ export function recordCurrentReading(
   return {
     ...updated,
     state: completion?.ok ? completion.state : updated.state,
-    message: `已记录 ${point.id} 的当前读数。${capture.measurement.reversed ? capture.message : ''}${completion ? completion.message : ''}`,
+    message: `已记录 ${column.title} 的当前读数。${capture.measurement.reversed ? capture.message : ''}${completion ? completion.message : ''}`,
     measurement: capture.measurement,
   }
 }

@@ -29,28 +29,28 @@
     },
     {
       "id": "wire",
-      "text": "断电连接 +5V/GND，并将 VCC 接 SH_CLR/SH_SR、GND 接 SH_SL、K0→SH_S0、K1→SH_S1、CP_MAN→SH_CP，点击“检查接线”。",
+      "text": "断电连接 +5V/GND，并将 +5V 电源 接 194 清零 /CLR/右移串入 SR、GND 接 左移串入 SL、K0→194 模式 S0、K1→194 模式 S1、单次脉冲 CP→194 时钟 CP，点击“检查接线”。",
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "shift_log"
     },
     {
       "id": "parallel_load",
-      "text": "保持默认 PAR_DATA=10 (DCBA=1010)、SW_K1=1、SW_K0=1（并行置数模式），上电后将 CP_BTN 从 0 拨到 1 再回 0，确认板载 H/L 指示与电压为 QA=L、QB=H、QC=L、QD=H，记录第 1 行。",
+      "text": "保持默认“并行置数 DCBA”=10 (DCBA=1010)、逻辑开关 K1=1、逻辑开关 K0=1（并行置数模式），上电后将“单次脉冲按键 CP”从 0 拨到 1 再回 0，确认板载 H/L 指示与电压为 QA=L、QB=H、QC=L、QD=H，记录第 1 行。",
       "measurePoints": ["u_qa", "u_qb", "u_qc", "u_qd"],
       "expect": { "measurePoint": "u_qd", "min": 2.7, "max": 4.2 },
       "dataTable": "shift_log"
     },
     {
       "id": "shift_right",
-      "text": "置 SW_K1=0、SW_K0=1（右移模式，SR=1），给一个单次脉冲（CP_BTN 0→1→0），验证状态右移为 QA=H、QB=L、QC=H、QD=L（DCBA=0101），记录第 2 行。",
+      "text": "置逻辑开关 K1=0、逻辑开关 K0=1（右移模式，SR=1），给一个单次脉冲（“单次脉冲按键 CP” 0→1→0），验证状态右移为 QA=H、QB=L、QC=H、QD=L（DCBA=0101），记录第 2 行。",
       "measurePoints": ["u_qa", "u_qb", "u_qc", "u_qd"],
       "expect": { "measurePoint": "u_qa", "min": 2.7, "max": 4.2 },
       "dataTable": "shift_log"
     },
     {
       "id": "hold_and_left",
-      "text": "置 SW_K1=0、SW_K0=0（保持模式）发单次脉冲确认输出不变；再置 SW_K1=1、SW_K0=0（左移模式，SL=0）发单次脉冲验证 QD 移入 0、QA←QB←QC←QD 左移为 DCBA=0010，记录第 3 行；断电完成思考题。",
+      "text": "置逻辑开关 K1=0、逻辑开关 K0=0（保持模式）发单次脉冲确认输出不变；再置逻辑开关 K1=1、逻辑开关 K0=0（左移模式，SL=0）发单次脉冲验证 QD 移入 0、QA←QB←QC←QD 左移为 DCBA=0010，记录第 3 行；断电完成思考题。",
       "measurePoints": ["u_qa", "u_qb", "u_qc", "u_qd"],
       "recordTable": "shift_log",
       "dataTable": "shift_log"

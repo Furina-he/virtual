@@ -28,7 +28,7 @@
     },
     {
       "id": "astable",
-      "text": "阶段 1（多谐振荡器）：断电连接 IC2（RA2=10 kΩ、RB2=10 kΩ、C2=47 nF、C4=10 nF），示波器 CH1 接 T2_OUT、CH2 接 T2_CT_P（时基 500 µs/div），点击“检查接线”；上电测得振荡频率 f ≈ 1.44 / ((RA+2RB)C) ≈ 1021 Hz、控制端 v_CV ≈ 3.33 V，记录第 1 行。",
+      "text": "阶段 1（多谐振荡器）：断电连接 IC2（RA2=10 kΩ、RB2=10 kΩ、C2=47 nF、C4=10 nF），示波器 CH1 接 IC2 3 OUT、CH2 接 C2 +（时基 500 µs/div），点击“检查接线”；上电测得振荡频率 f ≈ 1.44 / ((RA+2RB)C) ≈ 1021 Hz、控制端 v_CV ≈ 3.33 V，记录第 1 行。",
       "measurePoints": ["f_ast", "v_cv"],
       "checkWiring": true,
       "expect": { "measurePoint": "f_ast", "min": 960, "max": 1080 },
@@ -36,7 +36,7 @@
     },
     {
       "id": "monostable",
-      "text": "阶段 2（单稳态触发器）：断电将 IC2 改接为单稳态（RA2=10 kΩ 与 C2=47 nF 接至 T2_TH/T2_DIS，信号源 CH1 设 500 Hz、5 Vpp、+2.5 V 偏置方波送至 T2_TR），上电用示波器测得触发输出单稳脉宽 tw ≈ 1.1·RA2·C2 ≈ 0.52 ms，记录第 2 行。",
+      "text": "阶段 2（单稳态触发器）：断电将 IC2 改接为单稳态（RA2=10 kΩ 与 C2=47 nF 接至 IC2 6 TH/IC2 7 DIS，信号源 CH1 设 500 Hz、5 Vpp、+2.5 V 偏置方波送至 IC2 2 TR），上电用示波器测得触发输出单稳脉宽 tw ≈ 1.1·RA2·C2 ≈ 0.52 ms，记录第 2 行。",
       "measurePoints": ["f_ast", "v_out_vpp"],
       "referenceNets": [
         ["ins-dc-power.CH1P", "timer1.VCC1", "timer1.T2_RST", "timer1.T2_RA_1"],
@@ -50,7 +50,7 @@
     },
     {
       "id": "schmitt",
-      "text": "阶段 3（施密特触发器）：断电将 T2_TR 与 T2_TH 短接后接信号源 CH1（500 Hz、4.6 Vpp、+2.5 V 偏置正弦波），上电在示波器上观测正弦波被整形为 500 Hz 方波（回差 ΔVT = 1/3 VCC ≈ 1.67 V），记录第 3 行；可在右栏“排故”面板演练 C2 击穿/失容与 RA2 开路排故，断电完成思考题。",
+      "text": "阶段 3（施密特触发器）：断电将 IC2 2 TR 与 IC2 6 TH 短接后接信号源 CH1（500 Hz、4.6 Vpp、+2.5 V 偏置正弦波），上电在示波器上观测正弦波被整形为 500 Hz 方波（回差 ΔVT = 1/3 VCC ≈ 1.67 V），记录第 3 行；可在右栏“排故”面板演练 C2 击穿/失容与 RA2 开路排故，断电完成思考题。",
       "measurePoints": ["f_ast", "v_out_vpp"],
       "referenceNets": [
         ["ins-dc-power.CH1P", "timer1.VCC1", "timer1.T2_RST"],

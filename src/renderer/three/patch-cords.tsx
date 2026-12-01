@@ -1,3 +1,4 @@
+import type { HighlightSpec } from '@domain/task'
 import { type CheckInput, missingReferenceLinks } from '@domain/wiring-check'
 import { Html, Line } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
@@ -517,6 +518,7 @@ export function DiagnosticGuideCord({
   destructiveColor,
   region,
   guideMode,
+  autoHighlight,
 }: {
   jacks: WiringJack[]
   color: Color
@@ -524,20 +526,27 @@ export function DiagnosticGuideCord({
   destructiveColor: Color
   region: RefObject<HTMLElement | null>
   guideMode: 'guided' | 'free'
+  autoHighlight?: HighlightSpec
 }) {
   const highlighted = useBenchView((state) => state.highlightedLink)
   const wires = useCircuit((state) => state.wires)
   const invalidate = useThree((state) => state.invalidate)
 
+  const effectiveHighlighted =
+    highlighted && !(guideMode === 'free' && highlighted.source === 'step')
+      ? highlighted
+      : guideMode === 'guided'
+        ? (autoHighlight ?? null)
+        : null
+
   const visual = useMemo(() => {
-    if (!highlighted) return null
-    if (guideMode === 'free' && highlighted.source === 'step') return null
+    if (!effectiveHighlighted) return null
 
     const placed = new Set(jacks.map((jack) => jack.ref))
-    const effectiveKind = highlighted.kind ?? (highlighted.guidePair ? 'wire' : undefined)
+    const effectiveKind = effectiveHighlighted.kind ?? (effectiveHighlighted.guidePair ? 'wire' : undefined)
 
-    if (effectiveKind === 'wire' && highlighted.guidePair) {
-      const [a, b] = highlighted.guidePair
+    if (effectiveKind === 'wire' && effectiveHighlighted.guidePair) {
+      const [a, b] = effectiveHighlighted.guidePair
       if (!placed.has(a) || !placed.has(b)) return null
       const guide: Wire = { id: `diag:${a}:${b}`, a, b, color: 'white' }
       const { geometry, path } = patchCordGeometry(guide, jacks, [guide], wiringScene.workSurface)
@@ -550,7 +559,10 @@ export function DiagnosticGuideCord({
     }
 
     if (effectiveKind === 'wire-remove') {
-      const badWires = findWiresConnecting(wires, highlighted.jacks)
+      const exactWires = effectiveHighlighted.wireIds?.length
+        ? wires.filter((wire) => effectiveHighlighted.wireIds?.includes(wire.id))
+        : []
+      const badWires = exactWires.length > 0 ? exactWires : findWiresConnecting(wires, effectiveHighlighted.jacks)
       const lines = badWires
         .filter((wire) => placed.has(wire.a) && placed.has(wire.b))
         .map((wire) => {
@@ -566,7 +578,7 @@ export function DiagnosticGuideCord({
     }
 
     if (effectiveKind?.startsWith('measure-')) {
-      const probes = (highlighted.probeGuides ?? []).filter(
+      const probes = (effectiveHighlighted.probeGuides ?? []).filter(
         (probe) => placed.has(probe.meterJack) && placed.has(probe.targetJack),
       )
       const lines = probes.map((probe) => {
@@ -594,7 +606,7 @@ export function DiagnosticGuideCord({
     }
 
     return null
-  }, [highlighted, jacks, wires, guideMode])
+  }, [effectiveHighlighted, jacks, wires])
 
   useEffect(() => {
     const element = region.current
@@ -690,6 +702,7 @@ export function GuideCords({
   seriesBranches,
   color,
   region,
+  autoHighlight,
 }: {
   jacks: WiringJack[]
   nets: readonly (readonly string[])[]
@@ -697,9 +710,11 @@ export function GuideCords({
   seriesBranches?: readonly (readonly [string, string])[]
   color: Color
   region: RefObject<HTMLElement | null>
+  autoHighlight?: HighlightSpec
 }) {
   const wires = useCircuit((state) => state.wires)
   const highlighted = useBenchView((state) => state.highlightedLink)
+  const effectiveHighlight = highlighted ?? autoHighlight ?? null
   const paths = useMemo(() => {
     const placed = new Set(jacks.map((jack) => jack.ref))
     return missingReferenceLinks(nets, wires, checkInput, seriesBranches)
@@ -720,15 +735,15 @@ export function GuideCords({
       if (element) delete element.dataset.guideLinks
     }
   }, [paths, region, invalidate])
-  const hasFocus = Boolean(highlighted)
+  const hasFocus = Boolean(effectiveHighlight)
   return (
     <>
       {paths.map((item) => {
         const isFocusedWire =
-          highlighted?.kind === 'wire' &&
-          highlighted.guidePair &&
-          ((highlighted.guidePair[0] === item.a && highlighted.guidePair[1] === item.b) ||
-            (highlighted.guidePair[0] === item.b && highlighted.guidePair[1] === item.a))
+          effectiveHighlight?.kind === 'wire' &&
+          effectiveHighlight.guidePair &&
+          ((effectiveHighlight.guidePair[0] === item.a && effectiveHighlight.guidePair[1] === item.b) ||
+            (effectiveHighlight.guidePair[0] === item.b && effectiveHighlight.guidePair[1] === item.a))
         const dimmed = hasFocus && !isFocusedWire
         return (
           <Line

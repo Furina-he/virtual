@@ -12,6 +12,8 @@ export interface HighlightedDiagnosticLink {
   jacks: readonly string[]
   /** 仅主电路导线引导（kind === 'wire'）使用；测点与拆除项严禁填此字段。 */
   guidePair?: readonly [string, string]
+  /** 精确待拆导线 ID（存在时 3D 优先标红这些导线）。 */
+  wireIds?: readonly string[]
   /** 双阶段测点引导：推荐仪表已在台面上时，从仪表端子到被测点的独立接表点线。 */
   probeGuides?: readonly ProbeGuidePair[]
   /** 3D 插孔旁语义极性/拆除标牌。 */

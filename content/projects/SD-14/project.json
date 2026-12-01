@@ -20,27 +20,27 @@
   "steps": [
     {
       "id": "prepare",
-      "text": "保持断电，熟悉 74LS00 双与非门与 RC 微分网络构成的数模混合微分型单稳态触发器（SIM-09）：输入窄负脉冲触发暂稳态，脉宽 tw 与微分时间常数 Rd·Cd 成正比。",
+      "text": "保持断电，熟悉 74LS00 双与非门与 RC 微分网络构成的数模混合微分型单稳态触发器：输入窄负脉冲触发暂稳态，脉宽 tw 与微分时间常数 Rd·Cd 成正比。",
       "measurePoints": [],
       "dataTable": "dif_test"
     },
     {
       "id": "wire",
-      "text": "断电拖放双通道函数信号发生器与示波器；连接 +5V→VCC、公共地接 V5N / 板地 GND / 信号发生器 GND，信号源 CH1→微分输入 DIF_IN，点击“检查接线”。",
+      "text": "断电拖放双通道函数信号发生器与示波器；连接 +5V→+5V 电源、公共地接 V5N / 板地 GND / 信号发生器 GND，信号源 CH1→“微分单稳触发 IN”，点击“检查接线”。",
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "dif_test"
     },
     {
       "id": "rd_1k",
-      "text": "设信号源 CH1 为 200 Hz、5 Vpp、+2.5 V 偏置、占空比 90% 方波（每周期 0.5 ms 窄负触发脉冲）；设 Rd=1.0 kΩ（Cd=470 nF），示波器 CH1 测 DIF_G1Y、CH2 测 DIF_RC（时基 1 ms/div）；上电观测 DIF_G1Y 正单稳脉冲（tw ≈ 0.7 ms）与 DIF_RC 指数衰减曲线，记录第 1 行。",
+      "text": "设信号源 CH1 为 200 Hz、5 Vpp、+2.5 V 偏置、占空比 90% 方波（每周期 0.5 ms 窄负触发脉冲）；设 Rd=1.0 kΩ（Cd=470 nF），示波器 CH1 测 微分单稳 G1 输出、CH2 测 微分节点 RC（时基 1 ms/div）；上电观测 微分单稳 G1 输出 正单稳脉冲（tw ≈ 0.7 ms）与 微分节点 RC 指数衰减曲线，记录第 1 行。",
       "measurePoints": ["f_out", "v_g1_vpp"],
       "expect": { "measurePoint": "f_out", "min": 190, "max": 210 },
       "dataTable": "dif_test"
     },
     {
       "id": "rd_2k",
-      "text": "在线将微分定时电阻切换为 Rd=2.0 kΩ（翻倍），使用示波器光标观测 DIF_G1Y 暂稳态脉宽同步展宽至约 1.5 ms（约翻倍），记录第 2 行并断电完成思考题。",
+      "text": "在线将微分定时电阻切换为 Rd=2.0 kΩ（翻倍），使用示波器光标观测 微分单稳 G1 输出 暂稳态脉宽同步展宽至约 1.5 ms（约翻倍），记录第 2 行并断电完成思考题。",
       "measurePoints": ["f_out", "v_g1_vpp", "v_rc_vpp"],
       "expect": { "measurePoint": "v_g1_vpp", "min": 2.8, "max": 4.2 },
       "recordTable": "dif_test",

@@ -32,21 +32,21 @@
     },
     {
       "id": "wire",
-      "text": "断电按反馈清零六进制（N=6，译码 0110）接线：+5V→VCC/C161_LD、GND→GND、CLK_OUT→C161_CP、Q1→FB_A、Q2→FB_B、FB_Y→C161_CLR，再接 Q0~Q3 至 DISP_A~DISP_D，点击“检查接线”。",
+      "text": "断电按反馈清零六进制（N=6，译码 0110）接线：+5V→+5V 电源/161 置数 /LOAD、GND→GND、连续脉冲 CLK→161 时钟 CP、Q1→反馈与非 A、Q2→反馈与非 B、反馈与非 Y→161 清零 /CLR，再接 Q0~Q3 至译码输入 A~D，点击“检查接线”。",
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "modn_test"
     },
     {
       "id": "mod6_clear",
-      "text": "设 CLK_RATE=10 Hz，接示波器 CH1→C161_CP、CH2→C161_Q2、GND→GND（时基 0.2 s/div）；上电观察数码管 0→1→2→3→4→5→0 循环，实测 f_clk ≈ 10 Hz、f_q2 ≈ 1.67 Hz（6 分频），记录第 1 行。",
+      "text": "设“连续脉冲频率”=10 Hz，接示波器 CH1→161 时钟 CP、CH2→161 输出 Q2、GND→GND（时基 0.2 s/div）；上电观察数码管 0→1→2→3→4→5→0 循环，实测时钟频率 f_CLK ≈ 10 Hz、Q2 频率 f_Q2 ≈ 1.67 Hz（6 分频），记录第 1 行。",
       "measurePoints": ["f_clk", "f_q2"],
       "expect": { "measurePoint": "f_q2", "min": 1.5, "max": 1.85 },
       "dataTable": "modn_test"
     },
     {
       "id": "mod6_preset",
-      "text": "断电改接同步反馈置数法（VCC→C161_CLR、C161_RCO→FB_A/FB_B、FB_Y→C161_LD），设 LD_VAL=10（16−10=6 进制，或设 LD_VAL=4 得 12 进制），示波器 CH2 接 C161_RCO，上电验证无瞬态毛刺的同步 N 分频（LD_VAL=10 时 f_rco ≈ 1.67 Hz）。",
+      "text": "断电改接同步反馈置数法（+5V 电源→161 清零 /CLR、161 进位 RCO→反馈与非 A/反馈与非 B、反馈与非 Y→161 置数 /LOAD），设“置数预置值”=10（16−10=6 进制，或设“置数预置值”=4 得 12 进制），示波器 CH2 接 161 进位 RCO，上电验证无瞬态毛刺的同步 N 分频（“置数预置值”=10 时进位频率 f_RCO ≈ 1.67 Hz）。",
       "measurePoints": ["f_clk", "f_rco"],
       "referenceNets": [
         ["ins-dc-power.V5P", "cn1.VCC", "cn1.C161_CLR"],
@@ -64,7 +64,7 @@
     },
     {
       "id": "fault_and_160",
-      "text": "可另测试板上 74LS160 同步十进制计数器（CLK_OUT→C160_CP、VCC→C160_CLR），或在右栏“排故”面板完成反馈断线/使能断开/清零短路排故演练；断电完成思考题。",
+      "text": "可另测试板上 74LS160 同步十进制计数器（连续脉冲 CLK→160 时钟 CP、+5V 电源→160 清零 /CLR），或在右栏“排故”面板完成反馈断线/使能断开/清零短路排故演练；断电完成思考题。",
       "measurePoints": ["f_clk", "f_q2"],
       "recordTable": "modn_test",
       "dataTable": "modn_test"

@@ -7,7 +7,7 @@ export type CheckInput = {
   modules: { instanceId: string; module: Module }[]
   /** 台面上的全部仪表：固定在控制屏上的与学员放置的 */
   instruments: { instanceId: string; instrument: Instrument }[]
-  wires: { a: string; b: string }[]
+  wires: { id?: string; a: string; b: string }[]
 }
 
 export type WiringIssue = {

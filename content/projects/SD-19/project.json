@@ -27,21 +27,21 @@
     },
     {
       "id": "wire",
-      "text": "断电按 74LS194 自启动环形节拍器接线：+5V→VCC/R194_CLR/R194_S0、GND→GND/R194_S1（右移模式）、CLK_OUT→R194_CP、自启动反馈 R194_FB→R194_SR，点击“检查接线”。",
+      "text": "断电按 74LS194 自启动环形节拍器接线：+5V→+5V 电源/194 清零 /CLR/194 模式 S0、GND→GND/194 模式 S1（右移模式）、连续脉冲 CLK→194 时钟 CP、“自启动反馈 ~(|Q)”→194 右移输入 SR，点击“检查接线”。",
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "ring_test"
     },
     {
       "id": "ring_194",
-      "text": "设 CLK_RATE=10 Hz，接示波器 CH1→CLK_OUT、CH2→R194_QA（时基 0.2 s/div），上电观察 L_T1→L_T2→L_T3→L_T4 独热节拍依次点亮且自动从 0000 自启动进入 1000，测得 f_T1 = f_CLK / 4 ≈ 2.5 Hz，记录第 1 行。",
+      "text": "设“连续脉冲频率”=10 Hz，接示波器 CH1→连续脉冲 CLK、CH2→节拍输出 T1 (QA)（时基 0.2 s/div），上电观察 L_T1→L_T2→L_T3→L_T4 独热节拍依次点亮且自动从 0000 自启动进入 1000，测得 f_T1 = f_CLK / 4 ≈ 2.5 Hz，记录第 1 行。",
       "measurePoints": ["f_clk", "f_t1"],
       "expect": { "measurePoint": "f_t1", "min": 2.35, "max": 2.65 },
       "dataTable": "ring_test"
     },
     {
       "id": "johnson_175",
-      "text": "断电再搭建 74LS175 扭环形（约翰逊）计数器：+5V→VCC/R175_CLR、GND→GND、CLK_OUT→R175_CP、R175_NQ4→R175_D1，示波器 CH2 改接 R175_Q1，上电测得 f_J1 = f_CLK / 8 ≈ 1.25 Hz（50% 占空比），记录第 2 行并断电完成思考题。",
+      "text": "断电再搭建 74LS175 扭环形（约翰逊）计数器：+5V→+5V 电源/175 清零 /CLR、GND→GND、连续脉冲 CLK→175 时钟 CP、175 扭环 /Q4→175 首级输入 1D，示波器 CH2 改接 175 扭环 Q1，上电测得 f_J1 = f_CLK / 8 ≈ 1.25 Hz（50% 占空比），记录第 2 行并断电完成思考题。",
       "measurePoints": ["f_clk", "f_j1"],
       "referenceNets": [
         ["ins-dc-power.V5P", "rng1.VCC", "rng1.R175_CLR"],

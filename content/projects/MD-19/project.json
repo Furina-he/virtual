@@ -19,13 +19,13 @@
   "steps": [
     {
       "id": "prepare",
-      "text": "保持断电，拖放双通道数字示波器；直流电源 CH1 = 12 V、CH2 = 12 V 串联构成 ±12 V 双电源；运放挂箱“文氏桥起振反馈电阻 Rf”先置 17 kΩ，“选频档位 SW_WIEN_C”置 1.0 kHz (15.9 nF)。",
+      "text": "保持断电，拖放双通道数字示波器；直流电源 CH1 = 12 V、CH2 = 12 V 串联构成 ±12 V 双电源；运放挂箱“文氏桥起振反馈电阻 Rf”先置 17 kΩ，“选频档位“文氏桥选频档位””置 1.0 kHz (15.9 nF)。",
       "measurePoints": [],
       "dataTable": "wien_osc"
     },
     {
       "id": "wire",
-      "text": "断电连接 ±12 V 供电至 OA_VP/OA_VM/OA_GND1，短接 OA_VP→文氏桥供电入 WIEN_EN；示波器 CH1 接文氏桥输出 WIEN_OUT、CH2 接选频节点 WIEN_P、GND 接 GND2，点击“检查接线”。",
+      "text": "断电连接 ±12 V 供电至“+12V 电源”/“−12V 电源”/“公共地 1”，短接“+12V 电源”→“文氏桥供电入”；示波器 CH1 接“文氏桥输出 Uo”、CH2 接“文氏桥选频 P”、GND 接公共地 2，点击“检查接线”。",
       "measurePoints": ["f_wien", "u_wien_vpp"],
       "checkWiring": true,
       "dataTable": "wien_osc"
@@ -40,7 +40,7 @@
     },
     {
       "id": "freq_switch",
-      "text": "选频电容换档验证 f = 1/(2πRC)：保持 Rf = 17 kΩ，带电将 SW_WIEN_C 切至“2.0 kHz (7.96 nF)”，验证振荡频率翻倍至约 2000 Hz（误差 ≤ 5%），记录第 2 行。",
+      "text": "选频电容换档验证 f = 1/(2πRC)：保持 Rf = 17 kΩ，带电将“文氏桥选频档位”切至“2.0 kHz (7.96 nF)”，验证振荡频率翻倍至约 2000 Hz（误差 ≤ 5%），记录第 2 行。",
       "measurePoints": ["f_wien", "u_wien_vpp"],
       "expect": { "measurePoint": "f_wien", "min": 1850, "max": 2150 },
       "dataTable": "wien_osc"

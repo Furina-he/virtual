@@ -27,7 +27,7 @@
     },
     {
       "id": "bridge_rx",
-      "text": "阶段 1（单臂电桥测未知电阻 Rx）：CH1 设 6 V；连接 CH1+ → A+，B → Rx1，C → Rbox1，Rx2 / Rbox2 / D− 均连至 CH1−；将检流计接在 B 与 C 之间并检查接线。上电微调电阻箱 Rbox 使检流计指零，将平衡 Rbox 与 Ig 记入 bridge_balance 第 1 行。",
+      "text": "阶段 1（单臂电桥测未知电阻 Rx）：CH1 设 6 V；连接 CH1+ → A+，B → Rx1，C → 电阻箱左端，Rx2 / 电阻箱右端 / D− 均连至 CH1−；将检流计接在 B 与 C 之间并检查接线。上电微调电阻箱使检流计指零，将平衡阻值与 Ig 记入“单臂惠斯通电桥平衡测量”表第 1 行。",
       "checkWiring": true,
       "measurePoints": ["i_g"],
       "expect": { "measurePoint": "i_g", "min": -0.000002, "max": 0.000002 },
@@ -35,7 +35,7 @@
     },
     {
       "id": "bridge_cold",
-      "text": "阶段 2（单臂电桥测白炽灯冷态电阻 R20）：断电将 CH1 降至 2 V（避免自热），把左臂待测件由 Rx 换为白炽灯 EL1（B → EL1，EL2 → D−/CH1−），检查接线。上电调 Rbox 使检流计指零（约 12.0 Ω），记录至 bridge_balance 第 2 行。",
+      "text": "阶段 2（单臂电桥测白炽灯冷态电阻 R20）：断电将 CH1 降至 2 V（避免自热），把左臂待测件由 Rx 换为白炽灯 EL1（B → EL1，EL2 → D−/CH1−），检查接线。上电调电阻箱使检流计指零（约 12.0 Ω），记录至“单臂惠斯通电桥平衡测量”表第 2 行。",
       "referenceNets": [
         ["ins-dc-power.CH1P", "comp1.BR_P"],
         ["comp1.BR_L", "comp1.EL_1"],
@@ -49,7 +49,7 @@
     },
     {
       "id": "hot_lamp",
-      "text": "阶段 3（白炽灯热态电阻与灯丝温度测定）：断电拆去电桥与检流计连线，改接伏安法回路 CH1+ → I进，I出 → EL1，EL2 → CH1−；电压表（20 V 档）并 EL1/EL2，毫安表（200 mA 档）串 I+/I−，检查接线。上电依次设 CH1 = 2、4、6、8、10、12 V，逐点记录 U、I 至 filament_temp 表并按 R/R20 换算灯丝温度。",
+      "text": "阶段 3（白炽灯热态电阻与灯丝温度测定）：断电拆去电桥与检流计连线，改接伏安法回路 CH1+ → I进，I出 → EL1，EL2 → CH1−；电压表（20 V 档）并 EL1/EL2，毫安表（200 mA 档）串 I+/I−，检查接线。上电依次设 CH1 = 2、4、6、8、10、12 V，逐点记录 U、I 至“白炽灯热态电阻与灯丝温度测定”表并按 R/R20 换算灯丝温度。",
       "referenceNets": [
         ["ins-dc-power.CH1P", "comp1.IM_IN"],
         ["comp1.IM_OUT", "comp1.EL_1"],

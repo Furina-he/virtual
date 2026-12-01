@@ -20,7 +20,7 @@
   "steps": [
     {
       "id": "prepare",
-      "text": "保持断电，拖放函数信号发生器、数字示波器与数字万用表；设直流电源 CH1 = 12 V、信号源 CH1 = 1 kHz 0.4 Vpp 正弦波，确认 OTL 实验板控件保持默认（RP_MID = 50%，SW_XOVER = 正常）。",
+      "text": "保持断电，拖放函数信号发生器、数字示波器与数字万用表；设直流电源 CH1 = 12 V、信号源 CH1 = 1 kHz 0.4 Vpp 正弦波，确认 OTL 实验板控件保持默认（“中点偏置电位器 RP1” = 50%，“交越偏置开关” = 正常）。",
       "measurePoints": [],
       "dataTable": "otl_fault_log"
     },

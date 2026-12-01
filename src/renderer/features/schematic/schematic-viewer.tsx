@@ -1,3 +1,4 @@
+import type { HighlightSpec } from '@domain/task'
 import { Maximize2, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
@@ -166,7 +167,7 @@ function InteractiveSvgCanvas({
 }
 
 /** 交互式原理图查看器（PRD 14.3 #6、TSK-02、T1.9B）：与 3D 台面双向高亮联动并支持两点直连。 */
-export function SchematicViewer({ project }: { project: Project }) {
+export function SchematicViewer({ project, autoHighlight }: { project: Project; autoHighlight?: HighlightSpec }) {
   const schematicUrl = projectSchematic(project)
   const svgText = projectSchematicSvg(project)
   const jacks = useWiringJacks()
@@ -179,16 +180,23 @@ export function SchematicViewer({ project }: { project: Project }) {
   const [localHover, setLocalHover] = useState<string | null>(null)
   const [selectedJack, setSelectedJack] = useState<string | null>(null)
 
+  const effectiveGuideLink =
+    highlightedLink && !(guideMode === 'free' && highlightedLink.source === 'step')
+      ? highlightedLink
+      : guideMode === 'guided'
+        ? (autoHighlight ?? null)
+        : null
+
   const guideHighlightedJacks = useMemo(() => {
-    if (!highlightedLink || (guideMode === 'free' && highlightedLink.source === 'step')) {
+    if (!effectiveGuideLink) {
       return new Set<string>()
     }
-    return new Set(highlightedLink.jacks)
-  }, [highlightedLink, guideMode])
+    return new Set([...effectiveGuideLink.jacks, ...(effectiveGuideLink.probeGuides?.map((p) => p.targetJack) ?? [])])
+  }, [effectiveGuideLink])
   const guideTone: 'primary' | 'warning' | 'destructive' =
-    highlightedLink?.kind === 'wire-remove'
+    effectiveGuideLink?.kind === 'wire-remove'
       ? 'destructive'
-      : highlightedLink?.kind?.startsWith('measure-')
+      : effectiveGuideLink?.kind?.startsWith('measure-')
         ? 'warning'
         : 'primary'
 

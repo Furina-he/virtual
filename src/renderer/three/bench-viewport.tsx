@@ -1,5 +1,12 @@
 import { useDroppable } from '@dnd-kit/react'
-import { canToggleReferenceOverlay, type GuideMode, type StepGuide, type StepLocateTarget } from '@domain/task'
+import {
+  canToggleReferenceOverlay,
+  type GuideMode,
+  type HighlightSpec,
+  type StepGuide,
+  type StepLocateTarget,
+  type StepPrimaryAction,
+} from '@domain/task'
 import type { CheckInput } from '@domain/wiring-check'
 import { CameraControls, ContactShadows, Environment, Html, useEnvironment, useGLTF } from '@react-three/drei'
 import { addAfterEffect, Canvas, type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
@@ -539,6 +546,7 @@ function PreviewModels({
   checkInput,
   seriesBranches,
   guideMode,
+  autoHighlight,
 }: {
   onReady: (summary: PreviewSummary) => void
   region: RefObject<HTMLElement | null>
@@ -549,6 +557,7 @@ function PreviewModels({
   checkInput?: CheckInput
   seriesBranches?: readonly (readonly [string, string])[]
   guideMode: GuideMode
+  autoHighlight?: HighlightSpec
 }) {
   const showGuide = useBenchView((state) => state.showGuide)
   const quality = useQuality((state) => state.quality)
@@ -737,6 +746,7 @@ function PreviewModels({
         destructiveColor={destructiveColor}
         region={region}
         guideMode={guideMode}
+        autoHighlight={autoHighlight}
       />
       {showGuide && (
         <GuideCords
@@ -746,6 +756,7 @@ function PreviewModels({
           seriesBranches={seriesBranches}
           color={highlight}
           region={region}
+          autoHighlight={autoHighlight}
         />
       )}
       {models.map(({ asset, instanceId, position, rotation, model, anchors }) => (
@@ -791,6 +802,7 @@ function PreviewModels({
                 warningColor={warningColor}
                 destructiveColor={destructiveColor}
                 guideMode={guideMode}
+                autoHighlight={autoHighlight}
                 stackCount={jackStackCount(wires, `${instanceId}.${anchor.id}`)}
                 pending={pending === `${instanceId}.${anchor.id}`}
               />
@@ -839,6 +851,7 @@ export function BenchViewport3D({
   showStepsShortcut = false,
   onOpenStepsTab,
   onLocateStepTarget,
+  onExecuteGuideAction,
   guideMode = 'guided',
   onGuideBlocked,
 }: {
@@ -855,6 +868,7 @@ export function BenchViewport3D({
   showStepsShortcut?: boolean
   onOpenStepsTab?: () => void
   onLocateStepTarget?: (target: StepLocateTarget) => void
+  onExecuteGuideAction?: (action: StepPrimaryAction) => void
   guideMode?: GuideMode
   onGuideBlocked?: (message: string) => void
 }) {
@@ -1201,40 +1215,84 @@ export function BenchViewport3D({
                   </span>
                 </Button>
               ) : (
-                <div className="pointer-events-auto flex max-w-xl min-w-0 items-center gap-1.5 rounded-md border bg-background/95 px-2 py-1 text-xs shadow-sm">
+                <div
+                  className={cn(
+                    'pointer-events-auto flex max-w-xl min-w-0 items-center gap-1.5 rounded-md border bg-background/95 px-2 py-1 text-xs shadow-sm',
+                    stepGuide.action.tone === 'destructive' && 'border-destructive/50',
+                    stepGuide.action.tone === 'warning' && 'border-warning/60',
+                    stepGuide.action.tone === 'success' && 'border-success/50',
+                  )}
+                >
                   <span className="shrink-0 rounded-sm bg-primary/10 px-1.5 py-0.5 font-mono font-medium text-primary">
                     第 {stepGuide.stepIndex + 1}/{stepGuide.totalSteps} 步
                   </span>
                   <span
                     className={cn(
                       'min-w-0 flex-1 truncate',
-                      stepGuide.wires.extra.length > 0 ? 'font-medium text-destructive' : 'text-foreground',
+                      stepGuide.action.tone === 'destructive'
+                        ? 'font-medium text-destructive'
+                        : stepGuide.action.tone === 'warning'
+                          ? 'text-foreground'
+                          : 'text-foreground',
                     )}
-                    title={stepGuide.readiness.nextActionSummary}
+                    title={stepGuide.action.hudSummary}
                   >
-                    {stepGuide.readiness.nextActionSummary}
+                    {stepGuide.action.hudSummary}
                   </span>
-                  {stepGuide.readiness.primaryLocate && (
+                  {onExecuteGuideAction ? (
                     <Button
                       size="xs"
-                      variant="outline"
-                      className="h-5 shrink-0 gap-1 px-1.5"
-                      aria-label={stepGuide.readiness.primaryLocate.label}
+                      variant={
+                        stepGuide.action.tone === 'destructive'
+                          ? 'destructive'
+                          : stepGuide.action.kind === 'place-instrument' ||
+                              stepGuide.action.kind === 'power-on' ||
+                              stepGuide.action.kind === 'record-reading' ||
+                              stepGuide.action.kind === 'complete-step'
+                            ? 'default'
+                            : 'outline'
+                      }
+                      className="h-5 shrink-0 gap-1 px-2"
+                      data-hud-guide-action={stepGuide.action.kind}
+                      aria-label={
+                        stepGuide.action.locateTarget?.label ??
+                        (stepGuide.action.kind === 'complete-step' ? '进入下一步' : stepGuide.action.ctaLabel)
+                      }
                       onMouseEnter={() => {
-                        const target = stepGuide.readiness.primaryLocate
+                        const target = stepGuide.action.locateTarget
                         if (target) useBenchView.getState().setHighlightedLink(target.highlight)
                       }}
                       onMouseLeave={() => useBenchView.getState().setHighlightedLink(null)}
-                      onClick={() => {
-                        const target = stepGuide.readiness.primaryLocate
-                        if (!target) return
-                        if (onLocateStepTarget) onLocateStepTarget(target)
-                        else useBenchView.getState().locateHighlight(target.jackRef, target.highlight)
-                      }}
+                      onClick={() => onExecuteGuideAction(stepGuide.action)}
                     >
-                      <Crosshair className="size-3" />
-                      定位
+                      {(stepGuide.action.kind === 'connect-wire' ||
+                        stepGuide.action.kind === 'connect-probe' ||
+                        stepGuide.action.kind === 'remove-wire') && <Crosshair className="size-3" />}
+                      {stepGuide.action.kind === 'complete-step' ? '进入下一步' : stepGuide.action.ctaLabel}
                     </Button>
+                  ) : (
+                    stepGuide.readiness.primaryLocate && (
+                      <Button
+                        size="xs"
+                        variant="outline"
+                        className="h-5 shrink-0 gap-1 px-1.5"
+                        aria-label={stepGuide.readiness.primaryLocate.label}
+                        onMouseEnter={() => {
+                          const target = stepGuide.readiness.primaryLocate
+                          if (target) useBenchView.getState().setHighlightedLink(target.highlight)
+                        }}
+                        onMouseLeave={() => useBenchView.getState().setHighlightedLink(null)}
+                        onClick={() => {
+                          const target = stepGuide.readiness.primaryLocate
+                          if (!target) return
+                          if (onLocateStepTarget) onLocateStepTarget(target)
+                          else useBenchView.getState().locateHighlight(target.jackRef, target.highlight)
+                        }}
+                      >
+                        <Crosshair className="size-3" />
+                        定位
+                      </Button>
+                    )
                   )}
                   {showStepsShortcut && onOpenStepsTab && (
                     <Button
@@ -1314,6 +1372,7 @@ export function BenchViewport3D({
                   checkInput={checkInput}
                   seriesBranches={seriesBranches}
                   guideMode={guideMode}
+                  autoHighlight={guideMode === 'guided' ? stepGuide?.activeHighlight : undefined}
                 />
                 {settings.shadows > 0 && (
                   <>

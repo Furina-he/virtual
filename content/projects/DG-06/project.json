@@ -20,7 +20,7 @@
   "steps": [
     {
       "id": "prepare",
-      "text": "保持断电，阅读指导书与原理图；直流稳压电源 CH1 设 10 V、限流 1 A，将元件箱可选电源内阻 SW_R0 设为 100 Ω，电阻箱 Rbox 初值设为 20 Ω；电压表置 20 V 档，毫安表置 200 mA 档。",
+      "text": "保持断电，阅读指导书与原理图；直流稳压电源 CH1 设 10 V、限流 1 A，将元件箱“可选电源内阻 R0”设为 100 Ω，电阻箱 Rbox 初值设为 20 Ω；电压表置 20 V 档，毫安表置 200 mA 档。",
       "measurePoints": [],
       "dataTable": "max_power"
     },
@@ -33,7 +33,7 @@
     },
     {
       "id": "sweep_low",
-      "text": "上电后依次调节负载电阻箱 Rbox 为 20 Ω、50 Ω、80 Ω，待读数稳定后分别将 RL、U_L、I_L 记入 max_power 表第 1~3 行，观察负载功率 P_L = U_L·I_L 随 RL 增大而上升。",
+      "text": "上电后依次调节负载电阻箱为 20 Ω、50 Ω、80 Ω，待读数稳定后分别将 RL、U_L、I_L 记入“最大功率传输测量”表第 1~3 行，观察负载功率 P_L = U_L·I_L 随 RL 增大而上升。",
       "measurePoints": ["u_load", "i_load"],
       "expect": { "measurePoint": "u_load", "min": 1.5, "max": 4.6 },
       "dataTable": "max_power"

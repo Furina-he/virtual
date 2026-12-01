@@ -32,27 +32,27 @@
     },
     {
       "id": "wire",
-      "text": "断电连接 +5V 电源与地，将逻辑开关 K0→G_A、K1→G_B，再将 Y_NAND→LED0、Y_XOR→LED1 以便同步观察电平指示，点击“检查接线”。",
+      "text": "断电连接 +5V 电源与地，将逻辑开关 K0→门输入 A、K1→门输入 B，再将 74LS00 与非→电平指示 L0、74LS86 异或→电平指示 L1 以便同步观察电平指示，点击“检查接线”。",
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "gate_truth"
     },
     {
       "id": "state_00",
-      "text": "保持 SW_K0=0、SW_K1=0，上电观察模块控件区 6 路门输出 H/L 指示，并用直流电压表或万用表依次测量并记录输入 (0,0) 下各门输出直流电平（高电平约 3.4 V，低电平约 0 V）。",
+      "text": "保持逻辑开关 K0=0、逻辑开关 K1=0，上电观察模块控件区 6 路门输出 H/L 指示，并用直流电压表或万用表依次测量并记录输入 (0,0) 下各门输出直流电平（高电平约 3.4 V，低电平约 0 V）。",
       "measurePoints": ["u_nand", "u_nor", "u_not", "u_and", "u_or", "u_xor"],
       "expect": { "measurePoint": "u_nand", "min": 2.7, "max": 4.2 },
       "dataTable": "gate_truth"
     },
     {
       "id": "state_01_10",
-      "text": "依次切换 (SW_K0, SW_K1) 为 (0,1) 与 (1,0)，验证 74LS08/32/86/00/02/04 输出电平与真值表一致，填入第 2、3 行。",
+      "text": "依次切换 (逻辑开关 K0, 逻辑开关 K1) 为 (0,1) 与 (1,0)，验证 74LS08/32/86/00/02/04 输出电平与真值表一致，填入第 2、3 行。",
       "measurePoints": ["u_nand", "u_nor", "u_not", "u_and", "u_or", "u_xor"],
       "dataTable": "gate_truth"
     },
     {
       "id": "state_11",
-      "text": "切换 SW_K0=1、SW_K1=1，测量并记录 (1,1) 状态各门输出（74LS00/02/04/86 输出低电平 <0.5 V，74LS08/32 输出高电平 ≈3.4 V）；断电完成思考题。",
+      "text": "切换逻辑开关 K0=1、逻辑开关 K1=1，测量并记录 (1,1) 状态各门输出（74LS00/02/04/86 输出低电平 <0.5 V，74LS08/32 输出高电平 ≈3.4 V）；断电完成思考题。",
       "measurePoints": ["u_nand", "u_nor", "u_not", "u_and", "u_or", "u_xor"],
       "expect": { "measurePoint": "u_and", "min": 2.7, "max": 4.2 },
       "recordTable": "gate_truth",

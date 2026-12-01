@@ -150,13 +150,15 @@ export function captureMeasurePoint(
   snapshot: MeasurementSnapshot | undefined,
   point: MeasurePoint,
   selectedInstanceId?: string,
+  measurePointLabel?: string,
 ): CaptureResult {
+  const displayName = measurePointLabel || point.id
   if (!snapshot?.current)
     return { ok: false, reason: 'not-current', message: '当前读数尚未就绪，请等待仿真更新后再记录。' }
   if (point.kind === 'waveform') {
     if (!snapshot.waveforms)
       return { ok: false, reason: 'unsupported', message: '当前快照未提供示波器采样，不能记录波形测量。' }
-    return captureWaveform(snapshot, point, selectedInstanceId)
+    return captureWaveform(snapshot, point, selectedInstanceId, displayName)
   }
   const matches = snapshot.plan.meters.flatMap((meter) => {
     const sign = orientation(snapshot.plan, point, meter)
@@ -171,7 +173,7 @@ export function captureMeasurePoint(
     }
   const match = selectedInstanceId ? matches.find(({ meter }) => meter.instanceId === selectedInstanceId) : matches[0]
   if (!match)
-    return { ok: false, reason: 'not-connected', message: `请将正确档位的仪表接到测量点 ${point.id} 后再记录。` }
+    return { ok: false, reason: 'not-connected', message: `请将正确档位的仪表接到测量点 ${displayName} 后再记录。` }
   const reading = snapshot.readings[match.meter.instanceId]
   if (point.kind === 'power') {
     const qty = point.powerQuantity ?? 'P'
@@ -194,7 +196,7 @@ export function captureMeasurePoint(
           ? signed
             ? '功率表同名端极性接反，保留仪表显示值，并按测量点参考方向记录。'
             : '功率表同名端极性接反，幅值量不因反接改变。'
-          : `测量点 ${point.id} 的当前功率读数可记录。`,
+          : `「${displayName}」的当前功率读数可记录。`,
     }
   }
   const ac = match.meter.config.mode === 'acv' || match.meter.config.mode === 'aca'
@@ -220,11 +222,16 @@ export function captureMeasurePoint(
         ? ac
           ? '仪表正负端接反，有效值为非负幅度，记录数值不因反接改变。'
           : '仪表正负端接反，保留仪表显示值，并按测量点参考方向记录。'
-        : `测量点 ${point.id} 的当前读数可记录。`,
+        : `「${displayName}」的当前读数可记录。`,
   }
 }
 
-function captureWaveform(snapshot: MeasurementSnapshot, point: MeasurePoint, selected?: string): CaptureResult {
+function captureWaveform(
+  snapshot: MeasurementSnapshot,
+  point: MeasurePoint,
+  selected?: string,
+  displayName = point.id,
+): CaptureResult {
   const a = point.between && mapRef(snapshot.plan, point.between[0])
   const b = point.between && mapRef(snapshot.plan, point.between[1])
   if (!a || !b) return { ok: false, reason: 'not-connected', message: '该波形测量点未配置有效的两端插孔。' }
@@ -270,7 +277,7 @@ function captureWaveform(snapshot: MeasurementSnapshot, point: MeasurePoint, sel
     }
   const match = matches[0]
   if (!match)
-    return { ok: false, reason: 'not-connected', message: `请将示波器通道和 GND 接到波形测量点 ${point.id}。` }
+    return { ok: false, reason: 'not-connected', message: `请将示波器通道和 GND 接到波形测量点 ${displayName}。` }
   const { reading, sign } = match
   const measured = reading.measurement
   const statistics = reading.statistics
@@ -340,7 +347,7 @@ function captureWaveform(snapshot: MeasurementSnapshot, point: MeasurePoint, sel
     message:
       sign === -1
         ? '示波器测量端接反；均值和极值按参考方向换算，峰峰值、频率和周期不变。'
-        : `波形测量点 ${point.id} 已使用当前真实采样。`,
+        : `波形测点「${displayName}」已使用当前真实采样。`,
   }
 }
 

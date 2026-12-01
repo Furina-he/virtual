@@ -28,28 +28,28 @@
     },
     {
       "id": "wire",
-      "text": "断电连接 +5V/GND，并将 K0→CMP_IGT、K3→CMP_IEQ、K1→CMP_ILT（默认 K0=0、K3=1、K1=0 对应单片比较模式），点击“检查接线”。",
+      "text": "断电连接 +5V/GND，并将 K0→85 级联 I(A>B)、K3→85 级联 I(A=B)、K1→85 级联 I(A<B)（默认 K0=0、K3=1、K1=0 对应单片比较模式），点击“检查接线”。",
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "cmp_truth"
     },
     {
       "id": "gt_lt",
-      "text": "上电，在默认 OP_A=5、OP_B=3 下确认 O(A>B)=H（≈3.4 V）、O(A=B)=L、O(A<B)=L；随后将 OP_A 调至 3、OP_B 调至 11，确认 O(A<B)=H。",
+      "text": "上电，在默认“四位操作数 A”=5、“四位操作数 B”=3 下确认 O(A>B)=H（≈3.4 V）、O(A=B)=L、O(A<B)=L；随后将“四位操作数 A”调至 3、“四位操作数 B”调至 11，确认 O(A<B)=H。",
       "measurePoints": ["u_ogt", "u_oeq", "u_olt"],
       "expect": { "measurePoint": "u_ogt", "min": 2.7, "max": 4.2 },
       "dataTable": "cmp_truth"
     },
     {
       "id": "eq_single",
-      "text": "将 OP_A=9、OP_B=9（A=B），保持级联输入 I(>,=,<)=(0,1,0)，确认 O(A=B)=H、其余为 L。",
+      "text": "将“四位操作数 A”=9、“四位操作数 B”=9（A=B），保持级联输入 I(>,=,<)=(0,1,0)，确认 O(A=B)=H、其余为 L。",
       "measurePoints": ["u_ogt", "u_oeq", "u_olt"],
       "expect": { "measurePoint": "u_oeq", "min": 2.7, "max": 4.2 },
       "dataTable": "cmp_truth"
     },
     {
       "id": "cascade",
-      "text": "保持 OP_A=9、OP_B=9，切换级联开关 SW_K3=0、SW_K0=1（模拟低位片 A>B），验证 O(A>B) 立即翻高；再置 SW_K0=0、SW_K1=1 验证 O(A<B)=H；断电完成思考题。",
+      "text": "保持“四位操作数 A”=9、“四位操作数 B”=9，切换级联开关逻辑开关 K3=0、逻辑开关 K0=1（模拟低位片 A>B），验证 O(A>B) 立即翻高；再置逻辑开关 K0=0、逻辑开关 K1=1 验证 O(A<B)=H；断电完成思考题。",
       "measurePoints": ["u_ogt", "u_oeq", "u_olt"],
       "recordTable": "cmp_truth",
       "dataTable": "cmp_truth"

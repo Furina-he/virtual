@@ -20,20 +20,20 @@
   "steps": [
     {
       "id": "prepare",
-      "text": "保持断电，从仪表柜拖出双通道数字示波器；直流电源 CH1 = 12 V、CH2 = 12 V 串联构成 ±12 V 双电源；运放挂箱“函数发生器频率电阻 R_FG_FREQ”置 15 kΩ，“波形对称性切换 SW_FG_SYM”先置“对称方波 / 三角波”。",
+      "text": "保持断电，从仪表柜拖出双通道数字示波器；直流电源 CH1 = 12 V、CH2 = 12 V 串联构成 ±12 V 双电源；运放挂箱“函数发生器“函数发生器频率电阻””置 15 kΩ，“波形对称性切换“波形对称性切换””先置“对称方波 / 三角波”。",
       "measurePoints": [],
       "dataTable": "wave_gen"
     },
     {
       "id": "wire",
-      "text": "断电按图连接 ±12 V 供电至 OA_VP/OA_VM/OA_GND1，并由 OA_VP 短接至函数区供电入 FG_EN；示波器 CH1 接方波输出 SQ、CH2 接三角/锯齿 TRI、GND 接 GND2，点击“检查接线”。",
+      "text": "断电按图连接 ±12 V 供电至“+12V 电源”/“−12V 电源”/“公共地 1”，并由“+12V 电源”短接至“函数区供电入”；示波器 CH1 接方波输出 SQ、CH2 接三角/锯齿 TRI、GND 接公共地 2，点击“检查接线”。",
       "measurePoints": ["f_sq", "u_tri_vpp"],
       "checkWiring": true,
       "dataTable": "wave_gen"
     },
     {
       "id": "sq_tri",
-      "text": "方波与三角波频率/幅值调节：上电在示波器观察同频反相的方波（约 22 Vpp）与线性三角波（约 11 Vpp）；带电将 R_FG_FREQ 依次设为 30 kΩ（约 500 Hz）、15 kΩ（约 1000 Hz）、8 kΩ（约 1880 Hz），验证 f = 1/(2RC) 规律并记入数据表。",
+      "text": "方波与三角波频率/幅值调节：上电在示波器观察同频反相的方波（约 22 Vpp）与线性三角波（约 11 Vpp）；带电将“函数发生器频率电阻”依次设为 30 kΩ（约 500 Hz）、15 kΩ（约 1000 Hz）、8 kΩ（约 1880 Hz），验证 f = 1/(2RC) 规律并记入数据表。",
       "measurePoints": ["f_sq", "u_tri_vpp"],
       "expect": { "measurePoint": "f_sq", "min": 420, "max": 2300 },
       "expects": [{ "measurePoint": "u_tri_vpp", "min": 9.5, "max": 13.0 }],
@@ -41,7 +41,7 @@
     },
     {
       "id": "sawtooth",
-      "text": "锯齿波变换验证：保持 R_FG_FREQ = 15 kΩ，带电将 SW_FG_SYM 切换至“不对称锯齿波”（接入 1N4148 + 2.2 kΩ 单向快充支路），观察 CH1 方波变为窄矩形脉冲、CH2 三角波变为陡降缓升锯齿波且频率明显升高。",
+      "text": "锯齿波变换验证：保持“函数发生器频率电阻” = 15 kΩ，带电将“波形对称性切换”切换至“不对称锯齿波”（接入 1N4148 + 2.2 kΩ 单向快充支路），观察 CH1 方波变为窄矩形脉冲、CH2 三角波变为陡降缓升锯齿波且频率明显升高。",
       "measurePoints": ["f_sq", "u_tri_vpp"],
       "expect": { "measurePoint": "f_sq", "min": 1450, "max": 2600 },
       "dataTable": "wave_gen"

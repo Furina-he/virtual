@@ -32,27 +32,27 @@
     },
     {
       "id": "wire",
-      "text": "断电连接 +5V/GND，先按加计数接法连接 CLK_OUT→C192_UP、VCC→C192_DN、K0→C192_CLR、K1→C192_LD，并将 C192_Q0~Q3 接至 DISP_A~DISP_D，点击“检查接线”。",
+      "text": "断电连接 +5V/GND，先按加计数接法连接连续脉冲 CLK→192 加计数 UP、+5V 电源→192 减计数 DN、K0→192 清零 CLR、K1→192 置数 /LOAD，并将 192 输出 Q0~Q3 接至译码输入 A~D，点击“检查接线”。",
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "cnt192_test"
     },
     {
       "id": "up_count",
-      "text": "设 CLK_RATE=10 Hz、SW_K0=0、SW_K1=1，接示波器 CH1→C192_UP、CH2→C192_CO、GND→GND（时基 0.5 s/div）；上电观察数码管 0→9→0 加计数及进位低脉冲 /CO，测记 f_up（≈10 Hz）与 f_co（≈1 Hz）。",
+      "text": "设“连续脉冲频率”=10 Hz、逻辑开关 K0=0、逻辑开关 K1=1，接示波器 CH1→192 加计数 UP、CH2→192 进位 /CO、GND→GND（时基 0.5 s/div）；上电观察数码管 0→9→0 加计数及进位低脉冲 /CO，测记加计数频率 f_UP（≈10 Hz）与进位频率 f_CO（≈1 Hz）。",
       "measurePoints": ["f_up", "f_co"],
       "expect": { "measurePoint": "f_co", "min": 0.9, "max": 1.1 },
       "dataTable": "cnt192_test"
     },
     {
       "id": "preset_clear",
-      "text": "运行中设置 LD_VAL=5 并将 SW_K1 拨至 0（/LOAD=0）确认数码管立即异步置数为 5，拨回 1 继续计数；将 SW_K0 拨至 1（CLR=1）确认立即归零。",
+      "text": "运行中设置“置数预置值”=5 并将逻辑开关 K1 拨至 0（/LOAD=0）确认数码管立即异步置数为 5，拨回 1 继续计数；将逻辑开关 K0 拨至 1（CLR=1）确认立即归零。",
       "measurePoints": [],
       "dataTable": "cnt192_test"
     },
     {
       "id": "down_count",
-      "text": "断电改接减计数（VCC→C192_UP、CLK_OUT→C192_DN），将示波器 CH2 改接 C192_BO，上电观察数码管 9→8→…→0→9 倒计数与借位低脉冲 /BO（f_bo ≈ 1 Hz）；断电核对数据并完成思考题。",
+      "text": "断电改接减计数（+5V 电源→192 加计数 UP、连续脉冲 CLK→192 减计数 DN），将示波器 CH2 改接 192 借位 /BO，上电观察数码管 9→8→…→0→9 倒计数与借位低脉冲 /BO（借位频率 f_BO ≈ 1 Hz）；断电核对数据并完成思考题。",
       "measurePoints": ["f_bo"],
       "referenceNets": [
         ["ins-dc-power.V5P", "cnt1.VCC", "cnt1.C192_UP"],

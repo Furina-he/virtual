@@ -426,7 +426,7 @@ test('DG-05 手填合理性提示不冒充测量证据，断电旧读数和错�
   await showSteps()
   await steps().getByRole('button', { name: '完成当前步骤', exact: true }).click()
   await expectStep('i1', 2)
-  await expect(steps().locator('[data-task-notice]')).toContainText(/正确档位.*测量点 i1/)
+  await expect(steps().locator('[data-task-notice]')).toContainText(/正确档位.*测量点 I1/)
   await expectCells(new Map())
   await turnOff()
   await page.screenshot({ path: test.info().outputPath('dg05-recording-guards.png') })

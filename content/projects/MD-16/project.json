@@ -27,7 +27,7 @@
     },
     {
       "id": "wire",
-      "text": "断电按图连接 +5 V 供电（+5V→SMK_VCC，5V−→SMK_GND1）；固定直流电压表测气敏采样点 Vs（SMK_VS / SMK_GND1），数字万用表直流 20 V 档测比较器输出端 Vo（SMK_CMP / SMK_GND2），点击“检查接线”。",
+      "text": "断电按图连接 +5 V 供电（+5V →“+5V 电源”，5V− →“GND 1”）；固定直流电压表测“气敏采样 Vs”与“GND 1”，数字万用表直流 20 V 档测“比较器输出 Vo”与“GND 2”，点击“检查接线”。",
       "measurePoints": ["u_vs", "u_cmp"],
       "checkWiring": true,
       "dataTable": "smoke_alarm"
@@ -42,7 +42,7 @@
     },
     {
       "id": "smoke_trigger",
-      "text": "烟雾浓度升高声光报警测试：带电将“模拟烟雾浓度”依次切至 200 ppm（Vs ≈ 2.03 V，仍待机）、500 ppm（Vs ≈ 3.10 V > 2.50 V，比较器翻转高电平，LED 点亮且 2.4 kHz 蜂鸣器实时鸣响！）与 1000 ppm（Vs ≈ 3.91 V），记录四档数据；再微调 VREF_POT 验证灵敏度阈值可调。",
+      "text": "烟雾浓度升高声光报警测试：带电将“模拟烟雾浓度”依次切至 200 ppm（Vs ≈ 2.03 V，仍待机）、500 ppm（Vs ≈ 3.10 V > 2.50 V，比较器翻转高电平，LED 点亮且 2.4 kHz 蜂鸣器实时鸣响！）与 1000 ppm（Vs ≈ 3.91 V），记录四档数据；再微调“报警阈值电位器”验证灵敏度阈值可调。",
       "measurePoints": ["u_vs", "u_cmp"],
       "expect": { "measurePoint": "u_vs", "min": 2.8, "max": 4.2 },
       "expects": [{ "measurePoint": "u_cmp", "min": 2.4, "max": 5.0 }],

@@ -578,6 +578,55 @@ describe('current task step completion', () => {
     expect(completeCurrentTaskStep(analysis)).toBe(true)
     expect(taskStore.getState().task.completedSteps).toEqual(['analyse'])
   })
+
+  it('supports sequential multi-point probing via real captures while still rejecting hand-typed overrides', () => {
+    const multi = Project.parse({
+      ...project,
+      reference: {
+        nets: sourceWires,
+        measurePoints: [
+          { id: 'u1', kind: 'voltage', mode: 'dcv', between: ['dc1.KH_F', 'dc1.KH_A'] },
+          { id: 'u2', kind: 'voltage', mode: 'dcv', between: ['dc1.KH_A', 'dc1.KH_D'] },
+        ],
+      },
+      steps: [{ id: 'seq', text: 'Sequential two points', measurePoints: ['u1', 'u2'], dataTable: 'seq_tbl' }],
+      dataTables: [
+        {
+          id: 'seq_tbl',
+          title: 'Sequential Table',
+          rows: 1,
+          columns: [
+            { id: 'u1', title: 'U1', unit: 'V', measurePoint: 'u1' },
+            { id: 'u2', title: 'U2', unit: 'V', measurePoint: 'u2' },
+          ],
+        },
+      ],
+    })
+    resetTask(multi)
+    runtime.powered = true
+    const wiresU1: [string, string][] = [...sourceWires, ['vm.POS', 'dc1.KH_F'], ['vm.NEG', 'dc1.KH_A']]
+    const wiresU2: [string, string][] = [...sourceWires, ['vm.POS', 'dc1.KH_A'], ['vm.NEG', 'dc1.KH_D']]
+
+    // 只测完 u1 时不能提前完成步骤
+    runtime.input.mockReturnValue(input(wiresU1))
+    runtime.snapshot.mockReturnValue(snapshot(wiresU1, 1.15, 0))
+    expect(recordTaskReadings(multi)).toBe(true)
+    expect(completeCurrentTaskStep(multi)).toBe(false)
+
+    // 若手填覆盖 u1，必须撤销 u1 的真实采数证据；即使随后真实测完 u2 也不能完成步骤（防作弊）
+    writeTaskCell(multi, 'seq_tbl', 0, 'u1', 9.99)
+    runtime.input.mockReturnValue(input(wiresU2))
+    runtime.snapshot.mockReturnValue(snapshot(wiresU2, 3.85, 0))
+    expect(recordTaskReadings(multi)).toBe(true)
+    expect(taskStore.getState().task.completedSteps).toEqual([])
+    expect(completeCurrentTaskStep(multi)).toBe(false)
+
+    // 重新接回 u1 真实采数后，u1/u2 均有真实仿真证据，自动推进完成步骤
+    runtime.input.mockReturnValue(input(wiresU1))
+    runtime.snapshot.mockReturnValue(snapshot(wiresU1, 1.15, 0))
+    expect(recordTaskReadings(multi)).toBe(true)
+    expect(taskStore.getState().task.completedSteps).toEqual(['seq'])
+  })
 })
 
 describe('compact task-cell display', () => {
@@ -608,5 +657,340 @@ describe('compact task-cell display', () => {
     expect(taskStore.getState()).toEqual(copy)
     expect(taskStore.getState().task.tables.readings?.[0]?.u).toBe(precise)
     expect(taskStore.getState().captures[taskCellKey('readings', 0, 'i')]).toBeDefined()
+  })
+})
+
+describe('正式项目配置真实任务入口回归测试（MD-05 / MD-03 / SD-01 / DG-05）', () => {
+  const scope = Instrument.parse(load('content/instruments/ins-oscilloscope/instrument.json'))
+  const funcGen = Instrument.parse(load('content/instruments/ins-func-gen/instrument.json'))
+
+  it('MD-05 static_check：同一块直流电压表逐项采集 MIC/C1/C2 真实读数并推进，不卡死且不跳过空行（P1-02）', () => {
+    const md05 = Project.parse(load('content/projects/MD-05/project.json'))
+    const haMod = Module.parse(load('content/modules/mod-app-hearing-aid/module.json'))
+    const haSubckt = readFileSync('content/modules/mod-app-hearing-aid/module.cir', 'utf8')
+    resetTask(md05)
+    expect(taskStore.getState().selectedRow).toBe(0)
+
+    // 1. 完成 prepare（保持第 1 行）
+    expect(completeCurrentTaskStep(md05)).toBe(true)
+    expect(taskStore.getState().selectedRow).toBe(0)
+
+    // 2. 完成 wire（供电 + 示波器耳机输出，表尚为空 -> 保持第 1 行）
+    const baseWires: [string, string][] = [
+      ['ins-dc-power.V5P', 'ha1.HA_VCC'],
+      ['ins-dc-power.V5N', 'ha1.HA_GND1'],
+      ['scope1.CH2', 'ha1.HA_SPK_P'],
+      ['scope1.GND', 'ha1.HA_GND2'],
+    ]
+    const makeMd05Input = (extraWires: [string, string][] = []): AssembleInput => ({
+      title: 'MD-05 real-entry test',
+      modules: [{ instanceId: 'ha1', module: haMod, subckt: haSubckt }],
+      instruments: [
+        { instanceId: 'ins-dc-power', instrument: supply, settings: getInstrumentDefaults(supply) },
+        { instanceId: 'ins-dc-voltmeter', instrument: vm, settings: { ...getInstrumentDefaults(vm), range: 'r20' } },
+        { instanceId: 'scope1', instrument: scope, settings: getInstrumentDefaults(scope) },
+      ],
+      wires: [...baseWires, ...extraWires].map(([a, b]) => ({ a, b })),
+      controlValues: {},
+      analysis: [],
+    })
+    const wireInput = makeMd05Input()
+    runtime.powered = true
+    runtime.input.mockReturnValue(wireInput)
+    runtime.snapshot.mockReturnValue({
+      current: true,
+      plan: buildMeasurementPlan(wireInput, true, 'md05-wire'),
+      readings: {},
+      waveforms: [
+        {
+          instanceId: 'scope1',
+          channelId: 'CH2',
+          positiveRef: 'scope1.CH2',
+          negativeRef: 'scope1.GND',
+          coupling: 'dc',
+          current: true,
+          measurement: { max: 0.5, min: -0.5, vpp: 1.0, mean: 0, frequency: 1000, period: 0.001, completeCycles: 4 },
+        },
+      ],
+    })
+    expect(completeCurrentTaskStep(md05)).toBe(true)
+    expect(taskStore.getState().task.completedSteps).toEqual(['prepare', 'wire'])
+    expect(taskStore.getState().selectedRow).toBe(0)
+
+    // 3. static_check：关联表 hearing_aid_debug 仅在 mic_vol_debug 记录 u_ear_vpp，
+    //    仍必须允许用固定直流电压表依次采集 v_mic、v_c1、v_c2 并推进到 mic_vol_debug
+    const probePoint = (jack: string, value: number) => {
+      const inp = makeMd05Input([
+        ['ins-dc-voltmeter.POS', jack],
+        ['ins-dc-voltmeter.NEG', 'ha1.HA_GND1'],
+      ])
+      runtime.input.mockReturnValue(inp)
+      runtime.snapshot.mockReturnValue({
+        current: true,
+        plan: buildMeasurementPlan(inp, true, `md05-${jack}`),
+        readings: { 'ins-dc-voltmeter': { status: 'ok', value } },
+      })
+    }
+
+    probePoint('ha1.HA_MIC', 2.5)
+    expect(recordTaskReadings(md05)).toBe(true)
+    expect(taskStore.getState().task.completedSteps).toEqual(['prepare', 'wire'])
+
+    probePoint('ha1.HA_Q1C', 2.4)
+    expect(recordTaskReadings(md05)).toBe(true)
+    expect(taskStore.getState().task.completedSteps).toEqual(['prepare', 'wire'])
+
+    probePoint('ha1.HA_Q2C', 2.5)
+    expect(recordTaskReadings(md05)).toBe(true)
+    expect(taskStore.getState().task.completedSteps).toEqual(['prepare', 'wire', 'static_check'])
+    expect(taskStore.getState().selectedRow).toBe(0)
+  })
+
+  it('MD-03 gain：禁止拼接不同频率/不同工况的历史输入与新输出，仅同一工况同步采样才能放行（P1-03）', () => {
+    const md03 = Project.parse(load('content/projects/MD-03/project.json'))
+    const ampMod = Module.parse(load('content/modules/mod-analog-amp/module.json'))
+    const ampSubckt = readFileSync('content/modules/mod-analog-amp/module.cir', 'utf8')
+    resetTask(md03)
+    // 推进到 gain 步骤
+    taskStore.setState((state) => ({
+      task: {
+        ...state.task,
+        completedSteps: ['prepare', 'wire', 'static-vcc', 'static-b', 'static-c', 'static-e'],
+      },
+      selectedTable: 'gain',
+      selectedRow: 0,
+    }))
+    const mainWires: [string, string][] = [
+      ['ins-dc-power.CH1P', 'amp1.AMP_VCC'],
+      ['ins-dc-power.CH1N', 'amp1.AMP_GND1'],
+      ['fg1.GND', 'amp1.AMP_GND2'],
+      ['fg1.CH1', 'amp1.AMP_US'],
+      ['amp1.AMP_UO', 'amp1.AMP_RL'],
+      ['scope1.GND', 'amp1.AMP_GND2'],
+    ]
+    const makeMd03Input = (probeWires: [string, string][]): AssembleInput => ({
+      title: 'MD-03 gain sync test',
+      modules: [{ instanceId: 'amp1', module: ampMod, subckt: ampSubckt }],
+      instruments: [
+        { instanceId: 'ins-dc-power', instrument: supply, settings: getInstrumentDefaults(supply) },
+        { instanceId: 'fg1', instrument: funcGen, settings: getInstrumentDefaults(funcGen) },
+        { instanceId: 'scope1', instrument: scope, settings: getInstrumentDefaults(scope) },
+      ],
+      wires: [...mainWires, ...probeWires].map(([a, b]) => ({ a, b })),
+      controlValues: {},
+      analysis: [],
+    })
+    runtime.powered = true
+
+    // 快照 1（1 kHz）：仅接输入 Ui
+    const inputUiOnly = makeMd03Input([['scope1.CH1', 'amp1.AMP_UI']])
+    runtime.input.mockReturnValue(inputUiOnly)
+    runtime.snapshot.mockReturnValue({
+      current: true,
+      plan: buildMeasurementPlan(inputUiOnly, true, 'md03-1k'),
+      readings: {},
+      waveforms: [
+        {
+          instanceId: 'scope1',
+          channelId: 'CH1',
+          positiveRef: 'scope1.CH1',
+          negativeRef: 'scope1.GND',
+          coupling: 'dc',
+          current: true,
+          measurement: { max: 0.05, min: -0.05, vpp: 0.1, mean: 0, frequency: 1000, period: 0.001, completeCycles: 5 },
+        },
+      ],
+    })
+    expect(recordTaskReadings(md03)).toBe(true)
+    expect(taskStore.getState().task.completedSteps).not.toContain('gain')
+
+    // 快照 2（5 kHz）：移走输入探头、改测输出 Uo -> 即使表格已凑齐 ui_vpp/uo_vpp/freq，也不能把两套不同工况拼成通过！
+    const inputUoOnly = makeMd03Input([['scope1.CH2', 'amp1.AMP_UO']])
+    runtime.input.mockReturnValue(inputUoOnly)
+    runtime.snapshot.mockReturnValue({
+      current: true,
+      plan: buildMeasurementPlan(inputUoOnly, true, 'md03-5k'),
+      readings: {},
+      waveforms: [
+        {
+          instanceId: 'scope1',
+          channelId: 'CH2',
+          positiveRef: 'scope1.CH2',
+          negativeRef: 'scope1.GND',
+          coupling: 'dc',
+          current: true,
+          measurement: { max: 1.0, min: -1.0, vpp: 2.0, mean: 0, frequency: 5000, period: 0.0002, completeCycles: 5 },
+        },
+      ],
+    })
+    expect(recordTaskReadings(md03)).toBe(true)
+    expect(taskStore.getState().task.completedSteps).not.toContain('gain')
+    expect(completeCurrentTaskStep(md03)).toBe(false)
+    expect(taskStore.getState().task.completedSteps).not.toContain('gain')
+
+    // 快照 3（同一 1 kHz 工况双通道同步采样 Ui 与 Uo）-> 通过并推进
+    const inputBoth = makeMd03Input([
+      ['scope1.CH1', 'amp1.AMP_UI'],
+      ['scope1.CH2', 'amp1.AMP_UO'],
+    ])
+    runtime.input.mockReturnValue(inputBoth)
+    runtime.snapshot.mockReturnValue({
+      current: true,
+      plan: buildMeasurementPlan(inputBoth, true, 'md03-sync'),
+      readings: {},
+      waveforms: [
+        {
+          instanceId: 'scope1',
+          channelId: 'CH1',
+          positiveRef: 'scope1.CH1',
+          negativeRef: 'scope1.GND',
+          coupling: 'dc',
+          current: true,
+          measurement: { max: 0.05, min: -0.05, vpp: 0.1, mean: 0, frequency: 1000, period: 0.001, completeCycles: 5 },
+        },
+        {
+          instanceId: 'scope1',
+          channelId: 'CH2',
+          positiveRef: 'scope1.CH2',
+          negativeRef: 'scope1.GND',
+          coupling: 'dc',
+          current: true,
+          measurement: { max: 1.0, min: -1.0, vpp: 2.0, mean: 0, frequency: 1000, period: 0.001, completeCycles: 5 },
+        },
+      ],
+    })
+    expect(recordTaskReadings(md03)).toBe(true)
+    expect(taskStore.getState().task.completedSteps).toContain('gain')
+  })
+
+  it('SD-01：完成准备和接线不跳过前两行空记录，且严禁跨行拼凑 6 项测点完成步骤（P2-01 / P2-04）', () => {
+    const sd01 = Project.parse(load('content/projects/SD-01/project.json'))
+    const dgMod = Module.parse(load('content/modules/mod-dig-gates/module.json'))
+    const dgSubckt = readFileSync('content/modules/mod-dig-gates/module.cir', 'utf8')
+    resetTask(sd01)
+    expect(taskStore.getState().selectedRow).toBe(0)
+
+    // P2-04：完成 prepare 后保持第 1 行（row 0）
+    expect(completeCurrentTaskStep(sd01)).toBe(true)
+    expect(taskStore.getState().task.completedSteps).toEqual(['prepare'])
+    expect(taskStore.getState().selectedRow).toBe(0)
+
+    const mainWires: [string, string][] = [
+      ['ins-dc-power.V5P', 'dg1.VCC'],
+      ['ins-dc-power.V5N', 'dg1.GND'],
+      ['dg1.K0', 'dg1.G_A'],
+      ['dg1.K1', 'dg1.G_B'],
+      ['dg1.Y_NAND', 'dg1.LED0'],
+      ['dg1.Y_XOR', 'dg1.LED1'],
+    ]
+    const makeSd01Input = (probeJack?: string): AssembleInput => ({
+      title: 'SD-01 real-entry test',
+      modules: [{ instanceId: 'dg1', module: dgMod, subckt: dgSubckt }],
+      instruments: [
+        { instanceId: 'ins-dc-power', instrument: supply, settings: getInstrumentDefaults(supply) },
+        { instanceId: 'ins-dc-voltmeter', instrument: vm, settings: { ...getInstrumentDefaults(vm), range: 'r20' } },
+      ],
+      wires: [
+        ...mainWires,
+        ...(probeJack
+          ? ([
+              ['ins-dc-voltmeter.POS', probeJack],
+              ['ins-dc-voltmeter.NEG', 'dg1.GND'],
+            ] as [string, string][])
+          : []),
+      ].map(([a, b]) => ({ a, b })),
+      controlValues: {},
+      analysis: [],
+    })
+
+    // P2-04：完成 wire 后仍保持第 1 行（row 0），不跳过前两行空记录
+    runtime.powered = false
+    runtime.input.mockReturnValue(makeSd01Input())
+    expect(completeCurrentTaskStep(sd01)).toBe(true)
+    expect(taskStore.getState().task.completedSteps).toEqual(['prepare', 'wire'])
+    expect(taskStore.getState().selectedRow).toBe(0)
+
+    const recordGate = (jack: string, value: number) => {
+      const inp = makeSd01Input(jack)
+      runtime.powered = true
+      runtime.input.mockReturnValue(inp)
+      runtime.snapshot.mockReturnValue({
+        current: true,
+        plan: buildMeasurementPlan(inp, true, `sd01-${jack}`),
+        readings: { 'ins-dc-voltmeter': { status: 'ok', value } },
+      })
+      return recordTaskReadings(sd01)
+    }
+
+    // P2-01：第 1 行仅记录 u_nand（1 项），切到第 2 行记录其余 5 项 -> 不可拼成 state_00 完成！
+    expect(recordGate('dg1.Y_NAND', 3.4)).toBe(true)
+    expect(taskStore.getState().selectedRow).toBe(0)
+    expect(taskStore.getState().task.tables.gate_truth?.[0]?.u_nand).toBe(3.4)
+
+    expect(selectTaskRow(sd01, 1)).toBe(true)
+    for (const [jack, val] of [
+      ['dg1.Y_NOR', 3.4],
+      ['dg1.Y_NOT', 3.4],
+      ['dg1.Y_AND', 0.1],
+      ['dg1.Y_OR', 0.1],
+      ['dg1.Y_XOR', 0.1],
+    ] as const) {
+      expect(recordGate(jack, val)).toBe(true)
+      expect(taskStore.getState().selectedRow).toBe(1)
+    }
+    expect(taskStore.getState().task.completedSteps).toEqual(['prepare', 'wire'])
+    expect(completeCurrentTaskStep(sd01)).toBe(false)
+
+    // 在第 2 行补测 u_nand 后，第 2 行集齐全部 6 项真实读数 -> state_00 正常完成并推进到下一未填行
+    expect(recordGate('dg1.Y_NAND', 3.4)).toBe(true)
+    expect(taskStore.getState().task.completedSteps).toEqual(['prepare', 'wire', 'state_00'])
+    expect(taskStore.getState().task.tables.gate_truth?.[1]).toEqual({
+      u_nand: 3.4,
+      u_nor: 3.4,
+      u_not: 3.4,
+      u_and: 0.1,
+      u_or: 0.1,
+      u_xor: 0.1,
+    })
+    expect(taskStore.getState().selectedRow).toBe(2)
+  })
+
+  it('DG-05：正式配置通过 recordTaskReadings 写入当前选中的基尔霍夫表并推进步骤（P2-03）', () => {
+    const dg05 = Project.parse(load('content/projects/DG-05/project.json'))
+    resetTask(dg05)
+    expect(taskStore.getState().selectedTable).toBe('kirchhoff')
+    expect(completeCurrentTaskStep(dg05)).toBe(true)
+    runtime.powered = false
+    runtime.input.mockReturnValue(input(sourceWires))
+    expect(completeCurrentTaskStep(dg05)).toBe(true)
+    expect(taskStore.getState().task.completedSteps).toEqual(['prepare', 'wire'])
+
+    const i1Input: AssembleInput = {
+      title: 'DG-05 i1 real-entry test',
+      modules: [{ instanceId: 'dc1', module, subckt }],
+      instruments: [
+        { instanceId: 'ins-dc-power', instrument: supply, settings: getInstrumentDefaults(supply) },
+        { instanceId: 'ins-dc-ammeter', instrument: am, settings: { ...getInstrumentDefaults(am), range: 'r20m' } },
+        { instanceId: 'ins-dc-voltmeter', instrument: vm, settings: { ...getInstrumentDefaults(vm), range: 'r20' } },
+      ],
+      wires: (
+        [...sourceWires, ['ins-dc-ammeter.POS', 'dc1.KH_I1A'], ['ins-dc-ammeter.NEG', 'dc1.KH_I1B']] as [
+          string,
+          string,
+        ][]
+      ).map(([a, b]) => ({ a, b })),
+      controlValues: {},
+      analysis: [],
+    }
+    runtime.powered = true
+    runtime.input.mockReturnValue(i1Input)
+    runtime.snapshot.mockReturnValue({
+      current: true,
+      plan: buildMeasurementPlan(i1Input, true, 'dg05-i1'),
+      readings: { 'ins-dc-ammeter': { status: 'ok', value: 0.00191 } },
+    })
+    expect(recordTaskReadings(dg05)).toBe(true)
+    expect(taskStore.getState().task.tables.kirchhoff?.[0]?.i1).toBe(0.00191)
+    expect(taskStore.getState().task.completedSteps).toEqual(['prepare', 'wire', 'i1'])
   })
 })

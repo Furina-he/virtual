@@ -29,7 +29,7 @@
     },
     {
       "id": "wire",
-      "text": "断电按图搭建双向晶闸管调光电路：电源 U→L→LP1，LP2→MT2→RC移相输入，RC电容节点→DB1，DB2→门极 G，MT1→RC公共端→N→电源 N；交流电压表（500 V 档）先并联于灯泡两端 LP1–LP2，示波器 CH1 接 MT2、CH2 接 RC_MID、GND 接 MT1，点击“检查接线”。",
+      "text": "断电按图搭建双向晶闸管调光电路：电源 U → L → LP1，LP2 → 晶闸管 MT2 → RC移相输入，移相电容节点 C → DB1，DB2 → 门极 G，晶闸管 MT1 → RC公共端 → N → 电源 N；交流电压表（500 V 档）先并联于灯泡两端 LP1–LP2，示波器 CH1 接“晶闸管 MT2”、CH2 接“移相电容节点 C”、GND 接“晶闸管 MT1”，点击“检查接线”。",
       "measurePoints": ["u_lamp", "w_mt", "w_rc"],
       "checkWiring": true,
       "dataTable": "dimmer_sweep"

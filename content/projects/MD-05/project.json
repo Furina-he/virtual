@@ -26,7 +26,7 @@
     },
     {
       "id": "wire",
-      "text": "断电按图连接 5 V 便携供电：直流电源 +5V→ha1.HA_VCC、5V−→ha1.HA_GND1；示波器 CH1 接前级输出 C1、CH2 接耳机输出 EAR+、GND 接 GND 2，点击“检查接线”。",
+      "text": "断电按图连接 5 V 便携供电：直流电源 +5V →“+5V 电源”、5V− →“GND 1”；示波器 CH1 接前级输出 C1、CH2 接耳机输出 EAR+、GND 接“GND 2”，点击“检查接线”。",
       "measurePoints": ["u_ear_vpp"],
       "checkWiring": true,
       "dataTable": "hearing_aid_debug"

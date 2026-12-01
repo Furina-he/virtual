@@ -35,14 +35,14 @@
     },
     {
       "id": "wire",
-      "text": "断电连接 +5V/GND、脉冲 CLK→U1_CP0、清零 RST→U1_R0/U2_R0，按 8421 BCD 接好两片 74LS90（Q0→CP1）与级联进位（U1_Q3→U2_CP0），再把 U1/U2 的 Q0~Q3 分别接至个位/十位 CD4511 译码输入 A~D，点击“检查接线”。",
+      "text": "断电连接 +5V/GND、脉冲 CLK→U1 CP0、清零 RST→U1 R0/U2 R0，按 8421 BCD 接好两片 74LS90（Q0→CP1）与级联进位（U1 Q3→U2 CP0），再把 U1/U2 的 Q0~Q3 分别接至个位/十位 CD4511 译码输入 A~D，点击“检查接线”。",
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "counter_check"
     },
     {
       "id": "supply",
-      "text": "用固定直流电压表（20 V 档）接 VCC 与 GND，上电确认 TTL 供电约 5.0 V 并记录 vcc。",
+      "text": "用固定直流电压表（20 V 档）接 +5V 与 GND，上电确认 TTL 供电约 5.0 V 并记录 +5V。",
       "measurePoints": ["vcc"],
       "expect": { "measurePoint": "vcc", "min": 4.75, "max": 5.25 },
       "dataTable": "counter_check"
@@ -55,7 +55,7 @@
     },
     {
       "id": "verify-divide",
-      "text": "先断电，放置双通道示波器并接 CH1→U1_CP0、CH2→U1_Q3、GND→GND，将连续脉冲设为 10 Hz、示波器时基设为 0.5 s/div，上电待捕获至少两个完整周期后记录 f_clk（约 10 Hz）与 f_carry（约 1 Hz），核对十分频比约为 10。",
+      "text": "先断电，放置双通道示波器并接 CH1→U1 CP0、CH2→U1 Q3、GND→GND，将连续脉冲设为 10 Hz、示波器时基设为 0.5 s/div，上电待捕获至少两个完整周期后记录时钟频率（约 10 Hz）与进位频率（约 1 Hz），核对十分频比约为 10。",
       "measurePoints": ["f_clk", "f_carry"],
       "expect": { "measurePoint": "f_clk", "min": 9.5, "max": 10.5 },
       "expects": [{ "measurePoint": "f_carry", "min": 0.95, "max": 1.05 }],

@@ -26,7 +26,7 @@
     },
     {
       "id": "shape_sine",
-      "text": "阶段 1（正弦波整形与 X-Y 滞回特性）：断电接 +5V→VCC、公共地，信号源 CH1 接 S14_IN 与 S106_IN，点击“检查接线”；设信号源 CH1 为 1 kHz、4.6 Vpp、+2.5 V 偏置正弦波，示波器 CH1 测 S14_OUT、CH2 测 S106_OUT，上电验证两者均输出 1 kHz 陡峭方波（CD40106 满轨 5 Vpp），可切 X-Y 模式观测矩形滞回环，记录第 1 行。",
+      "text": "阶段 1（正弦波整形与 X-Y 滞回特性）：断电接 +5V→+5V 电源、公共地，信号源 CH1 接 74LS14 输入 A 与 CD40106 输入 A，点击“检查接线”；设信号源 CH1 为 1 kHz、4.6 Vpp、+2.5 V 偏置正弦波，示波器 CH1 测 74LS14 输出 Y、CH2 测 CD40106 输出 Y，上电验证两者均输出 1 kHz 陡峭方波（CD40106 满轨 5 Vpp），可切 X-Y 模式观测矩形滞回环，记录第 1 行。",
       "measurePoints": ["f_s14", "v_s106_vpp"],
       "checkWiring": true,
       "expect": { "measurePoint": "f_s14", "min": 960, "max": 1040 },
@@ -34,7 +34,7 @@
     },
     {
       "id": "rc_osc",
-      "text": "阶段 2（施密特 RC 多谐振荡器）：断电拆去信号源连线，将 CD40106 接成自激振荡器（S106_OUT→OSC_R、OSC_C→S106_IN，Rf=4.7 kΩ、Cf=100 nF），示波器 CH1 测 S106_OUT、CH2 测 S106_IN（时基 200 µs/div）；上电测得稳定方波振荡频率 f_OSC ≈ 2.37 kHz 及电容端 2.0~3.0 V 三角波，记录第 2 行。",
+      "text": "阶段 2（施密特 RC 多谐振荡器）：断电拆去信号源连线，将 CD40106 接成自激振荡器（CD40106 输出 Y→施密特振荡反馈 R、施密特振荡电容 C→CD40106 输入 A，Rf=4.7 kΩ、Cf=100 nF），示波器 CH1 测 CD40106 输出 Y、CH2 测 CD40106 输入 A（时基 200 µs/div）；上电测得稳定方波振荡频率 f_OSC ≈ 2.37 kHz 及电容端 2.0~3.0 V 三角波，记录第 2 行。",
       "measurePoints": ["f_osc", "v_s106_vpp"],
       "referenceNets": [
         ["ins-dc-power.V5P", "pls1.VCC"],
@@ -47,7 +47,7 @@
     },
     {
       "id": "rc_tune",
-      "text": "在线切换振荡电阻 R_OSC=10 kΩ，验证振荡频率减半至约 1.15 kHz（f 与 Rf 成反比），记录第 3 行并断电完成思考题。",
+      "text": "在线切换“施密特振荡电阻 Rf”=10 kΩ，验证振荡频率减半至约 1.15 kHz（f 与 Rf 成反比），记录第 3 行并断电完成思考题。",
       "measurePoints": ["f_osc"],
       "expect": { "measurePoint": "f_osc", "min": 1000, "max": 1300 },
       "recordTable": "sch_test",

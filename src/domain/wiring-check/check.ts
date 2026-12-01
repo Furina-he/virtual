@@ -19,6 +19,51 @@ export type CheckWiringOptions = {
   measurePointLabels?: Readonly<Record<string, string>>
 }
 
+/**
+ * 推导当前参考电路中示波器差分测点允许的参考地连通根集合（防止地夹接在悬空闲置仪表插孔上误判通过）。
+ */
+export function differentialScopeGroundRoots(
+  input: CheckInput,
+  reference: Reference,
+  expected: UnionFind<string>,
+  full: UnionFind<string>,
+  diffNegJack: string,
+): Set<string> {
+  const map = refMapper(input)
+  const refGroundRoots = new Set<string>()
+  for (const other of reference.measurePoints) {
+    if (other.kind !== 'waveform' || !other.between) continue
+    const otherNeg = map(other.between[1])
+    if (expected.find(otherNeg) !== expected.find(diffNegJack)) {
+      refGroundRoots.add(full.find(otherNeg))
+    }
+  }
+  if (refGroundRoots.size === 0) {
+    for (const rawRef of reference.nets.flat()) {
+      const mapped = map(rawRef)
+      const dot = mapped.indexOf('.')
+      if (dot <= 0) continue
+      const owner = mapped.slice(0, dot)
+      const jackId = mapped.slice(dot + 1)
+      const modJack = input.modules.find((m) => m.instanceId === owner)?.module.jacks.find((j) => j.id === jackId)
+      const insJack = input.instruments
+        .find((i) => i.instanceId === owner)
+        ?.instrument.jacks.find((j) => j.id === jackId)
+      const isNegRef =
+        modJack?.polarityHint === '-' ||
+        insJack?.polarityHint === '-' ||
+        /(?:^|_)(?:GND\d*|COM|CH\d+N|V\d+N|N)$/i.test(jackId)
+      if (isNegRef) refGroundRoots.add(full.find(mapped))
+    }
+  }
+  if (refGroundRoots.size === 0) {
+    for (const rawRef of reference.nets.flat()) {
+      refGroundRoots.add(full.find(map(rawRef)))
+    }
+  }
+  return refGroundRoots
+}
+
 function buildExpectedPartition(input: CheckInput, reference: Reference): UnionFind<string> {
   const map = refMapper(input)
   const expected = new UnionFind<string>()
@@ -255,6 +300,29 @@ export function checkMeasurePoints(
         if (full.find(ra) === full.find(p) && full.find(rb) === full.find(n)) found = 'ok'
         else if (full.find(ra) === full.find(n) && full.find(rb) === full.find(p)) found = 'reversed'
       }
+    // 示波器同步差分测点（如 VCE = CH1 − CH2，GND 接板地）：支持双通道 CH1/CH2 组合识别，且地夹必须连通本阶段参考地（防悬空地夹误判通过）
+    if (found !== 'ok' && mp.kind === 'waveform') {
+      const refGroundRoots = differentialScopeGroundRoots(input, reference, expected, full, n)
+      for (const { instanceId, instrument } of input.instruments) {
+        const channels = instrument.scope?.channels ?? []
+        if (channels.length < 2) continue
+        const ch1 = channels[0]
+        const ch2 = channels[1]
+        if (!ch1 || !ch2) continue
+        const r1 = `${instanceId}.${ch1.positiveJack}`
+        const r2 = `${instanceId}.${ch2.positiveJack}`
+        const gnd = `${instanceId}.${ch1.negativeJack}`
+        if (!wired.has(r1) || !wired.has(r2) || !wired.has(gnd)) continue
+        if (!refGroundRoots.has(full.find(gnd))) continue
+        if (full.find(r1) === full.find(p) && full.find(r2) === full.find(n)) {
+          found = 'ok'
+          break
+        }
+        if (full.find(r1) === full.find(n) && full.find(r2) === full.find(p)) {
+          found = 'reversed'
+        }
+      }
+    }
     const what = mp.kind === 'waveform' ? '示波器探头' : '电压表'
     if (found === 'reversed')
       issues.push({

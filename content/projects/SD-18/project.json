@@ -30,21 +30,21 @@
     },
     {
       "id": "wire",
-      "text": "断电按单次步进接线：+5V→VCC/CNT_CLR、GND→GND、CP_MAN→CNT_CP，将地址线 CNT_A0~A2 同步接至 TX_A0~A2 与 RX_A0~A2，再以单根串行总线连 TX_Y→RX_DIN，点击“检查接线”。",
+      "text": "断电按单次步进接线：+5V→+5V 电源/地址清零 /CLR、GND→GND、单次脉冲 CP→地址时钟 CP，将地址线“地址输出 A0~A2”同步接至“发送地址 A0~A2”与“接收地址 A0~A2”，再用单根导线连“串行总线 TX_Y”→“接收数据 RX_DIN”，点击“检查接线”。",
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "mux_test"
     },
     {
       "id": "step_verify",
-      "text": "保持默认发送数据低 4 位 TX_LOW=5 (0101：D0=1,D1=0,D2=1,D3=0)、高 4 位 TX_HIGH=10 (1010：D4=0,D5=1,D6=0,D7=1)；上电观察地址 000 时串行总线 TX_Y=H 且仅 RX0=H；逐次翻转 CP_BTN 步进地址 0→7，核对每个通道 RXk 与发送位 Dk 一一对应，并记录直流电压表测得的总线电平。",
+      "text": "保持默认“发送数据低 4 位 D3~D0”=5 (0101：D0=1,D1=0,D2=1,D3=0)、“发送数据高 4 位 D7~D4”=10 (1010：D4=0,D5=1,D6=0,D7=1)；上电观察地址 000 时“串行总线 TX_Y”=H 且仅接收通道 RX0=H；逐次翻转“单次脉冲按键 CP”步进地址 0→7，核对每个通道 RXk 与发送位 Dk 一一对应，并记录直流电压表测得的总线电平。",
       "measurePoints": ["v_bus"],
       "expect": { "measurePoint": "v_bus", "min": 2.7, "max": 4.2 },
       "dataTable": "mux_test"
     },
     {
       "id": "continuous_scan",
-      "text": "断电改接 CLK_OUT→CNT_CP（设 CLK_RATE=10 Hz），示波器 CH1 接 CNT_CP、CH2 接 CNT_A2，上电观察 8 通道自动循环扫描与 f_A2 = f_CLK / 8 ≈ 1.25 Hz，记录并断电完成思考题。",
+      "text": "断电改接连续脉冲 CLK→地址时钟 CP（设“连续脉冲频率”=10 Hz），示波器 CH1 接地址时钟 CP、CH2 接地址输出 A2，上电观察 8 通道自动循环扫描与 f_A2 = f_CLK / 8 ≈ 1.25 Hz，记录并断电完成思考题。",
       "measurePoints": ["f_clk", "f_a2"],
       "referenceNets": [
         ["ins-dc-power.V5P", "mux1.VCC", "mux1.CNT_CLR"],

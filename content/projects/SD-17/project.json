@@ -28,28 +28,28 @@
     },
     {
       "id": "wire",
-      "text": "断电接线：+5V→VCC、CH1+(12V)→LAMP_V12、公共地接 V5N/CH1N/GND/LAMP_GND，并连接 DRV_OUT→REL_IN、REL_NO→LAMP_IN，点击“检查接线”。",
+      "text": "断电接线：+5V→+5V 控制电源、CH1+(12V)→+12V 路灯电源、公共地接 V5N/CH1N/GND/路灯负端，并连接 延时驱动输出→继电器控制输入、继电器常开输出→路灯输入端，点击“检查接线”。",
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "stl_test"
     },
     {
       "id": "day_block",
-      "text": "设直流稳压源 CH1=12 V，将直流电压表接 LAMP_IN 与 LAMP_GND；将环境光照设为 500 lx (白天)、声控设为“拍手声 (触发)”，上电验证白天有声音时路灯仍保持熄灭（v_lamp < 0.5 V），记录第 1 行。",
+      "text": "设直流稳压源 CH1=12 V，将直流电压表接 路灯输入端 与 路灯负端；将环境光照设为 500 lx (白天)、声控设为“拍手声 (触发)”，上电验证白天有声音时路灯仍保持熄灭（路灯电压 U_L < 0.5 V），记录第 1 行。",
       "measurePoints": ["v_lamp"],
       "expect": { "measurePoint": "v_lamp", "min": -0.2, "max": 0.5 },
       "dataTable": "stl_test"
     },
     {
       "id": "night_quiet",
-      "text": "将环境光照切至 0 lx (黑夜)、声控切至“安静 (无声)”，观察“黑夜光敏有效”亮起 (H)，但无声音时路灯仍熄灭（v_lamp < 0.5 V），记录第 2 行。",
+      "text": "将环境光照切至 0 lx (黑夜)、声控切至“安静 (无声)”，观察“黑夜光敏有效”亮起 (H)，但无声音时路灯仍熄灭（路灯电压 U_L < 0.5 V），记录第 2 行。",
       "measurePoints": ["v_lamp"],
       "expect": { "measurePoint": "v_lamp", "min": -0.2, "max": 0.5 },
       "dataTable": "stl_test"
     },
     {
       "id": "night_sound",
-      "text": "保持黑夜 (0 lx)，将声控切至“拍手声 (触发)”，观察继电器吸合、路灯点亮（L_LAMP=H，v_lamp ≈ 12 V），记录第 3 行；随后切回“安静”观察延时保持后自动熄灭，断电完成思考题。",
+      "text": "保持黑夜 (0 lx)，将声控切至“拍手声 (触发)”，观察继电器吸合、路灯点亮（L_LAMP=H，路灯电压 U_L ≈ 12 V），记录第 3 行；随后切回“安静”观察延时保持后自动熄灭，断电完成思考题。",
       "measurePoints": ["v_lamp"],
       "expect": { "measurePoint": "v_lamp", "min": 10.5, "max": 12.5 },
       "recordTable": "stl_test",

@@ -27,21 +27,21 @@
     },
     {
       "id": "wire",
-      "text": "断电拖放函数信号发生器与示波器；接 +5V→VCC、公共地，信号源 CH1 同时接 M121_B 与 M123_B，K_CLR 接 M123_CLR，点击“检查接线”。",
+      "text": "断电拖放函数信号发生器与示波器；接 +5V→+5V 电源、公共地，信号源 CH1 同时接 74LS121 触发 B 与 74LS123 触发 1B，清零开关 K0 接 74LS123 清零 /CLR，点击“检查接线”。",
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "mono_test"
     },
     {
       "id": "single_trig",
-      "text": "设信号源 CH1 为 500 Hz（周期 2 ms > 0.7 ms）、5 Vpp、+2.5 V 偏置方波；保持 R_121=10 kΩ（C=100 nF），示波器 CH1 测 M121_Q、CH2 测 M123_Q（时基 500 µs/div）；上电观察两者均输出 500 Hz、脉宽约 0.68 ms 的单稳态脉冲，记录第 1 行。",
+      "text": "设信号源 CH1 为 500 Hz（周期 2 ms > 0.7 ms）、5 Vpp、+2.5 V 偏置方波；保持“74LS121 定时电阻 R1”=10 kΩ（C=100 nF），示波器 CH1 测 74LS121 输出 Q、CH2 测 74LS123 输出 1Q（时基 500 µs/div）；上电观察两者均输出 500 Hz、脉宽约 0.68 ms 的单稳态脉冲，记录第 1 行。",
       "measurePoints": ["f_121", "v_121_vpp", "v_123_mean"],
       "expect": { "measurePoint": "f_121", "min": 480, "max": 520 },
       "dataTable": "mono_test"
     },
     {
       "id": "retrig_compare",
-      "text": "将信号源频率调高至 2 kHz（触发周期 0.5 ms < 0.68 ms 脉宽）：观察不可重触发 74LS121 忽略暂稳期间脉冲退化为二分频 1 kHz 脉冲串，而可重触发 74LS123 被连续重触发并保持持续高电平（v_123_mean > 2.7 V，看门狗/脉冲丢失检测原理）；再拨动 SW_CLR 体验异步清零，记录第 2 行并断电。",
+      "text": "将信号源频率调高至 2 kHz（触发周期 0.5 ms < 0.68 ms 脉宽）：观察不可重触发 74LS121 忽略暂稳期间脉冲退化为二分频 1 kHz 脉冲串，而可重触发 74LS123 被连续重触发并保持持续高电平（1Q 平均电压 > 2.7 V，看门狗/脉冲丢失检测原理）；再拨动“清零开关 K0 (/CLR)”体验异步清零，记录第 2 行并断电。",
       "measurePoints": ["f_121", "v_123_mean"],
       "expect": { "measurePoint": "v_123_mean", "min": 2.7, "max": 4.2 },
       "recordTable": "mono_test",

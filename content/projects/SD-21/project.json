@@ -41,21 +41,21 @@
     },
     {
       "id": "wire",
-      "text": "断电连接 +5V（dig1/spd1 共用）、CH1+(12V)→spd1.VM_IN、公共地，接入光电整形与闸门链路（ENC_RAW→SCH_IN、TACH_OUT→AND_A、GATE_OUT→AND_B、COUNT_OUT→dig1.U1_CP0、RST_AUTO→U1_R0/U2_R0）及二位十进制计数译码连线，点击“检查接线”。",
+      "text": "断电连接 +5V（数字挂箱与光电测速模块 共用）、CH1+(12V)→光电测速模块“+12V 电机电源”、公共地，接入光电整形与闸门链路（码盘原始信号→施密特输入、整形测速脉冲→闸门与门 A、1 s 闸门信号→闸门与门 B、门控计数输出→数字挂箱“U1 CP0”、闸门自动清零→U1 R0/U2 R0）及二位十进制计数译码连线，点击“检查接线”。",
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "spd_test"
     },
     {
       "id": "speed_30",
-      "text": "设直流稳压源 CH1=12 V、电机转速 SPEED_SET=30 r/min、GATE_MODE=1 s 闸门，示波器 CH1 接 TACH_OUT、CH2 接 GATE_OUT（关闭示波器内置信号源，时基 50 ms/div）；上电实测 f_TACH ≈ 30.0 Hz，并观察 dig1 二位数码管在 1 s 闸门结束时锁存显示“30”，记录第 1 行。",
+      "text": "设直流稳压源 CH1=12 V、“电机设定转速”=30 r/min、“测频闸门模式”=1 s 闸门，示波器 CH1 接 整形测速脉冲、CH2 接 1 s 闸门信号（关闭示波器内置信号源，时基 50 ms/div）；上电实测 f_TACH ≈ 30.0 Hz，并观察数字挂箱二位数码管在 1 s 闸门结束时锁存显示“30”，记录第 1 行。",
       "measurePoints": ["f_tach", "v_arm"],
       "expect": { "measurePoint": "f_tach", "min": 28.5, "max": 31.5 },
       "dataTable": "spd_test"
     },
     {
       "id": "speed_60",
-      "text": "在线将电机设定转速调至 SPEED_SET=60 r/min，观察电枢电压上升、示波器测得 f_TACH ≈ 60.0 Hz 且 dig1 二位数码管下一周期刷新显示“60”，记录第 2 行并断电完成思考题。",
+      "text": "在线将“电机设定转速”调至 60 r/min，观察电枢电压上升、示波器测得 f_TACH ≈ 60.0 Hz 且数字挂箱二位数码管下一周期刷新显示“60”，记录第 2 行并断电完成思考题。",
       "measurePoints": ["f_tach", "v_arm"],
       "expect": { "measurePoint": "f_tach", "min": 57.5, "max": 62.5 },
       "recordTable": "spd_test",

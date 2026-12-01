@@ -249,7 +249,7 @@ test('T1.9B B1/B2 空间减法、阶段预设、动态有效构图、免切镜�
 
   // 带电删除触发 Sonner Toast（含“立即断电”按钮）
   await editor().getByRole('button', { name: '删除导线 1', exact: true }).click()
-  const toastAction = page.getByRole('button', { name: '立即断电', exact: true })
+  const toastAction = page.locator('[data-sonner-toast]').getByRole('button', { name: '立即断电', exact: true })
   await expect(toastAction).toBeVisible()
   await toastAction.click()
   await expect(page.getByRole('button', { name: '上电', exact: true })).toHaveAttribute('aria-pressed', 'false')

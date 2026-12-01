@@ -28,21 +28,21 @@
     },
     {
       "id": "wire",
-      "text": "断电按图串联 RLC 回路：信号发生器 CH1→Rs1、Rs2→L1、L2→C1、C2→信号发生器 GND；交流毫伏表先并联接于电容两端 C1–C2（或电阻两端 Rs1–Rs2），点击“检查接线”。",
+      "text": "断电按图串联 RLC 回路：信号发生器 CH1 → Rs1、Rs2 → L1、L2 → C1、C2 → 信号发生器 GND；将交流毫伏表（切换至 3 V 档防超量程）并联接于电容两端 C1–C2，点击“检查接线”。",
       "measurePoints": ["u_c"],
       "checkWiring": true,
       "dataTable": "resonance_curve"
     },
     {
       "id": "peak",
-      "text": "保持 Rs = 51 Ω、f = 5033 Hz（理论谐振点 f0 = 1/(2π√LC) ≈ 5033 Hz），上电读取电容端谐振电压 U_C（约 2.10 Vrms，远超输入端约 0.36 Vrms，呈现显著电压谐振放大特性）。",
+      "text": "保持 Rs = 51 Ω、f = 5033 Hz（理论谐振点 f0 = 1/(2π√LC) ≈ 5033 Hz），交流毫伏表设 3 V 档，上电读取电容端谐振电压 U_C（约 2.10 Vrms，远超输入端约 0.36 Vrms，呈现显著电压谐振放大特性）。",
       "measurePoints": ["u_c"],
       "expect": { "measurePoint": "u_c", "min": 1.85, "max": 2.35 },
       "dataTable": "resonance_curve"
     },
     {
       "id": "sweep",
-      "text": "依次在 2500、3500、4500、5033、5600、6800、8500 Hz 扫频并记录 U_C 至 resonance_curve 表；随后将 Rs 切至 150 Ω（低 Q 档）对比谐振峰值显著下降、通频带变宽的品质因数规律。",
+      "text": "依次在 2500、3500、4500、5033、5600、6800、8500 Hz 扫频并记录 U_C 至“RLC 串联谐振频率扫描记录”表；随后可将 Rs 切至 150 Ω（低 Q 档）对比谐振峰值下降、通频带变宽的规律。",
       "measurePoints": ["u_c"],
       "dataTable": "resonance_curve"
     },

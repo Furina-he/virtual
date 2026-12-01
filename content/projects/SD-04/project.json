@@ -30,27 +30,27 @@
     },
     {
       "id": "wire",
-      "text": "断电连接 +5V/GND，再将 K0→FA_A、K1→FA_B、K2 同时接至 FA_CI 与 AD4_C0，点击“检查接线”。",
+      "text": "断电连接 +5V/GND，再将 K0→183 加数 A、K1→183 加数 B、K2 同时接至 183 进位入 Ci 与 283 低位进位 C0，点击“检查接线”。",
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "adder_test"
     },
     {
       "id": "fa_1bit",
-      "text": "上电，依次拨动 SW_K0/K1/K2 验证 74LS183 全部 8 组 (A,B,Ci) 组合，并重点测记 (1,1,0)（S=0,Co=1）与 (1,1,1)（S=1,Co=1）。",
+      "text": "上电，依次拨动逻辑开关 K0/K1/K2 验证 74LS183 全部 8 组 (A,B,Ci) 组合，并重点测记 (1,1,0)（S=0,Co=1）与 (1,1,1)（S=1,Co=1）。",
       "measurePoints": ["u_fas", "u_faco"],
       "dataTable": "adder_test"
     },
     {
       "id": "fa_4bit",
-      "text": "保持 SW_K2=0（C0=0），确认默认 OP_A=5、OP_B=3 时 74LS283 输出 S3S2S1S0 = 1000 (8)、C4=0；再置 OP_A=9、OP_B=6、SW_K2=1（C0=1），验证全进位链触发 S=0000、C4=1（和为 16）。",
+      "text": "保持逻辑开关 K2=0（C0=0），确认默认“四位操作数 A”=5、“四位操作数 B”=3 时 74LS283 输出 S3S2S1S0 = 1000 (8)、C4=0；再置“四位操作数 A”=9、“四位操作数 B”=6、逻辑开关 K2=1（C0=1），验证全进位链触发 S=0000、C4=1（和为 16）。",
       "measurePoints": ["u_s0", "u_s3", "u_c4"],
       "expect": { "measurePoint": "u_c4", "min": 2.7, "max": 4.2 },
       "dataTable": "adder_test"
     },
     {
       "id": "fa_max",
-      "text": "将 OP_A=15、OP_B=15、SW_K2=1，确认 74LS283 输出全高（1111 + C4=1 = 31）；断电完成数据核对与思考题。",
+      "text": "将“四位操作数 A”=15、“四位操作数 B”=15、逻辑开关 K2=1，确认 74LS283 输出全高（1111 + C4=1 = 31）；断电完成数据核对与思考题。",
       "measurePoints": ["u_s0", "u_s3", "u_c4"],
       "expect": { "measurePoint": "u_s0", "min": 2.7, "max": 4.2 },
       "recordTable": "adder_test",
