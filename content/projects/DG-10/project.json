@@ -59,7 +59,8 @@
     {
       "id": "phasor",
       "text": "保持“稳态点亮”，依次设定交流电源相电压为 180、200、220、240 V，分别用交流电压表测总电压 U（U-N）、镇流器电压 U_L（U-M）与灯管电压 U_A（M-N1），同步记录 I 与 P，验证 U_A + U_L 明显大于 U 且满足电压相量三角形关系。",
-      "measurePoints": ["i_rl", "p_rl", "pf_rl"],
+      "measurePoints": ["u_total", "u_ballast", "u_lamp", "i_rl", "p_rl", "pf_rl"],
+      "sequentialMeasurePoints": ["u_total", "u_ballast", "u_lamp"],
       "dataTable": "phasor_sweep",
       "trials": [
         { "row": 1, "label": "交流相电压 180 V", "settings": { "ins-ac-power.u_phase": 180 } },

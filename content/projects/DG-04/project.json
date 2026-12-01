@@ -17,12 +17,14 @@
       { "id": "phi_ad", "kind": "voltage", "mode": "dcv", "between": ["dc1.KH_A", "dc1.KH_D"] },
       { "id": "phi_bd", "kind": "voltage", "mode": "dcv", "between": ["dc1.KH_B", "dc1.KH_D"] },
       { "id": "phi_cd", "kind": "voltage", "mode": "dcv", "between": ["dc1.KH_C", "dc1.KH_D"] },
+      { "id": "phi_dd", "kind": "voltage", "mode": "dcv", "between": ["dc1.KH_D", "dc1.KH_D"] },
       { "id": "phi_ed", "kind": "voltage", "mode": "dcv", "between": ["dc1.KH_E", "dc1.KH_D"] },
       { "id": "phi_fe", "kind": "voltage", "mode": "dcv", "between": ["dc1.KH_F", "dc1.KH_E"] },
       { "id": "phi_ae", "kind": "voltage", "mode": "dcv", "between": ["dc1.KH_A", "dc1.KH_E"] },
       { "id": "phi_be", "kind": "voltage", "mode": "dcv", "between": ["dc1.KH_B", "dc1.KH_E"] },
       { "id": "phi_ce", "kind": "voltage", "mode": "dcv", "between": ["dc1.KH_C", "dc1.KH_E"] },
-      { "id": "phi_de", "kind": "voltage", "mode": "dcv", "between": ["dc1.KH_D", "dc1.KH_E"] }
+      { "id": "phi_de", "kind": "voltage", "mode": "dcv", "between": ["dc1.KH_D", "dc1.KH_E"] },
+      { "id": "phi_ee", "kind": "voltage", "mode": "dcv", "between": ["dc1.KH_E", "dc1.KH_E"] }
     ]
   },
   "steps": [
@@ -41,16 +43,26 @@
     },
     {
       "id": "ref_d",
-      "text": "以节点 D 为零电位参考点（φ_D = 0 V）：固定电压表负端接 D，正端依次点测 F、A、B、C、E 五个节点，上电将 6 点电位（第 5 行 D 点填 0）记入“六节点电位测量”表的“以 D 为参考”列。",
+      "text": "以 D 为零电位参考点：固定电压表负端接 D，正端依次测 F、A、B、C、D、E。每次断电移表，上电后将电位记录到对应行。第 5 行将两支表笔接在同一节点 D，观察零电位。",
       "measurePoints": ["phi_ad"],
       "expect": { "measurePoint": "phi_ad", "min": 3.85, "max": 4.25 },
+      "trials": [
+        { "row": 1, "label": "F 对 D 的电位" }, { "row": 2, "label": "A 对 D 的电位" },
+        { "row": 3, "label": "B 对 D 的电位" }, { "row": 4, "label": "C 对 D 的电位" },
+        { "row": 5, "label": "D 对 D 的电位" }, { "row": 6, "label": "E 对 D 的电位" }
+      ],
       "dataTable": "potentials"
     },
     {
       "id": "ref_e",
-      "text": "切换节点 E 为零电位参考点（φ_E = 0 V）：断电将电压表负端改接 E，正端依次点测 F、A、B、C、D 五个节点，上电将 6 点电位（第 6 行 E 点填 0）记入“六节点电位测量”表的“以 E 为参考”列。",
+      "text": "切换到参考点 E：断电将电压表负端改接 E，正端依次测 F、A、B、C、D、E。每次断电移表，上电后记录对应行的电位。第 6 行核对参考点 E 的零电位。",
       "measurePoints": ["phi_fe"],
       "expect": { "measurePoint": "phi_fe", "min": 5.85, "max": 6.15 },
+      "trials": [
+        { "row": 1, "label": "F 对 E 的电位" }, { "row": 2, "label": "A 对 E 的电位" },
+        { "row": 3, "label": "B 对 E 的电位" }, { "row": 4, "label": "C 对 E 的电位" },
+        { "row": 5, "label": "D 对 E 的电位" }, { "row": 6, "label": "E 对 E 的电位" }
+      ],
       "dataTable": "potentials"
     },
     {
@@ -68,8 +80,8 @@
       "rows": 6,
       "columns": [
         { "id": "node_idx", "title": "节点序号 (1F~6E)", "unit": "" },
-        { "id": "phi_d", "title": "以 D 为参考 φ(D)", "unit": "V" },
-        { "id": "phi_e", "title": "以 E 为参考 φ(E)", "unit": "V" },
+        { "id": "phi_d", "title": "以 D 为参考 φ(D)", "unit": "V", "measurePoint": "phi_ad", "rowMeasurePoints": ["phi_fd", "phi_ad", "phi_bd", "phi_cd", "phi_dd", "phi_ed"], "captureSteps": ["ref_d"] },
+        { "id": "phi_e", "title": "以 E 为参考 φ(E)", "unit": "V", "measurePoint": "phi_fe", "rowMeasurePoints": ["phi_fe", "phi_ae", "phi_be", "phi_ce", "phi_de", "phi_ee"], "captureSteps": ["ref_e"] },
         { "id": "delta_phi", "title": "电位平移量 Δφ", "unit": "V", "computed": "phi_e-phi_d" }
       ],
       "sanity": [

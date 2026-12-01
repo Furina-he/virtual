@@ -41,14 +41,20 @@
       "text": "保持逻辑开关 K0=0、“连续脉冲频率”=10 Hz，接示波器 CH1→90 时钟 CP0、CH2→90 输出 Q3、GND→GND（时基 0.5 s/div）；上电观察数码管按 0→1→…→9→0 循环计数，测记时钟频率 f_CLK（约 10 Hz）与 Q3 频率 f_Q3（约 1 Hz），验证 8421 十分频。",
       "measurePoints": ["f_clk", "f_q3"],
       "expect": { "measurePoint": "f_q3", "min": 0.9, "max": 1.1 },
-      "dataTable": "cnt90_div"
+      "dataTable": "cnt90_div",
+      "trials": [
+        { "row": 1, "label": "8421 十分频" }
+      ]
     },
     {
       "id": "div2_and_reset",
       "text": "断电将示波器 CH2 改接 90 输出 Q0（时基 0.2 s/div），上电验证 ÷2 关系 Q0 频率 f_Q0 ≈ 5 Hz；运行中拨动逻辑开关 K0=1 确认清零回 0、拨回 0 恢复计数。",
       "measurePoints": ["f_clk", "f_q0"],
       "expect": { "measurePoint": "f_q0", "min": 4.5, "max": 5.5 },
-      "dataTable": "cnt90_div"
+      "dataTable": "cnt90_div",
+      "trials": [
+        { "row": 2, "label": "二分频与清零" }
+      ]
     },
     {
       "id": "mode5421",
@@ -66,14 +72,17 @@
       ],
       "expect": { "measurePoint": "f_q0", "min": 0.9, "max": 1.1 },
       "recordTable": "cnt90_div",
-      "dataTable": "cnt90_div"
+      "dataTable": "cnt90_div",
+      "trials": [
+        { "row": 3, "label": "5421 十分频" }
+      ]
     }
   ],
   "dataTables": [
     {
       "id": "cnt90_div",
       "title": "74LS90 二分频、8421 与 5421 十分频测试",
-      "rows": 2,
+      "rows": 3,
       "columns": [
         { "id": "f_clk", "title": "时钟频率 f_CLK", "unit": "Hz", "measurePoint": "f_clk", "captureSteps": ["bcd8421", "div2_and_reset"] },
         { "id": "f_q0", "title": "Q0 频率", "unit": "Hz", "measurePoint": "f_q0", "captureSteps": ["div2_and_reset", "mode5421"] },

@@ -8,6 +8,7 @@ import {
   type CompetitionState,
   captureMeasurePoint,
   checkStepMeasurements,
+  columnPoint,
   completeTaskStep,
   createCompetitionState,
   createFaultFlowState,
@@ -273,7 +274,8 @@ export function writeTaskCell(
   const activeStep = currentTaskStep(project, update.state)
   const editedColumn = project.dataTables.find((t) => t.id === tableId)?.columns.find((col) => col.id === columnId)
   let stepCaptures = state.stepCaptures
-  if (activeStep && editedColumn?.measurePoint) {
+  const editedPoint = editedColumn && columnPoint(editedColumn, row)
+  if (activeStep && editedColumn) {
     const verified = update.state.verifiedRows?.[activeStep.id]
     if (activeStep.dataTable === tableId && verified?.includes(row + 1)) {
       update.state = {
@@ -285,9 +287,9 @@ export function writeTaskCell(
       }
     }
     const key = stepCaptureKey(activeStep.id, tableId, row)
-    if (stepCaptures[key]?.[editedColumn.measurePoint]) {
+    if (editedPoint && stepCaptures[key]?.[editedPoint]) {
       const nextForStep = { ...stepCaptures[key] }
-      delete nextForStep[editedColumn.measurePoint]
+      delete nextForStep[editedPoint]
       stepCaptures = { ...stepCaptures, [key]: nextForStep }
     }
   }
@@ -388,7 +390,7 @@ export function recordTaskReadings(project: Project): boolean {
   taskStore.setState({ bottomTab: 'data', leftTab: 'steps' })
   if (!active(project)) return false
   const state = taskStore.getState()
-  const step = currentTaskStep(project, state.task)
+  const step = currentTaskStep(project, state.task, state.selectedRow)
   const table = project.dataTables.find((item) => item.id === (step?.dataTable ?? state.selectedTable))
   const required = requiredMeasurements(step)
   if (!table && !required.length) {
@@ -423,9 +425,10 @@ export function recordTaskReadings(project: Project): boolean {
   const activeBoundMeasurePoints = new Set<string>()
   if (table) {
     for (const column of table.columns) {
-      if (!column.measurePoint) continue
+      const pointId = columnPoint(column, row)
+      if (!pointId) continue
       if (column.captureSteps && (!step || !column.captureSteps.includes(step.id))) continue
-      activeBoundMeasurePoints.add(column.measurePoint)
+      activeBoundMeasurePoints.add(pointId)
       const update = recordCurrentReading(project, task, table.id, row, column.id, {
         snapshot,
         selectedMeters: meters,
@@ -433,7 +436,7 @@ export function recordTaskReadings(project: Project): boolean {
         advance: false,
       })
       if (!update.ok || !update.measurement) {
-        failures.set(column.measurePoint, update.message)
+        failures.set(pointId, update.message)
         continue
       }
       task = update.state

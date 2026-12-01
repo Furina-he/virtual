@@ -40,8 +40,27 @@ export function createTaskState(project: Project): TaskState {
   }
 }
 
-export function currentTaskStep(project: Project, state: TaskState): Step | undefined {
-  return project.steps.find((step) => !state.completedSteps.includes(step.id))
+export function columnPoint(column: DataTable['columns'][number], row: number) {
+  return column.rowMeasurePoints?.[row] ?? column.measurePoint
+}
+
+export function currentTaskStep(project: Project, state: TaskState, row?: number): Step | undefined {
+  const step = project.steps.find((entry) => !state.completedSteps.includes(entry.id))
+  if (!step?.trials) return step
+  const columns = project.dataTables
+    .find((t) => t.id === step.dataTable)
+    ?.columns.filter((c) => c.rowMeasurePoints && c.captureSteps?.includes(step.id))
+  if (!columns?.length) return step
+  const activeRow = row ?? (pendingTrial(step, state)?.row ?? step.trials.at(-1)?.row ?? 1) - 1
+  const measurePoints = step.measurePoints?.map(
+    (id) => columns.find((col) => col.measurePoint === id)?.rowMeasurePoints?.[activeRow] ?? id,
+  )
+  return {
+    ...step,
+    measurePoints,
+    expect: step.expect && measurePoints?.includes(step.expect.measurePoint) ? step.expect : undefined,
+    expects: step.expects?.filter((range) => measurePoints?.includes(range.measurePoint)),
+  }
 }
 
 export function scopedReference(project: Project, step?: Step): Project['reference'] {
@@ -171,7 +190,8 @@ export function measureColumn(
   tableId = step?.dataTable ?? step?.recordTable,
 ) {
   const matches = (col: DataTable['columns'][number]) =>
-    col.measurePoint === pointId && (!step || !col.captureSteps || col.captureSteps.includes(step.id))
+    (col.measurePoint === pointId || col.rowMeasurePoints?.includes(pointId)) &&
+    (!step || !col.captureSteps || col.captureSteps.includes(step.id))
   return (
     project.dataTables.find((table) => table.id === tableId)?.columns.find(matches) ??
     project.dataTables.flatMap((table) => table.columns).find(matches)
@@ -243,6 +263,7 @@ export function pendingFault(step: Step, fault?: FaultFlowState): string | undef
  */
 export function allowsSequentialCapture(project: Project, step?: Step): boolean {
   if (!step || step.checkWiring) return false
+  if (step.sequentialMeasurePoints?.length) return true
   const reqIds = requiredMeasurements(step)
   if (reqIds.length <= 1) return false
   const points = reqIds
@@ -281,6 +302,7 @@ export function checkStepMeasurements(
       measurement = capture.measurement
     } else if (
       allowSequentialCapture &&
+      (!step.sequentialMeasurePoints || step.sequentialMeasurePoints.includes(id)) &&
       (capture.reason === 'not-connected' || capture.reason === 'not-current') &&
       evidence.recordedCaptures?.[id]?.measurePoint === id &&
       Number.isFinite(evidence.recordedCaptures[id].referenceValueSI)
@@ -301,7 +323,7 @@ export function completeTaskStep(
   stepId: string,
   evidence: CompletionEvidence = {},
 ): TaskUpdate {
-  const step = currentTaskStep(project, state)
+  const step = currentTaskStep(project, state, evidence.row)
   if (!step || step.id !== stepId) return failure(state, '请先完成当前步骤，不能跳过或重复完成步骤。')
   const fault = pendingFault(step, evidence.faultFlow)
   if (fault) return failure(state, fault)
@@ -333,7 +355,7 @@ export function recordCurrentReading(
   const activeStep = currentTaskStep(project, state)
   if (column?.captureSteps && (!activeStep || !column.captureSteps.includes(activeStep.id)))
     return failure(state, '该列不属于当前测量阶段，保留已记录的数据。')
-  const point = project.reference.measurePoints.find((item) => item.id === column?.measurePoint)
+  const point = column && project.reference.measurePoints.find((item) => item.id === columnPoint(column, row))
   if (!column || !point) return failure(state, '该列未绑定可记录的测量点，请手动填写或选择其他列。')
   const capture = captureMeasurePoint(evidence.snapshot, point, evidence.selectedMeters?.[point.id], column.title)
   if (!capture.ok) return failure(state, capture.message)

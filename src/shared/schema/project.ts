@@ -61,6 +61,7 @@ export const Column = z.object({
   unit: z.string().optional(),
   // 绑定测量点后可用"记录当前读数"（TSK-03）
   measurePoint: z.string().min(1).optional(),
+  rowMeasurePoints: z.array(z.string().min(1)).optional(),
   computed: z.string().optional(),
   captureSteps: z.array(z.string().min(1)).min(1).optional(),
 })
@@ -125,6 +126,7 @@ export const Step = z.object({
   referenceNets: z.array(z.array(JackRef).min(2)).min(1).optional(),
   checkWiring: z.boolean().optional(),
   wiringMeasurePoints: z.array(z.string().min(1)).min(1).optional(),
+  sequentialMeasurePoints: z.array(z.string().min(1)).min(2).optional(),
   faultMilestone: z.enum(['drawn', 'measured', 'verified']).optional(),
   overloadHint: z.object({ control: JackRef, text: z.string().min(1) }).optional(),
   trials: z
@@ -215,6 +217,17 @@ export const Project = z
     const tables = new Map(p.dataTables.map((t) => [t.id, new Set(t.columns.map((c) => c.id))]))
     const steps = new Set(p.steps.map((step) => step.id))
     p.steps.forEach((s, i) => {
+      if (
+        s.sequentialMeasurePoints?.some(
+          (id) =>
+            !s.measurePoints?.includes(id) || p.reference.measurePoints.find((mp) => mp.id === id)?.kind !== 'voltage',
+        )
+      )
+        ctx.addIssue({
+          code: 'custom',
+          path: ['steps', i, 'sequentialMeasurePoints'],
+          message: '轮流移表只允许本步骤声明的电压测点',
+        })
       if (s.referenceNets) validateNets(s.referenceNets, ['steps', i, 'referenceNets'])
       if (s.expect && !points.has(s.expect.measurePoint))
         ctx.addIssue({
@@ -265,6 +278,17 @@ export const Project = z
     p.dataTables.forEach((table, i) => {
       const dependencies = new Map<string, string[]>()
       table.columns.forEach((column, j) => {
+        if (
+          column.rowMeasurePoints &&
+          (!column.measurePoint ||
+            column.rowMeasurePoints.length !== table.rows ||
+            column.rowMeasurePoints.some((id) => !points.has(id)))
+        )
+          ctx.addIssue({
+            code: 'custom',
+            path: ['dataTables', i, 'columns', j, 'rowMeasurePoints'],
+            message: '逐行测点须覆盖每行并绑定已声明的测项',
+          })
         if (column.measurePoint && !points.has(column.measurePoint))
           ctx.addIssue({
             code: 'custom',

@@ -50,7 +50,11 @@
       "text": "保持逻辑开关 K2=0（C0=0），确认默认“四位操作数 A”=5、“四位操作数 B”=3 时 74LS283 输出 S3S2S1S0 = 1000 (8)、C4=0；再置“四位操作数 A”=9、“四位操作数 B”=6、逻辑开关 K2=1（C0=1），验证全进位链触发 S=0000、C4=1（和为 16）。",
       "measurePoints": ["u_s0", "u_s3", "u_c4"],
       "expect": { "measurePoint": "u_c4", "min": 2.7, "max": 4.2 },
-      "dataTable": "adder_test"
+      "dataTable": "adder_test",
+      "trials": [
+        { "row": 3, "label": "A=5、B=3、C0=0", "settings": { "ar1.OP_A": 5, "ar1.OP_B": 3, "ar1.SW_K2": 0 }, "checkRange": false },
+        { "row": 4, "label": "A=9、B=6、C0=1", "settings": { "ar1.OP_A": 9, "ar1.OP_B": 6, "ar1.SW_K2": 1 } }
+      ]
     },
     {
       "id": "fa_max",
@@ -58,14 +62,17 @@
       "measurePoints": ["u_s0", "u_s3", "u_c4"],
       "expect": { "measurePoint": "u_s0", "min": 2.7, "max": 4.2 },
       "recordTable": "adder_test",
-      "dataTable": "adder_test"
+      "dataTable": "adder_test",
+      "trials": [
+        { "row": 5, "label": "A=15、B=15、C0=1", "settings": { "ar1.OP_A": 15, "ar1.OP_B": 15, "ar1.SW_K2": 1 } }
+      ]
     }
   ],
   "dataTables": [
     {
       "id": "adder_test",
       "title": "74LS183 一位全加器与 74LS283 四位超前进位加法测试",
-      "rows": 4,
+      "rows": 5,
       "columns": [
         { "id": "u_fas", "title": "183 和 S", "unit": "V", "measurePoint": "u_fas", "captureSteps": ["fa_1bit"] },
         { "id": "u_faco", "title": "183 进位 Co", "unit": "V", "measurePoint": "u_faco", "captureSteps": ["fa_1bit"] },

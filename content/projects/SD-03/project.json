@@ -42,7 +42,10 @@
       "text": "保持逻辑开关 K3=1（G1=1 使能）、CBA=000，上电确认 /Y0=L（<0.5 V），/Y3//Y5//Y7=H，151 Y=L、153 1Y=L，记录第 1 行。",
       "measurePoints": ["u_y0", "u_y3", "u_y5", "u_y7", "u_m151", "u_m153"],
       "expect": { "measurePoint": "u_y0", "min": -0.2, "max": 0.5 },
-      "dataTable": "msi_truth"
+      "dataTable": "msi_truth",
+      "trials": [
+        { "row": 1, "label": "译码器使能，地址 000", "settings": { "msi1.SW_K0": 0, "msi1.SW_K1": 0, "msi1.SW_K2": 0, "msi1.SW_K3": 1 } }
+      ]
     },
     {
       "id": "addr_sweep",
@@ -60,14 +63,17 @@
       "text": "验证逻辑开关 K3=0（G1=0）时 74LS138 输出全高；可选在右栏“排故”面板抽取使能/选通故障进行定位修复演练；断电完成思考题。",
       "measurePoints": ["u_y0", "u_m151", "u_m153"],
       "recordTable": "msi_truth",
-      "dataTable": "msi_truth"
+      "dataTable": "msi_truth",
+      "trials": [
+        { "row": 5, "label": "译码器禁能，/Y0、/Y3、/Y5、/Y7 均为高电平", "settings": { "msi1.SW_K3": 0 } }
+      ]
     }
   ],
   "dataTables": [
     {
       "id": "msi_truth",
       "title": "74LS138 译码器与 74LS151/153 数据选择器逻辑测试",
-      "rows": 4,
+      "rows": 5,
       "columns": [
         { "id": "u_y0", "title": "138 /Y0", "unit": "V", "measurePoint": "u_y0", "captureSteps": ["addr_000", "addr_sweep", "fault_drill"] },
         { "id": "u_y3", "title": "138 /Y3", "unit": "V", "measurePoint": "u_y3", "captureSteps": ["addr_000", "addr_sweep"] },

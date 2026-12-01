@@ -38,28 +38,39 @@
       "text": "上电，在默认“四位操作数 A”=5、“四位操作数 B”=3 下确认 O(A>B)=H（≈3.4 V）、O(A=B)=L、O(A<B)=L；随后将“四位操作数 A”调至 3、“四位操作数 B”调至 11，确认 O(A<B)=H。",
       "measurePoints": ["u_ogt", "u_oeq", "u_olt"],
       "expect": { "measurePoint": "u_ogt", "min": 2.7, "max": 4.2 },
-      "dataTable": "cmp_truth"
+      "dataTable": "cmp_truth",
+      "trials": [
+        { "row": 1, "label": "A=5、B=3", "settings": { "ar1.OP_A": 5, "ar1.OP_B": 3 } },
+        { "row": 2, "label": "A=3、B=11", "settings": { "ar1.OP_A": 3, "ar1.OP_B": 11 }, "checkRange": false }
+      ]
     },
     {
       "id": "eq_single",
       "text": "将“四位操作数 A”=9、“四位操作数 B”=9（A=B），保持级联输入 I(>,=,<)=(0,1,0)，确认 O(A=B)=H、其余为 L。",
       "measurePoints": ["u_ogt", "u_oeq", "u_olt"],
       "expect": { "measurePoint": "u_oeq", "min": 2.7, "max": 4.2 },
-      "dataTable": "cmp_truth"
+      "dataTable": "cmp_truth",
+      "trials": [
+        { "row": 3, "label": "A=B=9，级联输入相等", "settings": { "ar1.OP_A": 9, "ar1.OP_B": 9, "ar1.SW_K0": 0, "ar1.SW_K1": 0, "ar1.SW_K3": 1 } }
+      ]
     },
     {
       "id": "cascade",
       "text": "保持“四位操作数 A”=9、“四位操作数 B”=9，切换级联开关逻辑开关 K3=0、逻辑开关 K0=1（模拟低位片 A>B），验证 O(A>B) 立即翻高；再置逻辑开关 K0=0、逻辑开关 K1=1 验证 O(A<B)=H；断电完成思考题。",
       "measurePoints": ["u_ogt", "u_oeq", "u_olt"],
       "recordTable": "cmp_truth",
-      "dataTable": "cmp_truth"
+      "dataTable": "cmp_truth",
+      "trials": [
+        { "row": 4, "label": "A=B=9，低位片大于", "settings": { "ar1.OP_A": 9, "ar1.OP_B": 9, "ar1.SW_K0": 1, "ar1.SW_K1": 0, "ar1.SW_K3": 0 } },
+        { "row": 5, "label": "A=B=9，低位片小于", "settings": { "ar1.OP_A": 9, "ar1.OP_B": 9, "ar1.SW_K0": 0, "ar1.SW_K1": 1, "ar1.SW_K3": 0 } }
+      ]
     }
   ],
   "dataTables": [
     {
       "id": "cmp_truth",
       "title": "74LS85 四位数值比较与级联扩展测试",
-      "rows": 4,
+      "rows": 5,
       "columns": [
         { "id": "u_ogt", "title": "O(A>B)", "unit": "V", "measurePoint": "u_ogt", "captureSteps": ["gt_lt", "eq_single", "cascade"] },
         { "id": "u_oeq", "title": "O(A=B)", "unit": "V", "measurePoint": "u_oeq", "captureSteps": ["gt_lt", "eq_single", "cascade"] },

@@ -1,6 +1,7 @@
 import { isMeasurementInstrument } from '@domain/instruments'
 import {
   buildStepViewList,
+  columnPoint,
   compactDeviceName,
   currentTaskStep,
   GUIDE_MODE_LABELS,
@@ -215,7 +216,7 @@ function TaskCellInput({
   const dirty = useRef(false)
   const errorId = useId()
   const captureId = useId()
-  const point = project.reference.measurePoints.find((item) => item.id === column.measurePoint)
+  const point = project.reference.measurePoints.find((item) => item.id === columnPoint(column, row))
   const siUnit = point ? measurementUnit(point) : (column.unit ?? '')
   useEffect(() => {
     if (!editing.current && !dirty.current) {
@@ -262,7 +263,7 @@ function TaskCellInput({
         data-table-id={tableId}
         data-column-id={column.id}
         data-row-index={row}
-        data-measure-point={column.measurePoint ?? ''}
+        data-measure-point={point?.id ?? ''}
         data-captured-from={capture?.instanceId ?? ''}
         data-captured-channel={capture?.channelId ?? ''}
         data-reference-value-si={capture?.referenceValueSI}

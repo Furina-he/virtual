@@ -13,6 +13,7 @@ import {
   observeFaultSymptom,
   recordCurrentReading,
   recordFaultMeasurement,
+  recordMultiRowReading,
   repairFault,
   scopedReference,
   startFaultSession,
@@ -480,18 +481,29 @@ describe('M2 B1（DG-01~09）真实 ngspice 金标准验证', () => {
     const nodes = ['KH_F', 'KH_A', 'KH_B', 'KH_C', 'KH_D', 'KH_E'] as const
     const phiD: number[] = []
     const phiE: number[] = []
-    let task = createTaskState(project)
-
-    for (const [idx, node] of nodes.entries()) {
-      const dVal = node === 'KH_D' ? 0 : defined((await measurePotential(node, 'KH_D')).rawV['ins-dc-voltmeter'], 'd')
-      const eRes = node === 'KH_E' ? undefined : await measurePotential(node, 'KH_E')
-      if (idx === 0 && eRes) assertWiringClean(project, 'ref_e', eRes.plan)
-      const eVal = node === 'KH_E' ? 0 : defined(eRes?.rawV['ins-dc-voltmeter'], 'e')
-      phiD.push(dVal)
-      phiE.push(eVal)
-      task = writeTableCell(project, task, 'potentials', idx, 'node_idx', idx + 1).state
-      task = writeTableCell(project, task, 'potentials', idx, 'phi_d', dVal).state
-      task = writeTableCell(project, task, 'potentials', idx, 'phi_e', eVal).state
+    let task = { ...createTaskState(project), completedSteps: ['prepare', 'wire'] }
+    for (const [reference, column, stepId, series] of [
+      ['KH_D', 'phi_d', 'ref_d', phiD],
+      ['KH_E', 'phi_e', 'ref_e', phiE],
+    ] as const) {
+      for (const [idx, node] of nodes.entries()) {
+        const measurement = await measurePotential(node, reference)
+        if (stepId === 'ref_e' && idx === 0) assertWiringClean(project, stepId, measurement.plan)
+        series.push(defined(measurement.rawV['ins-dc-voltmeter'], column))
+        task = writeTableCell(project, task, 'potentials', idx, 'node_idx', idx + 1).state
+        const result = recordMultiRowReading(project, task, 'potentials', {
+          targetRow: 'next',
+          snapshot: measurement.snapshot,
+          advanceRow: true,
+        })
+        expect(result.recordedRow).toBe(idx)
+        expect(result.measurements.map((m) => m.measurePoint)).toEqual([
+          `phi_${node.slice(-1).toLowerCase()}${reference.slice(-1).toLowerCase()}`,
+        ])
+        expect(result.state.tables.potentials?.[idx]?.[column]).toBeCloseTo(series[idx] ?? NaN, 2)
+        expect(result.state.completedSteps.includes(stepId)).toBe(idx === nodes.length - 1)
+        task = result.state
+      }
     }
     // 全部 6 个节点满足恒定平移量 φ(E) - φ(D) = U_DE（≤ 1 mV 误差）
     const shift = defined(phiE[4], 'u_de')

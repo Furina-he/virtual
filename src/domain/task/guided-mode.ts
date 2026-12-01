@@ -4,6 +4,7 @@ import { type CapturedMeasurement, captureMeasurePoint, type MeasurementSnapshot
 import {
   type CompletionEvidence,
   checkStepMeasurements,
+  columnPoint,
   completeTaskStep,
   currentTaskStep,
   pendingTrial,
@@ -260,8 +261,7 @@ export function recordMultiRowReading(
       message: '当前项目没有可记录的数据表，请选择已配置的数据表。',
     }
   }
-  const step = currentTaskStep(project, state)
-  const pending = pendingTrial(step, state)
+  const pending = pendingTrial(currentTaskStep(project, state), state)
   const resolvedRow =
     options.targetRow === 'next'
       ? pending
@@ -280,6 +280,7 @@ export function recordMultiRowReading(
     }
   }
 
+  const step = currentTaskStep(project, state, resolvedRow)
   const trial = step?.trials?.find((t) => t.row === resolvedRow + 1)
   if (
     step?.trials &&
@@ -302,9 +303,10 @@ export function recordMultiRowReading(
   let ambiguousCandidates: string[] | undefined
 
   for (const column of table.columns) {
-    if (!column.measurePoint) continue
+    const pointId = columnPoint(column, resolvedRow)
+    if (!pointId) continue
     if (column.captureSteps && (!step || !column.captureSteps.includes(step.id))) continue
-    const point = project.reference.measurePoints.find((item) => item.id === column.measurePoint)
+    const point = project.reference.measurePoints.find((item) => item.id === pointId)
     if (point) {
       const probe = captureMeasurePoint(options.snapshot, point, options.selectedMeters?.[point.id])
       if (!probe.ok && probe.reason === 'ambiguous' && probe.candidates?.length) {
@@ -318,7 +320,7 @@ export function recordMultiRowReading(
       advance: false,
     })
     if (!update.ok || !update.measurement) {
-      failures.set(column.measurePoint, update.message)
+      failures.set(pointId, update.message)
       continue
     }
     nextState = update.state

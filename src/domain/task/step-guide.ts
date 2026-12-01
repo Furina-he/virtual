@@ -23,6 +23,7 @@ import type { FaultFlowState } from './fault-flow.ts'
 import type { MeasurementSnapshot } from './measurements.ts'
 import {
   allowsSequentialCapture,
+  columnPoint,
   currentTaskStep,
   measureColumn,
   pendingFault,
@@ -1122,7 +1123,7 @@ export function deriveStepGuide({
   instrumentStatuses,
   faultFlow,
 }: StepGuideInput): StepGuide {
-  const step = currentTaskStep(project, taskState)
+  const step = currentTaskStep(project, taskState, selectedRow)
   const totalSteps = project.steps.length
   if (!step) {
     return {
@@ -1441,6 +1442,7 @@ export function deriveStepGuide({
             : []
     const alreadyCaptured =
       isSequentialStep &&
+      (!step.sequentialMeasurePoints || group.mps.every((mp) => step.sequentialMeasurePoints?.includes(mp.id))) &&
       Boolean(capturedMeasurePoints) &&
       group.mps.every((entry) => capturedMeasurePoints?.has(entry.id))
     const connected = detectConnectedMeter(mp, checkInput, ref, expected, rawFull, wired, group.differential)
@@ -2271,7 +2273,8 @@ export function deriveStepGuide({
   const activeMeasureIds = new Set(activeMeasurements.flatMap((m) => m.measurePointIds))
   const hasUnrecordedColumn = Boolean(
     currentStepTable?.columns.some((col) => {
-      if (!col.measurePoint || !activeMeasureIds.has(col.measurePoint)) return false
+      const pointId = columnPoint(col, effectiveRow)
+      if (!pointId || !activeMeasureIds.has(pointId)) return false
       if (col.captureSteps && !col.captureSteps.includes(step.id)) return false
       const val = activeStepRowValues?.[col.id]
       return typeof val !== 'number' || !Number.isFinite(val)
@@ -2454,7 +2457,7 @@ export function deriveStepGuide({
       hasUnrecordedColumn ||
       (trial && !missingTableColumns.length) ||
       (!isSequentialStep && reqMeasureIds.some((id) => !capturedMeasurePoints?.has(id))) ||
-      (isSequentialStep && capturedCount < measurements.length))
+      (isSequentialStep && !missingTableColumns.length && capturedCount < measurements.length))
   ) {
     const activeNames =
       activeMeasurements.map((m) => m.title).join('、') || reqMeasureIds.map((id) => mpLabels[id]).join('、')

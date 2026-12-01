@@ -41,14 +41,27 @@
       "text": "保持逻辑开关 K3=1（/EI=1 禁能），上电观察 /A2~/A0、/GS、/EO 全部为高电平（≈3.4 V），记录第 1 行。",
       "measurePoints": ["u_a2", "u_a1", "u_a0", "u_gs", "u_eo"],
       "expect": { "measurePoint": "u_eo", "min": 2.7, "max": 4.2 },
-      "dataTable": "enc_truth"
+      "dataTable": "enc_truth",
+      "trials": [
+        { "row": 1, "label": "禁能，/EI=1", "settings": { "msi1.SW_K3": 1 } }
+      ]
     },
     {
       "id": "idle_and_single",
       "text": "置逻辑开关 K0=1、逻辑开关 K1=1、逻辑开关 K2=1、逻辑开关 K3=0（/EI=0 且无输入请求），确认 /EO=L、/GS=H；随后利用“148 辅助编码请求”旋钮与逻辑开关 K0/K1 分别单路拉低 /I0~/I6，核对反码输出。",
       "measurePoints": ["u_a2", "u_a1", "u_a0", "u_gs", "u_eo"],
       "expect": { "measurePoint": "u_eo", "min": -0.2, "max": 0.5 },
-      "dataTable": "enc_truth"
+      "dataTable": "enc_truth",
+      "trials": [
+        { "row": 2, "label": "使能，无输入请求", "settings": { "msi1.SW_K0": 1, "msi1.SW_K1": 1, "msi1.SW_K2": 1, "msi1.SW_K3": 0, "msi1.ENC_EXT": 0 } },
+        { "row": 3, "label": "只将 /I0 拉低", "settings": { "msi1.SW_K0": 1, "msi1.SW_K1": 1, "msi1.SW_K2": 1, "msi1.SW_K3": 0, "msi1.ENC_EXT": 1 }, "checkRange": false },
+        { "row": 4, "label": "只将 /I1 拉低", "settings": { "msi1.SW_K0": 0, "msi1.SW_K1": 1, "msi1.SW_K2": 1, "msi1.SW_K3": 0, "msi1.ENC_EXT": 0 }, "checkRange": false },
+        { "row": 5, "label": "只将 /I2 拉低", "settings": { "msi1.SW_K0": 1, "msi1.SW_K1": 1, "msi1.SW_K2": 1, "msi1.SW_K3": 0, "msi1.ENC_EXT": 2 }, "checkRange": false },
+        { "row": 6, "label": "只将 /I3 拉低", "settings": { "msi1.SW_K0": 1, "msi1.SW_K1": 1, "msi1.SW_K2": 1, "msi1.SW_K3": 0, "msi1.ENC_EXT": 3 }, "checkRange": false },
+        { "row": 7, "label": "只将 /I4 拉低", "settings": { "msi1.SW_K0": 1, "msi1.SW_K1": 0, "msi1.SW_K2": 1, "msi1.SW_K3": 0, "msi1.ENC_EXT": 0 }, "checkRange": false },
+        { "row": 8, "label": "只将 /I5 拉低", "settings": { "msi1.SW_K0": 1, "msi1.SW_K1": 1, "msi1.SW_K2": 1, "msi1.SW_K3": 0, "msi1.ENC_EXT": 4 }, "checkRange": false },
+        { "row": 9, "label": "只将 /I6 拉低", "settings": { "msi1.SW_K0": 1, "msi1.SW_K1": 1, "msi1.SW_K2": 1, "msi1.SW_K3": 0, "msi1.ENC_EXT": 5 }, "checkRange": false }
+      ]
     },
     {
       "id": "priority",
@@ -56,14 +69,17 @@
       "measurePoints": ["u_a2", "u_a1", "u_a0", "u_gs", "u_eo"],
       "expect": { "measurePoint": "u_gs", "min": -0.2, "max": 0.5 },
       "recordTable": "enc_truth",
-      "dataTable": "enc_truth"
+      "dataTable": "enc_truth",
+      "trials": [
+        { "row": 10, "label": "同时请求 /I1、/I4、/I7", "settings": { "msi1.SW_K0": 0, "msi1.SW_K1": 0, "msi1.SW_K2": 0, "msi1.SW_K3": 0, "msi1.ENC_EXT": 0 } }
+      ]
     }
   ],
   "dataTables": [
     {
       "id": "enc_truth",
       "title": "74LS148 优先编码器使能、空闲与优先级测试",
-      "rows": 4,
+      "rows": 10,
       "columns": [
         { "id": "u_a2", "title": "编码 /A2", "unit": "V", "measurePoint": "u_a2", "captureSteps": ["disabled", "idle_and_single", "priority"] },
         { "id": "u_a1", "title": "编码 /A1", "unit": "V", "measurePoint": "u_a1", "captureSteps": ["disabled", "idle_and_single", "priority"] },
