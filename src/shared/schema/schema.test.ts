@@ -173,7 +173,13 @@ describe('SaveFile', () => {
 
 describe('Settings', () => {
   it('空对象取默认值', () => {
-    expect(Settings.parse({})).toEqual({ quality: 'medium', theme: 'light', fontScale: 1, guideMode: 'guided' })
+    expect(Settings.parse({})).toEqual({
+      quality: 'medium',
+      theme: 'light',
+      fontScale: 1,
+      guideMode: 'guided',
+      autoOpenQuickTargetDock: true,
+    })
   })
   it('非法画质档与字号倍率', () => {
     expect(pathsOf(Settings.safeParse({ quality: 'ultra', fontScale: 2 }))).toEqual(['quality', 'fontScale'])
