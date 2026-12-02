@@ -1,27 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" width="820" height="440">
-  <rect width="820" height="440" fill="#f8fafc"/>
-  <text x="410" y="30" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f172a">SD-20 秒脉冲信号发生器原理图（32768 Hz 晶振 + CD4060 + 74LS74）</text>
-  <rect x="40" y="130" width="175" height="140" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="127" y="165" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">32.768 kHz 晶振</text>
-  <text x="127" y="198" text-anchor="middle" font-size="12" fill="#334155">XTAL_32768 行为源</text>
-  <text x="127" y="228" text-anchor="middle" font-size="11" fill="#475569">基准频率 2^15 Hz</text>
-  <rect x="275" y="95" width="235" height="210" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="392" y="128" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">CD4060（14 级分频）</text>
-  <text x="392" y="160" text-anchor="middle" font-size="12" fill="#334155">PHI_I ← XTAL_OUT</text>
-  <text x="392" y="188" text-anchor="middle" font-size="12" fill="#334155">Q10=32 Hz · Q12=8 Hz · Q13=4 Hz</text>
-  <text x="392" y="216" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">Q14 = 32768 / 2^14 = 2.000 Hz</text>
-  <text x="392" y="250" text-anchor="middle" font-size="11" fill="#475569">K_MR → C4060_MR (高有效清零)</text>
-  <rect x="570" y="120" width="210" height="160" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-  <text x="675" y="152" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">74LS74（二分频）</text>
-  <text x="675" y="184" text-anchor="middle" font-size="12" fill="#334155">FF_CP ← Q14 (2 Hz)</text>
-  <text x="675" y="212" text-anchor="middle" font-size="12" fill="#334155">反馈：FF_NQ → FF_D</text>
-  <text x="675" y="242" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">FF_Q = 1.000 Hz 秒脉冲</text>
-  <line x1="215" y1="200" x2="275" y2="200" stroke="#0f172a" stroke-width="2"/>
-  <line x1="510" y1="200" x2="570" y2="200" stroke="#0f172a" stroke-width="2"/>
-  <circle cx="215" cy="200" r="4" fill="#2563eb" data-jack="sec1.XTAL_OUT"/>
-  <circle cx="275" cy="200" r="4" fill="#16a34a" data-jack="sec1.C4060_PHI"/>
-  <circle cx="510" cy="200" r="4" fill="#16a34a" data-jack="sec1.C4060_Q14"/>
-  <circle cx="570" cy="200" r="4" fill="#d97706" data-jack="sec1.FF_CP"/>
-  <circle cx="780" cy="200" r="4" fill="#dc2626" data-jack="sec1.FF_Q"/>
-  <text x="410" y="405" text-anchor="middle" font-size="12" fill="#64748b">+5V→VCC，GND→GND，XTAL_OUT→C4060_PHI，K_MR→C4060_MR，C4060_Q14→FF_CP，FF_NQ→FF_D</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 480" role="img" aria-labelledby="title desc">
+  <title id="title">SD-20 石英晶体秒脉冲信号发生器（32.768 kHz + CD4060 + 74LS74）原理图</title>
+  <desc id="desc">秒脉冲信号发生器电路板 · 32768 Hz 晶振 → CD4060 14 级分频 (Q14 = 2 Hz) → 74LS74 二分频输出 1.000 Hz 秒脉冲</desc>
+  <style>
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 13px; }
+    .title { font-size: 19px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 13px; font-weight: 600; fill: #1e3a8a; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; fill: #27272a; }
+    .jlabel { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; fill: #18181b; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #d97706; stroke-width: 1.8; stroke-dasharray: 4 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+  </style>
+  <rect width="980" height="480" fill="#ffffff"/>
+  <text x="490" y="30" class="title">SD-20 石英晶体秒脉冲信号发生器（32.768 kHz + CD4060 + 74LS74）原理图</text>
+  <text x="490" y="52" class="sub">秒脉冲信号发生器电路板 · 32768 Hz 晶振 → CD4060 14 级分频 (Q14 = 2 Hz) → 74LS74 二分频输出 1.000 Hz 秒脉冲</text>
+  <path class="pwr" d="M55 80 H925"/>
+  <path class="gnd" d="M55 420 H925"/>
+  <path class="gnd" d="M925 420 V430 M915 430 H935 M919 435 H931 M922.5 440 H927.5"/>
+  <rect x="65" y="155" width="145" height="125" rx="4" class="zone"/>
+  <text x="137" y="176" text-anchor="middle" class="sec">32.768 kHz 晶振</text>
+  <path class="wire" d="M100 220 H122 M122 204 V236 M152 204 V236 M152 220 H210"/>
+  <rect x="128" y="206" width="18" height="28" class="comp"/>
+  <text x="137" y="264" text-anchor="middle" class="small">XTAL 32768 Hz</text>
+  <rect x="65" y="305" width="145" height="65" rx="4" class="ic"/>
+  <text x="137" y="342" text-anchor="middle" style="font-weight:600">清零开关 K_MR</text>
+  <rect x="320" y="140" width="220" height="235" rx="4" class="ic"/>
+  <text x="430" y="162" text-anchor="middle" style="font-weight:600">CD4060</text>
+  <text x="430" y="179" text-anchor="middle" class="small">14 级二进制串行分频器</text>
+  <path class="wire" d="M320 215 L328 220 L320 225"/>
+  <text x="332" y="224" class="pin">PHI_I (时钟)</text>
+  <text x="328" y="339" class="pin">MR (高清零)</text>
+  <text x="532" y="199" text-anchor="end" class="pin">Q10 (32 Hz)</text>
+  <text x="532" y="244" text-anchor="end" class="pin">Q12 (8 Hz)</text>
+  <text x="532" y="289" text-anchor="end" class="pin">Q13 (4 Hz)</text>
+  <text x="532" y="334" text-anchor="end" class="pin">Q14 (2 Hz)</text>
+  <rect x="665" y="165" width="195" height="190" rx="4" class="ic"/>
+  <text x="762.5" y="187" text-anchor="middle" style="font-weight:600">74LS74</text>
+  <text x="762.5" y="204" text-anchor="middle" class="small">D 触发器 ÷2 (T′ 分频)</text>
+  <text x="673" y="239" class="pin">D (接 /Q)</text>
+  <path class="wire" d="M665 310 L673 315 L665 320"/>
+  <text x="677" y="319" class="pin">CP (↑)</text>
+  <text x="852" y="229" text-anchor="end" class="pin">Q (1 Hz)</text>
+  <circle cx="864.5" cy="305" r="4.5" class="bubble"/>
+  <text x="852" y="309" text-anchor="end" class="pin">/Q</text>
+  <path class="ext" d="M210 220 H320 M210 335 H320 M540 330 H625 V315 H665 M865 305 H900 V390 H635 V235 H665"/>
+  <path class="wire" d="M540 240 H585 M860 225 H915"/>
+  <path class="pwr" d="M430 80 V140 M762 80 V165"/>
+  <path class="gnd" d="M430 375 V420 M762 355 V420"/>
+  <g id="JACK_ins_dc_power_V5P" data-jack="ins-dc-power.V5P"><circle cx="90" cy="80" r="5" class="jack-pwr"/><text x="90" y="69" text-anchor="middle" class="jlabel">+5V (V5P)</text></g>
+  <g id="JACK_sec1_VCC" data-jack="sec1.VCC"><circle cx="430" cy="80" r="5" class="jack-pwr"/><text x="430" y="69" text-anchor="middle" class="jlabel">VCC</text></g>
+  <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="90" cy="420" r="5" class="jack-gnd"/><text x="90" y="438" text-anchor="middle" class="jlabel">GND (V5N)</text></g>
+  <g id="JACK_sec1_GND" data-jack="sec1.GND"><circle cx="430" cy="420" r="5" class="jack-gnd"/><text x="430" y="438" text-anchor="middle" class="jlabel">GND</text></g>
+  <g id="JACK_sec1_XTAL_OUT" data-jack="sec1.XTAL_OUT"><circle cx="225" cy="220" r="5" class="jack"/><text x="225" y="209" text-anchor="middle" class="jlabel">XTAL_OUT</text></g>
+  <g id="JACK_sec1_C4060_PHI" data-jack="sec1.C4060_PHI"><circle cx="305" cy="220" r="5" class="jack"/><text x="305" y="209" text-anchor="middle" class="jlabel">C4060_PHI</text></g>
+  <g id="JACK_sec1_K_MR" data-jack="sec1.K_MR"><circle cx="225" cy="335" r="5" class="jack"/><text x="225" y="324" text-anchor="middle" class="jlabel">K_MR</text></g>
+  <g id="JACK_sec1_C4060_MR" data-jack="sec1.C4060_MR"><circle cx="305" cy="335" r="5" class="jack"/><text x="305" y="324" text-anchor="middle" class="jlabel">C4060_MR</text></g>
+  <g id="JACK_sec1_C4060_Q12" data-jack="sec1.C4060_Q12"><circle cx="585" cy="240" r="5" class="jack"/><text x="585" y="229" text-anchor="middle" class="jlabel">Q12 (8 Hz)</text></g>
+  <g id="JACK_sec1_C4060_Q14" data-jack="sec1.C4060_Q14"><circle cx="585" cy="330" r="5" class="jack"/><text x="585" y="319" text-anchor="middle" class="jlabel">Q14 (2 Hz)</text></g>
+  <g id="JACK_sec1_FF_D" data-jack="sec1.FF_D"><circle cx="648" cy="235" r="5" class="jack"/><text x="648" y="224" text-anchor="middle" class="jlabel">FF_D</text></g>
+  <g id="JACK_sec1_FF_CP" data-jack="sec1.FF_CP"><circle cx="648" cy="315" r="5" class="jack"/><text x="648" y="331" text-anchor="middle" class="jlabel">FF_CP</text></g>
+  <g id="JACK_sec1_FF_Q" data-jack="sec1.FF_Q"><circle cx="915" cy="225" r="5" class="jack"/><text x="915" y="214" text-anchor="middle" class="jlabel">FF_Q (1 Hz)</text></g>
+  <g id="JACK_sec1_FF_NQ" data-jack="sec1.FF_NQ"><circle cx="895" cy="305" r="5" class="jack"/><text x="895" y="294" text-anchor="middle" class="jlabel">FF_NQ</text></g>
+  <text x="490" y="466" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>
 </svg>

@@ -38,11 +38,12 @@ export function registerPanelWindows(): void {
       existing.focus()
       return true
     }
+    const isSchematic = panelId === 'schematic'
     const win = new BrowserWindow({
-      width: 640,
-      height: 480,
-      minWidth: 320,
-      minHeight: 240,
+      width: isSchematic ? 920 : 640,
+      height: isSchematic ? 640 : 480,
+      minWidth: isSchematic ? 480 : 320,
+      minHeight: isSchematic ? 360 : 240,
       title: typeof title === 'string' ? title : panelId,
       icon: appIconPath(),
       autoHideMenuBar: true,

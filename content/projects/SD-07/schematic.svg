@@ -1,37 +1,108 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 320" width="740" height="320" font-family="sans-serif" font-size="13">
-  <rect width="740" height="320" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="20" y="28" font-size="16" font-weight="bold" fill="#0f172a">SD-07 RS (74LS00) / D (74LS74) / JK (74LS112) 触发器功能测试原理图</text>
-  <circle cx="50" cy="56" r="5" fill="#dc2626" data-jack="ff1.VCC"/><text x="62" y="60" fill="#dc2626">+5V</text>
-  <circle cx="135" cy="56" r="5" fill="#0f172a" data-jack="ff1.GND"/><text x="147" y="60">GND</text>
-  <circle cx="240" cy="56" r="5" fill="#2563eb" data-jack="ff1.CP_MAN"/><text x="252" y="60" fill="#2563eb">CP_MAN</text>
-  <circle cx="375" cy="56" r="5" fill="#2563eb" data-jack="ff1.CLK_OUT"/><text x="387" y="60" fill="#2563eb">CLK_OUT</text>
-  <rect x="30" y="84" width="110" height="205" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="44" y="106" font-weight="bold" fill="#1d4ed8">逻辑开关</text>
-  <circle cx="130" cy="134" r="5" fill="#d97706" data-jack="ff1.K0"/><text x="40" y="138">K0 (/PRE)</text>
-  <circle cx="130" cy="176" r="5" fill="#d97706" data-jack="ff1.K1"/><text x="40" y="180">K1 (/CLR)</text>
-  <circle cx="130" cy="218" r="5" fill="#d97706" data-jack="ff1.K2"/><text x="40" y="222">K2 (D/J)</text>
-  <circle cx="130" cy="260" r="5" fill="#d97706" data-jack="ff1.K3"/><text x="40" y="264">K3 (K)</text>
-  <rect x="180" y="84" width="155" height="205" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <text x="195" y="108" font-weight="bold" fill="#15803d">RS (74LS00)</text>
-  <circle cx="180" cy="144" r="5" fill="#d97706" data-jack="ff1.RS_S"/><text x="192" y="148">/S</text>
-  <circle cx="180" cy="186" r="5" fill="#d97706" data-jack="ff1.RS_R"/><text x="192" y="190">/R</text>
-  <circle cx="335" cy="144" r="5" fill="#dc2626" data-jack="ff1.RS_Q"/><text x="308" y="148">Q</text>
-  <circle cx="335" cy="186" r="5" fill="#dc2626" data-jack="ff1.RS_NQ"/><text x="302" y="190">/Q</text>
-  <rect x="370" y="84" width="155" height="205" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
-  <text x="385" y="108" font-weight="bold" fill="#854d0e">D (74LS74 ↑)</text>
-  <circle cx="370" cy="136" r="5" fill="#d97706" data-jack="ff1.D_PRE"/><text x="382" y="140">/PRE</text>
-  <circle cx="370" cy="172" r="5" fill="#d97706" data-jack="ff1.D_CLR"/><text x="382" y="176">/CLR</text>
-  <circle cx="370" cy="208" r="5" fill="#d97706" data-jack="ff1.D_D"/><text x="382" y="212">D</text>
-  <circle cx="370" cy="244" r="5" fill="#2563eb" data-jack="ff1.D_CP"/><text x="382" y="248">CP ↑</text>
-  <circle cx="525" cy="160" r="5" fill="#dc2626" data-jack="ff1.D_Q"/><text x="498" y="164">Q</text>
-  <circle cx="525" cy="212" r="5" fill="#dc2626" data-jack="ff1.D_NQ"/><text x="492" y="216">/Q</text>
-  <rect x="560" y="84" width="155" height="205" rx="6" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
-  <text x="572" y="108" font-weight="bold" fill="#be123c">JK (74LS112 ↓)</text>
-  <circle cx="560" cy="134" r="5" fill="#d97706" data-jack="ff1.JK_PRE"/><text x="572" y="138">/PRE</text>
-  <circle cx="560" cy="166" r="5" fill="#d97706" data-jack="ff1.JK_CLR"/><text x="572" y="170">/CLR</text>
-  <circle cx="560" cy="198" r="5" fill="#d97706" data-jack="ff1.JK_J"/><text x="572" y="202">J</text>
-  <circle cx="560" cy="230" r="5" fill="#d97706" data-jack="ff1.JK_K"/><text x="572" y="234">K</text>
-  <circle cx="560" cy="262" r="5" fill="#2563eb" data-jack="ff1.JK_CP"/><text x="572" y="266">/CP ↓</text>
-  <circle cx="715" cy="166" r="5" fill="#dc2626" data-jack="ff1.JK_Q"/><text x="688" y="170">Q</text>
-  <circle cx="715" cy="220" r="5" fill="#dc2626" data-jack="ff1.JK_NQ"/><text x="682" y="224">/Q</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" role="img" aria-labelledby="title desc">
+  <title id="title">SD-07 基本 RS（74LS00）、D（74LS74）与 JK（74LS112）触发器原理图</title>
+  <desc id="desc">触发器功能实验箱 · K0/K1 接置位/清零端，K2/K3 接 D/J/K，CP_MAN 单脉冲触发，分频阶段 CLK_OUT 接 JK /CP</desc>
+  <style>
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 13px; }
+    .title { font-size: 19px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 13px; font-weight: 600; fill: #1e3a8a; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; fill: #27272a; }
+    .jlabel { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; fill: #18181b; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #d97706; stroke-width: 1.8; stroke-dasharray: 4 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+  </style>
+  <rect width="1040" height="560" fill="#ffffff"/>
+  <text x="520" y="30" class="title">SD-07 基本 RS（74LS00）、D（74LS74）与 JK（74LS112）触发器原理图</text>
+  <text x="520" y="52" class="sub">触发器功能实验箱 · K0/K1 接置位/清零端，K2/K3 接 D/J/K，CP_MAN 单脉冲触发，分频阶段 CLK_OUT 接 JK /CP</text>
+  <path class="pwr" d="M50 80 H990"/>
+  <path class="gnd" d="M50 500 H990"/>
+  <path class="gnd" d="M990 500 V510 M980 510 H1000 M984 515 H996 M987.5 520 H992.5"/>
+  <rect x="45" y="130" width="125" height="315" rx="4" class="ic"/>
+  <text x="107" y="156" text-anchor="middle" style="font-weight:600">激励与脉冲</text>
+  <rect x="230" y="128" width="215" height="190" rx="4" class="zone"/>
+  <text x="337" y="148" text-anchor="middle" class="sec">基本 RS (74LS00 交叉与非)</text>
+  <path class="ic" d="M290 170 H314 A20 20 0 0 1 314 210 H290 Z"/>
+  <circle cx="338.5" cy="190" r="4.5" class="bubble"/><text x="309" y="194" text-anchor="middle" class="pin">&amp;amp;</text>
+  <path class="ic" d="M290 255 H314 A20 20 0 0 1 314 295 H290 Z"/>
+  <circle cx="338.5" cy="275" r="4.5" class="bubble"/><text x="309" y="279" text-anchor="middle" class="pin">&amp;amp;</text>
+  <path class="wire" d="M250 180 H290 M250 285 H290 M343 190 H415 M343 275 H415"/>
+  <path class="wire" d="M365 190 V220 L272 250 V265 H290 M365 275 V245 L272 215 V200 H290"/>
+  <circle cx="365" cy="190" r="3" class="node"/><circle cx="365" cy="275" r="3" class="node"/>
+  <rect x="495" y="128" width="180" height="195" rx="4" class="ic"/>
+  <text x="585" y="150" text-anchor="middle" style="font-weight:600">74LS74</text>
+  <text x="585" y="167" text-anchor="middle" class="small">上升沿 D 触发器</text>
+  <circle cx="490.5" cy="180" r="4.5" class="bubble"/>
+  <text x="503" y="184" class="pin">/PRE</text>
+  <circle cx="490.5" cy="218" r="4.5" class="bubble"/>
+  <text x="503" y="222" class="pin">/CLR</text>
+  <text x="503" y="260" class="pin">D</text>
+  <path class="wire" d="M495 289 L503 294 L495 299"/>
+  <text x="507" y="298" class="pin">CP</text>
+  <text x="667" y="214" text-anchor="end" class="pin">Q</text>
+  <circle cx="679.5" cy="268" r="4.5" class="bubble"/>
+  <text x="667" y="272" text-anchor="end" class="pin">/Q</text>
+  <rect x="760" y="128" width="185" height="235" rx="4" class="ic"/>
+  <text x="852.5" y="150" text-anchor="middle" style="font-weight:600">74LS112</text>
+  <text x="852.5" y="167" text-anchor="middle" class="small">下降沿 JK 触发器</text>
+  <circle cx="755.5" cy="180" r="4.5" class="bubble"/>
+  <text x="768" y="184" class="pin">/PRE</text>
+  <circle cx="755.5" cy="216" r="4.5" class="bubble"/>
+  <text x="768" y="220" class="pin">/CLR</text>
+  <text x="768" y="256" class="pin">J</text>
+  <text x="768" y="292" class="pin">K</text>
+  <path class="wire" d="M760 319 L768 324 L760 329"/>
+  <circle cx="755.5" cy="324" r="4.5" class="bubble"/>
+  <text x="772" y="328" class="pin">/CP</text>
+  <text x="937" y="219" text-anchor="end" class="pin">Q</text>
+  <circle cx="949.5" cy="275" r="4.5" class="bubble"/>
+  <text x="937" y="279" text-anchor="end" class="pin">/Q</text>
+  <path class="ext" d="M170 180 H250 M250 180 V106 H465 V180 H490 M465 106 H730 V180 H755"/>
+  <path class="ext" d="M170 285 H250 M215 285 V355 H465 V218 H490 M465 355 H730 V216 H755"/>
+  <path class="ext" d="M170 330 H455 V256 H495 M455 375 H720 V252 H760 M455 256 V375"/>
+  <path class="ext" d="M170 375 H435 V395 H715 V288 H760"/>
+  <path class="ext" d="M170 415 H480 V294 H495 M480 415 H705 V324 H755"/>
+  <path class="alt" d="M170 445 H740 V324 H755"/>
+  <path class="wire" d="M675 210 H702 M680 268 H702 M945 215 H975 M950 275 H975"/>
+  <path class="pwr" d="M585 80 V128 M852 80 V128"/>
+  <path class="gnd" d="M585 323 V500 M852 363 V500"/>
+  <g id="JACK_ins_dc_power_V5P" data-jack="ins-dc-power.V5P"><circle cx="85" cy="80" r="5" class="jack-pwr"/><text x="85" y="69" text-anchor="middle" class="jlabel">+5V (V5P)</text></g>
+  <g id="JACK_ff1_VCC" data-jack="ff1.VCC"><circle cx="585" cy="80" r="5" class="jack-pwr"/><text x="585" y="69" text-anchor="middle" class="jlabel">VCC</text></g>
+  <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="85" cy="500" r="5" class="jack-gnd"/><text x="85" y="518" text-anchor="middle" class="jlabel">GND (V5N)</text></g>
+  <g id="JACK_ff1_GND" data-jack="ff1.GND"><circle cx="585" cy="500" r="5" class="jack-gnd"/><text x="585" y="518" text-anchor="middle" class="jlabel">GND</text></g>
+  <g id="JACK_ff1_K0" data-jack="ff1.K0"><circle cx="170" cy="180" r="5" class="jack"/><text x="156" y="184" text-anchor="end" class="jlabel">K0</text></g>
+  <g id="JACK_ff1_K1" data-jack="ff1.K1"><circle cx="170" cy="285" r="5" class="jack"/><text x="156" y="289" text-anchor="end" class="jlabel">K1</text></g>
+  <g id="JACK_ff1_K2" data-jack="ff1.K2"><circle cx="170" cy="330" r="5" class="jack"/><text x="156" y="334" text-anchor="end" class="jlabel">K2</text></g>
+  <g id="JACK_ff1_K3" data-jack="ff1.K3"><circle cx="170" cy="375" r="5" class="jack"/><text x="156" y="379" text-anchor="end" class="jlabel">K3</text></g>
+  <g id="JACK_ff1_CP_MAN" data-jack="ff1.CP_MAN"><circle cx="170" cy="415" r="5" class="jack"/><text x="156" y="419" text-anchor="end" class="jlabel">CP_MAN</text></g>
+  <g id="JACK_ff1_CLK_OUT" data-jack="ff1.CLK_OUT"><circle cx="170" cy="445" r="5" class="jack"/><text x="156" y="449" text-anchor="end" class="jlabel">CLK_OUT</text></g>
+  <g id="JACK_ff1_RS_S" data-jack="ff1.RS_S"><circle cx="250" cy="180" r="5" class="jack"/><text x="250" y="170" text-anchor="middle" class="jlabel">RS_S</text></g>
+  <g id="JACK_ff1_RS_R" data-jack="ff1.RS_R"><circle cx="250" cy="285" r="5" class="jack"/><text x="250" y="301" text-anchor="middle" class="jlabel">RS_R</text></g>
+  <g id="JACK_ff1_RS_Q" data-jack="ff1.RS_Q"><circle cx="415" cy="190" r="5" class="jack"/><text x="415" y="180" text-anchor="middle" class="jlabel">RS_Q</text></g>
+  <g id="JACK_ff1_RS_NQ" data-jack="ff1.RS_NQ"><circle cx="415" cy="275" r="5" class="jack"/><text x="415" y="291" text-anchor="middle" class="jlabel">RS_NQ</text></g>
+  <g id="JACK_ff1_D_PRE" data-jack="ff1.D_PRE"><circle cx="485" cy="180" r="5" class="jack"/><text x="485" y="170" text-anchor="middle" class="jlabel">D_PRE</text></g>
+  <g id="JACK_ff1_D_CLR" data-jack="ff1.D_CLR"><circle cx="485" cy="218" r="5" class="jack"/><text x="475" y="222" text-anchor="end" class="jlabel">D_CLR</text></g>
+  <g id="JACK_ff1_D_D" data-jack="ff1.D_D"><circle cx="485" cy="256" r="5" class="jack"/><text x="475" y="260" text-anchor="end" class="jlabel">D_D</text></g>
+  <g id="JACK_ff1_D_CP" data-jack="ff1.D_CP"><circle cx="485" cy="294" r="5" class="jack"/><text x="485" y="310" text-anchor="middle" class="jlabel">D_CP</text></g>
+  <g id="JACK_ff1_D_Q" data-jack="ff1.D_Q"><circle cx="702" cy="210" r="5" class="jack"/><text x="702" y="200" text-anchor="middle" class="jlabel">D_Q</text></g>
+  <g id="JACK_ff1_D_NQ" data-jack="ff1.D_NQ"><circle cx="702" cy="268" r="5" class="jack"/><text x="702" y="284" text-anchor="middle" class="jlabel">D_NQ</text></g>
+  <g id="JACK_ff1_JK_PRE" data-jack="ff1.JK_PRE"><circle cx="750" cy="180" r="5" class="jack"/><text x="750" y="170" text-anchor="middle" class="jlabel">JK_PRE</text></g>
+  <g id="JACK_ff1_JK_CLR" data-jack="ff1.JK_CLR"><circle cx="750" cy="216" r="5" class="jack"/><text x="740" y="220" text-anchor="end" class="jlabel">JK_CLR</text></g>
+  <g id="JACK_ff1_JK_J" data-jack="ff1.JK_J"><circle cx="750" cy="252" r="5" class="jack"/><text x="740" y="256" text-anchor="end" class="jlabel">JK_J</text></g>
+  <g id="JACK_ff1_JK_K" data-jack="ff1.JK_K"><circle cx="750" cy="288" r="5" class="jack"/><text x="740" y="292" text-anchor="end" class="jlabel">JK_K</text></g>
+  <g id="JACK_ff1_JK_CP" data-jack="ff1.JK_CP"><circle cx="750" cy="324" r="5" class="jack"/><text x="750" y="340" text-anchor="middle" class="jlabel">JK_CP</text></g>
+  <g id="JACK_ff1_JK_Q" data-jack="ff1.JK_Q"><circle cx="975" cy="215" r="5" class="jack"/><text x="975" y="205" text-anchor="middle" class="jlabel">JK_Q</text></g>
+  <g id="JACK_ff1_JK_NQ" data-jack="ff1.JK_NQ"><circle cx="975" cy="275" r="5" class="jack"/><text x="975" y="291" text-anchor="middle" class="jlabel">JK_NQ</text></g>
+  <text x="520" y="546" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>
 </svg>

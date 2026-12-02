@@ -1,6 +1,6 @@
 import { deriveQuickTargetHints, type GuideMode, type StepGuide } from '@domain/task'
 import type { CheckInput } from '@domain/wiring-check'
-import { AlertTriangle, Cable, Gauge, Search, X } from 'lucide-react'
+import { AlertTriangle, Cable, Gauge, PanelRightClose, PanelRightOpen, Search } from 'lucide-react'
 import { useEffect, useId, useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -15,6 +15,7 @@ import {
   type WiringJack,
 } from '@/features/practice/wiring-state'
 import { cn } from '@/lib/utils'
+import { settingsStore, useSettings } from '@/stores/settings'
 import { catalog } from './asset-catalog'
 import { useBenchView } from './bench-view'
 
@@ -56,16 +57,21 @@ export function QuickTargetWiringDock({
   const pendingRewire = useCircuit((state) => state.pendingRewire)
   const wires = useCircuit((state) => state.wires)
   const placed = useCircuit((state) => state.placedInstruments)
+  const autoOpen = useSettings((state) => state.settings.autoOpenQuickTargetDock)
+  const manualOpen = useBenchView((state) => state.quickTargetDockManualOpen)
+  const isDraggingWire = useBenchView((state) => state.isDraggingWire)
   const placements = useActivePlacements()
   const jacks = useWiringJacks()
   const [query, setQuery] = useState('')
   const [continuous, setContinuous] = useState(false)
   const switchId = useId()
+  const autoOpenSwitchId = useId()
 
   useEffect(() => {
     if (!pending) {
       setQuery('')
       setContinuous(false)
+      useBenchView.getState().setQuickTargetDockManualOpen(null)
     }
   }, [pending])
 
@@ -162,14 +168,32 @@ export function QuickTargetWiringDock({
     })
   }, [pending, pendingRewire, jacks, query, placementInfo, desktopIds])
 
-  if (!pending) return null
+  if (!pending || isDraggingWire) return null
+
+  const expanded = manualOpen !== null ? manualOpen : autoOpen
+  if (!expanded) {
+    return (
+      <Button
+        size="xs"
+        variant="outline"
+        data-quick-target-expand
+        aria-label="展开快捷接线落点"
+        title="展开快捷接线落点面板（保持当前拉线）"
+        className="absolute top-11 right-2.5 z-20 gap-1 bg-background/95 shadow-sm"
+        onClick={() => useBenchView.getState().setQuickTargetDockManualOpen(true)}
+      >
+        <PanelRightOpen className="size-3.5" />
+        <span>快捷落点</span>
+      </Button>
+    )
+  }
 
   return (
     <aside
       aria-label="快捷接线落点"
       data-quick-target-dock
       data-source-jack={pending}
-      className="absolute top-11 right-2.5 bottom-2.5 z-20 flex w-64 flex-col rounded-md border bg-background/95 shadow-md"
+      className="absolute top-11 right-2.5 bottom-2.5 z-20 flex w-56 xl:w-64 flex-col rounded-md border bg-background/95 shadow-md"
     >
       <div className="flex shrink-0 items-center justify-between gap-2 border-b px-2.5 py-2">
         <div className="min-w-0">
@@ -181,10 +205,12 @@ export function QuickTargetWiringDock({
         <Button
           size="icon-xs"
           variant="ghost"
-          aria-label="关闭快捷落点"
-          onClick={() => circuitStore.getState().cancelConnection()}
+          aria-label="收起快捷落点"
+          title="收起快捷落点面板（保持当前拉线，按 Esc 或点左上角 × 取消）"
+          data-quick-target-collapse
+          onClick={() => useBenchView.getState().setQuickTargetDockManualOpen(false)}
         >
-          <X />
+          <PanelRightClose />
         </Button>
       </div>
       <div className="shrink-0 space-y-2 border-b p-2">
@@ -197,6 +223,22 @@ export function QuickTargetWiringDock({
             aria-label="搜索快捷落点"
             data-quick-target-search
             className="h-7 pl-7 text-xs"
+          />
+        </div>
+        <div className="flex items-center justify-between gap-2">
+          <label htmlFor={autoOpenSwitchId} className="truncate text-xs text-muted-foreground">
+            接线时自动弹出
+          </label>
+          <Switch
+            id={autoOpenSwitchId}
+            size="sm"
+            aria-label="接线时自动弹出快捷落点"
+            data-auto-quick-target-switch
+            checked={autoOpen}
+            onCheckedChange={(checked) => {
+              useBenchView.getState().setQuickTargetDockManualOpen(null)
+              void settingsStore.getState().updateSettings({ autoOpenQuickTargetDock: checked })
+            }}
           />
         </div>
         {!pendingRewire && (

@@ -150,6 +150,7 @@ describe('scene reset', () => {
     store.getState().addWire('new.POS', 'new.NEG')
     expect(Object.keys(store.temporal.getState().pastStates[0] ?? {}).sort()).toEqual([
       'controlValues',
+      'moduleSlots',
       'placedInstruments',
       'wires',
     ])
@@ -459,6 +460,7 @@ describe('zundo graph history', () => {
     store.setState({ activeFault: 'test-fault' })
     expect(Object.keys(store.temporal.getState().pastStates[0] ?? {}).sort()).toEqual([
       'controlValues',
+      'moduleSlots',
       'placedInstruments',
       'wires',
     ])
@@ -682,5 +684,59 @@ describe('T1.9A WIR-04 rewireEndpoint and optional polarity wire coloring', () =
     expect(store.getState().completeConnection('board.J2')).toBe(true)
     expect(store.getState().wires[4]?.b).toBe('board.J2')
     expect(store.getState().pendingRewire).toBeNull()
+  })
+})
+
+describe('T3.5-UX layout arrangement (moduleSlots & desktop instrument move/swap)', () => {
+  it('moves and swaps desktop instruments while preserving wires and supporting single-step undo/redo', () => {
+    const store = createCircuitStore(['supply.POS'], undefined, placementOptions)
+    store.getState().placeInstrument(desktop)
+    store.getState().placeInstrument({ ...desktop, instanceId: 'meter2', slot: 'SLOT_DESK_2' })
+    store.getState().addWire('supply.POS', 'meter1.VOHM')
+    store.getState().addWire('meter1.COM', 'meter2.COM')
+    const wiresBefore = store.getState().wires
+
+    // Swap SLOT_DESK_1 <-> SLOT_DESK_2 atomically; wires remain untouched
+    expect(store.getState().moveInstrument('meter1', 'SLOT_DESK_2')).toBe(true)
+    expect(store.getState().placedInstruments.find((item) => item.instanceId === 'meter1')?.slot).toBe('SLOT_DESK_2')
+    expect(store.getState().placedInstruments.find((item) => item.instanceId === 'meter2')?.slot).toBe('SLOT_DESK_1')
+    expect(store.getState().wires).toBe(wiresBefore)
+
+    // Free offset adjustment on own slot
+    expect(store.getState().moveInstrument('meter1', 'SLOT_DESK_2', [0.05, -0.02])).toBe(true)
+    expect(store.getState().placedInstruments.find((item) => item.instanceId === 'meter1')?.offsetXZ).toEqual([
+      0.05, -0.02,
+    ])
+    expect(store.getState().wires).toBe(wiresBefore)
+
+    // Undo reverts offsetXZ, second undo reverts swap
+    expect(store.getState().undo()).toBe(true)
+    expect(store.getState().placedInstruments.find((item) => item.instanceId === 'meter1')?.offsetXZ).toBeUndefined()
+    expect(store.getState().undo()).toBe(true)
+    expect(store.getState().placedInstruments.find((item) => item.instanceId === 'meter1')?.slot).toBe('SLOT_DESK_1')
+    expect(store.getState().wires).toBe(wiresBefore)
+
+    // Redo restores swap
+    expect(store.getState().redo()).toBe(true)
+    expect(store.getState().placedInstruments.find((item) => item.instanceId === 'meter1')?.slot).toBe('SLOT_DESK_2')
+  })
+
+  it('moves module slots, tracks moduleSlots in undo history, and blocks layout edits while powered', () => {
+    const store = createCircuitStore(['board.J0', 'supply.POS'], undefined, placementOptions)
+    store.getState().addWire('supply.POS', 'board.J0')
+    expect(store.getState().moveModuleSlot('board', 'SLOT_BOX_L2')).toBe(true)
+    expect(store.getState().moduleSlots).toEqual({ board: 'SLOT_BOX_L2' })
+    expect(store.getState().wires).toHaveLength(1)
+
+    // Undo cleanly reverts moduleSlots back to undefined
+    expect(store.getState().undo()).toBe(true)
+    expect(store.getState().moduleSlots).toBeUndefined()
+    expect(store.getState().redo()).toBe(true)
+    expect(store.getState().moduleSlots).toEqual({ board: 'SLOT_BOX_L2' })
+
+    // Power-on blocks both moveModuleSlot and moveInstrument
+    store.getState().togglePower()
+    expect(store.getState().moveModuleSlot('board', 'SLOT_BOX_L1')).toBe(false)
+    expect(store.getState().notice).toBe(POWERED_INSTRUMENT_NOTICE)
   })
 })

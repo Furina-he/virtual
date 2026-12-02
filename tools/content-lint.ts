@@ -11,6 +11,7 @@ import { scopeSettingValid } from '../src/domain/instruments/scope.ts'
 import { signalSettingValid } from '../src/domain/instruments/signal.ts'
 import { clampKnobValue } from '../src/shared/knob-value.ts'
 import { BenchScene, Instrument, LearnResource, Module, Project } from '../src/shared/schema/index.ts'
+import { extractSchematicJackLinks } from '../src/shared/schematic-link.ts'
 
 export type LintIssue = { file: string; path: string; message: string }
 
@@ -193,7 +194,27 @@ export function lintProjectGuide(file: string, markdown: string): LintIssue[] {
   return issues
 }
 
-export function lintProjectSchematic(file: string, svgText: string): LintIssue[] {
+export type SchematicLintOptions = {
+  /** 正式项目参考网表与步骤网表中引用的合法模块侧插孔集合；传入且 ≥ 2 个时校验电路图连线基元与全量绑定覆盖。 */
+  requiredModuleJacks?: readonly string[]
+  /** 正式项目参考网表与步骤网表中引用的外部电源/信号源插孔（已映射为运行时实例名，如 generator1.CH1）。 */
+  requiredExternalJacks?: readonly string[]
+  /** 当前项目运行时全部可用插孔列表，用于复用运行时唯一短名解析规则（防多模块同名短 ID 歧义）。 */
+  availableJackRefs?: readonly string[]
+}
+
+function countCircuitWireSegments(svgText: string): number {
+  let count = 0
+  for (const match of svgText.matchAll(/<path\b[^>]*\bd\s*=\s*"([^"]+)"/gi)) {
+    const d = match[1] ?? ''
+    const moves = d.match(/[Mm]/g)
+    count += moves ? moves.length : 1
+  }
+  count += (svgText.match(/<(?:line|polyline|polygon)\b/gi) ?? []).length
+  return count
+}
+
+export function lintProjectSchematic(file: string, svgText: string, options?: SchematicLintOptions): LintIssue[] {
   const issues: LintIssue[] = []
   if (!/<svg\b[\s\S]*<\/svg>/i.test(svgText)) {
     issues.push({ file, path: 'schematic.svg', message: '原理图 schematic.svg 内容不是有效的 SVG 文件' })
@@ -201,6 +222,42 @@ export function lintProjectSchematic(file: string, svgText: string): LintIssue[]
   }
   if (EXTERNAL_SVG_RESOURCE_RE.test(svgText)) {
     issues.push({ file, path: 'schematic.svg', message: '原理图禁止引用外部网络资源（NFR-09）' })
+    return issues
+  }
+  const required = options?.requiredModuleJacks
+  if (required && required.length >= 2) {
+    if (countCircuitWireSegments(svgText) < 3) {
+      issues.push({
+        file,
+        path: 'schematic.svg',
+        message: '原理图缺少有效电路连线图元（不得以无连线文字卡片代替正式原理图）',
+      })
+    }
+    const available = options.availableJackRefs ?? [...required, ...(options.requiredExternalJacks ?? [])]
+    const linked = new Set(extractSchematicJackLinks(svgText, available).map((link) => link.jackRef))
+    const missing = required.filter((ref) => !linked.has(ref))
+    if (missing.length > 0) {
+      issues.push({
+        file,
+        path: 'schematic.svg',
+        message: `原理图缺少模块参考插孔唯一绑定（${missing.length} 处）：${missing.slice(0, 6).join('、')}`,
+      })
+    }
+    const requiredExternal = options.requiredExternalJacks ?? []
+    if (requiredExternal.length > 0) {
+      const moduleInstances = new Set(required.map((ref) => ref.split('.')[0]))
+      const hasAnyExternalBinding = [...linked].some((ref) => !moduleInstances.has(ref.split('.')[0]))
+      if (hasAnyExternalBinding) {
+        const missingExt = requiredExternal.filter((ref) => !linked.has(ref))
+        if (missingExt.length > 0) {
+          issues.push({
+            file,
+            path: 'schematic.svg',
+            message: `原理图缺少参考接线所需外接电源/信号源插孔绑定（${missingExt.length} 处）：${missingExt.slice(0, 6).join('、')}`,
+          })
+        }
+      }
+    }
   }
   return issues
 }
@@ -409,7 +466,52 @@ export function lintContent(root: string): LintIssue[] {
         issues.push({ file: schematicFile, path: 'schematic.svg', message: '缺少项目原理图 schematic.svg' })
       }
     } else {
-      issues.push(...lintProjectSchematic(schematicFile, readFileSync(schematicFull, 'utf8')))
+      const desktopInstancePrefix: Record<string, string> = {
+        'ins-func-gen': 'generator1',
+        'ins-oscilloscope': 'scope1',
+        'ins-multimeter': 'meter1',
+      }
+      const moduleInstanceIds = new Set(p.modules.map((m) => m.instanceId))
+      const availableJackRefs: string[] = []
+      for (const m of p.modules) {
+        const mod = modules.get(m.moduleId)
+        for (const j of mod?.jacks ?? []) availableJackRefs.push(`${m.instanceId}.${j.id}`)
+      }
+      for (const ins of instruments.values()) {
+        if (ins.mounting === 'fixed') {
+          for (const j of ins.jacks) availableJackRefs.push(`${ins.id}.${j.id}`)
+        } else if (p.allowedInstruments.includes(ins.id)) {
+          const pref = desktopInstancePrefix[ins.id]
+          if (pref) for (const j of ins.jacks) availableJackRefs.push(`${pref}.${j.id}`)
+        }
+      }
+      const availableSet = new Set(availableJackRefs)
+      const requiredModuleJacks = new Set<string>()
+      const requiredExternalJacks = new Set<string>()
+      const collectRef = (ref: string) => {
+        const [inst = '', jack = ''] = ref.split('.')
+        if (moduleInstanceIds.has(inst) && jacksOf.get(inst)?.has(jack)) {
+          requiredModuleJacks.add(ref)
+          return
+        }
+        const mapped = desktopInstancePrefix[inst] ? `${desktopInstancePrefix[inst]}.${jack}` : ref
+        if (availableSet.has(mapped)) requiredExternalJacks.add(mapped)
+      }
+      for (const net of p.reference.nets) for (const ref of net) collectRef(ref)
+      for (const step of p.steps) for (const net of step.referenceNets ?? []) for (const ref of net) collectRef(ref)
+      issues.push(
+        ...lintProjectSchematic(
+          schematicFile,
+          readFileSync(schematicFull, 'utf8'),
+          p.validation
+            ? undefined
+            : {
+                requiredModuleJacks: [...requiredModuleJacks].sort(),
+                requiredExternalJacks: [...requiredExternalJacks].sort(),
+                availableJackRefs,
+              },
+        ),
+      )
     }
   }
 

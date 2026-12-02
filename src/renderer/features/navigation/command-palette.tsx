@@ -1,4 +1,16 @@
-import { BookOpen, FolderKanban, Home, Info, Monitor, Moon, Settings as SettingsIcon, Sun } from 'lucide-react'
+import {
+  BookOpen,
+  Cable,
+  ExternalLink,
+  FolderKanban,
+  Home,
+  Info,
+  LayoutGrid,
+  Monitor,
+  Moon,
+  Settings as SettingsIcon,
+  Sun,
+} from 'lucide-react'
 import { useEffect } from 'react'
 import { useHotkeys } from 'react-hotkeys-hook'
 import { useNavigate } from 'react-router'
@@ -18,6 +30,7 @@ import { AboutDialog } from '@/features/settings/about-dialog'
 import { SettingsDialog } from '@/features/settings/settings-dialog'
 import { settingsStore, useSettings } from '@/stores/settings'
 import { taskStore } from '@/stores/task'
+import { useBenchView } from '@/three/bench-view'
 
 export function GlobalCommandAndSettings() {
   const navigate = useNavigate()
@@ -119,6 +132,31 @@ export function GlobalCommandAndSettings() {
               >
                 {settings.theme === 'light' ? <Moon /> : <Sun />}
                 <span>切换为{settings.theme === 'light' ? '深色' : '浅色'}主题</span>
+              </CommandItem>
+              <CommandItem
+                value="接线自动弹出快捷落点 侧边栏 quick target dock"
+                onSelect={() =>
+                  run(() => void updateSettings({ autoOpenQuickTargetDock: !settings.autoOpenQuickTargetDock }))
+                }
+              >
+                <Cable />
+                <span>
+                  {settings.autoOpenQuickTargetDock ? '关闭接线时自动弹出快捷落点' : '开启接线时自动弹出快捷落点'}
+                </span>
+              </CommandItem>
+              <CommandItem
+                value="弹出独立原理图窗口 电路图 schematic popout"
+                onSelect={() => run(() => void window.api?.panels?.popout('schematic', '交互式原理图'))}
+              >
+                <ExternalLink />
+                <span>弹出独立原理图对照窗口</span>
+              </CommandItem>
+              <CommandItem
+                value="整理台面布局 拖拽模块 换挂箱 移动仪表 arrange layout"
+                onSelect={() => run(() => useBenchView.getState().toggleArrangeLayout())}
+              >
+                <LayoutGrid />
+                <span>切换台面布局整理模式（拖拽模块与台式仪表）</span>
               </CommandItem>
             </CommandGroup>
           </CommandList>

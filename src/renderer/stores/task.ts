@@ -947,6 +947,9 @@ export function buildProjectSaveFile(project: Project): SaveFile {
       placedInstruments: structuredClone(circuit.placedInstruments),
       wires: structuredClone(circuit.wires),
       controlValues: { ...circuit.controlValues },
+      ...(circuit.moduleSlots && Object.keys(circuit.moduleSlots).length > 0
+        ? { moduleSlots: { ...circuit.moduleSlots } }
+        : {}),
       ...(circuit.activeFault ? { activeFault: circuit.activeFault } : {}),
     },
     completedSteps: [...taskState.task.completedSteps],

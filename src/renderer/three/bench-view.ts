@@ -47,6 +47,23 @@ interface BenchViewState {
   showJackLabels: boolean
   /** Alt held for temporary wire X-Ray and plug-end replugging (T1.9A). */
   altHeld: boolean
+  /** Manual expand/collapse override for QuickTargetWiringDock during the active pendingJack; null follows Settings. */
+  quickTargetDockManualOpen: boolean | null
+  /** True while left-dragging a cord directly on the 3D canvas to suppress mid-drag dock popout. */
+  isDraggingWire: boolean
+  /** Live preview offset while dragging a selected wire's midpoint handle; committed on pointerup. */
+  wireBendDraft: { wireId: string; offset: [number, number, number] } | null
+  /** Layout arrangement mode: drag modules between rack slots and desktop instruments across worktop (T3.5-UX). */
+  arrangeLayout: boolean
+  /** Currently dragged device during layout arrangement mode; updates only on drag start/end or slot hover change. */
+  draggingLayoutDevice: {
+    instanceId: string
+    kind: 'module' | 'instrument'
+    assetId: string
+    hoveredSlotId: string | null
+    valid: boolean
+    swapTarget: string | null
+  } | null
   /** Structured wiring check issues for right-panel locatable diagnostic list (T1.9B). */
   diagnosticIssues: readonly WiringIssue[]
   /** Matches circuitStore.notice when structured diagnosticIssues are the latest message. */
@@ -73,6 +90,12 @@ interface BenchViewState {
   toggleJackLabels: () => void
   setShowJackLabels: (show: boolean) => void
   setAltHeld: (held: boolean) => void
+  setQuickTargetDockManualOpen: (open: boolean | null) => void
+  setDraggingWire: (dragging: boolean) => void
+  setWireBendDraft: (draft: { wireId: string; offset: [number, number, number] } | null) => void
+  toggleArrangeLayout: () => void
+  setArrangeLayout: (enabled: boolean) => void
+  setDraggingLayoutDevice: (device: BenchViewState['draggingLayoutDevice']) => void
   setDiagnosticIssues: (issues: readonly WiringIssue[], notice?: string | null) => void
   setHighlightedLink: (link: HighlightedDiagnosticLink | null) => void
   highlightCabinetInstrument: (instrumentId: string | null) => void
@@ -106,6 +129,11 @@ export const useBenchView = create<BenchViewState>()((set, get) => ({
   wireXRay: false,
   showJackLabels: true,
   altHeld: false,
+  quickTargetDockManualOpen: null,
+  isDraggingWire: false,
+  wireBendDraft: null,
+  arrangeLayout: false,
+  draggingLayoutDevice: null,
   diagnosticIssues: noIssues,
   diagnosticNotice: null,
   highlightedLink: null,
@@ -167,6 +195,32 @@ export const useBenchView = create<BenchViewState>()((set, get) => ({
     if (get().altHeld === altHeld) return
     set({ altHeld })
   },
+  setQuickTargetDockManualOpen: (quickTargetDockManualOpen) => {
+    if (get().quickTargetDockManualOpen === quickTargetDockManualOpen) return
+    set({ quickTargetDockManualOpen })
+  },
+  setDraggingWire: (isDraggingWire) => {
+    if (get().isDraggingWire === isDraggingWire) return
+    set({ isDraggingWire })
+  },
+  setWireBendDraft: (wireBendDraft) => set({ wireBendDraft }),
+  toggleArrangeLayout: () => {
+    const next = !get().arrangeLayout
+    set({
+      arrangeLayout: next,
+      draggingLayoutDevice: null,
+      ...(next ? { wireMenu: null, activeKnobPopover: null } : {}),
+    })
+  },
+  setArrangeLayout: (arrangeLayout) => {
+    if (get().arrangeLayout === arrangeLayout && !get().draggingLayoutDevice) return
+    set({
+      arrangeLayout,
+      draggingLayoutDevice: null,
+      ...(arrangeLayout ? { wireMenu: null, activeKnobPopover: null } : {}),
+    })
+  },
+  setDraggingLayoutDevice: (draggingLayoutDevice) => set({ draggingLayoutDevice }),
   setDiagnosticIssues: (issues, notice = null) =>
     set({
       diagnosticIssues: issues.length ? issues : noIssues,

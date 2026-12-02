@@ -1,33 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 320" width="740" height="320" font-family="sans-serif" font-size="13">
-  <rect width="740" height="320" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="20" y="28" font-size="16" font-weight="bold" fill="#0f172a">SD-03 74LS138 译码器与 74LS151 / 74LS153 数据选择器原理图</text>
-  <circle cx="52" cy="60" r="5" fill="#dc2626" data-jack="msi1.VCC"/><text x="64" y="64" fill="#dc2626">+5V</text>
-  <circle cx="150" cy="60" r="5" fill="#0f172a" data-jack="msi1.GND"/><text x="162" y="64">GND</text>
-  <rect x="38" y="92" width="115" height="175" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="52" y="116" font-weight="bold" fill="#1d4ed8">地址与使能</text>
-  <circle cx="143" cy="142" r="5" fill="#d97706" data-jack="msi1.K0"/><text x="54" y="146">K0 (A)</text>
-  <circle cx="143" cy="176" r="5" fill="#d97706" data-jack="msi1.K1"/><text x="54" y="180">K1 (B)</text>
-  <circle cx="143" cy="210" r="5" fill="#d97706" data-jack="msi1.K2"/><text x="54" y="214">K2 (C)</text>
-  <circle cx="143" cy="244" r="5" fill="#d97706" data-jack="msi1.K3"/><text x="54" y="248">K3 (G1)</text>
-  <circle cx="222" cy="142" r="5" fill="#d97706" data-jack="msi1.SEL_A"/>
-  <circle cx="222" cy="176" r="5" fill="#d97706" data-jack="msi1.SEL_B"/>
-  <circle cx="222" cy="210" r="5" fill="#d97706" data-jack="msi1.SEL_C"/>
-  <circle cx="222" cy="244" r="5" fill="#d97706" data-jack="msi1.DEC_G1"/>
-  <line x1="148" y1="142" x2="217" y2="142" stroke="#0f172a" stroke-width="1.8"/>
-  <line x1="148" y1="176" x2="217" y2="176" stroke="#0f172a" stroke-width="1.8"/>
-  <line x1="148" y1="210" x2="217" y2="210" stroke="#0f172a" stroke-width="1.8"/>
-  <line x1="148" y1="244" x2="217" y2="244" stroke="#0f172a" stroke-width="1.8"/>
-  <rect x="270" y="76" width="185" height="118" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <text x="292" y="98" font-weight="bold" fill="#15803d">SN74LS138 (3-8 译码)</text>
-  <circle cx="455" cy="116" r="5" fill="#dc2626" data-jack="msi1.DEC_Y0"/><text x="466" y="120">/Y0</text>
-  <circle cx="455" cy="138" r="5" fill="#dc2626" data-jack="msi1.DEC_Y3"/><text x="466" y="142">/Y3</text>
-  <circle cx="455" cy="160" r="5" fill="#dc2626" data-jack="msi1.DEC_Y5"/><text x="466" y="164">/Y5</text>
-  <circle cx="455" cy="182" r="5" fill="#dc2626" data-jack="msi1.DEC_Y7"/><text x="466" y="186">/Y7</text>
-  <rect x="270" y="206" width="185" height="92" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
-  <text x="284" y="228" font-weight="bold" fill="#854d0e">74LS151 + 74LS153</text>
-  <text x="282" y="248" font-size="11" fill="#475569">151: Σm(1,2,4,7) 奇校验</text>
-  <text x="282" y="266" font-size="11" fill="#475569">153: 1C=0110 (A⊕B)</text>
-  <circle cx="455" cy="228" r="5" fill="#2563eb" data-jack="msi1.MUX151_Y"/><text x="466" y="232">151 Y</text>
-  <circle cx="455" cy="252" r="5" fill="#2563eb" data-jack="msi1.MUX151_W"/><text x="466" y="256">151 W (/Y)</text>
-  <circle cx="455" cy="278" r="5" fill="#2563eb" data-jack="msi1.MUX153_1Y"/><text x="466" y="282">153 1Y</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">SD-03 3-8 译码器（74LS138）与数据选择器（74LS151 / 74LS153）原理图</title>
+  <desc id="desc">编码译码与数据选择实验箱 · 公用地址总线 A/B/C 同步驱动 74LS138 译码输出与 74LS151 / 74LS153 多路选通输出</desc>
+  <style>
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 13px; }
+    .title { font-size: 19px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 13px; font-weight: 600; fill: #1e3a8a; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; fill: #27272a; }
+    .jlabel { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; fill: #18181b; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #d97706; stroke-width: 1.8; stroke-dasharray: 4 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+  </style>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="480" y="30" class="title">SD-03 3-8 译码器（74LS138）与数据选择器（74LS151 / 74LS153）原理图</text>
+  <text x="480" y="52" class="sub">编码译码与数据选择实验箱 · 公用地址总线 A/B/C 同步驱动 74LS138 译码输出与 74LS151 / 74LS153 多路选通输出</text>
+  <path class="pwr" d="M60 84 H900"/>
+  <path class="gnd" d="M60 476 H900"/>
+  <path class="gnd" d="M900 476 V486 M890 486 H910 M894 491 H906 M897.5 496 H902.5"/>
+  <rect x="60" y="130" width="128" height="250" rx="4" class="ic"/>
+  <text x="124" y="156" text-anchor="middle" style="font-weight:600">地址/使能开关</text>
+  <path class="wire" d="M270 185 H360 V415 H420 M270 230 H345 V385 H420 M270 275 H330 V355 H420"/>
+  <circle cx="360" cy="185" r="3" class="node"/><circle cx="345" cy="230" r="3" class="node"/><circle cx="330" cy="275" r="3" class="node"/>
+  <path class="ext" d="M188 185 H270 M188 230 H270 M188 275 H270 M188 330 H420"/>
+  <rect x="420" y="115" width="205" height="195" rx="4" class="ic"/>
+  <text x="522.5" y="137" text-anchor="middle" style="font-weight:600">74LS138</text>
+  <text x="522.5" y="154" text-anchor="middle" class="small">3-8 线译码器 (低有效)</text>
+  <text x="428" y="189" class="pin">A (脚 1)</text>
+  <text x="428" y="234" class="pin">B (脚 2)</text>
+  <text x="428" y="279" class="pin">C (脚 3)</text>
+  <text x="428" y="304" class="pin">G1 (脚 6)</text>
+  <circle cx="629.5" cy="175" r="4.5" class="bubble"/>
+  <text x="617" y="179" text-anchor="end" class="pin">/Y0</text>
+  <circle cx="629.5" cy="215" r="4.5" class="bubble"/>
+  <text x="617" y="219" text-anchor="end" class="pin">/Y3</text>
+  <circle cx="629.5" cy="255" r="4.5" class="bubble"/>
+  <text x="617" y="259" text-anchor="end" class="pin">/Y5</text>
+  <circle cx="629.5" cy="295" r="4.5" class="bubble"/>
+  <text x="617" y="299" text-anchor="end" class="pin">/Y7</text>
+  <rect x="420" y="330" width="205" height="125" rx="4" class="ic"/>
+  <text x="522.5" y="352" text-anchor="middle" style="font-weight:600">74LS151 / 74LS153</text>
+  <text x="522.5" y="369" text-anchor="middle" class="small">8 选 1 &amp; 双 4 选 1 选择器</text>
+  <text x="428" y="359" class="pin">C / S</text>
+  <text x="428" y="389" class="pin">B / S1</text>
+  <text x="428" y="419" class="pin">A / S0</text>
+  <text x="617" y="384" text-anchor="end" class="pin">151 Y</text>
+  <text x="617" y="429" text-anchor="end" class="pin">153 1Y</text>
+  <path class="wire" d="M360 185 H420 M345 230 H420 M330 275 H420 M270 330 H420 V300"/>
+  <path class="pwr" d="M522 84 V115"/>
+  <path class="gnd" d="M522 455 V476"/>
+  <path class="wire" d="M630 175 H765 M630 215 H765 M630 255 H765 M630 295 H765 M625 380 H765 M625 425 H765"/>
+  <g id="JACK_ins_dc_power_V5P" data-jack="ins-dc-power.V5P"><circle cx="90" cy="84" r="5" class="jack-pwr"/><text x="90" y="73" text-anchor="middle" class="jlabel">+5V (V5P)</text></g>
+  <g id="JACK_msi1_VCC" data-jack="msi1.VCC"><circle cx="522" cy="84" r="5" class="jack-pwr"/><text x="522" y="73" text-anchor="middle" class="jlabel">VCC</text></g>
+  <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="90" cy="476" r="5" class="jack-gnd"/><text x="90" y="494" text-anchor="middle" class="jlabel">GND (V5N)</text></g>
+  <g id="JACK_msi1_GND" data-jack="msi1.GND"><circle cx="522" cy="476" r="5" class="jack-gnd"/><text x="522" y="494" text-anchor="middle" class="jlabel">GND</text></g>
+  <g id="JACK_msi1_K0" data-jack="msi1.K0"><circle cx="188" cy="185" r="5" class="jack"/><text x="174" y="189" text-anchor="end" class="jlabel">K0</text></g>
+  <g id="JACK_msi1_K1" data-jack="msi1.K1"><circle cx="188" cy="230" r="5" class="jack"/><text x="174" y="234" text-anchor="end" class="jlabel">K1</text></g>
+  <g id="JACK_msi1_K2" data-jack="msi1.K2"><circle cx="188" cy="275" r="5" class="jack"/><text x="174" y="279" text-anchor="end" class="jlabel">K2</text></g>
+  <g id="JACK_msi1_K3" data-jack="msi1.K3"><circle cx="188" cy="330" r="5" class="jack"/><text x="174" y="334" text-anchor="end" class="jlabel">K3</text></g>
+  <g id="JACK_msi1_SEL_A" data-jack="msi1.SEL_A"><circle cx="270" cy="185" r="5" class="jack"/><text x="270" y="175" text-anchor="middle" class="jlabel">SEL_A</text></g>
+  <g id="JACK_msi1_SEL_B" data-jack="msi1.SEL_B"><circle cx="270" cy="230" r="5" class="jack"/><text x="270" y="220" text-anchor="middle" class="jlabel">SEL_B</text></g>
+  <g id="JACK_msi1_SEL_C" data-jack="msi1.SEL_C"><circle cx="270" cy="275" r="5" class="jack"/><text x="270" y="265" text-anchor="middle" class="jlabel">SEL_C</text></g>
+  <g id="JACK_msi1_DEC_G1" data-jack="msi1.DEC_G1"><circle cx="390" cy="330" r="5" class="jack"/><text x="390" y="320" text-anchor="middle" class="jlabel">DEC_G1</text></g>
+  <g id="JACK_msi1_DEC_Y0" data-jack="msi1.DEC_Y0"><circle cx="765" cy="175" r="5" class="jack"/><text x="777" y="179" text-anchor="start" class="jlabel">DEC_Y0 (/Y0)</text></g>
+  <g id="JACK_msi1_DEC_Y3" data-jack="msi1.DEC_Y3"><circle cx="765" cy="215" r="5" class="jack"/><text x="777" y="219" text-anchor="start" class="jlabel">DEC_Y3 (/Y3)</text></g>
+  <g id="JACK_msi1_DEC_Y5" data-jack="msi1.DEC_Y5"><circle cx="765" cy="255" r="5" class="jack"/><text x="777" y="259" text-anchor="start" class="jlabel">DEC_Y5 (/Y5)</text></g>
+  <g id="JACK_msi1_DEC_Y7" data-jack="msi1.DEC_Y7"><circle cx="765" cy="295" r="5" class="jack"/><text x="777" y="299" text-anchor="start" class="jlabel">DEC_Y7 (/Y7)</text></g>
+  <g id="JACK_msi1_MUX151_Y" data-jack="msi1.MUX151_Y"><circle cx="765" cy="380" r="5" class="jack"/><text x="777" y="384" text-anchor="start" class="jlabel">MUX151_Y</text></g>
+  <g id="JACK_msi1_MUX153_1Y" data-jack="msi1.MUX153_1Y"><circle cx="765" cy="425" r="5" class="jack"/><text x="777" y="429" text-anchor="start" class="jlabel">MUX153_1Y</text></g>
+  <text x="480" y="526" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>
 </svg>

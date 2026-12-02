@@ -1,28 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 310" width="740" height="310" font-family="sans-serif" font-size="13">
-  <rect width="740" height="310" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="20" y="28" font-size="16" font-weight="bold" fill="#0f172a">SD-08 74LS194 四位双向通用移位寄存器原理图</text>
-  <circle cx="52" cy="58" r="5" fill="#dc2626" data-jack="sh1.VCC"/><text x="64" y="62" fill="#dc2626">+5V</text>
-  <circle cx="150" cy="58" r="5" fill="#0f172a" data-jack="sh1.GND"/><text x="162" y="62">GND</text>
-  <rect x="38" y="88" width="125" height="196" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="52" y="112" font-weight="bold" fill="#1d4ed8">控制与脉冲</text>
-  <circle cx="153" cy="142" r="5" fill="#d97706" data-jack="sh1.K0"/><text x="50" y="146">K0 (S0)</text>
-  <circle cx="153" cy="180" r="5" fill="#d97706" data-jack="sh1.K1"/><text x="50" y="184">K1 (S1)</text>
-  <circle cx="153" cy="218" r="5" fill="#2563eb" data-jack="sh1.CP_MAN"/><text x="50" y="222">CP_MAN</text>
-  <circle cx="153" cy="256" r="5" fill="#2563eb" data-jack="sh1.CLK_OUT"/><text x="50" y="260">CLK_OUT</text>
-  <rect x="245" y="80" width="265" height="210" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <text x="305" y="106" font-weight="bold" fill="#15803d">SN74LS194 (DIP-16)</text>
-  <text x="268" y="128" font-size="11" fill="#475569">并行输入 A~D 软连 PAR_DATA (默认 1010)</text>
-  <circle cx="245" cy="146" r="5" fill="#dc2626" data-jack="sh1.SH_CLR"/><text x="258" y="150">/CLR (+5V)</text>
-  <circle cx="245" cy="172" r="5" fill="#d97706" data-jack="sh1.SH_S0"/><text x="258" y="176">S0</text>
-  <circle cx="245" cy="198" r="5" fill="#d97706" data-jack="sh1.SH_S1"/><text x="258" y="202">S1</text>
-  <circle cx="245" cy="224" r="5" fill="#2563eb" data-jack="sh1.SH_CP"/><text x="258" y="228">CP ↑</text>
-  <circle cx="245" cy="250" r="5" fill="#dc2626" data-jack="sh1.SH_SR"/><text x="258" y="254">SR (右移入)</text>
-  <circle cx="245" cy="276" r="5" fill="#0f172a" data-jack="sh1.SH_SL"/><text x="258" y="280">SL (左移入)</text>
-  <line x1="158" y1="142" x2="240" y2="172" stroke="#0f172a" stroke-width="1.6"/>
-  <line x1="158" y1="180" x2="240" y2="198" stroke="#0f172a" stroke-width="1.6"/>
-  <line x1="158" y1="218" x2="240" y2="224" stroke="#2563eb" stroke-width="1.8"/>
-  <circle cx="510" cy="154" r="5" fill="#dc2626" data-jack="sh1.SH_QA"/><text x="524" y="158">QA (LSB)</text>
-  <circle cx="510" cy="186" r="5" fill="#dc2626" data-jack="sh1.SH_QB"/><text x="524" y="190">QB</text>
-  <circle cx="510" cy="218" r="5" fill="#dc2626" data-jack="sh1.SH_QC"/><text x="524" y="222">QC</text>
-  <circle cx="510" cy="250" r="5" fill="#dc2626" data-jack="sh1.SH_QD"/><text x="524" y="254">QD (MSB)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title desc">
+  <title id="title">SD-08 4 位双向移位寄存器（74LS194）功能测试原理图</title>
+  <desc id="desc">双向移位寄存器实验箱 · S1/S0 控制保持(00)/右移(01)/左移(10)/并行置数(11)，并行初值由 PAR_DATA 旋钮设定（默认 1010）</desc>
+  <style>
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 13px; }
+    .title { font-size: 19px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 13px; font-weight: 600; fill: #1e3a8a; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; fill: #27272a; }
+    .jlabel { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; fill: #18181b; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #d97706; stroke-width: 1.8; stroke-dasharray: 4 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+  </style>
+  <rect width="920" height="500" fill="#ffffff"/>
+  <text x="460" y="30" class="title">SD-08 4 位双向移位寄存器（74LS194）功能测试原理图</text>
+  <text x="460" y="52" class="sub">双向移位寄存器实验箱 · S1/S0 控制保持(00)/右移(01)/左移(10)/并行置数(11)，并行初值由 PAR_DATA 旋钮设定（默认 1010）</text>
+  <path class="pwr" d="M60 82 H860"/>
+  <path class="gnd" d="M60 438 H860"/>
+  <path class="gnd" d="M860 438 V448 M850 448 H870 M854 453 H866 M857.5 458 H862.5"/>
+  <rect x="60" y="140" width="130" height="230" rx="4" class="ic"/>
+  <text x="125" y="168" text-anchor="middle" style="font-weight:600">模式与时钟</text>
+  <rect x="340" y="125" width="250" height="275" rx="4" class="ic"/>
+  <text x="465" y="147" text-anchor="middle" style="font-weight:600">74LS194</text>
+  <text x="465" y="164" text-anchor="middle" class="small">4 位双向通用移位寄存器</text>
+  <circle cx="335.5" cy="175" r="4.5" class="bubble"/>
+  <text x="348" y="179" class="pin">/CLR (脚 1)</text>
+  <text x="348" y="219" class="pin">SR (右移入)</text>
+  <text x="348" y="259" class="pin">S0 (脚 9)</text>
+  <text x="348" y="299" class="pin">S1 (脚 10)</text>
+  <path class="wire" d="M340 330 L348 335 L340 340"/>
+  <text x="352" y="339" class="pin">CP (脚 11)</text>
+  <text x="348" y="379" class="pin">SL (左移入)</text>
+  <text x="582" y="194" text-anchor="end" class="pin">QA (脚 15)</text>
+  <text x="582" y="249" text-anchor="end" class="pin">QB (脚 14)</text>
+  <text x="582" y="304" text-anchor="end" class="pin">QC (脚 13)</text>
+  <text x="582" y="359" text-anchor="end" class="pin">QD (脚 12)</text>
+  <path class="ext" d="M300 82 V175 H335 M300 175 V215 H340 M190 255 H340 M190 295 H340 M190 335 H340 M300 438 V375 H340"/>
+  <circle cx="300" cy="82" r="3" class="node"/><circle cx="300" cy="175" r="3" class="node"/><circle cx="300" cy="438" r="3" class="node"/>
+  <path class="wire" d="M590 190 H750 M590 245 H750 M590 300 H750 M590 355 H750"/>
+  <path class="pwr" d="M465 82 V125"/>
+  <path class="gnd" d="M465 400 V438"/>
+  <g id="JACK_ins_dc_power_V5P" data-jack="ins-dc-power.V5P"><circle cx="90" cy="82" r="5" class="jack-pwr"/><text x="90" y="71" text-anchor="middle" class="jlabel">+5V (V5P)</text></g>
+  <g id="JACK_sh1_VCC" data-jack="sh1.VCC"><circle cx="465" cy="82" r="5" class="jack-pwr"/><text x="465" y="71" text-anchor="middle" class="jlabel">VCC</text></g>
+  <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="90" cy="438" r="5" class="jack-gnd"/><text x="90" y="456" text-anchor="middle" class="jlabel">GND (V5N)</text></g>
+  <g id="JACK_sh1_GND" data-jack="sh1.GND"><circle cx="465" cy="438" r="5" class="jack-gnd"/><text x="465" y="456" text-anchor="middle" class="jlabel">GND</text></g>
+  <g id="JACK_sh1_K0" data-jack="sh1.K0"><circle cx="190" cy="255" r="5" class="jack"/><text x="176" y="259" text-anchor="end" class="jlabel">K0</text></g>
+  <g id="JACK_sh1_K1" data-jack="sh1.K1"><circle cx="190" cy="295" r="5" class="jack"/><text x="176" y="299" text-anchor="end" class="jlabel">K1</text></g>
+  <g id="JACK_sh1_CP_MAN" data-jack="sh1.CP_MAN"><circle cx="190" cy="335" r="5" class="jack"/><text x="176" y="339" text-anchor="end" class="jlabel">CP_MAN</text></g>
+  <g id="JACK_sh1_SH_CLR" data-jack="sh1.SH_CLR"><circle cx="325" cy="175" r="5" class="jack"/><text x="325" y="165" text-anchor="middle" class="jlabel">SH_CLR</text></g>
+  <g id="JACK_sh1_SH_SR" data-jack="sh1.SH_SR"><circle cx="325" cy="215" r="5" class="jack"/><text x="325" y="205" text-anchor="middle" class="jlabel">SH_SR</text></g>
+  <g id="JACK_sh1_SH_S0" data-jack="sh1.SH_S0"><circle cx="300" cy="255" r="5" class="jack"/><text x="300" y="245" text-anchor="middle" class="jlabel">SH_S0</text></g>
+  <g id="JACK_sh1_SH_S1" data-jack="sh1.SH_S1"><circle cx="300" cy="295" r="5" class="jack"/><text x="300" y="285" text-anchor="middle" class="jlabel">SH_S1</text></g>
+  <g id="JACK_sh1_SH_CP" data-jack="sh1.SH_CP"><circle cx="300" cy="335" r="5" class="jack"/><text x="300" y="325" text-anchor="middle" class="jlabel">SH_CP</text></g>
+  <g id="JACK_sh1_SH_SL" data-jack="sh1.SH_SL"><circle cx="325" cy="375" r="5" class="jack"/><text x="325" y="365" text-anchor="middle" class="jlabel">SH_SL</text></g>
+  <g id="JACK_sh1_SH_QA" data-jack="sh1.SH_QA"><circle cx="750" cy="190" r="5" class="jack"/><text x="762" y="194" text-anchor="start" class="jlabel">SH_QA</text></g>
+  <g id="JACK_sh1_SH_QB" data-jack="sh1.SH_QB"><circle cx="750" cy="245" r="5" class="jack"/><text x="762" y="249" text-anchor="start" class="jlabel">SH_QB</text></g>
+  <g id="JACK_sh1_SH_QC" data-jack="sh1.SH_QC"><circle cx="750" cy="300" r="5" class="jack"/><text x="762" y="304" text-anchor="start" class="jlabel">SH_QC</text></g>
+  <g id="JACK_sh1_SH_QD" data-jack="sh1.SH_QD"><circle cx="750" cy="355" r="5" class="jack"/><text x="762" y="359" text-anchor="start" class="jlabel">SH_QD</text></g>
+  <text x="460" y="486" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>
 </svg>

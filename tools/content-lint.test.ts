@@ -193,6 +193,42 @@ describe('T1.10 NFR-07 项目 guide.md 六项结构、原理图与学习资源 M
         '<svg xmlns="http://www.w3.org/2000/svg"><rect width="10" height="10"/></svg>',
       ),
     ).toEqual([])
+
+    // T3.5-UX：正式项目原理图不得退化为无连线文字卡片，且须覆盖参考网表中的全部模块插孔
+    const stubIssues = lintProjectSchematic(
+      'schematic.svg',
+      '<svg xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100"/><circle data-jack="mod1.A" cx="10" cy="10" r="4"/></svg>',
+      { requiredModuleJacks: ['mod1.A', 'mod1.B'], availableJackRefs: ['mod1.A', 'mod1.B'] },
+    )
+    expect(stubIssues).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ message: expect.stringContaining('缺少有效电路连线图元') }),
+        expect.objectContaining({ message: expect.stringContaining('mod1.B') }),
+      ]),
+    )
+
+    // 复现审查 #11：多挂箱同名短插孔 ID（如 spd1.GND 与 dig1.GND）含糊写法 data-jack-id="GND" 运行时无法唯一绑定，校验必须拒绝
+    const ambiguousIssues = lintProjectSchematic(
+      'schematic.svg',
+      '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0 H10 M0 10 H10 M0 20 H10"/><circle data-jack-id="GND" cx="10" cy="10" r="4"/></svg>',
+      {
+        requiredModuleJacks: ['spd1.GND', 'dig1.GND'],
+        availableJackRefs: ['spd1.GND', 'dig1.GND', 'ins-dc-power.V5N'],
+      },
+    )
+    expect(ambiguousIssues).toEqual([expect.objectContaining({ message: expect.stringContaining('spd1.GND') })])
+
+    // 复现审查 #5：已绑定外部电源/信号源端子的原理图必须覆盖参考网表中的全部外接端子（如 CH1N、generator1.CH1/GND）
+    const extMissingIssues = lintProjectSchematic(
+      'schematic.svg',
+      '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0 H10 M0 10 H10 M0 20 H10"/><circle data-jack="ins-dc-power.CH1P" cx="10" cy="10" r="4"/><circle data-jack="lm1.AMP_VS" cx="20" cy="10" r="4"/><circle data-jack="lm1.AMP_IN" cx="30" cy="10" r="4"/></svg>',
+      {
+        requiredModuleJacks: ['lm1.AMP_VS', 'lm1.AMP_IN'],
+        requiredExternalJacks: ['ins-dc-power.CH1P', 'generator1.CH1', 'generator1.GND'],
+        availableJackRefs: ['lm1.AMP_VS', 'lm1.AMP_IN', 'ins-dc-power.CH1P', 'generator1.CH1', 'generator1.GND'],
+      },
+    )
+    expect(extMissingIssues).toEqual([expect.objectContaining({ message: expect.stringContaining('generator1.CH1') })])
   })
 
   it('NFR-07 T1.10 校验学习资源四项 Markdown 章节、本地 3D 模型与跨文件引用', () => {

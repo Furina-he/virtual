@@ -78,4 +78,29 @@ describe('patch cord geometry', () => {
     expect(Array.from(geometry.getAttribute('position').array).every(Number.isFinite)).toBe(true)
     geometry.dispose()
   })
+
+  it('does not pull a backplane cord forward to a desktop instrument sitting far ahead on the tabletop', () => {
+    const refs = [
+      {
+        ref: 'power.N',
+        position: [-0.6, 1.05, -0.21] as [number, number, number],
+        normal: [0, 0, 1] as [number, number, number],
+      },
+      {
+        ref: 'amp.GND',
+        position: [-0.1, 0.9, -0.17] as [number, number, number],
+        normal: [0, 0, 1] as [number, number, number],
+      },
+      {
+        ref: 'generator.CH1',
+        position: [-0.5, 0.85, 0.24] as [number, number, number],
+        normal: [0, 0, 1] as [number, number, number],
+      },
+    ]
+    const wire: Wire = { id: 'w-gnd', a: 'power.N', b: 'amp.GND', color: 'black', slack: 0.12 }
+    const { geometry, path } = patchCordGeometry(wire, refs, [wire])
+    const maxZ = Math.max(...path.map((pt) => pt[2]))
+    expect(maxZ).toBeLessThan(0.0)
+    geometry.dispose()
+  })
 })

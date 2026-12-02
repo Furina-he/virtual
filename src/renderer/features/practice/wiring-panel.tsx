@@ -44,13 +44,15 @@ export function WiringShortcuts() {
     },
     options,
   )
-  // Esc backs out one level: the pending wire first, then the device close-up.
+  // Esc backs out one level: the pending wire first, then layout arrangement mode, then the device close-up.
   useHotkeys(
     'escape',
     () => {
       const state = circuitStore.getState()
+      const view = useBenchView.getState()
       if (state.pendingJack) state.cancelConnection()
-      else useBenchView.getState().leaveFocus()
+      else if (view.arrangeLayout) view.setArrangeLayout(false)
+      else view.leaveFocus()
     },
     options,
   )
@@ -246,6 +248,16 @@ function WireProperties({ wire }: { wire: Wire }) {
           </SelectContent>
         </Select>
       </div>
+      {wire.bendOffset && (
+        <Button
+          className="w-full"
+          variant="outline"
+          disabled={powered}
+          onClick={() => updateWire(wire.id, { bendOffset: undefined })}
+        >
+          恢复自动避让走线
+        </Button>
+      )}
       <Button className="w-full" variant="outline" onClick={() => circuitStore.getState().deleteWire(wire.id)}>
         <Trash2 />
         删除选中导线<Kbd>Delete</Kbd>

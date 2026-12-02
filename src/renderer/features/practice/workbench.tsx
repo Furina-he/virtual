@@ -41,6 +41,12 @@ import { Separator } from '@/components/ui/separator'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { resolveSchematicJackClick } from '@/features/schematic/schematic-link'
+import {
+  type SchematicRemoteAction,
+  type SchematicSyncPayload,
+  useSchematicHostSync,
+} from '@/features/schematic/schematic-sync'
 import { SchematicViewer } from '@/features/schematic/schematic-viewer'
 import { instrumentReadings } from '@/lib/instrument-readings'
 import { benchCircuitInput, connectInstrumentRuntime } from '@/lib/instrument-runtime'
@@ -92,6 +98,7 @@ import {
   resetProject,
   useActivePlacements,
   useCircuit,
+  useWiringJacks,
 } from './wiring-state'
 import 'katex/dist/katex.min.css'
 
@@ -585,6 +592,99 @@ function BenchFeedbackToasts({ bottomRef }: { bottomRef: PanelHandle }) {
   return null
 }
 
+/** 独立原理图窗口的状态同步桥（隔离悬停状态，不触发 Workbench 重渲染）。 */
+function SchematicSyncBridge({
+  project,
+  autoHighlight,
+}: {
+  project?: Project
+  autoHighlight?: StepGuide['activeHighlight']
+}) {
+  const jacks = useWiringJacks()
+  const hoveredJack = useBenchView((s) => s.hoveredJack)
+  const highlightedLink = useBenchView((s) => s.highlightedLink)
+  const guideMode = useTask((s) => s.guideMode)
+  const pendingJack = useCircuit((s) => s.pendingJack)
+  const pendingRewire = useCircuit((s) => s.pendingRewire)
+  const wires = useCircuit((s) => s.wires)
+
+  const payload = useMemo<SchematicSyncPayload>(() => {
+    const wiredJacks = new Set<string>()
+    for (const wire of wires) {
+      wiredJacks.add(wire.a)
+      wiredJacks.add(wire.b)
+    }
+    const effectiveLink =
+      highlightedLink && !(guideMode === 'free' && highlightedLink.source === 'step')
+        ? highlightedLink
+        : guideMode === 'guided'
+          ? (autoHighlight ?? null)
+          : null
+    const guideHighlightedJacks = effectiveLink
+      ? [...new Set([...effectiveLink.jacks, ...(effectiveLink.probeGuides?.map((p) => p.targetJack) ?? [])])]
+      : []
+    const guidePair: [string, string] | null =
+      effectiveLink?.kind === 'wire' && effectiveLink.guidePair
+        ? [effectiveLink.guidePair[0], effectiveLink.guidePair[1]]
+        : null
+    const guideTone: 'primary' | 'warning' | 'destructive' =
+      effectiveLink?.kind === 'wire-remove'
+        ? 'destructive'
+        : effectiveLink?.kind?.startsWith('measure-')
+          ? 'warning'
+          : 'primary'
+    return {
+      projectId: project?.id ?? null,
+      projectTitle: project?.title ?? '',
+      availableJackRefs: jacks.map((jack) => jack.ref),
+      wiredJacks: [...wiredJacks],
+      activeJack: hoveredJack ?? pendingJack ?? null,
+      pendingJack,
+      pendingRewire: Boolean(pendingRewire),
+      guideHighlightedJacks,
+      guidePair,
+      guideTone,
+    }
+  }, [project, jacks, wires, hoveredJack, pendingJack, pendingRewire, highlightedLink, guideMode, autoHighlight])
+
+  const handleRemoteAction = useMemo(
+    () => (action: SchematicRemoteAction) => {
+      if (action.kind === 'hover') {
+        useBenchView.getState().setHover({ hoveredJack: action.jackRef })
+        return
+      }
+      if (action.kind === 'cancel') {
+        circuitStore.getState().cancelConnection()
+        return
+      }
+      if (action.kind === 'click' && action.jackRef) {
+        const state = circuitStore.getState()
+        if (state.pendingRewire) {
+          state.completeConnection(action.jackRef)
+          return
+        }
+        const decision = resolveSchematicJackClick(state.pendingJack, action.jackRef)
+        if (decision.action === 'start') {
+          if (state.setPendingJack(decision.source)) {
+            const [instanceId] = action.jackRef.split('.')
+            if (instanceId) useBenchView.getState().focus(instanceId)
+          }
+          return
+        }
+        if (decision.action === 'cancel') {
+          state.cancelConnection()
+          return
+        }
+        state.completeConnection(decision.target, { keepSource: Boolean(action.shiftKey) })
+      }
+    },
+    [],
+  )
+
+  useSchematicHostSync(payload, handleRemoteAction)
+  return null
+}
+
 function RecoveryDialog({ onDiscard, onRestore }: { onDiscard: () => void; onRestore: () => void }) {
   const recovery = useProjectStorageState((s) => s.recovery)
   return (
@@ -966,6 +1066,10 @@ export function Workbench() {
         <WiringShortcuts />
         <WireContextMenu />
         <BenchFeedbackToasts bottomRef={bottomRef} />
+        <SchematicSyncBridge
+          project={project}
+          autoHighlight={guideMode === 'guided' ? stepGuide?.activeHighlight : undefined}
+        />
         <TopBar
           refs={{ left: leftRef, right: rightRef, bottom: bottomRef }}
           sceneReady={sceneReady}

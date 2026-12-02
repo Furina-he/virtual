@@ -1,3 +1,5 @@
+import type { Point3 } from '@domain/wiring/cord'
+import type { AvoidZone } from '@domain/wiring/routing'
 import { useThree } from '@react-three/fiber'
 import { type RefObject, useCallback, useEffect, useMemo, useRef } from 'react'
 import { type Object3D, Plane, Raycaster, Vector2, Vector3 } from 'three'
@@ -23,6 +25,16 @@ interface DragState {
   pointerId: number
   source: string
   start: Vector2
+  moved: boolean
+}
+
+interface BendDragState {
+  pointerId: number
+  wireId: string
+  start: Vector2
+  startWorld: Vector3
+  baseOffset: Point3
+  plane: Plane
   moved: boolean
 }
 
@@ -56,10 +68,12 @@ export function useWiringInteraction(
   solids: RefObject<Object3D[]>,
   region: RefObject<HTMLElement | null>,
   enabled: boolean,
+  avoidZones?: readonly AvoidZone[],
 ) {
   const { gl, camera, invalidate } = useThree()
   const pending = useCircuit((state) => state.pendingJack)
   const drag = useRef<DragState | null>(null)
+  const bendDrag = useRef<BendDragState | null>(null)
   const pressed = useRef<{ x: number; y: number; onJack: boolean } | null>(null)
   const freshPending = useRef<{ ref: string; at: number } | null>(null)
   const draft = useRef<DragDraft>({ target: new Vector3(), revision: 0 })
@@ -81,9 +95,15 @@ export function useWiringInteraction(
 
   const release = useCallback(() => {
     const active = drag.current
+    const activeBend = bendDrag.current
     drag.current = null
+    bendDrag.current = null
+    useBenchView.getState().setDraggingWire(false)
+    useBenchView.getState().setWireBendDraft(null)
     if (active && gl.domElement.hasPointerCapture(active.pointerId))
       gl.domElement.releasePointerCapture(active.pointerId)
+    if (activeBend && gl.domElement.hasPointerCapture(activeBend.pointerId))
+      gl.domElement.releasePointerCapture(activeBend.pointerId)
     gl.domElement.style.touchAction = originalTouchAction.current
   }, [gl])
 
@@ -166,7 +186,7 @@ export function useWiringInteraction(
       if (state.powered || state.pendingJack || !state.selectedWireId) return null
       const wire = state.wires.find((entry) => entry.id === state.selectedWireId)
       if (!wire) return null
-      const positions = wireEndpointPositions(wire, jacks, state.wires)
+      const positions = wireEndpointPositions(wire, jacks, state.wires, avoidZones)
       if (!positions) return null
       const bounds = size()
       let best: { wireId: string; end: 'a' | 'b'; jackRef: string; distance: number } | null = null
@@ -179,6 +199,26 @@ export function useWiringInteraction(
         }
       }
       return best
+    }
+    const pickSelectedWireMidpoint = (
+      point: ScreenPoint,
+    ): { wireId: string; world: Vector3; baseOffset: Point3; distance: number } | null => {
+      const state = circuitStore.getState()
+      if (state.powered || state.pendingJack || !state.selectedWireId) return null
+      const wire = state.wires.find((entry) => entry.id === state.selectedWireId)
+      if (!wire) return null
+      const positions = wireEndpointPositions(wire, jacks, state.wires, avoidZones)
+      if (!positions) return null
+      const projected = projectToCanvas(positions.midpoint, camera, size())
+      if (!projected) return null
+      const distance = Math.hypot(projected.x - point.x, projected.y - point.y)
+      if (distance > ENDPOINT_HANDLE_RADIUS_PX) return null
+      return {
+        wireId: wire.id,
+        world: positions.midpoint.clone(),
+        baseOffset: wire.bendOffset ? ([...wire.bendOffset] as Point3) : [0, 0, 0],
+        distance,
+      }
     }
     const deviceAt = (point: ScreenPoint) => {
       raycaster.current.setFromCamera(toNdc(point, size()), camera)
@@ -193,6 +233,29 @@ export function useWiringInteraction(
     const point = (event: PointerEvent | MouseEvent) => pointerInCanvas(event, canvas.getBoundingClientRect())
 
     const move = (event: PointerEvent) => {
+      const activeBend = bendDrag.current
+      if (activeBend) {
+        if (event.pointerId !== activeBend.pointerId) return
+        const at = point(event)
+        if (!at) return
+        if (activeBend.start.distanceTo(new Vector2(event.clientX, event.clientY)) > CLICK_SLOP_PX) {
+          activeBend.moved = true
+        }
+        const hitWorld = new Vector3()
+        raycaster.current.setFromCamera(toNdc(at, size()), camera)
+        if (raycaster.current.ray.intersectPlane(activeBend.plane, hitWorld)) {
+          const clampVal = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v))
+          const nextOffset: Point3 = [
+            clampVal(activeBend.baseOffset[0] + (hitWorld.x - activeBend.startWorld.x), -0.32, 0.32),
+            clampVal(activeBend.baseOffset[1] + (hitWorld.y - activeBend.startWorld.y), -0.32, 0.32),
+            clampVal(activeBend.baseOffset[2] + (hitWorld.z - activeBend.startWorld.z), -0.06, 0.28),
+          ]
+          useBenchView.getState().setWireBendDraft({ wireId: activeBend.wireId, offset: nextOffset })
+          invalidate()
+        }
+        setCursor('grabbing')
+        return
+      }
       const active = drag.current
       if (active && event.pointerId !== active.pointerId) return
       if (active && active.start.distanceTo(new Vector2(event.clientX, event.clientY)) > CLICK_SLOP_PX)
@@ -222,7 +285,8 @@ export function useWiringInteraction(
       )
       if (region.current) region.current.dataset.hoverJack = jack ?? ''
       const selectedEndpoint = at && !active && !view.hoveredControl ? pickSelectedWireEndpoint(at) : null
-      if (selectedEndpoint) setCursor('grab')
+      const selectedMidpoint = at && !active && !view.hoveredControl ? pickSelectedWireMidpoint(at) : null
+      if (selectedEndpoint || selectedMidpoint) setCursor('grab')
       else if (view.hoveredControl || jack || wire) setCursor('pointer')
       else if (at && !active) {
         const device = deviceAt(at)
@@ -270,6 +334,7 @@ export function useWiringInteraction(
             start: new Vector2(event.clientX, event.clientY),
             moved: false,
           }
+          useBenchView.getState().setDraggingWire(true)
           originalTouchAction.current = canvas.style.touchAction
           canvas.style.touchAction = 'none'
           canvas.setPointerCapture(event.pointerId)
@@ -295,6 +360,7 @@ export function useWiringInteraction(
         start: new Vector2(event.clientX, event.clientY),
         moved: false,
       }
+      useBenchView.getState().setDraggingWire(true)
       originalTouchAction.current = canvas.style.touchAction
       canvas.style.touchAction = 'none'
       canvas.setPointerCapture(event.pointerId)
@@ -332,6 +398,7 @@ export function useWiringInteraction(
             start: new Vector2(event.clientX, event.clientY),
             moved: false,
           }
+          useBenchView.getState().setDraggingWire(true)
           originalTouchAction.current = canvas.style.touchAction
           canvas.style.touchAction = 'none'
           canvas.setPointerCapture(event.pointerId)
@@ -342,6 +409,30 @@ export function useWiringInteraction(
           return
         }
       }
+      // 选中导线时左键拖拽中点理线手柄直接拨开遮挡丝印的走线（WIR-04）
+      const midpointHit = event.altKey ? null : pickSelectedWireMidpoint(at)
+      if (midpointHit && (!jackHit || midpointHit.distance < jackHit.distance)) {
+        event.stopPropagation()
+        press.onJack = true
+        dismissBenchOnboarding()
+        const viewDir = new Vector3()
+        camera.getWorldDirection(viewDir)
+        const dragPlane = new Plane().setFromNormalAndCoplanarPoint(viewDir.negate(), midpointHit.world)
+        bendDrag.current = {
+          pointerId: event.pointerId,
+          wireId: midpointHit.wireId,
+          start: new Vector2(event.clientX, event.clientY),
+          startWorld: midpointHit.world,
+          baseOffset: midpointHit.baseOffset,
+          plane: dragPlane,
+          moved: false,
+        }
+        originalTouchAction.current = canvas.style.touchAction
+        canvas.style.touchAction = 'none'
+        canvas.setPointerCapture(event.pointerId)
+        setCursor('grabbing')
+        return
+      }
       const jack = jackHit?.id ?? null
       if (!jack) return
       // Jacks win over the camera: CameraControls listens on the parent and never sees this press.
@@ -351,6 +442,20 @@ export function useWiringInteraction(
     }
 
     const up = (event: PointerEvent) => {
+      const activeBend = bendDrag.current
+      if (activeBend) {
+        if (event.pointerId !== activeBend.pointerId || event.button !== 0) return
+        const draftBend = useBenchView.getState().wireBendDraft
+        const moved = activeBend.moved
+        const wireId = activeBend.wireId
+        release()
+        if (moved && draftBend && draftBend.wireId === wireId) {
+          circuitStore.getState().updateWire(wireId, { bendOffset: draftBend.offset })
+        }
+        setCursor('')
+        invalidate()
+        return
+      }
       const active = drag.current
       const press = pressed.current
       pressed.current = null
@@ -404,6 +509,11 @@ export function useWiringInteraction(
     const doubleClick = (event: MouseEvent) => {
       const at = point(event)
       if (!at || !enabledRef.current || useBenchView.getState().hoveredControl) return
+      const midpointHit = pickSelectedWireMidpoint(at)
+      if (midpointHit) {
+        circuitStore.getState().updateWire(midpointHit.wireId, { bendOffset: undefined })
+        return
+      }
       const device = deviceAt(at)
       if (!device) return
       dismissBenchOnboarding()
@@ -422,7 +532,7 @@ export function useWiringInteraction(
       setCursor('')
     }
     const lost = () => {
-      if (drag.current) cancel()
+      if (drag.current || bendDrag.current) cancel()
     }
     canvas.addEventListener('pointermove', move)
     canvas.addEventListener('pointerdown', down, { capture: true })
@@ -444,7 +554,7 @@ export function useWiringInteraction(
       canvas.style.cursor = ''
       release()
     }
-  }, [gl, camera, jacks, world, cords, solids, region, invalidate, release, cancel])
+  }, [gl, camera, jacks, world, cords, solids, region, invalidate, release, cancel, avoidZones])
 
   return { draft, cancel }
 }

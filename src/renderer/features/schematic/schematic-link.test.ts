@@ -42,6 +42,9 @@ describe('T1.8 TSK-02 原理图插孔标识解析与双向高亮映射', () => {
     expect(resolveJackRefFromElement({ dataJack: 'board2.VCC', dataJackId: 'VCC' }, multiBoardJacks)?.jackRef).toBe(
       'board2.VCC',
     )
+    expect(resolveJackRefFromElement({ dataModuleId: 'board1', dataJackId: 'VCC' }, multiBoardJacks)?.jackRef).toBe(
+      'board1.VCC',
+    )
     expect(resolveJackRefFromElement({ dataJackId: 'OUT' }, multiBoardJacks)?.jackRef).toBe('board1.OUT')
   })
 

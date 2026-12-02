@@ -47,18 +47,42 @@ export type PendingRewire = {
   originalJack: string
 }
 
-export type WirePatch = Partial<Pick<Wire, 'color' | 'label' | 'slack'>>
-export type CircuitHistoryState = Pick<CircuitState, 'wires' | 'placedInstruments' | 'controlValues'>
+export type WirePatch = Partial<Pick<Wire, 'color' | 'label' | 'slack' | 'bendOffset'>>
+export type CircuitHistoryState = Pick<CircuitState, 'wires' | 'placedInstruments' | 'controlValues' | 'moduleSlots'>
 export type InstrumentPlacement = CircuitState['placedInstruments'][number]
 export type CircuitPlacementDefinition = {
   instrumentId: string
   jacks: readonly string[]
   slots: readonly string[]
 }
+export type ModuleSlotMoveCheck =
+  | { ok: true; moduleSlots?: Record<string, string>; swappedWith?: string }
+  | { ok: false; message: string }
+export type InstrumentMoveCheck =
+  | { ok: true; placedInstruments: InstrumentPlacement[]; swappedWith?: string }
+  | { ok: false; message: string }
 export type CircuitStoreOptions = {
   instruments?: readonly CircuitPlacementDefinition[]
   reservedInstanceIds?: readonly string[]
-  placementProblem?: (instrument: InstrumentPlacement, placed: readonly InstrumentPlacement[]) => string | null
+  placementProblem?: (
+    instrument: InstrumentPlacement,
+    placed: readonly InstrumentPlacement[],
+    moduleSlots?: Readonly<Record<string, string>>,
+  ) => string | null
+  resolveModuleSlotMove?: (
+    instanceId: string,
+    targetSlot: string,
+    currentModuleSlots?: Readonly<Record<string, string>>,
+    placed?: readonly InstrumentPlacement[],
+  ) => ModuleSlotMoveCheck
+  validateModuleSlots?: (candidateSlots: Readonly<Record<string, string>>) => Record<string, string> | undefined
+  resolveInstrumentMove?: (
+    instanceId: string,
+    targetSlot: string,
+    offsetXZ: readonly [number, number] | undefined,
+    placed: readonly InstrumentPlacement[],
+    moduleSlots?: Readonly<Record<string, string>>,
+  ) => InstrumentMoveCheck
 }
 export type CircuitSceneContext = {
   jackRefs: readonly string[]
@@ -88,6 +112,8 @@ export type CircuitEditorState = CircuitState & {
   togglePower: () => boolean
   placeInstrument: (instrument: InstrumentPlacement) => boolean
   removeInstrument: (instanceId: string) => boolean
+  moveModuleSlot: (instanceId: string, targetSlot: string) => boolean
+  moveInstrument: (instanceId: string, targetSlot: string, offsetXZ?: [number, number]) => boolean
   setInstrumentSettings: (instanceId: string, patch: Record<string, unknown>) => boolean
   setControlValue: (id: string, value: number) => boolean
   setControlValues: (patch: Record<string, number>) => boolean
@@ -101,11 +127,34 @@ function sameEndpoints(wire: Wire, a: string, b: string): boolean {
   return (wire.a === a && wire.b === b) || (wire.a === b && wire.b === a)
 }
 
+function sameModuleSlots(a?: Readonly<Record<string, string>>, b?: Readonly<Record<string, string>>): boolean {
+  const entriesA = a ? Object.entries(a) : []
+  const entriesB = b ? Object.entries(b) : []
+  if (entriesA.length !== entriesB.length) return false
+  return entriesA.every(([key, value]) => b?.[key] === value)
+}
+
+function samePlacedLayout(a: readonly InstrumentPlacement[], b: readonly InstrumentPlacement[]): boolean {
+  if (a.length !== b.length) return false
+  return a.every((item, index) => {
+    const other = b[index]
+    if (!other) return false
+    const sameOffset =
+      (item.offsetXZ === undefined && other.offsetXZ === undefined) ||
+      (item.offsetXZ !== undefined &&
+        other.offsetXZ !== undefined &&
+        item.offsetXZ[0] === other.offsetXZ[0] &&
+        item.offsetXZ[1] === other.offsetXZ[1])
+    return item.instanceId === other.instanceId && item.slot === other.slot && sameOffset
+  })
+}
+
 function historyState(state: CircuitEditorState): CircuitHistoryState {
   return {
     wires: state.wires,
     placedInstruments: state.placedInstruments,
     controlValues: state.controlValues,
+    moduleSlots: state.moduleSlots,
   }
 }
 
@@ -198,6 +247,7 @@ export function createCircuitStore(
       for (const id of reserved) if (id) reservedIds.add(id)
       store.setState({
         ...next,
+        moduleSlots: undefined,
         activeFault: undefined,
         selectedWireId: null,
         wireColor: 'red',
@@ -223,6 +273,21 @@ export function createCircuitStore(
       }),
     )
     if (!parsed.success) return reject('存档电路数据无效，无法恢复。')
+    let validModuleSlots: Record<string, string> | undefined
+    if (parsed.data.moduleSlots && Object.keys(parsed.data.moduleSlots).length > 0) {
+      if (options.validateModuleSlots) {
+        validModuleSlots = options.validateModuleSlots(parsed.data.moduleSlots)
+      } else if (options.resolveModuleSlotMove) {
+        let currentSlots: Record<string, string> | undefined
+        for (const [instanceId, targetSlot] of Object.entries(parsed.data.moduleSlots)) {
+          const moved = options.resolveModuleSlotMove(instanceId, targetSlot, currentSlots)
+          if (moved.ok) currentSlots = moved.moduleSlots
+        }
+        validModuleSlots = currentSlots
+      } else {
+        validModuleSlots = { ...parsed.data.moduleSlots }
+      }
+    }
     const validInstruments: InstrumentPlacement[] = []
     for (const instrument of parsed.data.placedInstruments) {
       const definition = definitions.get(instrument.instrumentId)
@@ -234,7 +299,7 @@ export function createCircuitStore(
         continue
       }
       if (!validSettings(instrument.settings)) continue
-      const problem = options.placementProblem?.(instrument, validInstruments)
+      const problem = options.placementProblem?.(instrument, validInstruments, validModuleSlots)
       if (problem) continue
       validInstruments.push(instrument)
     }
@@ -259,6 +324,7 @@ export function createCircuitStore(
         placedInstruments: validInstruments,
         wires: validWires,
         controlValues: mergedControls,
+        moduleSlots: validModuleSlots,
         powered: false,
         activeFault: parsed.data.activeFault,
         selectedWireId: null,
@@ -353,6 +419,10 @@ export function createCircuitStore(
           const next = { ...wire }
           if (patch.color !== undefined) next.color = patch.color
           if (patch.slack !== undefined) next.slack = patch.slack
+          if (Object.hasOwn(patch, 'bendOffset')) {
+            if (patch.bendOffset === undefined) delete next.bendOffset
+            else next.bendOffset = patch.bendOffset
+          }
           if (Object.hasOwn(patch, 'label')) {
             if (patch.label === '' || patch.label === undefined) delete next.label
             else next.label = patch.label
@@ -360,10 +430,18 @@ export function createCircuitStore(
           if (next.label !== undefined && next.label.length > 48) return reject('导线标签不能超过 48 个字符。')
           const result = Wire.safeParse(next)
           if (!result.success) return reject('导线颜色、标签或走线参数无效。')
+          const sameBend =
+            (next.bendOffset === undefined && wire.bendOffset === undefined) ||
+            (next.bendOffset !== undefined &&
+              wire.bendOffset !== undefined &&
+              next.bendOffset[0] === wire.bendOffset[0] &&
+              next.bendOffset[1] === wire.bendOffset[1] &&
+              next.bendOffset[2] === wire.bendOffset[2])
           if (
             next.color === wire.color &&
             next.label === wire.label &&
-            (next.slack ?? DEFAULT_WIRE_SLACK) === (wire.slack ?? DEFAULT_WIRE_SLACK)
+            (next.slack ?? DEFAULT_WIRE_SLACK) === (wire.slack ?? DEFAULT_WIRE_SLACK) &&
+            sameBend
           ) {
             return false
           }
@@ -494,7 +572,7 @@ export function createCircuitStore(
             return reject('仪表实例编号已占用。')
           }
           if (state.placedInstruments.some((item) => item.slot === next.slot)) return reject('该安装位已有仪表。')
-          const problem = options.placementProblem?.(next, state.placedInstruments)
+          const problem = options.placementProblem?.(next, state.placedInstruments, state.moduleSlots)
           if (problem) return reject(problem)
           set({
             placedInstruments: [...state.placedInstruments, next],
@@ -515,6 +593,84 @@ export function createCircuitStore(
             placedInstruments: state.placedInstruments.filter((item) => item.instanceId !== instanceId),
             wires,
             selectedWireId: wires.some((wire) => wire.id === state.selectedWireId) ? state.selectedWireId : null,
+            pendingJack: null,
+            pendingRewire: null,
+            notice: null,
+          })
+          return true
+        },
+        moveModuleSlot: (instanceId, targetSlot) => {
+          if (!instrumentEditable()) return false
+          if (!/^SLOT_[A-Z0-9_]+$/.test(targetSlot)) return reject('目标位置不是有效的模块挂箱位。')
+          const state = get()
+          let nextSlots: Record<string, string> | undefined
+          if (options.resolveModuleSlotMove) {
+            const resolved = options.resolveModuleSlotMove(
+              instanceId,
+              targetSlot,
+              state.moduleSlots,
+              state.placedInstruments,
+            )
+            if (!resolved.ok) return reject(resolved.message)
+            nextSlots = resolved.moduleSlots
+          } else {
+            if (!reservedIds.has(instanceId)) return reject('只能移动当前实训项目中的实训模块。')
+            nextSlots = { ...(state.moduleSlots ?? {}), [instanceId]: targetSlot }
+          }
+          if (sameModuleSlots(state.moduleSlots, nextSlots)) return false
+          set({
+            moduleSlots: nextSlots,
+            pendingJack: null,
+            pendingRewire: null,
+            notice: null,
+          })
+          return true
+        },
+        moveInstrument: (instanceId, targetSlot, offsetXZ) => {
+          if (!instrumentEditable()) return false
+          if (!/^SLOT_[A-Z0-9_]+$/.test(targetSlot)) return reject('目标位置不是有效的台面安装位。')
+          const state = get()
+          const current = state.placedInstruments.find((item) => item.instanceId === instanceId)
+          if (!current) return reject('只能移动台面上的台式仪表。')
+          const definition = definitions.get(current.instrumentId)
+          if (definition && !definition.slots.includes(targetSlot)) return reject('该安装位不能放置这台仪表。')
+          let nextPlaced: InstrumentPlacement[]
+          if (options.resolveInstrumentMove) {
+            const resolved = options.resolveInstrumentMove(
+              instanceId,
+              targetSlot,
+              offsetXZ,
+              state.placedInstruments,
+              state.moduleSlots,
+            )
+            if (!resolved.ok) return reject(resolved.message)
+            nextPlaced = resolved.placedInstruments
+          } else {
+            const occupant = state.placedInstruments.find(
+              (item) => item.instanceId !== instanceId && item.slot === targetSlot,
+            )
+            if (occupant && offsetXZ) return reject('该安装位已有其他仪表，请直接拖至其位置互换或放到空闲区域。')
+            nextPlaced = state.placedInstruments.map((item) => {
+              if (item.instanceId === instanceId) {
+                const updated: InstrumentPlacement = { ...item, slot: targetSlot }
+                if (offsetXZ) updated.offsetXZ = offsetXZ
+                else delete updated.offsetXZ
+                return updated
+              }
+              if (occupant && item.instanceId === occupant.instanceId) {
+                const swapped: InstrumentPlacement = { ...item, slot: current.slot }
+                delete swapped.offsetXZ
+                return swapped
+              }
+              return item
+            })
+          }
+          if (!nextPlaced.every((entry) => PlacedInstrument.safeParse(entry).success)) {
+            return reject('仪表移动参数无效。')
+          }
+          if (samePlacedLayout(state.placedInstruments, nextPlaced)) return false
+          set({
+            placedInstruments: nextPlaced,
             pendingJack: null,
             pendingRewire: null,
             notice: null,
@@ -547,7 +703,10 @@ export function createCircuitStore(
       {
         partialize: historyState,
         equality: (a, b) =>
-          a.wires === b.wires && a.placedInstruments === b.placedInstruments && a.controlValues === b.controlValues,
+          a.wires === b.wires &&
+          a.placedInstruments === b.placedInstruments &&
+          a.controlValues === b.controlValues &&
+          a.moduleSlots === b.moduleSlots,
         limit: 100,
       },
     ),

@@ -1,22 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" width="820" height="440">
-  <rect width="820" height="440" fill="#f8fafc"/>
-  <text x="410" y="30" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f172a">SD-15 集成单稳态触发器对比原理图（74LS121 不可重触发 vs 74LS123 可重触发）</text>
-  <rect x="45" y="75" width="340" height="290" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="215" y="105" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">SN74LS121（不可重复触发）</text>
-  <text x="215" y="142" text-anchor="middle" font-size="12" fill="#334155">A1=A2=GND，B 上升沿触发 (M121_B)</text>
-  <text x="215" y="176" text-anchor="middle" font-size="12" fill="#334155">R1 = 4.7/10/22 kΩ，C1 = 100 nF</text>
-  <text x="215" y="212" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">tw = 0.693·R1·C1 ≈ 0.693 ms</text>
-  <text x="215" y="248" text-anchor="middle" font-size="11" fill="#475569">2 kHz 触发下忽略中间沿 → 1 kHz 脉冲</text>
-  <rect x="435" y="75" width="340" height="290" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="605" y="105" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">SN74LS123（可重复触发 + /CLR）</text>
-  <text x="605" y="142" text-anchor="middle" font-size="12" fill="#334155">1A=GND，1B 上升沿触发 (M123_B)</text>
-  <text x="605" y="176" text-anchor="middle" font-size="12" fill="#334155">R2 = 15 kΩ，C2 = 100 nF，/CLR ← K_CLR</text>
-  <text x="605" y="212" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">tw ≈ 0.45·R2·C2 ≈ 0.675 ms</text>
-  <text x="605" y="248" text-anchor="middle" font-size="11" fill="#475569">2 kHz 触发下连续续期 → 持续高电平</text>
-  <circle cx="95" cy="310" r="4" fill="#2563eb" data-jack="pls1.M121_B"/>
-  <circle cx="335" cy="310" r="4" fill="#2563eb" data-jack="pls1.M121_Q"/>
-  <circle cx="485" cy="310" r="4" fill="#16a34a" data-jack="pls1.M123_B"/>
-  <circle cx="605" cy="310" r="4" fill="#16a34a" data-jack="pls1.M123_CLR"/>
-  <circle cx="725" cy="310" r="4" fill="#16a34a" data-jack="pls1.M123_Q"/>
-  <text x="410" y="405" text-anchor="middle" font-size="12" fill="#64748b">信号源 CH1 同接 M121_B 与 M123_B，K_CLR→M123_CLR，示波器 CH1/CH2 对比 M121_Q 与 M123_Q</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+  <title id="title">SD-15 集成单稳态触发器（74LS121 不可重触发 / 74LS123 可重触发）原理图</title>
+  <desc id="desc">脉冲整形与单稳态实验箱 · 对比 74LS121（tw≈0.7·R·C）与 74LS123（tw≈0.32·R·C，可重触发、带 /CLR 清零）</desc>
+  <style>
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 13px; }
+    .title { font-size: 19px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 13px; font-weight: 600; fill: #1e3a8a; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; fill: #27272a; }
+    .jlabel { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; fill: #18181b; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #d97706; stroke-width: 1.8; stroke-dasharray: 4 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+  </style>
+  <rect width="960" height="500" fill="#ffffff"/>
+  <text x="480" y="30" class="title">SD-15 集成单稳态触发器（74LS121 不可重触发 / 74LS123 可重触发）原理图</text>
+  <text x="480" y="52" class="sub">脉冲整形与单稳态实验箱 · 对比 74LS121（tw≈0.7·R·C）与 74LS123（tw≈0.32·R·C，可重触发、带 /CLR 清零）</text>
+  <path class="pwr" d="M60 80 H900"/>
+  <path class="gnd" d="M60 440 H900"/>
+  <path class="gnd" d="M900 440 V450 M890 450 H910 M894 455 H906 M897.5 460 H902.5"/>
+  <circle cx="95" cy="245" r="22" class="comp"/><text x="95" y="250" text-anchor="middle">~</text>
+  <text x="95" y="284" text-anchor="middle" class="small">FG 脉冲源</text>
+  <rect x="55" y="325" width="95" height="60" rx="4" class="ic"/>
+  <text x="102" y="358" text-anchor="middle" style="font-weight:600">K_CLR</text>
+  <rect x="270" y="135" width="210" height="215" rx="4" class="ic"/>
+  <text x="375" y="157" text-anchor="middle" style="font-weight:600">74LS121</text>
+  <text x="375" y="174" text-anchor="middle" class="small">不可重触发单稳态</text>
+  <path class="wire" d="M270 200 L278 205 L270 210"/>
+  <text x="282" y="209" class="pin">B (↑触发)</text>
+  <text x="278" y="259" class="pin">A1,A2 = L</text>
+  <text x="278" y="309" class="pin">Rext/Cext</text>
+  <text x="472" y="229" text-anchor="end" class="pin">Q (脚 6)</text>
+  <rect x="295" y="101" width="44" height="14" class="comp"/><text x="317" y="98" text-anchor="middle" class="small">R1</text>
+  <path class="wire" d="M395 97 V119 M404 97 V119"/><text x="399.5" y="94" text-anchor="middle" class="small">C1</text>
+  <path class="wire" d="M295 108 H278 V135 M339 108 H395 M404 108 H435 V135"/>
+  <rect x="605" y="135" width="220" height="235" rx="4" class="ic"/>
+  <text x="715" y="157" text-anchor="middle" style="font-weight:600">74LS123</text>
+  <text x="715" y="174" text-anchor="middle" class="small">可重触发单稳态</text>
+  <path class="wire" d="M605 200 L613 205 L605 210"/>
+  <text x="617" y="209" class="pin">B (↑触发)</text>
+  <circle cx="600.5" cy="265" r="4.5" class="bubble"/>
+  <text x="613" y="269" class="pin">/CLR (清零)</text>
+  <text x="613" y="329" class="pin">Rext/Cext</text>
+  <text x="817" y="229" text-anchor="end" class="pin">Q (脚 13)</text>
+  <rect x="635" y="101" width="44" height="14" class="comp"/><text x="657" y="98" text-anchor="middle" class="small">R2</text>
+  <path class="wire" d="M735 97 V119 M744 97 V119"/><text x="739.5" y="94" text-anchor="middle" class="small">C2</text>
+  <path class="wire" d="M635 108 H618 V135 M679 108 H735 M744 108 H775 V135"/>
+  <path class="ext" d="M117 245 H205 V205 H270 M205 245 V380 H555 V205 H605 M150 355 H570 V265 H600 M95 267 V305 H185 V440"/>
+  <path class="wire" d="M480 225 H525 M825 225 H885"/>
+  <path class="pwr" d="M375 80 V135 M715 80 V135"/>
+  <path class="gnd" d="M375 350 V440 M715 370 V440"/>
+  <g id="JACK_ins_dc_power_V5P" data-jack="ins-dc-power.V5P"><circle cx="95" cy="80" r="5" class="jack-pwr"/><text x="95" y="69" text-anchor="middle" class="jlabel">+5V (V5P)</text></g>
+  <g id="JACK_pls1_VCC" data-jack="pls1.VCC"><circle cx="375" cy="80" r="5" class="jack-pwr"/><text x="375" y="69" text-anchor="middle" class="jlabel">VCC</text></g>
+  <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="95" cy="440" r="5" class="jack-gnd"/><text x="95" y="458" text-anchor="middle" class="jlabel">GND (V5N)</text></g>
+  <g id="JACK_pls1_GND" data-jack="pls1.GND"><circle cx="375" cy="440" r="5" class="jack-gnd"/><text x="375" y="458" text-anchor="middle" class="jlabel">GND</text></g>
+  <g id="JACK_pls1_K_CLR" data-jack="pls1.K_CLR"><circle cx="150" cy="355" r="5" class="jack"/><text x="150" y="344" text-anchor="middle" class="jlabel">K_CLR</text></g>
+  <g id="JACK_pls1_M121_B" data-jack="pls1.M121_B"><circle cx="245" cy="205" r="5" class="jack"/><text x="245" y="194" text-anchor="middle" class="jlabel">M121_B</text></g>
+  <g id="JACK_pls1_M121_Q" data-jack="pls1.M121_Q"><circle cx="525" cy="225" r="5" class="jack"/><text x="525" y="214" text-anchor="middle" class="jlabel">M121_Q</text></g>
+  <g id="JACK_pls1_M123_B" data-jack="pls1.M123_B"><circle cx="580" cy="205" r="5" class="jack"/><text x="580" y="194" text-anchor="middle" class="jlabel">M123_B</text></g>
+  <g id="JACK_pls1_M123_CLR" data-jack="pls1.M123_CLR"><circle cx="580" cy="265" r="5" class="jack"/><text x="580" y="281" text-anchor="middle" class="jlabel">M123_CLR</text></g>
+  <g id="JACK_pls1_M123_Q" data-jack="pls1.M123_Q"><circle cx="885" cy="225" r="5" class="jack"/><text x="885" y="214" text-anchor="middle" class="jlabel">M123_Q</text></g>
+  <g id="JACK_generator1_CH1" data-jack="generator1.CH1"><circle cx="160" cy="245" r="5" class="jack"/><text x="160" y="234" text-anchor="middle" class="jlabel">FG CH1</text></g>
+  <g id="JACK_generator1_GND" data-jack="generator1.GND"><circle cx="185" cy="405" r="5" class="jack-gnd"/><text x="195" y="409" text-anchor="start" class="jlabel">FG GND</text></g>
+  <text x="480" y="486" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>
 </svg>

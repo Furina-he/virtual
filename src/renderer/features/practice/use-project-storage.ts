@@ -38,6 +38,7 @@ type WatchedRefs = {
   wires: unknown
   placedInstruments: unknown
   controlValues: unknown
+  moduleSlots: unknown
   activeFault: string | null
   completedSteps: unknown
   tables: unknown
@@ -60,6 +61,7 @@ function captureWatchedRefs(projectId: string): WatchedRefs {
     wires: c.wires,
     placedInstruments: c.placedInstruments,
     controlValues: c.controlValues,
+    moduleSlots: c.moduleSlots,
     activeFault: c.activeFault ?? null,
     completedSteps: match ? t.task.completedSteps : null,
     tables: match ? t.task.tables : null,
@@ -81,6 +83,7 @@ function sameWatchedRefs(a: WatchedRefs | null, b: WatchedRefs): boolean {
     a.wires === b.wires &&
     a.placedInstruments === b.placedInstruments &&
     a.controlValues === b.controlValues &&
+    a.moduleSlots === b.moduleSlots &&
     a.activeFault === b.activeFault &&
     a.completedSteps === b.completedSteps &&
     a.tables === b.tables &&
@@ -103,6 +106,7 @@ function persistenceFingerprint(projectId: string): string {
     c.wires,
     c.placedInstruments,
     c.controlValues,
+    c.moduleSlots ?? null,
     c.activeFault ?? null,
     t.projectId === projectId ? t.task.completedSteps : [],
     t.projectId === projectId ? t.task.tables : {},

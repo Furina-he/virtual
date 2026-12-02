@@ -83,6 +83,12 @@
 <rect x="1" y="1" width="288" height="468" rx="2" fill="none" stroke="hsl(210, 9%, 57%)" stroke-width="0.5"/>
 <text x="145" y="10" font-size="5" text-anchor="middle" font-weight="700" fill="hsl(210, 15%, 23%)">全加器与数值比较器实验箱</text>
 <text x="145" y="20" font-size="2.5" text-anchor="middle" font-weight="500" fill="hsl(197, 27%, 31%)">数字逻辑实训模块 · +5V TTL/CMOS</text>
+<rect x="14" y="112" width="262" height="126" rx="2" fill="none" stroke="hsl(210, 9%, 57%)" stroke-width="0.6"/>
+<text x="145" y="122" font-size="4.2" text-anchor="middle" font-weight="700" fill="hsl(197, 27%, 31%)">逻辑开关 K0~K3 &amp; 全加器输入</text>
+<rect x="14" y="244" width="262" height="74" rx="2" fill="none" stroke="hsl(210, 9%, 57%)" stroke-width="0.6"/>
+<text x="145" y="254" font-size="4.2" text-anchor="middle" font-weight="700" fill="hsl(197, 27%, 31%)">1 位全加器 FA &amp; 74LS283 超前进位全加器</text>
+<rect x="14" y="324" width="262" height="74" rx="2" fill="none" stroke="hsl(210, 9%, 57%)" stroke-width="0.6"/>
+<text x="145" y="334" font-size="4.2" text-anchor="middle" font-weight="700" fill="hsl(197, 27%, 31%)">74LS85 四位数值比较器 (级联 I / 输出 O)</text>
 <text x="42" y="177.5" font-size="3.5" text-anchor="middle" font-weight="650" fill="hsl(210, 15%, 23%)">VCC</text>
 <text x="108" y="177.5" font-size="3.5" text-anchor="middle" font-weight="650" fill="hsl(210, 15%, 23%)">GND</text>
 <text x="174" y="177.5" font-size="3.5" text-anchor="middle" font-weight="650" fill="hsl(210, 15%, 23%)">K0</text>

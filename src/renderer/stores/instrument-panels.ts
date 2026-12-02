@@ -38,8 +38,10 @@ export const useInstrumentPanels = create<InstrumentPanelsState>()(() => ({
 type PoppedState = { popped: string[] }
 export const usePoppedPanels = create<PoppedState>()(() => ({ popped: [] }))
 
+const NON_INSTRUMENT_POPOUT_IDS = new Set(['schematic'])
+
 function publishReadings() {
-  if (authority && usePoppedPanels.getState().popped.length)
+  if (authority && usePoppedPanels.getState().popped.some((id) => !NON_INSTRUMENT_POPOUT_IDS.has(id)))
     window.api.sync.publish(READINGS_KEY, instrumentReadings.snapshot())
 }
 
@@ -55,7 +57,10 @@ export function connectInstrumentPanels(bridge: InstrumentPanelBridge): () => vo
     useInstrumentPanels.setState(snapshot)
     window.api.sync.publish(SNAPSHOT_KEY, snapshot)
     const ids = new Set(snapshot.panels.map((panel) => panel.id))
-    for (const id of usePoppedPanels.getState().popped) if (!ids.has(id)) void window.api.panels.close(id)
+    for (const id of usePoppedPanels.getState().popped) {
+      if (NON_INSTRUMENT_POPOUT_IDS.has(id)) continue
+      if (!ids.has(id)) void window.api.panels.close(id)
+    }
   }
   refresh()
   const offCircuit = bridge.subscribe(refresh)

@@ -1,10 +1,12 @@
 import type { HighlightSpec } from '@domain/task'
+import type { Point3 } from '@domain/wiring/cord'
+import type { AvoidZone } from '@domain/wiring/routing'
 import { type CheckInput, missingReferenceLinks } from '@domain/wiring-check'
 import { Html, Line } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import type { Wire, WireColor } from '@shared/schema/circuit'
-import { ArrowLeftRight, Palette, Trash2 } from 'lucide-react'
-import { memo, type RefObject, useEffect, useMemo } from 'react'
+import { ArrowLeftRight, Palette, RotateCcw, Trash2 } from 'lucide-react'
+import { memo, type RefObject, useEffect, useMemo, useRef } from 'react'
 import { BackSide, Color, type Mesh, Vector3 } from 'three'
 import { Button } from '@/components/ui/button'
 import {
@@ -18,6 +20,8 @@ import { wireColors } from '@/features/practice/wire-options'
 import { circuitStore, useCircuit, type WiringJack, wiringScene } from '@/features/practice/wiring-state'
 import { useBenchView } from './bench-view'
 import { draftCordGeometry, joinedGeometry, patchCordGeometry, plugPosition } from './cord-geometry'
+import type { LayoutDragPreview } from './layout-interaction'
+import { useQuality } from './quality-store'
 
 const colors: Record<WireColor, string> = {
   red: 'rgb(193, 40, 40)',
@@ -32,6 +36,70 @@ const colors: Record<WireColor, string> = {
 
 /** 导线透视（X-Ray）透明度（技术设计 §10.3，T1.9A）。 */
 export const WIRE_XRAY_OPACITY = 0.22
+/** 悬停插孔或选中单线时，非关联导线的局部柔化透明度，减少对板面丝印的遮挡。 */
+export const WIRE_LOCAL_DIM_OPACITY = 0.3
+
+function CordMaterial({
+  color,
+  selected,
+  netHighlighted,
+  highlight,
+  opacity,
+  transparent,
+  overlay = false,
+  useClearcoat,
+}: {
+  color: WireColor
+  selected: boolean
+  netHighlighted: boolean
+  highlight: Color
+  opacity: number
+  transparent: boolean
+  overlay?: boolean
+  useClearcoat: boolean
+}) {
+  const baseColor = color === 'yellowGreen' ? 'white' : wireColorValue(color)
+  const vertexColors = color === 'yellowGreen'
+  const emissive = selected || netHighlighted ? highlight : 'black'
+  const emissiveIntensity = selected ? 0.45 : netHighlighted ? 0.3 : 0
+  if (useClearcoat) {
+    return (
+      <meshPhysicalMaterial
+        color={baseColor}
+        vertexColors={vertexColors}
+        roughness={0.44}
+        metalness={0.04}
+        clearcoat={0.28}
+        clearcoatRoughness={0.32}
+        envMapIntensity={1.15}
+        emissive={emissive}
+        emissiveIntensity={emissiveIntensity}
+        transparent={transparent}
+        opacity={opacity}
+        depthWrite={!transparent}
+        polygonOffset={overlay}
+        polygonOffsetFactor={overlay ? -2 : 0}
+        polygonOffsetUnits={overlay ? -2 : 0}
+      />
+    )
+  }
+  return (
+    <meshStandardMaterial
+      color={baseColor}
+      vertexColors={vertexColors}
+      roughness={0.48}
+      metalness={0.05}
+      emissive={emissive}
+      emissiveIntensity={emissiveIntensity}
+      transparent={transparent}
+      opacity={opacity}
+      depthWrite={!transparent}
+      polygonOffset={overlay}
+      polygonOffsetFactor={overlay ? -2 : 0}
+      polygonOffsetUnits={overlay ? -2 : 0}
+    />
+  )
+}
 
 export function wireColorValue(color: WireColor) {
   return new Color(colors[color])
@@ -65,24 +133,39 @@ const Cord = memo(function Cord({
   wire,
   jacks,
   wires,
+  avoidZones,
+  radialSegments,
+  useClearcoat,
+  bendOffsetOverride,
   selected,
   netHighlighted,
   dimmed,
+  localDimmed,
   highlight,
   overlay = false,
 }: {
   wire: Wire
   jacks: WiringJack[]
   wires: Wire[]
+  avoidZones?: readonly AvoidZone[]
+  radialSegments: number
+  useClearcoat: boolean
+  bendOffsetOverride?: Point3
   selected: boolean
   netHighlighted: boolean
   dimmed: boolean
+  localDimmed: boolean
   highlight: Color
   overlay?: boolean
 }) {
   const geometry = useMemo(
-    () => patchCordGeometry(wire, jacks, wires, wiringScene.workSurface).geometry,
-    [wire, jacks, wires],
+    () =>
+      patchCordGeometry(wire, jacks, wires, wiringScene.workSurface, {
+        radialSegments,
+        avoidZones,
+        bendOffsetOverride,
+      }).geometry,
+    [wire, jacks, wires, radialSegments, avoidZones, bendOffsetOverride],
   )
   const outline = useMemo(() => {
     if (!selected) return null
@@ -100,6 +183,8 @@ const Cord = memo(function Cord({
   }, [geometry, selected])
   useEffect(() => () => geometry.dispose(), [geometry])
   useEffect(() => () => outline?.dispose(), [outline])
+  const transparent = dimmed || localDimmed
+  const opacity = dimmed ? WIRE_XRAY_OPACITY : localDimmed ? WIRE_LOCAL_DIM_OPACITY : 1
   return (
     <group>
       {selected && outline && (
@@ -109,18 +194,15 @@ const Cord = memo(function Cord({
       )}
       {/* Selection is screen-space picking in useWiringInteraction; the wiring list covers keyboard use. */}
       <mesh geometry={geometry} userData={{ wireId: wire.id }}>
-        <meshStandardMaterial
-          color={wire.color === 'yellowGreen' ? 'white' : wireColorValue(wire.color)}
-          vertexColors={wire.color === 'yellowGreen'}
-          roughness={0.8}
-          emissive={selected || netHighlighted ? highlight : 'black'}
-          emissiveIntensity={selected ? 0.5 : netHighlighted ? 0.35 : 0}
-          transparent={dimmed}
-          opacity={dimmed ? WIRE_XRAY_OPACITY : 1}
-          depthWrite={!dimmed}
-          polygonOffset={overlay}
-          polygonOffsetFactor={overlay ? -2 : 0}
-          polygonOffsetUnits={overlay ? -2 : 0}
+        <CordMaterial
+          color={wire.color}
+          selected={selected}
+          netHighlighted={netHighlighted}
+          highlight={highlight}
+          transparent={transparent}
+          opacity={opacity}
+          overlay={overlay}
+          useClearcoat={useClearcoat}
         />
       </mesh>
     </group>
@@ -131,30 +213,48 @@ const CordBatch = memo(function CordBatch({
   wires,
   allWires,
   jacks,
+  avoidZones,
+  radialSegments,
+  useClearcoat,
   color,
   dimmed,
+  localDimmed,
+  highlight,
 }: {
   wires: Wire[]
   allWires: Wire[]
   jacks: WiringJack[]
+  avoidZones?: readonly AvoidZone[]
+  radialSegments: number
+  useClearcoat: boolean
   color: WireColor
   dimmed: boolean
+  localDimmed: boolean
+  highlight: Color
 }) {
   const geometry = useMemo(
     () =>
-      joinedGeometry(wires.map((wire) => patchCordGeometry(wire, jacks, allWires, wiringScene.workSurface).geometry)),
-    [wires, allWires, jacks],
+      joinedGeometry(
+        wires.map(
+          (wire) =>
+            patchCordGeometry(wire, jacks, allWires, wiringScene.workSurface, { radialSegments, avoidZones }).geometry,
+        ),
+      ),
+    [wires, allWires, jacks, radialSegments, avoidZones],
   )
   useEffect(() => () => geometry.dispose(), [geometry])
+  const transparent = dimmed || localDimmed
+  const opacity = dimmed ? WIRE_XRAY_OPACITY : localDimmed ? WIRE_LOCAL_DIM_OPACITY : 1
   return (
     <mesh geometry={geometry} userData={{ ignoreWiringHit: true }}>
-      <meshStandardMaterial
-        color={color === 'yellowGreen' ? 'white' : wireColorValue(color)}
-        vertexColors={color === 'yellowGreen'}
-        roughness={0.8}
-        transparent={dimmed}
-        opacity={dimmed ? WIRE_XRAY_OPACITY : 1}
-        depthWrite={!dimmed}
+      <CordMaterial
+        color={color}
+        selected={false}
+        netHighlighted={false}
+        highlight={highlight}
+        transparent={transparent}
+        opacity={opacity}
+        useClearcoat={useClearcoat}
       />
     </mesh>
   )
@@ -232,11 +332,16 @@ export function wireEndpointPositions(
   wire: Wire,
   jacks: readonly WiringJack[],
   wires: readonly Wire[],
+  avoidZones?: readonly AvoidZone[],
+  bendOffsetOverride?: Point3,
 ): { a: Vector3; b: Vector3; midpoint: Vector3 } | null {
   const ja = jacks.find((jack) => jack.ref === wire.a)
   const jb = jacks.find((jack) => jack.ref === wire.b)
   if (!ja || !jb) return null
-  const { geometry, midpoint, path } = patchCordGeometry(wire, jacks, wires as Wire[], wiringScene.workSurface)
+  const { geometry, midpoint, path } = patchCordGeometry(wire, jacks, wires as Wire[], wiringScene.workSurface, {
+    avoidZones,
+    bendOffsetOverride,
+  })
   geometry.dispose()
   let totalLen = 0
   for (let i = 0; i < path.length - 1; i++) {
@@ -253,11 +358,13 @@ export function wireEndpointPositions(
   }
 }
 
-/** 选中/悬停导线的可视化端点拔插手柄与中点微型操作条（技术设计 §10.3，T1.9B）。 */
+/** 选中/悬停导线的可视化端点拔插手柄、中点拖拽理线手柄与微型操作条（技术设计 §10.3，T1.9B）。 */
 function ActiveWireOverlay({
   wire,
   jacks,
   wires,
+  avoidZones,
+  bendOffsetOverride,
   selected,
   powered,
   highlight,
@@ -265,14 +372,20 @@ function ActiveWireOverlay({
   wire: Wire
   jacks: WiringJack[]
   wires: Wire[]
+  avoidZones?: readonly AvoidZone[]
+  bendOffsetOverride?: Point3
   selected: boolean
   powered: boolean
   highlight: Color
 }) {
   const wireMenuOpen = useBenchView((state) => state.wireMenu !== null)
-  const positions = useMemo(() => wireEndpointPositions(wire, jacks, wires), [wire, jacks, wires])
+  const positions = useMemo(
+    () => wireEndpointPositions(wire, jacks, wires, avoidZones, bendOffsetOverride),
+    [wire, jacks, wires, avoidZones, bendOffsetOverride],
+  )
   if (!positions || powered) return null
   const radius = selected ? 0.008 : 0.006
+  const hasManualBend = Boolean(wire.bendOffset)
   return (
     <group>
       <mesh position={positions.a} raycast={() => null}>
@@ -283,7 +396,13 @@ function ActiveWireOverlay({
         <sphereGeometry args={[radius, 16, 12]} />
         <meshBasicMaterial color={highlight} toneMapped={false} />
       </mesh>
-      {selected && !wireMenuOpen && (
+      {selected && (
+        <mesh position={positions.midpoint} raycast={() => null}>
+          <sphereGeometry args={[0.0065, 16, 12]} />
+          <meshBasicMaterial color={highlight} toneMapped={false} />
+        </mesh>
+      )}
+      {selected && !wireMenuOpen && !bendOffsetOverride && (
         <Html center zIndexRange={[10, 0]} position={positions.midpoint} style={{ pointerEvents: 'none' }}>
           <div
             role="toolbar"
@@ -333,6 +452,18 @@ function ActiveWireOverlay({
                 </DropdownMenuRadioGroup>
               </DropdownMenuContent>
             </DropdownMenu>
+            {hasManualBend && (
+              <Button
+                size="xs"
+                variant="ghost"
+                disabled={powered}
+                title="清除手动拖拽偏移，恢复自动避让走线"
+                onClick={() => circuitStore.getState().updateWire(wire.id, { bendOffset: undefined })}
+              >
+                <RotateCcw className="size-3" />
+                重置走线
+              </Button>
+            )}
             <Button
               size="xs"
               variant="ghost"
@@ -350,12 +481,95 @@ function ActiveWireOverlay({
   )
 }
 
+const LiveDraggedCord = memo(function LiveDraggedCord({
+  wire,
+  allWires,
+  jacks,
+  avoidZones,
+  layoutPreview,
+  radialSegments,
+  useClearcoat,
+  highlight,
+}: {
+  wire: Wire
+  allWires: Wire[]
+  jacks: WiringJack[]
+  avoidZones?: readonly AvoidZone[]
+  layoutPreview: RefObject<LayoutDragPreview | null>
+  radialSegments: number
+  useClearcoat: boolean
+  highlight: Color
+}) {
+  const meshRef = useRef<Mesh>(null)
+  const lastRevRef = useRef(-1)
+
+  useEffect(() => {
+    return () => {
+      meshRef.current?.geometry.dispose()
+    }
+  }, [])
+
+  useFrame(() => {
+    const mesh = meshRef.current
+    const preview = layoutPreview.current
+    if (!mesh || !preview) return
+    if (lastRevRef.current === preview.revision) return
+    const [dx, dy, dz] = preview.delta
+    const shiftedJacks = jacks.map((jack) =>
+      jack.instanceId === preview.instanceId
+        ? {
+            ...jack,
+            position: [jack.position[0] + dx, jack.position[1] + dy, jack.position[2] + dz] as Point3,
+          }
+        : jack,
+    )
+    const shiftedAvoidZones = avoidZones?.map((zone) =>
+      zone.instanceId === preview.instanceId
+        ? {
+            ...zone,
+            minX: zone.minX + dx,
+            maxX: zone.maxX + dx,
+            minY: zone.minY + dy,
+            maxY: zone.maxY + dy,
+            frontZ: zone.frontZ + dz,
+          }
+        : zone,
+    )
+    const { geometry } = patchCordGeometry(wire, shiftedJacks, allWires, wiringScene.workSurface, {
+      radialSegments,
+      avoidZones: shiftedAvoidZones,
+    })
+    mesh.geometry.dispose()
+    mesh.geometry = geometry
+    lastRevRef.current = preview.revision
+  })
+
+  return (
+    <mesh ref={meshRef} raycast={() => null} userData={{ wireId: wire.id }}>
+      <bufferGeometry />
+      <CordMaterial
+        color={wire.color}
+        selected={false}
+        netHighlighted={false}
+        highlight={highlight}
+        transparent={false}
+        opacity={1}
+        useClearcoat={useClearcoat}
+      />
+    </mesh>
+  )
+})
+
 export function PatchCords3D({
   jacks,
+  avoidZones,
+  layoutPreview,
   highlight,
   region,
 }: {
   jacks: WiringJack[]
+  avoidZones?: readonly AvoidZone[]
+  layoutPreview?: RefObject<LayoutDragPreview | null>
   highlight: Color
   region?: RefObject<HTMLElement | null>
 }) {
@@ -368,72 +582,127 @@ export function PatchCords3D({
   const altHeld = useBenchView((state) => state.altHeld)
   const hoveredJack = useBenchView((state) => state.hoveredJack)
   const hoveredWire = useBenchView((state) => state.hoveredWire)
+  const wireBendDraft = useBenchView((state) => state.wireBendDraft)
+  const draggingInstanceId = useBenchView((state) => state.draggingLayoutDevice?.instanceId ?? null)
+  const quality = useQuality((state) => state.quality)
   const invalidate = useThree((state) => state.invalidate)
 
+  const radialSegments = quality === 'high' ? 12 : quality === 'medium' ? 10 : 8
+  const useClearcoat = quality !== 'low'
   const xRayActive = wireXRay || altHeld || Boolean(pending)
   const visibleWires = useMemo(
     () => (pendingRewire ? wires.filter((wire) => wire.id !== pendingRewire.wireId) : wires),
     [wires, pendingRewire],
   )
+  const liveDraggedWireIds = useMemo(() => {
+    if (!draggingInstanceId || !layoutPreview) return new Set<string>()
+    const prefix = `${draggingInstanceId}.`
+    const ids = new Set<string>()
+    for (const wire of visibleWires) {
+      if (wire.a.startsWith(prefix) || wire.b.startsWith(prefix)) ids.add(wire.id)
+    }
+    return ids
+  }, [draggingInstanceId, layoutPreview, visibleWires])
+  const liveDraggedWires = useMemo(
+    () => (liveDraggedWireIds.size > 0 ? visibleWires.filter((wire) => liveDraggedWireIds.has(wire.id)) : []),
+    [visibleWires, liveDraggedWireIds],
+  )
+  const staticWires = useMemo(
+    () =>
+      liveDraggedWireIds.size > 0 ? visibleWires.filter((wire) => !liveDraggedWireIds.has(wire.id)) : visibleWires,
+    [visibleWires, liveDraggedWireIds],
+  )
   const activeOverlayWire = useMemo(() => {
-    if (pending) return null
+    if (pending || draggingInstanceId) return null
     const id = selected ?? hoveredWire
     if (!id) return null
     return visibleWires.find((wire) => wire.id === id) ?? null
-  }, [pending, selected, hoveredWire, visibleWires])
+  }, [pending, draggingInstanceId, selected, hoveredWire, visibleWires])
   const netHighlighted = useMemo(() => wiresInJackNet(visibleWires, hoveredJack), [visibleWires, hoveredJack])
+  const localFocusActive = !xRayActive && (netHighlighted.size > 0 || selected !== null)
 
   useEffect(() => {
     if (region?.current) {
       region.current.dataset.wireXrayActive = xRayActive ? 'on' : 'off'
       region.current.dataset.netHighlightedWires = String(netHighlighted.size)
       region.current.dataset.activeWireOverlay = activeOverlayWire?.id ?? ''
+      region.current.dataset.wireBendDragging = wireBendDraft ? 'on' : 'off'
     }
     invalidate()
-  }, [xRayActive, netHighlighted, activeOverlayWire, region, invalidate])
+  }, [xRayActive, netHighlighted, activeOverlayWire, wireBendDraft, region, invalidate])
 
   const groups = useMemo(() => {
     const grouped = new Map<WireColor, Wire[]>()
-    for (const wire of visibleWires) {
+    for (const wire of staticWires) {
       if (wire.id === selected) continue
       const group = grouped.get(wire.color) ?? []
       group.push(wire)
       grouped.set(wire.color, group)
     }
     return grouped
-  }, [visibleWires, selected])
+  }, [staticWires, selected])
+
+  const activeBendOverride =
+    activeOverlayWire && wireBendDraft?.wireId === activeOverlayWire.id ? wireBendDraft.offset : undefined
 
   const overlayNode = activeOverlayWire ? (
     <ActiveWireOverlay
       wire={activeOverlayWire}
       jacks={jacks}
       wires={visibleWires}
+      avoidZones={avoidZones}
+      bendOffsetOverride={activeBendOverride}
       selected={activeOverlayWire.id === selected}
       powered={powered}
       highlight={highlight}
     />
   ) : null
 
+  const liveDraggedNodes =
+    layoutPreview && liveDraggedWires.length > 0
+      ? liveDraggedWires.map((wire) => (
+          <LiveDraggedCord
+            key={`drag:${wire.id}`}
+            wire={wire}
+            allWires={visibleWires}
+            jacks={jacks}
+            avoidZones={avoidZones}
+            layoutPreview={layoutPreview}
+            radialSegments={radialSegments}
+            useClearcoat={useClearcoat}
+            highlight={highlight}
+          />
+        ))
+      : null
+
   if (visibleWires.length <= 20)
     return (
       <>
-        {visibleWires.map((wire) => {
+        {staticWires.map((wire) => {
           const isSelected = wire.id === selected
           const isNet = netHighlighted.has(wire.id)
           const dimmed = xRayActive && !isSelected && !isNet
+          const localDimmed = localFocusActive && !isSelected && !isNet
+          const bendOverride = wireBendDraft?.wireId === wire.id ? wireBendDraft.offset : undefined
           return (
             <Cord
               key={wire.id}
               wire={wire}
               wires={visibleWires}
               jacks={jacks}
+              avoidZones={avoidZones}
+              radialSegments={radialSegments}
+              useClearcoat={useClearcoat}
+              bendOffsetOverride={bendOverride}
               selected={isSelected}
               netHighlighted={isNet}
               dimmed={dimmed}
+              localDimmed={localDimmed}
               highlight={highlight}
             />
           )
         })}
+        {liveDraggedNodes}
         {overlayNode}
       </>
     )
@@ -445,11 +714,16 @@ export function PatchCords3D({
           wires={entries}
           allWires={visibleWires}
           jacks={jacks}
+          avoidZones={avoidZones}
+          radialSegments={radialSegments}
+          useClearcoat={useClearcoat}
           color={color}
           dimmed={xRayActive}
+          localDimmed={localFocusActive}
+          highlight={highlight}
         />
       ))}
-      {visibleWires
+      {staticWires
         .filter((wire) => wire.id === selected || netHighlighted.has(wire.id))
         .map((wire) => (
           <Cord
@@ -457,13 +731,19 @@ export function PatchCords3D({
             wire={wire}
             wires={visibleWires}
             jacks={jacks}
+            avoidZones={avoidZones}
+            radialSegments={radialSegments}
+            useClearcoat={useClearcoat}
+            bendOffsetOverride={wireBendDraft?.wireId === wire.id ? wireBendDraft.offset : undefined}
             selected={wire.id === selected}
             netHighlighted={netHighlighted.has(wire.id)}
             dimmed={false}
+            localDimmed={false}
             highlight={highlight}
             overlay={wire.id !== selected}
           />
         ))}
+      {liveDraggedNodes}
       {overlayNode}
     </>
   )
@@ -513,6 +793,7 @@ function findWiresConnecting(wires: readonly Wire[], jacks: readonly string[]): 
  */
 export function DiagnosticGuideCord({
   jacks,
+  avoidZones,
   color,
   warningColor,
   destructiveColor,
@@ -521,6 +802,7 @@ export function DiagnosticGuideCord({
   autoHighlight,
 }: {
   jacks: WiringJack[]
+  avoidZones?: readonly AvoidZone[]
   color: Color
   warningColor: Color
   destructiveColor: Color
@@ -549,7 +831,7 @@ export function DiagnosticGuideCord({
       const [a, b] = effectiveHighlighted.guidePair
       if (!placed.has(a) || !placed.has(b)) return null
       const guide: Wire = { id: `diag:${a}:${b}`, a, b, color: 'white' }
-      const { geometry, path } = patchCordGeometry(guide, jacks, [guide], wiringScene.workSurface)
+      const { geometry, path } = patchCordGeometry(guide, jacks, [guide], wiringScene.workSurface, { avoidZones })
       geometry.dispose()
       return {
         kind: 'wire' as const,
@@ -566,7 +848,7 @@ export function DiagnosticGuideCord({
       const lines = badWires
         .filter((wire) => placed.has(wire.a) && placed.has(wire.b))
         .map((wire) => {
-          const { geometry, path } = patchCordGeometry(wire, jacks, wires, wiringScene.workSurface)
+          const { geometry, path } = patchCordGeometry(wire, jacks, wires, wiringScene.workSurface, { avoidZones })
           geometry.dispose()
           return { id: `remove:${wire.id}`, path, connected: false }
         })
@@ -588,7 +870,7 @@ export function DiagnosticGuideCord({
           b: probe.targetJack,
           color: 'white',
         }
-        const { geometry, path } = patchCordGeometry(guide, jacks, [guide], wiringScene.workSurface)
+        const { geometry, path } = patchCordGeometry(guide, jacks, [guide], wiringScene.workSurface, { avoidZones })
         geometry.dispose()
         return {
           id: guide.id,
@@ -606,7 +888,7 @@ export function DiagnosticGuideCord({
     }
 
     return null
-  }, [effectiveHighlighted, jacks, wires])
+  }, [effectiveHighlighted, jacks, wires, avoidZones])
 
   useEffect(() => {
     const element = region.current
@@ -697,6 +979,7 @@ export function DiagnosticGuideCord({
 /** Dashed cords for reference links the student has not wired yet (PRD WIR-08). */
 export function GuideCords({
   jacks,
+  avoidZones,
   nets,
   checkInput,
   seriesBranches,
@@ -705,6 +988,7 @@ export function GuideCords({
   autoHighlight,
 }: {
   jacks: WiringJack[]
+  avoidZones?: readonly AvoidZone[]
   nets: readonly (readonly string[])[]
   checkInput?: CheckInput
   seriesBranches?: readonly (readonly [string, string])[]
@@ -721,11 +1005,11 @@ export function GuideCords({
       .filter(([a, b]) => placed.has(a) && placed.has(b))
       .map(([a, b]) => {
         const guide: Wire = { id: `guide:${a}:${b}`, a, b, color: 'white' }
-        const { geometry, path } = patchCordGeometry(guide, jacks, [guide], wiringScene.workSurface)
+        const { geometry, path } = patchCordGeometry(guide, jacks, [guide], wiringScene.workSurface, { avoidZones })
         geometry.dispose()
         return { id: guide.id, a, b, path }
       })
-  }, [jacks, nets, wires, checkInput, seriesBranches])
+  }, [jacks, avoidZones, nets, wires, checkInput, seriesBranches])
   const invalidate = useThree((state) => state.invalidate)
   useEffect(() => {
     const element = region.current

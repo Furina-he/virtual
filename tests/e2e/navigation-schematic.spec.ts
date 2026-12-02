@@ -92,6 +92,39 @@ test('T1.8 TSK-02 首页项目分组、设置持久化、演示模式字号 ×1.
       'true',
     )
 
+    // 5.5 独立原理图弹窗：自适应视口尺寸（#10）、键盘聚焦不失焦且 Enter 可直接起线（#7）、上电不自动关闭（#2）
+    const popoutPromise = app.waitForEvent('window')
+    await schematic(page).locator('[data-schematic-popout]').click()
+    const popout = await popoutPromise
+    await popout.waitForLoadState('domcontentloaded')
+    const popoutJack = popout.locator('[data-linked-jack="dc1.KH_I1A"]')
+    await expect(popoutJack).toBeVisible({ timeout: 15_000 })
+
+    // 独立窗口内原理图按可用空间自适应缩放（不再停留在 300px 默认宽度）
+    await expect
+      .poll(async () => (await popout.locator('[data-schematic-stage]').boundingBox())?.width ?? 0, { timeout: 5_000 })
+      .toBeGreaterThan(500)
+
+    // 键盘聚焦插孔后经主窗高亮回传仍保留焦点，按 Enter 可直接起线
+    await popoutJack.focus()
+    await expect(viewport(page)).toHaveAttribute('data-hovered-jack', 'dc1.KH_I1A')
+    await expect(popoutJack).toHaveAttribute('data-schematic-highlighted', 'true')
+    const focusedJack = await popout.evaluate(() => document.activeElement?.getAttribute('data-linked-jack'))
+    expect(focusedJack).toBe('dc1.KH_I1A')
+    await popout.keyboard.press('Enter')
+    await expect(viewport(page)).toHaveAttribute('data-pending-jack', 'dc1.KH_I1A')
+    await popout.getByRole('button', { name: '取消待接线', exact: true }).click()
+    await expect(viewport(page)).toHaveAttribute('data-pending-jack', '')
+
+    // 主工作台上电后独立原理图窗口必须保持打开，便于并排对照测量
+    await page.getByRole('button', { name: '上电', exact: true }).click()
+    await expect(viewport(page).locator('[data-viewport-power-badge="on"]')).toBeVisible()
+    await page.waitForTimeout(400)
+    expect(popout.isClosed()).toBe(false)
+    await expect(popoutJack).toBeVisible()
+    await page.getByRole('button', { name: '断电', exact: true }).click()
+    await popout.close()
+
     // 6. 验证 F1 快捷键切回实训指导标签页
     await page.keyboard.press('F1')
     await expect(page.getByRole('tab', { name: '实训指导', exact: true })).toHaveAttribute('aria-selected', 'true')

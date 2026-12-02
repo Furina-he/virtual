@@ -1,23 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" width="820" height="440">
-  <rect width="820" height="440" fill="#f8fafc"/>
-  <text x="410" y="30" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f172a">SD-19 4 位环形与扭环形计数节拍发生器原理图（74LS194 / 74LS175）</text>
-  <rect x="40" y="65" width="350" height="305" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="215" y="92" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">自启动四拍环形计数器（74LS194）</text>
-  <text x="215" y="130" text-anchor="middle" font-size="12" fill="#334155">S1=0, S0=1 (右移), /CLR=+5V</text>
-  <text x="215" y="165" text-anchor="middle" font-size="12" fill="#334155">自启动反馈：R194_FB = ~(QA | QB | QC) → SR</text>
-  <text x="215" y="205" text-anchor="middle" font-size="12" fill="#1d4ed8">1000 → 0100 → 0010 → 0001 → 1000</text>
-  <text x="215" y="242" text-anchor="middle" font-size="11" fill="#475569">4 拍独热节拍，f_T = f_CLK / 4，占空比 25%</text>
-  <rect x="430" y="65" width="350" height="305" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="605" y="92" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">四位扭环形（约翰逊）计数器（74LS175）</text>
-  <text x="605" y="130" text-anchor="middle" font-size="12" fill="#334155">D2=Q1, D3=Q2, D4=Q3 内部级联，/CLR=+5V</text>
-  <text x="605" y="165" text-anchor="middle" font-size="12" fill="#334155">扭环反馈：R175_NQ4 → R175_D1</text>
-  <text x="605" y="205" text-anchor="middle" font-size="12" fill="#15803d">0000→1000→1100→1110→1111→0111→0011→0001</text>
-  <text x="605" y="242" text-anchor="middle" font-size="11" fill="#475569">8 状态循环，f_J = f_CLK / 8，占空比 50%</text>
-  <circle cx="95" cy="310" r="4" fill="#2563eb" data-jack="rng1.R194_FB"/>
-  <circle cx="215" cy="310" r="4" fill="#2563eb" data-jack="rng1.R194_SR"/>
-  <circle cx="335" cy="310" r="4" fill="#2563eb" data-jack="rng1.R194_QA"/>
-  <circle cx="490" cy="310" r="4" fill="#16a34a" data-jack="rng1.R175_NQ4"/>
-  <circle cx="605" cy="310" r="4" fill="#16a34a" data-jack="rng1.R175_D1"/>
-  <circle cx="720" cy="310" r="4" fill="#16a34a" data-jack="rng1.R175_Q1"/>
-  <text x="410" y="408" text-anchor="middle" font-size="12" fill="#64748b">CLK_OUT 接 R194_CP 或 R175_CP；示波器观测四分频与八分频节拍波形</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" role="img" aria-labelledby="title desc">
+  <title id="title">SD-19 四位环形（74LS194）与扭环形（74LS175）节拍发生器原理图</title>
+  <desc id="desc">4 位环形计数节拍发生器板 · 左：74LS194 自启动 4 拍环形（f/4）；右：74LS175 约翰逊 8 拍扭环形（/Q4→D1，f/8）</desc>
+  <style>
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 13px; }
+    .title { font-size: 19px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 13px; font-weight: 600; fill: #1e3a8a; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; fill: #27272a; }
+    .jlabel { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; fill: #18181b; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #d97706; stroke-width: 1.8; stroke-dasharray: 4 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+  </style>
+  <rect width="980" height="520" fill="#ffffff"/>
+  <text x="490" y="30" class="title">SD-19 四位环形（74LS194）与扭环形（74LS175）节拍发生器原理图</text>
+  <text x="490" y="52" class="sub">4 位环形计数节拍发生器板 · 左：74LS194 自启动 4 拍环形（f/4）；右：74LS175 约翰逊 8 拍扭环形（/Q4→D1，f/8）</text>
+  <path class="pwr" d="M55 80 H925"/>
+  <path class="gnd" d="M55 460 H925"/>
+  <path class="gnd" d="M925 460 V470 M915 470 H935 M919 475 H931 M922.5 480 H927.5"/>
+  <rect x="45" y="210" width="105" height="90" rx="4" class="ic"/>
+  <text x="97" y="246" text-anchor="middle" style="font-weight:600">连续时钟 CLK</text>
+  <rect x="235" y="145" width="210" height="235" rx="4" class="ic"/>
+  <text x="340" y="167" text-anchor="middle" style="font-weight:600">74LS194</text>
+  <text x="340" y="184" text-anchor="middle" class="small">4 拍环形节拍 (f/4)</text>
+  <circle cx="230.5" cy="195" r="4.5" class="bubble"/>
+  <text x="243" y="199" class="pin">/CLR</text>
+  <text x="243" y="239" class="pin">S0 = H</text>
+  <text x="243" y="279" class="pin">S1 = L</text>
+  <path class="wire" d="M235 310 L243 315 L235 320"/>
+  <text x="247" y="319" class="pin">CP</text>
+  <text x="243" y="359" class="pin">SR (反馈入)</text>
+  <text x="437" y="219" text-anchor="end" class="pin">QA (f/4)</text>
+  <text x="437" y="309" text-anchor="end" class="pin">FB (自启动)</text>
+  <rect x="620" y="145" width="220" height="235" rx="4" class="ic"/>
+  <text x="730" y="167" text-anchor="middle" style="font-weight:600">74LS175</text>
+  <text x="730" y="184" text-anchor="middle" class="small">8 拍扭环形节拍 (f/8)</text>
+  <circle cx="615.5" cy="205" r="4.5" class="bubble"/>
+  <text x="628" y="209" class="pin">/CLR</text>
+  <path class="wire" d="M620 260 L628 265 L620 270"/>
+  <text x="632" y="269" class="pin">CP</text>
+  <text x="628" y="339" class="pin">D1 (反馈入)</text>
+  <text x="832" y="219" text-anchor="end" class="pin">Q1 (f/8)</text>
+  <circle cx="844.5" cy="335" r="4.5" class="bubble"/>
+  <text x="832" y="339" text-anchor="end" class="pin">/Q4 (反相)</text>
+  <path class="ext" d="M150 255 H185 V315 H235 M185 315 V420 H560 V265 H620"/>
+  <path class="ext" d="M210 80 V235 H235 M210 195 H230 M210 460 V275 H235"/>
+  <path class="ext" d="M445 305 H485 V400 H200 V355 H235"/>
+  <path class="ext" d="M585 80 V205 H615 M845 335 H885 V415 H585 V335 H620"/>
+  <path class="wire" d="M445 215 H495 M840 215 H895"/>
+  <path class="pwr" d="M340 80 V145 M730 80 V145"/>
+  <path class="gnd" d="M340 380 V460 M730 380 V460"/>
+  <g id="JACK_ins_dc_power_V5P" data-jack="ins-dc-power.V5P"><circle cx="85" cy="80" r="5" class="jack-pwr"/><text x="85" y="69" text-anchor="middle" class="jlabel">+5V (V5P)</text></g>
+  <g id="JACK_rng1_VCC" data-jack="rng1.VCC"><circle cx="340" cy="80" r="5" class="jack-pwr"/><text x="340" y="69" text-anchor="middle" class="jlabel">VCC</text></g>
+  <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="85" cy="460" r="5" class="jack-gnd"/><text x="85" y="478" text-anchor="middle" class="jlabel">GND (V5N)</text></g>
+  <g id="JACK_rng1_GND" data-jack="rng1.GND"><circle cx="340" cy="460" r="5" class="jack-gnd"/><text x="340" y="478" text-anchor="middle" class="jlabel">GND</text></g>
+  <g id="JACK_rng1_CLK_OUT" data-jack="rng1.CLK_OUT"><circle cx="150" cy="255" r="5" class="jack"/><text x="140" y="259" text-anchor="end" class="jlabel">CLK_OUT</text></g>
+  <g id="JACK_rng1_R194_CLR" data-jack="rng1.R194_CLR"><circle cx="225" cy="195" r="5" class="jack"/><text x="225" y="185" text-anchor="middle" class="jlabel">R194_CLR</text></g>
+  <g id="JACK_rng1_R194_S0" data-jack="rng1.R194_S0"><circle cx="225" cy="235" r="5" class="jack"/><text x="225" y="225" text-anchor="middle" class="jlabel">R194_S0</text></g>
+  <g id="JACK_rng1_R194_S1" data-jack="rng1.R194_S1"><circle cx="225" cy="275" r="5" class="jack"/><text x="225" y="265" text-anchor="middle" class="jlabel">R194_S1</text></g>
+  <g id="JACK_rng1_R194_CP" data-jack="rng1.R194_CP"><circle cx="225" cy="315" r="5" class="jack"/><text x="225" y="305" text-anchor="middle" class="jlabel">R194_CP</text></g>
+  <g id="JACK_rng1_R194_SR" data-jack="rng1.R194_SR"><circle cx="225" cy="355" r="5" class="jack"/><text x="225" y="345" text-anchor="middle" class="jlabel">R194_SR</text></g>
+  <g id="JACK_rng1_R194_QA" data-jack="rng1.R194_QA"><circle cx="495" cy="215" r="5" class="jack"/><text x="495" y="205" text-anchor="middle" class="jlabel">R194_QA</text></g>
+  <g id="JACK_rng1_R194_FB" data-jack="rng1.R194_FB"><circle cx="485" cy="305" r="5" class="jack"/><text x="485" y="295" text-anchor="middle" class="jlabel">R194_FB</text></g>
+  <g id="JACK_rng1_R175_CLR" data-jack="rng1.R175_CLR"><circle cx="605" cy="205" r="5" class="jack"/><text x="605" y="195" text-anchor="middle" class="jlabel">R175_CLR</text></g>
+  <g id="JACK_rng1_R175_CP" data-jack="rng1.R175_CP"><circle cx="605" cy="265" r="5" class="jack"/><text x="605" y="255" text-anchor="middle" class="jlabel">R175_CP</text></g>
+  <g id="JACK_rng1_R175_D1" data-jack="rng1.R175_D1"><circle cx="605" cy="335" r="5" class="jack"/><text x="605" y="325" text-anchor="middle" class="jlabel">R175_D1</text></g>
+  <g id="JACK_rng1_R175_Q1" data-jack="rng1.R175_Q1"><circle cx="895" cy="215" r="5" class="jack"/><text x="895" y="205" text-anchor="middle" class="jlabel">R175_Q1</text></g>
+  <g id="JACK_rng1_R175_NQ4" data-jack="rng1.R175_NQ4"><circle cx="885" cy="335" r="5" class="jack"/><text x="885" y="325" text-anchor="middle" class="jlabel">R175_NQ4</text></g>
+  <text x="490" y="506" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>
 </svg>

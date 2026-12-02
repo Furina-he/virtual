@@ -1,29 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 310" width="740" height="310" font-family="sans-serif" font-size="13">
-  <rect width="740" height="310" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="20" y="28" font-size="16" font-weight="bold" fill="#0f172a">SD-09 74LS90 二-五-十进制计数器（8421 / 5421）原理图</text>
-  <circle cx="52" cy="58" r="5" fill="#dc2626" data-jack="cnt1.VCC"/><text x="64" y="62" fill="#dc2626">+5V</text>
-  <circle cx="145" cy="58" r="5" fill="#0f172a" data-jack="cnt1.GND"/><text x="157" y="62">GND</text>
-  <rect x="38" y="92" width="120" height="170" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="52" y="116" font-weight="bold" fill="#1d4ed8">脉冲与控制</text>
-  <circle cx="148" cy="148" r="5" fill="#2563eb" data-jack="cnt1.CLK_OUT"/><text x="48" y="152">CLK_OUT</text>
-  <circle cx="148" cy="192" r="5" fill="#d97706" data-jack="cnt1.K0"/><text x="48" y="196">K0 (R0)</text>
-  <rect x="235" y="82" width="235" height="200" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <text x="292" y="106" font-weight="bold" fill="#15803d">SN74LS90 (÷2 + ÷5)</text>
-  <circle cx="235" cy="136" r="5" fill="#2563eb" data-jack="cnt1.C90_CP0"/><text x="247" y="140">CP0 ↓ (÷2)</text>
-  <circle cx="235" cy="172" r="5" fill="#2563eb" data-jack="cnt1.C90_CP1"/><text x="247" y="176">CP1 ↓ (÷5)</text>
-  <circle cx="235" cy="212" r="5" fill="#d97706" data-jack="cnt1.C90_R0"/><text x="247" y="216">R0 (清零)</text>
-  <circle cx="235" cy="248" r="5" fill="#0f172a" data-jack="cnt1.C90_R9"/><text x="247" y="252">R9 (置九)</text>
-  <circle cx="470" cy="136" r="5" fill="#dc2626" data-jack="cnt1.C90_Q0"/><text x="442" y="140">Q0</text>
-  <circle cx="470" cy="172" r="5" fill="#dc2626" data-jack="cnt1.C90_Q1"/><text x="442" y="176">Q1</text>
-  <circle cx="470" cy="208" r="5" fill="#dc2626" data-jack="cnt1.C90_Q2"/><text x="442" y="212">Q2</text>
-  <circle cx="470" cy="244" r="5" fill="#dc2626" data-jack="cnt1.C90_Q3"/><text x="442" y="248">Q3</text>
-  <line x1="153" y1="148" x2="230" y2="136" stroke="#2563eb" stroke-width="1.8"/>
-  <line x1="153" y1="192" x2="230" y2="212" stroke="#0f172a" stroke-width="1.6"/>
-  <path d="M 470 136 L 495 136 L 495 72 L 205 72 L 205 172 L 230 172" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4 3"/>
-  <rect x="550" y="106" width="155" height="164" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
-  <text x="572" y="128" font-weight="bold" fill="#854d0e">CD4511 数码管</text>
-  <circle cx="550" cy="148" r="5" fill="#d97706" data-jack="cnt1.DISP_A"/><text x="564" y="152">DISP_A</text>
-  <circle cx="550" cy="180" r="5" fill="#d97706" data-jack="cnt1.DISP_B"/><text x="564" y="184">DISP_B</text>
-  <circle cx="550" cy="212" r="5" fill="#d97706" data-jack="cnt1.DISP_C"/><text x="564" y="216">DISP_C</text>
-  <circle cx="550" cy="244" r="5" fill="#d97706" data-jack="cnt1.DISP_D"/><text x="564" y="248">DISP_D</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">SD-09 二-五-十进制计数器（74LS90）与译码显示原理图</title>
+  <desc id="desc">二五十进制与可逆计数器实验箱 · 蓝虚线：8421 BCD（CLK→CP0, Q0→CP1）；琥珀虚线：5421 BCD（CLK→CP1, Q3→CP0）</desc>
+  <style>
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 13px; }
+    .title { font-size: 19px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 13px; font-weight: 600; fill: #1e3a8a; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; fill: #27272a; }
+    .jlabel { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; fill: #18181b; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #d97706; stroke-width: 1.8; stroke-dasharray: 4 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+  </style>
+  <rect width="960" height="520" fill="#ffffff"/>
+  <text x="480" y="30" class="title">SD-09 二-五-十进制计数器（74LS90）与译码显示原理图</text>
+  <text x="480" y="52" class="sub">二五十进制与可逆计数器实验箱 · 蓝虚线：8421 BCD（CLK→CP0, Q0→CP1）；琥珀虚线：5421 BCD（CLK→CP1, Q3→CP0）</text>
+  <path class="pwr" d="M60 80 H900"/>
+  <path class="gnd" d="M60 456 H900"/>
+  <path class="gnd" d="M900 456 V466 M890 466 H910 M894 471 H906 M897.5 476 H902.5"/>
+  <rect x="55" y="160" width="120" height="190" rx="4" class="ic"/>
+  <text x="115" y="188" text-anchor="middle" style="font-weight:600">脉冲与清零</text>
+  <rect x="290" y="130" width="215" height="260" rx="4" class="ic"/>
+  <text x="397.5" y="152" text-anchor="middle" style="font-weight:600">74LS90</text>
+  <text x="397.5" y="169" text-anchor="middle" class="small">二-五-十进制异步计数器</text>
+  <path class="wire" d="M290 190 L298 195 L290 200"/>
+  <circle cx="285.5" cy="195" r="4.5" class="bubble"/>
+  <text x="302" y="199" class="pin">/CP0 (÷2)</text>
+  <path class="wire" d="M290 240 L298 245 L290 250"/>
+  <circle cx="285.5" cy="245" r="4.5" class="bubble"/>
+  <text x="302" y="249" class="pin">/CP1 (÷5)</text>
+  <text x="298" y="314" class="pin">R0 (清零)</text>
+  <text x="298" y="364" class="pin">R9 (置 9)</text>
+  <text x="497" y="189" text-anchor="end" class="pin">Q0</text>
+  <text x="497" y="239" text-anchor="end" class="pin">Q1</text>
+  <text x="497" y="289" text-anchor="end" class="pin">Q2</text>
+  <text x="497" y="339" text-anchor="end" class="pin">Q3</text>
+  <rect x="625" y="145" width="155" height="225" rx="4" class="ic"/>
+  <text x="702.5" y="167" text-anchor="middle" style="font-weight:600">CD4511</text>
+  <text x="702.5" y="184" text-anchor="middle" class="small">BCD 七段译码驱动</text>
+  <text x="633" y="189" class="pin">A (D0)</text>
+  <text x="633" y="239" class="pin">B (D1)</text>
+  <text x="633" y="289" class="pin">C (D2)</text>
+  <text x="633" y="339" class="pin">D (D3)</text>
+  <rect x="820" y="215" width="54" height="72" rx="4" class="ic"/>
+  <path class="wire" d="M836 229 H858 M836 251 H858 M836 273 H858 M834 231 V249 M860 231 V249 M834 253 V271 M860 253 V271" style="stroke:#dc2626;stroke-width:2.4"/>
+  <text x="847" y="207" text-anchor="middle" class="small">共阴数码管</text>
+  <path class="wire" d="M780 250 H820"/>
+  <path class="ext" d="M175 195 H285 M175 310 H290 M265 360 V456 M265 360 H290"/>
+  <path class="ext" d="M505 185 H625 M505 235 H625 M505 285 H625 M505 335 H625 M535 185 V110 H255 V245 H285"/>
+  <path class="alt" d="M210 195 V245 H260 M550 335 V420 H235 V195 H260"/>
+  <path class="pwr" d="M398 80 V130 M702 80 V145"/>
+  <path class="gnd" d="M398 390 V456 M702 370 V456"/>
+  <g id="JACK_ins_dc_power_V5P" data-jack="ins-dc-power.V5P"><circle cx="90" cy="80" r="5" class="jack-pwr"/><text x="90" y="69" text-anchor="middle" class="jlabel">+5V (V5P)</text></g>
+  <g id="JACK_cnt1_VCC" data-jack="cnt1.VCC"><circle cx="398" cy="80" r="5" class="jack-pwr"/><text x="398" y="69" text-anchor="middle" class="jlabel">VCC</text></g>
+  <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="90" cy="456" r="5" class="jack-gnd"/><text x="90" y="474" text-anchor="middle" class="jlabel">GND (V5N)</text></g>
+  <g id="JACK_cnt1_GND" data-jack="cnt1.GND"><circle cx="398" cy="456" r="5" class="jack-gnd"/><text x="398" y="474" text-anchor="middle" class="jlabel">GND</text></g>
+  <g id="JACK_cnt1_CLK_OUT" data-jack="cnt1.CLK_OUT"><circle cx="175" cy="195" r="5" class="jack"/><text x="163" y="199" text-anchor="end" class="jlabel">CLK_OUT</text></g>
+  <g id="JACK_cnt1_K0" data-jack="cnt1.K0"><circle cx="175" cy="310" r="5" class="jack"/><text x="163" y="314" text-anchor="end" class="jlabel">K0</text></g>
+  <g id="JACK_cnt1_C90_CP0" data-jack="cnt1.C90_CP0"><circle cx="278" cy="195" r="5" class="jack"/><text x="278" y="185" text-anchor="middle" class="jlabel">C90_CP0</text></g>
+  <g id="JACK_cnt1_C90_CP1" data-jack="cnt1.C90_CP1"><circle cx="278" cy="245" r="5" class="jack"/><text x="278" y="235" text-anchor="middle" class="jlabel">C90_CP1</text></g>
+  <g id="JACK_cnt1_C90_R0" data-jack="cnt1.C90_R0"><circle cx="278" cy="310" r="5" class="jack"/><text x="278" y="300" text-anchor="middle" class="jlabel">C90_R0</text></g>
+  <g id="JACK_cnt1_C90_R9" data-jack="cnt1.C90_R9"><circle cx="278" cy="360" r="5" class="jack"/><text x="278" y="350" text-anchor="middle" class="jlabel">C90_R9</text></g>
+  <g id="JACK_cnt1_C90_Q0" data-jack="cnt1.C90_Q0"><circle cx="520" cy="185" r="5" class="jack"/><text x="520" y="175" text-anchor="middle" class="jlabel">C90_Q0</text></g>
+  <g id="JACK_cnt1_C90_Q1" data-jack="cnt1.C90_Q1"><circle cx="520" cy="235" r="5" class="jack"/><text x="520" y="225" text-anchor="middle" class="jlabel">C90_Q1</text></g>
+  <g id="JACK_cnt1_C90_Q2" data-jack="cnt1.C90_Q2"><circle cx="520" cy="285" r="5" class="jack"/><text x="520" y="275" text-anchor="middle" class="jlabel">C90_Q2</text></g>
+  <g id="JACK_cnt1_C90_Q3" data-jack="cnt1.C90_Q3"><circle cx="520" cy="335" r="5" class="jack"/><text x="520" y="325" text-anchor="middle" class="jlabel">C90_Q3</text></g>
+  <g id="JACK_cnt1_DISP_A" data-jack="cnt1.DISP_A"><circle cx="605" cy="185" r="5" class="jack"/><text x="605" y="175" text-anchor="middle" class="jlabel">DISP_A</text></g>
+  <g id="JACK_cnt1_DISP_B" data-jack="cnt1.DISP_B"><circle cx="605" cy="235" r="5" class="jack"/><text x="605" y="225" text-anchor="middle" class="jlabel">DISP_B</text></g>
+  <g id="JACK_cnt1_DISP_C" data-jack="cnt1.DISP_C"><circle cx="605" cy="285" r="5" class="jack"/><text x="605" y="275" text-anchor="middle" class="jlabel">DISP_C</text></g>
+  <g id="JACK_cnt1_DISP_D" data-jack="cnt1.DISP_D"><circle cx="605" cy="335" r="5" class="jack"/><text x="605" y="325" text-anchor="middle" class="jlabel">DISP_D</text></g>
+  <text x="480" y="506" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>
 </svg>

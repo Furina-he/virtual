@@ -1,30 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 310" width="740" height="310" font-family="sans-serif" font-size="13">
-  <rect width="740" height="310" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="20" y="28" font-size="16" font-weight="bold" fill="#0f172a">MD-12 LM386 集成音响功率放大电路原理图（+9 V，20× / 200×）</text>
-  <rect x="40" y="105" width="120" height="90" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="58" y="142" font-weight="bold" fill="#1d4ed8">音量电位器</text>
-  <text x="64" y="166" font-size="11" fill="#475569">10 kΩ VOL</text>
-  <circle cx="40" cy="150" r="5" fill="#d97706" data-jack="lm1.AMP_IN"/>
-  <circle cx="160" cy="150" r="5" fill="#d97706" data-jack="lm1.AMP_WIP"/>
-  <line x1="160" y1="150" x2="245" y2="150" stroke="#0f172a" stroke-width="2"/>
-  <rect x="245" y="78" width="185" height="150" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <text x="308" y="146" font-weight="bold" font-size="16" fill="#15803d">LM386</text>
-  <text x="275" y="170" font-size="11" fill="#166534">1–8 脚 10µF: 20×/200×</text>
-  <circle cx="338" cy="78" r="5" fill="#dc2626" data-jack="lm1.AMP_VS"/>
-  <text x="348" y="70" fill="#dc2626">+9V (VS)</text>
-  <circle cx="285" cy="78" r="5" fill="#d97706" data-jack="lm1.AMP_G1"/>
-  <circle cx="390" cy="78" r="5" fill="#d97706" data-jack="lm1.AMP_G8"/>
-  <circle cx="338" cy="228" r="5" fill="#d97706" data-jack="lm1.AMP_BYP"/>
-  <circle cx="430" cy="150" r="5" fill="#d97706" data-jack="lm1.AMP_OUT"/>
-  <line x1="430" y1="150" x2="575" y2="150" stroke="#dc2626" stroke-width="2"/>
-  <text x="470" y="138" font-size="11" fill="#475569">220 µF + Zobel</text>
-  <rect x="575" y="122" width="110" height="62" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
-  <text x="598" y="158" font-weight="bold" fill="#9a3412">8 Ω 扬声器</text>
-  <circle cx="575" cy="150" r="5" fill="#dc2626" data-jack="lm1.AMP_SPK_P"/>
-  <circle cx="630" cy="184" r="5" fill="#0f172a" data-jack="lm1.AMP_SPK_N"/>
-  <line x1="40" y1="268" x2="690" y2="268" stroke="#0f172a" stroke-width="2.5"/>
-  <line x1="630" y1="184" x2="630" y2="268" stroke="#0f172a" stroke-width="2"/>
-  <circle cx="100" cy="268" r="5" fill="#0f172a" data-jack="lm1.AMP_GND1"/>
-  <circle cx="240" cy="268" r="5" fill="#0f172a" data-jack="lm1.AMP_GND2"/>
-  <text x="698" y="272" fill="#0f172a">GND</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+  <title id="title">MD-12 LM386 集成音响功率放大电路原理图（+9 V，20× / 200×）</title>
+  <desc id="desc">LM386 集成音响功放实验板 · 10 µF + 10 kΩ 音量电位器 → LM386（1–8 脚 20×/200×）→ 5 脚 Zobel (10 Ω + 47 nF) 与 220 µF → 8 Ω 扬声器</desc>
+  <style>
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 13px; }
+    .title { font-size: 19px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 13px; font-weight: 600; fill: #1e3a8a; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; fill: #27272a; }
+    .jlabel { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; fill: #18181b; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #d97706; stroke-width: 1.8; stroke-dasharray: 4 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+  </style>
+  <rect width="960" height="500" fill="#ffffff"/>
+  <text x="480" y="30" class="title">MD-12 LM386 集成音响功率放大电路原理图（+9 V，20× / 200×）</text>
+  <text x="480" y="52" class="sub">LM386 集成音响功放实验板 · 10 µF + 10 kΩ 音量电位器 → LM386（1–8 脚 20×/200×）→ 5 脚 Zobel (10 Ω + 47 nF) 与 220 µF → 8 Ω 扬声器</text>
+  <path class="pwr" d="M60 80 H890"/>
+  <path class="gnd" d="M60 436 H890"/>
+  <path class="gnd" d="M890 436 V446 M880 446 H900 M884 451 H896 M887.5 456 H892.5"/>
+  <circle cx="85" cy="235" r="20" class="comp"/><text x="85" y="240" text-anchor="middle">~</text>
+  <text x="85" y="272" text-anchor="middle" class="small">FG 1 kHz</text>
+  <path class="ext" d="M105 235 H175 M85 255 V436"/>
+  <path class="wire" d="M200 224 V246 M209 224 V246"/><text x="194" y="227" text-anchor="end" class="pin">+</text><text x="204.5" y="220" text-anchor="middle" class="small">Ci 10µF</text>
+  <rect x="238" y="250" width="14" height="72" class="comp"/><text x="231" y="290" text-anchor="end" class="small">VOL 10kΩ</text>
+  <path class="wire" d="M175 235 H200 M209 235 H245 V250 M245 322 V436 M252 286 H345"/>
+  <polygon points="252,286 262,281 262,291" class="node"/>
+  <polygon points="345,175 345,335 510,255" class="ic"/>
+  <text x="360" y="232" style="font-weight:700">−</text><text x="376" y="232" class="pin">2</text>
+  <text x="360" y="290" style="font-weight:700">+</text><text x="376" y="290" class="pin">3</text>
+  <text x="415" y="260" text-anchor="middle" style="font-weight:700;font-size:15px">LM386</text>
+  <text x="492" y="250" text-anchor="end" class="pin">5</text>
+  <path class="wire" d="M315 228 H345 M315 228 V436"/>
+  <path class="pwr" d="M425 80 V214"/>
+  <text x="434" y="198" class="pin">6 Vs</text>
+  <path class="gnd" d="M405 306 V436"/>
+  <text x="414" y="325" class="pin">4 GND</text>
+  <path class="wire" d="M380 192 V135 H422 M475 135 H475 V238"/>
+  <path class="wire" d="M422 124 V146 M431 124 V146"/><text x="416" y="127" text-anchor="end" class="pin">+</text><text x="426.5" y="121" text-anchor="middle" class="small">10 µF (SW_GAIN)</text>
+  <path class="wire" d="M431 135 H475"/>
+  <path class="wire" d="M460 280 V345 M460 354 V436"/>
+  <path class="wire" d="M449 345 H471 M449 354 H471"/><text x="446" y="343" text-anchor="end" class="pin">+</text><text x="478" y="353" text-anchor="start" class="small">C_byp 10µF</text>
+  <path class="wire" d="M510 255 H695 M704 255 H815 V295 M815 335 V436"/>
+  <path class="wire" d="M615 255 V288 M615 328 V356 M615 365 V436"/>
+  <circle cx="615" cy="255" r="3" class="node"/>
+  <rect x="608" y="288" width="14" height="40" class="comp"/><text x="603" y="312" text-anchor="end" class="small">10 Ω</text>
+  <path class="wire" d="M604 356 H626 M604 365 H626"/><text x="601" y="364" text-anchor="end" class="small">47 nF</text>
+  <path class="wire" d="M695 244 V266 M704 244 V266"/><text x="689" y="247" text-anchor="end" class="pin">+</text><text x="699.5" y="239" text-anchor="middle" class="small">Co 220 µF</text>
+  <g class="comp"><rect x="799" y="305" width="12" height="20"/><polygon points="811,305 827,293 827,337 811,325"/></g>
+  <text x="835" y="319" class="small">8 Ω 扬声器</text>
+  <g id="JACK_ins_dc_power_CH1P" data-jack="ins-dc-power.CH1P"><circle cx="90" cy="80" r="5" class="jack-pwr"/><text x="90" y="69" text-anchor="middle" class="jlabel">+9V (CH1P)</text></g>
+  <g id="JACK_lm1_AMP_VS" data-jack="lm1.AMP_VS"><circle cx="425" cy="80" r="5" class="jack-pwr"/><text x="425" y="69" text-anchor="middle" class="jlabel">AMP_VS</text></g>
+  <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="90" cy="436" r="5" class="jack-gnd"/><text x="90" y="454" text-anchor="middle" class="jlabel">GND (CH1N)</text></g>
+  <g id="JACK_lm1_AMP_GND1" data-jack="lm1.AMP_GND1"><circle cx="315" cy="436" r="5" class="jack-gnd"/><text x="315" y="454" text-anchor="middle" class="jlabel">AMP_GND1</text></g>
+  <g id="JACK_lm1_AMP_GND2" data-jack="lm1.AMP_GND2"><circle cx="460" cy="436" r="5" class="jack-gnd"/><text x="460" y="454" text-anchor="middle" class="jlabel">AMP_GND2</text></g>
+  <g id="JACK_lm1_AMP_IN" data-jack="lm1.AMP_IN"><circle cx="175" cy="235" r="5" class="jack"/><text x="175" y="223" text-anchor="middle" class="jlabel">AMP_IN</text></g>
+  <g id="JACK_lm1_AMP_WIP" data-jack="lm1.AMP_WIP"><circle cx="295" cy="286" r="5" class="jack"/><text x="295" y="274" text-anchor="middle" class="jlabel">AMP_WIP</text></g>
+  <g id="JACK_lm1_AMP_G1" data-jack="lm1.AMP_G1"><circle cx="380" cy="135" r="5" class="jack"/><text x="370" y="139" text-anchor="end" class="jlabel">AMP_G1 (1脚)</text></g>
+  <g id="JACK_lm1_AMP_G8" data-jack="lm1.AMP_G8"><circle cx="475" cy="135" r="5" class="jack"/><text x="485" y="139" text-anchor="start" class="jlabel">AMP_G8 (8脚)</text></g>
+  <g id="JACK_lm1_AMP_BYP" data-jack="lm1.AMP_BYP"><circle cx="460" cy="315" r="5" class="jack"/><text x="472" y="319" text-anchor="start" class="jlabel">AMP_BYP (7脚)</text></g>
+  <g id="JACK_lm1_AMP_OUT" data-jack="lm1.AMP_OUT"><circle cx="560" cy="255" r="5" class="jack"/><text x="560" y="243" text-anchor="middle" class="jlabel">AMP_OUT (5脚)</text></g>
+  <g id="JACK_lm1_AMP_SPK_P" data-jack="lm1.AMP_SPK_P"><circle cx="785" cy="255" r="5" class="jack"/><text x="785" y="243" text-anchor="middle" class="jlabel">AMP_SPK_P</text></g>
+  <g id="JACK_lm1_AMP_SPK_N" data-jack="lm1.AMP_SPK_N"><circle cx="815" cy="395" r="5" class="jack"/><text x="803" y="399" text-anchor="end" class="jlabel">AMP_SPK_N</text></g>
+  <g id="JACK_generator1_CH1" data-jack="generator1.CH1"><circle cx="125" cy="235" r="5" class="jack"/><text x="125" y="223" text-anchor="middle" class="jlabel">FG CH1</text></g>
+  <g id="JACK_generator1_GND" data-jack="generator1.GND"><circle cx="85" cy="355" r="5" class="jack-gnd"/><text x="97" y="359" text-anchor="start" class="jlabel">FG GND</text></g>
+  <text x="480" y="486" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>
 </svg>

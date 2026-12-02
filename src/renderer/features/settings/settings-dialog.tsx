@@ -103,6 +103,22 @@ export function SettingsDialog() {
 
           <Separator />
 
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className="font-medium">接线时自动弹出快捷落点</p>
+              <p className="text-xs text-muted-foreground">
+                点击插孔开始接线后在视口右侧自动展开落点列表；关闭后仍可手动展开。
+              </p>
+            </div>
+            <Switch
+              aria-label="接线时自动弹出快捷落点"
+              checked={settings.autoOpenQuickTargetDock}
+              onCheckedChange={(checked) => void updateSettings({ autoOpenQuickTargetDock: checked })}
+            />
+          </div>
+
+          <Separator />
+
           <div className="space-y-1">
             <p className="font-medium">本地数据目录</p>
             <p

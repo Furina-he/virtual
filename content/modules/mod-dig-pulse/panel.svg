@@ -90,6 +90,12 @@
 <rect width="290" height="470" fill="hsl(45, 18%, 94%)"/>
 <rect x="1" y="1" width="288" height="468" rx="2" fill="none" stroke="hsl(210, 9%, 57%)" stroke-width="0.5"/>
 <text x="145" y="12" font-size="5.2" text-anchor="middle" font-weight="700" fill="hsl(210, 15%, 23%)">脉冲整形与单稳态实验箱</text>
+<rect x="14" y="38" width="262" height="96" rx="2" fill="none" stroke="hsl(210, 9%, 57%)" stroke-width="0.6"/>
+<text x="145" y="48" font-size="4.2" text-anchor="middle" font-weight="700" fill="hsl(197, 27%, 31%)">微分型单稳态 (74LS00 + RC)</text>
+<rect x="14" y="148" width="262" height="98" rx="2" fill="none" stroke="hsl(210, 9%, 57%)" stroke-width="0.6"/>
+<text x="145" y="158" font-size="4.2" text-anchor="middle" font-weight="700" fill="hsl(197, 27%, 31%)">集成单稳态 (74LS121 / 74LS123)</text>
+<rect x="14" y="260" width="262" height="102" rx="2" fill="none" stroke="hsl(210, 9%, 57%)" stroke-width="0.6"/>
+<text x="145" y="270" font-size="4.2" text-anchor="middle" font-weight="700" fill="hsl(197, 27%, 31%)">施密特触发器 (74LS14 / CD40106) &amp; RC 振荡</text>
 <text x="38" y="52.5" font-size="3.5" text-anchor="middle" font-weight="650" fill="hsl(210, 15%, 23%)">VCC</text>
 <text x="108" y="52.5" font-size="3.5" text-anchor="middle" font-weight="650" fill="hsl(210, 15%, 23%)">GND</text>
 <text x="178" y="52.5" font-size="3.5" text-anchor="middle" font-weight="650" fill="hsl(210, 15%, 23%)">DIF_IN</text>

@@ -1,30 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 310" width="740" height="310" font-family="sans-serif" font-size="13">
-  <rect width="740" height="310" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="20" y="28" font-size="16" font-weight="bold" fill="#0f172a">SD-02 74LS148 8-3 线优先编码器功能测试原理图</text>
-  <circle cx="52" cy="62" r="5" fill="#dc2626" data-jack="msi1.VCC"/>
-  <text x="64" y="66" fill="#dc2626">+5V (VCC)</text>
-  <circle cx="190" cy="62" r="5" fill="#0f172a" data-jack="msi1.GND"/>
-  <text x="202" y="66">GND</text>
-  <rect x="40" y="96" width="120" height="170" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="58" y="120" font-weight="bold" fill="#1d4ed8">控制开关</text>
-  <circle cx="150" cy="144" r="5" fill="#d97706" data-jack="msi1.K0"/><text x="62" y="148">K0 → /I1</text>
-  <circle cx="150" cy="178" r="5" fill="#d97706" data-jack="msi1.K1"/><text x="62" y="182">K1 → /I4</text>
-  <circle cx="150" cy="212" r="5" fill="#d97706" data-jack="msi1.K2"/><text x="62" y="216">K2 → /I7</text>
-  <circle cx="150" cy="246" r="5" fill="#d97706" data-jack="msi1.K3"/><text x="62" y="250">K3 → /EI</text>
-  <rect x="260" y="88" width="240" height="195" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <text x="315" y="114" font-weight="bold" fill="#15803d">SN74LS148 (DIP-16)</text>
-  <text x="285" y="136" font-size="11" fill="#475569">辅助旋钮 ENC_EXT 覆盖 /I0,/I2,/I3,/I5,/I6</text>
-  <circle cx="260" cy="152" r="5" fill="#d97706" data-jack="msi1.E_I1"/><text x="272" y="156">/I1</text>
-  <circle cx="260" cy="184" r="5" fill="#d97706" data-jack="msi1.E_I4"/><text x="272" y="188">/I4</text>
-  <circle cx="260" cy="216" r="5" fill="#d97706" data-jack="msi1.E_I7"/><text x="272" y="220">/I7</text>
-  <circle cx="260" cy="248" r="5" fill="#d97706" data-jack="msi1.E_EI"/><text x="272" y="252">/EI</text>
-  <line x1="155" y1="144" x2="255" y2="152" stroke="#0f172a" stroke-width="1.8"/>
-  <line x1="155" y1="178" x2="255" y2="184" stroke="#0f172a" stroke-width="1.8"/>
-  <line x1="155" y1="212" x2="255" y2="216" stroke="#0f172a" stroke-width="1.8"/>
-  <line x1="155" y1="246" x2="255" y2="248" stroke="#0f172a" stroke-width="1.8"/>
-  <circle cx="500" cy="148" r="5" fill="#dc2626" data-jack="msi1.E_A2"/><text x="514" y="152">/A2 (权重 4)</text>
-  <circle cx="500" cy="176" r="5" fill="#dc2626" data-jack="msi1.E_A1"/><text x="514" y="180">/A1 (权重 2)</text>
-  <circle cx="500" cy="204" r="5" fill="#dc2626" data-jack="msi1.E_A0"/><text x="514" y="208">/A0 (权重 1)</text>
-  <circle cx="500" cy="232" r="5" fill="#2563eb" data-jack="msi1.E_GS"/><text x="514" y="236">/GS (有效标志)</text>
-  <circle cx="500" cy="260" r="5" fill="#2563eb" data-jack="msi1.E_EO"/><text x="514" y="264">/EO (级联扩展)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title desc">
+  <title id="title">SD-02 8-3 线优先编码器（74LS148）功能测试原理图</title>
+  <desc id="desc">编码译码与数据选择实验箱 · /I1,/I4,/I7 经开关输入，/I0,/I2,/I3,/I5,/I6 默认上拉 H 并由辅助旋钮逐路拉低</desc>
+  <style>
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 13px; }
+    .title { font-size: 19px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 13px; font-weight: 600; fill: #1e3a8a; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; fill: #27272a; }
+    .jlabel { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; fill: #18181b; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #d97706; stroke-width: 1.8; stroke-dasharray: 4 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+  </style>
+  <rect width="920" height="500" fill="#ffffff"/>
+  <text x="460" y="30" class="title">SD-02 8-3 线优先编码器（74LS148）功能测试原理图</text>
+  <text x="460" y="52" class="sub">编码译码与数据选择实验箱 · /I1,/I4,/I7 经开关输入，/I0,/I2,/I3,/I5,/I6 默认上拉 H 并由辅助旋钮逐路拉低</text>
+  <path class="pwr" d="M70 86 H850"/>
+  <path class="gnd" d="M70 436 H850"/>
+  <path class="gnd" d="M850 436 V446 M840 446 H860 M844 451 H856 M847.5 456 H852.5"/>
+  <rect x="70" y="130" width="150" height="250" rx="4" class="ic"/>
+  <text x="145" y="156" text-anchor="middle" style="font-weight:600">逻辑电平开关</text>
+  <text x="145" y="174" text-anchor="middle" class="small">0 / 1 TTL 激励</text>
+  <rect x="340" y="124" width="250" height="276" rx="4" class="ic"/>
+  <text x="465" y="146" text-anchor="middle" style="font-weight:600">74LS148</text>
+  <text x="465" y="163" text-anchor="middle" class="small">8-3 线优先编码器 (低有效)</text>
+  <circle cx="335.5" cy="175" r="4.5" class="bubble"/>
+  <text x="348" y="179" class="pin">/I1 (脚 11)</text>
+  <circle cx="335.5" cy="225" r="4.5" class="bubble"/>
+  <text x="348" y="229" class="pin">/I4 (脚 1)</text>
+  <circle cx="335.5" cy="275" r="4.5" class="bubble"/>
+  <text x="348" y="279" class="pin">/I7 (脚 4)</text>
+  <circle cx="335.5" cy="325" r="4.5" class="bubble"/>
+  <text x="348" y="329" class="pin">/EI (脚 5)</text>
+  <text x="348" y="372" class="pin">/I0,2,3,5,6 (旋钮逐路拉低)</text>
+  <circle cx="594.5" cy="185" r="4.5" class="bubble"/>
+  <text x="582" y="189" text-anchor="end" class="pin">/A2 (脚 6)</text>
+  <circle cx="594.5" cy="230" r="4.5" class="bubble"/>
+  <text x="582" y="234" text-anchor="end" class="pin">/A1 (脚 7)</text>
+  <circle cx="594.5" cy="275" r="4.5" class="bubble"/>
+  <text x="582" y="279" text-anchor="end" class="pin">/A0 (脚 9)</text>
+  <circle cx="594.5" cy="325" r="4.5" class="bubble"/>
+  <text x="582" y="329" text-anchor="end" class="pin">/GS (脚 14)</text>
+  <circle cx="594.5" cy="370" r="4.5" class="bubble"/>
+  <text x="582" y="374" text-anchor="end" class="pin">/EO (脚 15)</text>
+  <rect x="700" y="145" width="150" height="245" rx="4" class="zone"/>
+  <text x="775" y="168" text-anchor="middle" class="sec">电平指示 / 测量端</text>
+  <path class="pwr" d="M465 86 V124"/>
+  <path class="gnd" d="M465 400 V436"/>
+  <path class="ext" d="M220 190 H300 V175 H335"/>
+  <path class="ext" d="M220 240 H300 V225 H335"/>
+  <path class="ext" d="M220 290 H300 V275 H335"/>
+  <path class="ext" d="M220 340 H300 V325 H335"/>
+  <path class="wire" d="M595 185 H735 M595 230 H735 M595 275 H735 M595 325 H735 M595 370 H735"/>
+  <g id="JACK_ins_dc_power_V5P" data-jack="ins-dc-power.V5P"><circle cx="100" cy="86" r="5" class="jack-pwr"/><text x="100" y="75" text-anchor="middle" class="jlabel">+5V (V5P)</text></g>
+  <g id="JACK_msi1_VCC" data-jack="msi1.VCC"><circle cx="465" cy="86" r="5" class="jack-pwr"/><text x="465" y="75" text-anchor="middle" class="jlabel">VCC</text></g>
+  <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="100" cy="436" r="5" class="jack-gnd"/><text x="100" y="454" text-anchor="middle" class="jlabel">GND (V5N)</text></g>
+  <g id="JACK_msi1_GND" data-jack="msi1.GND"><circle cx="465" cy="436" r="5" class="jack-gnd"/><text x="465" y="454" text-anchor="middle" class="jlabel">GND</text></g>
+  <g id="JACK_msi1_K0" data-jack="msi1.K0"><circle cx="220" cy="190" r="5" class="jack"/><text x="204" y="194" text-anchor="end" class="jlabel">K0</text></g>
+  <g id="JACK_msi1_K1" data-jack="msi1.K1"><circle cx="220" cy="240" r="5" class="jack"/><text x="204" y="244" text-anchor="end" class="jlabel">K1</text></g>
+  <g id="JACK_msi1_K2" data-jack="msi1.K2"><circle cx="220" cy="290" r="5" class="jack"/><text x="204" y="294" text-anchor="end" class="jlabel">K2</text></g>
+  <g id="JACK_msi1_K3" data-jack="msi1.K3"><circle cx="220" cy="340" r="5" class="jack"/><text x="204" y="344" text-anchor="end" class="jlabel">K3</text></g>
+  <g id="JACK_msi1_E_I1" data-jack="msi1.E_I1"><circle cx="310" cy="175" r="5" class="jack"/><text x="310" y="165" text-anchor="middle" class="jlabel">E_I1</text></g>
+  <g id="JACK_msi1_E_I4" data-jack="msi1.E_I4"><circle cx="310" cy="225" r="5" class="jack"/><text x="310" y="215" text-anchor="middle" class="jlabel">E_I4</text></g>
+  <g id="JACK_msi1_E_I7" data-jack="msi1.E_I7"><circle cx="310" cy="275" r="5" class="jack"/><text x="310" y="265" text-anchor="middle" class="jlabel">E_I7</text></g>
+  <g id="JACK_msi1_E_EI" data-jack="msi1.E_EI"><circle cx="310" cy="325" r="5" class="jack"/><text x="310" y="315" text-anchor="middle" class="jlabel">E_EI</text></g>
+  <g id="JACK_msi1_E_A2" data-jack="msi1.E_A2"><circle cx="735" cy="185" r="5" class="jack"/><text x="747" y="189" text-anchor="start" class="jlabel">E_A2 (/A2)</text></g>
+  <g id="JACK_msi1_E_A1" data-jack="msi1.E_A1"><circle cx="735" cy="230" r="5" class="jack"/><text x="747" y="234" text-anchor="start" class="jlabel">E_A1 (/A1)</text></g>
+  <g id="JACK_msi1_E_A0" data-jack="msi1.E_A0"><circle cx="735" cy="275" r="5" class="jack"/><text x="747" y="279" text-anchor="start" class="jlabel">E_A0 (/A0)</text></g>
+  <g id="JACK_msi1_E_GS" data-jack="msi1.E_GS"><circle cx="735" cy="325" r="5" class="jack"/><text x="747" y="329" text-anchor="start" class="jlabel">E_GS (/GS)</text></g>
+  <g id="JACK_msi1_E_EO" data-jack="msi1.E_EO"><circle cx="735" cy="370" r="5" class="jack"/><text x="747" y="374" text-anchor="start" class="jlabel">E_EO (/EO)</text></g>
+  <text x="460" y="486" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>
 </svg>

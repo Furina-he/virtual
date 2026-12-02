@@ -17,11 +17,24 @@ import {
   placementsForInstruments,
   placementsForProject,
   previewInstruments,
+  resolveInstrumentMove,
+  resolveModuleSlotMove,
   type ScenePlacement,
+  validateModuleSlotsMap,
   wiringAssets,
 } from './wiring-context'
 
-export { slotDisplayName, type WiringJack, wiringJacks, wiringScene } from './wiring-context'
+export {
+  desktopSlots,
+  moduleSlotFitsAsset,
+  moduleSlots,
+  resolveInstrumentMove,
+  resolveModuleSlotMove,
+  slotDisplayName,
+  type WiringJack,
+  wiringJacks,
+  wiringScene,
+} from './wiring-context'
 
 function sceneContext(placements: readonly ScenePlacement[]): CircuitSceneContext {
   const controlValues: Record<string, number> = {}
@@ -56,23 +69,33 @@ export const circuitStore = createCircuitStore(
         slots: desktopSlots.map((slot) => slot.id),
       })),
     reservedInstanceIds: initialContext.reservedInstanceIds,
-    placementProblem: (instrument, placed) => instrumentPlacementProblem(instrument, placed, activeBasePlacements),
+    placementProblem: (instrument, placed, moduleSlotOverrides) =>
+      instrumentPlacementProblem(instrument, placed, activeBasePlacements, moduleSlotOverrides),
+    resolveModuleSlotMove: (instanceId, targetSlot, currentModuleSlots, placed) =>
+      resolveModuleSlotMove(instanceId, targetSlot, activeBasePlacements, currentModuleSlots, placed),
+    validateModuleSlots: (candidateSlots) => validateModuleSlotsMap(candidateSlots, activeBasePlacements),
+    resolveInstrumentMove: (instanceId, targetSlot, offsetXZ, placed, moduleSlotOverrides) =>
+      resolveInstrumentMove(instanceId, targetSlot, offsetXZ, placed, activeBasePlacements, moduleSlotOverrides),
   },
 )
 
 let activePlacements = fixedPlacements
 let activePlacementKey = ''
-function cachedPlacements(instruments: CircuitEditorState['placedInstruments']) {
+function cachedPlacements(
+  instruments: CircuitEditorState['placedInstruments'],
+  moduleSlotOverrides?: CircuitEditorState['moduleSlots'],
+) {
   const key = JSON.stringify([
     placementSignature(activeBasePlacements),
     instruments
       .slice()
       .sort((a, b) => a.instanceId.localeCompare(b.instanceId))
-      .map(({ instanceId, instrumentId, slot }) => [instanceId, instrumentId, slot]),
+      .map(({ instanceId, instrumentId, slot, offsetXZ }) => [instanceId, instrumentId, slot, offsetXZ ?? null]),
+    moduleSlotOverrides ? Object.entries(moduleSlotOverrides).sort(([a], [b]) => a.localeCompare(b)) : null,
   ])
   if (key !== activePlacementKey) {
     activePlacementKey = key
-    activePlacements = placementsForInstruments(instruments, activeBasePlacements)
+    activePlacements = placementsForInstruments(instruments, activeBasePlacements, moduleSlotOverrides)
   }
   return activePlacements
 }
@@ -101,8 +124,13 @@ export function getActiveProject(): Project | undefined {
   return activeProject
 }
 
+export function getActiveBasePlacements(): readonly ScenePlacement[] {
+  return activeBasePlacements
+}
+
 export function getActivePlacements() {
-  return cachedPlacements(circuitStore.getState().placedInstruments)
+  const state = circuitStore.getState()
+  return cachedPlacements(state.placedInstruments, state.moduleSlots)
 }
 
 export function nextInstrumentInstanceId(instrumentId: string): string {
@@ -157,7 +185,7 @@ export function useCircuit<T>(selector: (state: CircuitEditorState) => T): T {
 }
 
 export function useActivePlacements() {
-  return useCircuit((state) => cachedPlacements(state.placedInstruments))
+  return useCircuit((state) => cachedPlacements(state.placedInstruments, state.moduleSlots))
 }
 
 export function useWiringJacks() {

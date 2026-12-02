@@ -23,7 +23,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import { Box3, Euler, Mesh, NeutralToneMapping, type Object3D, Vector3 } from 'three'
+import { Box3, type Color, DoubleSide, Euler, Mesh, NeutralToneMapping, type Object3D, Vector3 } from 'three'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import {
@@ -32,8 +32,15 @@ import {
   useDraggingInstrument,
   useInstrumentPlacement,
 } from '@/features/practice/instrument-placement'
-import { desktopSlots, placementSignature, slotDisplayName } from '@/features/practice/wiring-context'
 import {
+  desktopSlots,
+  moduleSlotFitsAsset,
+  moduleSlots,
+  placementSignature,
+  slotDisplayName,
+} from '@/features/practice/wiring-context'
+import {
+  circuitStore,
   jackName,
   useActivePlacements,
   useCircuit,
@@ -43,7 +50,7 @@ import {
 } from '@/features/practice/wiring-state'
 import { cn } from '@/lib/utils'
 import { useInstrumentPanels } from '@/stores/instrument-panels'
-import { settingsStore } from '@/stores/settings'
+import { settingsStore, useSettings } from '@/stores/settings'
 import { collectAnchors } from './anchors'
 import {
   activeWorkView,
@@ -59,12 +66,13 @@ import {
 } from './asset-catalog'
 import { BenchOnboarding } from './bench-onboarding'
 import { focusedInstance, useBenchView } from './bench-view'
-import { jackStackCount, patchCordGeometry } from './cord-geometry'
+import { type AvoidZone, jackStackCount, patchCordGeometry } from './cord-geometry'
 import { InstrumentControls3D, InstrumentKnobPopover } from './instrument-controls'
 import { InstrumentScreens } from './instrument-screens'
 import { createSlotTargets, pickInstrumentSlot, type SlotTarget } from './instrument-slot-picking'
 import { layoutVisibleJackLabels } from './jack-label-layout'
 import { JackNode3D, readDestructiveColor, readHighlightColor, readWarningColor } from './jack-node'
+import { type LayoutDragPreview, useLayoutDragInteraction } from './layout-interaction'
 import { cloneQualityModel } from './model-quality'
 import { ModuleControls3D } from './module-controls'
 import { DiagnosticGuideCord, DraftCord, GuideCords, PatchCords3D, wireEndpointPositions } from './patch-cords'
@@ -136,6 +144,7 @@ function PreviewCamera({
   const invalidate = useThree((state) => state.invalidate)
   const reducedMotion = useReducedMotion()
   const dragging = useDraggingInstrument()
+  const draggingLayout = useBenchView((state) => state.draggingLayoutDevice)
   const preset = useBenchView((state) => state.preset)
   const request = useBenchView((state) => state.request)
   useEffect(() => {
@@ -218,7 +227,7 @@ function PreviewCamera({
     <CameraControls
       ref={controls}
       makeDefault
-      enabled={!dragging}
+      enabled={!dragging && !draggingLayout}
       dollyToCursor
       minDistance={0.2}
       maxDistance={6}
@@ -254,6 +263,7 @@ function SceneMetrics({
   onContextLost,
   jacks,
   actualJacks,
+  avoidZones,
   cords,
   slots,
   controls,
@@ -263,6 +273,7 @@ function SceneMetrics({
   onContextLost: () => void
   jacks: WorldJack[]
   actualJacks: WiringJack[]
+  avoidZones?: readonly AvoidZone[]
   cords: (CordPath & { midpoint: Vector3 })[]
   slots: SlotTarget[]
   controls: WorldJack[]
@@ -417,7 +428,7 @@ function SceneMetrics({
       }),
     )
     const selectedWire = !pending && selectedWireId ? wires.find((entry) => entry.id === selectedWireId) : undefined
-    const selectedHandles = selectedWire ? wireEndpointPositions(selectedWire, actualJacks, wires) : null
+    const selectedHandles = selectedWire ? wireEndpointPositions(selectedWire, actualJacks, wires, avoidZones) : null
     region.current.dataset.wireEndpointHandles = JSON.stringify(
       selectedWire && selectedHandles
         ? (['a', 'b'] as const).map((end) => {
@@ -536,6 +547,95 @@ function InstrumentSlotTargets({ targets }: { targets: SlotTarget[] }) {
   )
 }
 
+function LayoutSlotGuides({ highlight, destructiveColor }: { highlight: Color; destructiveColor: Color }) {
+  const dragging = useBenchView((state) => state.draggingLayoutDevice)
+  const placed = useCircuit((state) => state.placedInstruments)
+  const showModuleSlots = !dragging || dragging.kind === 'module'
+  const showDesktopSlots = !dragging || dragging.kind === 'instrument'
+  return (
+    <>
+      {showModuleSlots &&
+        moduleSlots.map((slot) => {
+          const w = (slot.dimensionsMm?.[0] ?? 290) / 1000
+          const h = (slot.dimensionsMm?.[1] ?? 470) / 1000
+          const d = (slot.dimensionsMm?.[2] ?? 55) / 1000
+          const hovered = dragging?.kind === 'module' && dragging.hoveredSlotId === slot.id
+          const fits = dragging?.kind === 'module' ? moduleSlotFitsAsset(dragging.assetId, slot.id) : true
+          const color = hovered && dragging && !dragging.valid ? destructiveColor : highlight
+          const opacity = hovered ? 0.28 : fits ? 0.1 : 0.04
+          return (
+            <group key={slot.id}>
+              <mesh
+                position={[slot.position[0], slot.position[1] + h / 2, slot.position[2] + d / 2 + 0.005]}
+                userData={{ ignoreWiringHit: true }}
+              >
+                <planeGeometry args={[w - 0.01, h - 0.01]} />
+                <meshBasicMaterial color={color} transparent opacity={opacity} depthWrite={false} side={DoubleSide} />
+              </mesh>
+              <Html
+                center
+                zIndexRange={[10, 0]}
+                position={[slot.position[0], slot.position[1] + h + 0.025, slot.position[2] + d / 2 + 0.01]}
+                style={{ pointerEvents: 'none' }}
+              >
+                <span
+                  data-layout-slot-id={slot.id}
+                  className={cn(
+                    'whitespace-nowrap rounded-sm border bg-background/95 px-1.5 py-0.5 text-xs shadow-sm',
+                    hovered && dragging?.valid && 'border-primary font-medium text-primary',
+                    hovered && dragging && !dragging.valid && 'border-destructive font-medium text-destructive',
+                    !hovered && !fits && 'text-muted-foreground opacity-70',
+                  )}
+                >
+                  {slotDisplayName(slot.id)}
+                  {hovered && dragging?.swapTarget ? ' · 互换' : ''}
+                  {!fits ? ' · 尺寸不符' : ''}
+                </span>
+              </Html>
+            </group>
+          )
+        })}
+      {showDesktopSlots &&
+        desktopSlots.map((slot) => {
+          const hovered = dragging?.kind === 'instrument' && dragging.hoveredSlotId === slot.id
+          const occupied = placed.some((entry) => entry.slot === slot.id && entry.instanceId !== dragging?.instanceId)
+          const color = hovered && dragging && !dragging.valid ? destructiveColor : highlight
+          const opacity = hovered ? 0.28 : 0.12
+          return (
+            <group key={slot.id}>
+              <mesh
+                position={[slot.position[0], slot.position[1] + 0.004, slot.position[2]]}
+                rotation={[-Math.PI / 2, 0, 0]}
+                userData={{ ignoreWiringHit: true }}
+              >
+                <planeGeometry args={[0.2, 0.11]} />
+                <meshBasicMaterial color={color} transparent opacity={opacity} depthWrite={false} side={DoubleSide} />
+              </mesh>
+              <Html
+                center
+                zIndexRange={[10, 0]}
+                position={[slot.position[0], slot.position[1] + 0.024, slot.position[2]]}
+                style={{ pointerEvents: 'none' }}
+              >
+                <span
+                  data-layout-slot-id={slot.id}
+                  className={cn(
+                    'whitespace-nowrap rounded-sm border bg-background/95 px-1.5 py-0.5 text-xs shadow-sm',
+                    hovered && dragging?.valid && 'border-primary font-medium text-primary',
+                    hovered && dragging && !dragging.valid && 'border-destructive font-medium text-destructive',
+                  )}
+                >
+                  {slotDisplayName(slot.id)}
+                  {hovered && dragging?.swapTarget ? ' · 互换' : occupied ? ' · 已占' : ''}
+                </span>
+              </Html>
+            </group>
+          )
+        })}
+    </>
+  )
+}
+
 function PreviewModels({
   onReady,
   region,
@@ -560,6 +660,8 @@ function PreviewModels({
   autoHighlight?: HighlightSpec
 }) {
   const showGuide = useBenchView((state) => state.showGuide)
+  const arrangeLayout = useBenchView((state) => state.arrangeLayout)
+  const powered = useCircuit((state) => state.powered)
   const quality = useQuality((state) => state.quality)
   const anisotropy = useThree((state) => state.gl.capabilities.getMaxAnisotropy())
   const placements = useActivePlacements()
@@ -582,6 +684,7 @@ function PreviewModels({
     [assets, loaded, quality, anisotropy],
   )
   const solids = useRef<Object3D[]>([])
+  const groups = useRef(new Map<string, Object3D>())
   useEffect(() => {
     if (region.current)
       region.current.dataset.maxTextureSize = String(Math.max(...models.map((item) => item.largestTexture)))
@@ -699,16 +802,42 @@ function PreviewModels({
   )
   const pending = useCircuit((state) => state.pendingJack)
   const wires = useCircuit((state) => state.wires)
+  const avoidZones = useMemo<AvoidZone[]>(
+    () =>
+      models.flatMap((item) => {
+        if (item.asset.kind !== 'module') return []
+        const [widthMm, heightMm, depthMm] = item.asset.dimensionsMm
+        const halfW = widthMm / 2000
+        const h = heightMm / 1000
+        const halfD = depthMm / 2000
+        return [
+          {
+            instanceId: item.instanceId,
+            minX: item.position[0] - halfW,
+            maxX: item.position[0] + halfW,
+            minY: item.position[1],
+            maxY: item.position[1] + h,
+            frontZ: item.position[2] + halfD,
+          },
+        ]
+      }),
+    [models],
+  )
   const cords = useMemo(
     () =>
       wires.map((wire) => {
-        const { geometry, midpoint, path } = patchCordGeometry(wire, actualJacks, wires, wiringScene.workSurface)
+        const { geometry, midpoint, path } = patchCordGeometry(wire, actualJacks, wires, wiringScene.workSurface, {
+          avoidZones,
+        })
         geometry.dispose()
         return { id: wire.id, midpoint, path: path.map((point) => new Vector3(...point)) }
       }),
-    [wires, actualJacks],
+    [wires, actualJacks, avoidZones],
   )
-  const interaction = useWiringInteraction(actualJacks, cords, solids, region, enabled)
+  const layoutActive = enabled && arrangeLayout && !powered
+  const layoutPreview = useRef<LayoutDragPreview | null>(null)
+  const interaction = useWiringInteraction(actualJacks, cords, solids, region, enabled && !layoutActive, avoidZones)
+  useLayoutDragInteraction(groups, solids, layoutActive, layoutPreview)
   const draftMesh = useRef<Mesh>(null)
   const summary = useMemo(
     () => ({
@@ -731,16 +860,25 @@ function PreviewModels({
         onContextLost={onContextLost}
         jacks={worldJacks}
         actualJacks={actualJacks}
+        avoidZones={avoidZones}
         cords={cords}
         slots={slots}
         controls={worldControls}
         instrumentControls={worldInstrumentControls}
       />
       <InstrumentSlotTargets targets={slots} />
-      <PatchCords3D jacks={actualJacks} highlight={highlight} region={region} />
+      {layoutActive && <LayoutSlotGuides highlight={highlight} destructiveColor={destructiveColor} />}
+      <PatchCords3D
+        jacks={actualJacks}
+        avoidZones={avoidZones}
+        layoutPreview={layoutPreview}
+        highlight={highlight}
+        region={region}
+      />
       <DraftCord jacks={actualJacks} draft={interaction.draft} meshRef={draftMesh} />
       <DiagnosticGuideCord
         jacks={actualJacks}
+        avoidZones={avoidZones}
         color={highlight}
         warningColor={warningColor}
         destructiveColor={destructiveColor}
@@ -751,6 +889,7 @@ function PreviewModels({
       {showGuide && (
         <GuideCords
           jacks={actualJacks}
+          avoidZones={avoidZones}
           nets={guideNets}
           checkInput={checkInput}
           seriesBranches={seriesBranches}
@@ -760,7 +899,15 @@ function PreviewModels({
         />
       )}
       {models.map(({ asset, instanceId, position, rotation, model, anchors }) => (
-        <group key={instanceId} position={position} rotation={rotation}>
+        <group
+          key={instanceId}
+          ref={(node) => {
+            if (node) groups.current.set(instanceId, node)
+            else groups.current.delete(instanceId)
+          }}
+          position={position}
+          rotation={rotation}
+        >
           {/* biome-ignore lint/a11y/noStaticElementInteractions: Opaque Three.js geometry blocks raycasts to hidden objects; not a DOM control. */}
           <primitive
             object={model}
@@ -773,7 +920,12 @@ function PreviewModels({
           {asset.kind === 'instrument' && (
             <>
               <InstrumentScreens model={model} instanceId={instanceId} />
-              <InstrumentControls3D model={model} instanceId={instanceId} anchors={anchors} enabled={enabled} />
+              <InstrumentControls3D
+                model={model}
+                instanceId={instanceId}
+                anchors={anchors}
+                enabled={enabled && !layoutActive}
+              />
             </>
           )}
           {asset.kind === 'module' && (
@@ -786,7 +938,7 @@ function PreviewModels({
                 instanceId={instanceId}
                 assetId={asset.id}
                 anchors={anchors}
-                enabled={enabled}
+                enabled={enabled && !layoutActive}
               />
             </>
           )}
@@ -876,6 +1028,8 @@ export function BenchViewport3D({
   const showGuide = useBenchView((state) => state.showGuide)
   const wireXRay = useBenchView((state) => state.wireXRay)
   const showJackLabels = useBenchView((state) => state.showJackLabels)
+  const arrangeLayout = useBenchView((state) => state.arrangeLayout)
+  const autoOpenQuickTargetDock = useSettings((state) => state.settings.autoOpenQuickTargetDock)
   const pulsingJack = useBenchView((state) => state.pulsingJack)
   const altHeld = useBenchView((state) => state.altHeld)
   const effectiveGuideNets = guideMode === 'guided' ? guideNets : noGuide
@@ -952,7 +1106,13 @@ export function BenchViewport3D({
   useEffect(() => {
     // A new session on the workbench always starts from the work view, not a stale close-up.
     useBenchView.getState().setPreset('work')
+    useBenchView.getState().setArrangeLayout(false)
   }, [])
+  useEffect(() => {
+    if ((powered || pending) && arrangeLayout) {
+      useBenchView.getState().setArrangeLayout(false)
+    }
+  }, [powered, pending, arrangeLayout])
   useEffect(() => {
     // 原理图双向高亮与 3D 悬停直写 DOM data-hovered-jack，不触发 BenchViewport3D 整组件重渲染
     const syncHover = (hovered: string | null) => {
@@ -1059,8 +1219,15 @@ export function BenchViewport3D({
       data-wire-color={wireColor}
       data-wire-xray={xRayActive ? 'on' : 'off'}
       data-jack-labels={showJackLabels ? 'on' : 'off'}
+      data-auto-quick-target={autoOpenQuickTargetDock ? 'on' : 'off'}
+      data-arrange-layout={arrangeLayout ? 'on' : 'off'}
       data-placed-instruments={JSON.stringify(
-        placed.map(({ instanceId, instrumentId, slot }) => ({ instanceId, instrumentId, slot })),
+        placed.map(({ instanceId, instrumentId, slot, offsetXZ }) => ({
+          instanceId,
+          instrumentId,
+          slot,
+          ...(offsetXZ ? { offsetXZ } : {}),
+        })),
       )}
       data-dragging-instrument={dragging ?? ''}
       data-guide-mode={guideMode}
@@ -1069,7 +1236,7 @@ export function BenchViewport3D({
     >
       <div
         data-slot="bench-toolbar"
-        className="flex shrink-0 items-center gap-1.5 overflow-x-auto border-b bg-background px-2.5 py-1"
+        className="flex shrink-0 items-center gap-1 overflow-x-auto border-b bg-background px-2 py-1"
       >
         <fieldset aria-label="预设视角" className="flex shrink-0 items-center gap-0.5">
           {presets.map((item) => (
@@ -1090,7 +1257,7 @@ export function BenchViewport3D({
           onValueChange={(instanceId) => useBenchView.getState().focus(instanceId)}
           disabled={loadState !== 'ready'}
         >
-          <SelectTrigger size="sm" aria-label="聚焦设备" className="h-7 w-36 shrink-0 text-xs">
+          <SelectTrigger size="sm" aria-label="聚焦设备" className="h-7 w-28 shrink-0 text-xs xl:w-36">
             <SelectValue placeholder="聚焦设备" />
           </SelectTrigger>
           <SelectContent>
@@ -1138,6 +1305,44 @@ export function BenchViewport3D({
           onClick={() => useBenchView.getState().toggleJackLabels()}
         >
           插孔标注
+        </Button>
+        <Button
+          size="xs"
+          variant={autoOpenQuickTargetDock ? 'secondary' : 'ghost'}
+          aria-pressed={autoOpenQuickTargetDock}
+          data-toolbar-auto-quick-target={autoOpenQuickTargetDock ? 'on' : 'off'}
+          title="接线时自动弹出右侧快捷落点面板（关闭后仍可手动展开）"
+          className="shrink-0"
+          disabled={loadState !== 'ready'}
+          onClick={() => {
+            useBenchView.getState().setQuickTargetDockManualOpen(null)
+            void settingsStore.getState().updateSettings({ autoOpenQuickTargetDock: !autoOpenQuickTargetDock })
+          }}
+        >
+          自动落点
+        </Button>
+        <Button
+          size="xs"
+          variant={arrangeLayout ? 'secondary' : 'ghost'}
+          aria-pressed={arrangeLayout}
+          data-toolbar-arrange-layout={arrangeLayout ? 'on' : 'off'}
+          title={
+            powered
+              ? '请先断电再调整模块挂箱或台式仪表位置'
+              : '进入布局整理模式：拖拽模块换挂箱位或移动台式仪表，已接导线保持连接并自动跟随'
+          }
+          className="shrink-0"
+          disabled={loadState !== 'ready' || powered}
+          onClick={() => {
+            const next = !arrangeLayout
+            if (next) {
+              circuitStore.getState().cancelConnection()
+              if (focused) useBenchView.getState().setPreset('work')
+            }
+            useBenchView.getState().setArrangeLayout(next)
+          }}
+        >
+          整理布局
         </Button>
         {guideMode === 'free' && (
           <span data-guide-mode-notice className="shrink-0 text-xs text-warning">
@@ -1191,6 +1396,26 @@ export function BenchViewport3D({
             >
               <X />
             </Button>
+          </div>
+        ) : arrangeLayout ? (
+          <div
+            data-arrange-layout-banner
+            className="pointer-events-none absolute top-2.5 right-24 left-2.5 z-10 flex items-start"
+          >
+            <div className="pointer-events-auto flex max-w-xl items-center gap-2 rounded-md border border-primary/40 bg-background/95 px-2.5 py-1 text-xs shadow-sm">
+              <span className="shrink-0 font-medium text-primary">布局整理模式</span>
+              <span className="min-w-0 truncate text-muted-foreground">
+                拖拽实训模块换挂箱位，拖拽台式仪表在台面移动或互换（已接导线保持连接）
+              </span>
+              <Button
+                size="xs"
+                variant="secondary"
+                className="h-5 shrink-0 px-2"
+                onClick={() => useBenchView.getState().setArrangeLayout(false)}
+              >
+                完成整理
+              </Button>
+            </div>
           </div>
         ) : (
           guideMode === 'guided' &&

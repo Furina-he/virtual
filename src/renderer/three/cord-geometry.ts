@@ -1,4 +1,5 @@
 import { cordPoints, type Point3 } from '@domain/wiring/cord'
+import { type AvoidZone, routePatchCord } from '@domain/wiring/routing'
 import type { Wire } from '@shared/schema/circuit'
 import {
   type BufferGeometry,
@@ -13,6 +14,8 @@ import {
 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
+export type { AvoidZone }
+
 export interface JackPosition {
   ref: string
   position: Point3
@@ -24,7 +27,16 @@ export interface WorkSurface {
   max: Point3
 }
 
-/** Preserve the solver's catenary samples without spline overshoot at the tabletop. */
+export interface CordGeometryOptions {
+  radialSegments?: number
+  avoidZones?: readonly AvoidZone[]
+  bendOffsetOverride?: Point3
+}
+
+export const CORD_RADIUS = 0.0022
+const DEFAULT_RADIAL_SEGMENTS = 10
+
+/** Preserve the solver's routed samples without spline overshoot at the tabletop. */
 class CordCurve extends Curve<Vector3> {
   constructor(private readonly points: Point3[]) {
     super()
@@ -69,8 +81,8 @@ function joinedGeometry(parts: BufferGeometry[]): BufferGeometry {
   return geometry
 }
 
-function tube(points: Point3[], radius = 0.0018) {
-  return new TubeGeometry(new CordCurve(points), points.length - 1, radius, 6, false)
+function tube(points: Point3[], radius = CORD_RADIUS, radialSegments = DEFAULT_RADIAL_SEGMENTS) {
+  return new TubeGeometry(new CordCurve(points), Math.max(4, points.length - 1), radius, radialSegments, false)
 }
 
 export function clampCordPoints(points: Point3[], surface?: WorkSurface) {
@@ -86,77 +98,133 @@ export function clampCordPoints(points: Point3[], surface?: WorkSurface) {
   return points
 }
 
-export function patchCordGeometry(wire: Wire, jacks: readonly JackPosition[], wires: Wire[], surface?: WorkSurface) {
+function steppedPlugParts(endpoint: ReturnType<typeof plugPosition>, radialSegments: number): BufferGeometry[] {
+  const quat = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), endpoint.normal)
+  const scaleOne = new Vector3(1, 1, 1)
+  // Shrouded 4mm banana plug grip barrel + tapered strain-relief collar along jack normal.
+  const gripCenter = endpoint.point.clone().addScaledVector(endpoint.normal, 0.001)
+  const bootCenter = endpoint.point.clone().addScaledVector(endpoint.normal, 0.008)
+  const grip = new CylinderGeometry(0.0044, 0.0046, 0.008, radialSegments).applyMatrix4(
+    new Matrix4().compose(gripCenter, quat, scaleOne),
+  )
+  const boot = new CylinderGeometry(0.0028, 0.004, 0.0065, radialSegments).applyMatrix4(
+    new Matrix4().compose(bootCenter, quat, scaleOne),
+  )
+  return [grip, boot]
+}
+
+function devicePrefix(ref: string): string {
+  const dot = ref.indexOf('.')
+  return dot > 0 ? ref.slice(0, dot) : ref
+}
+
+export function patchCordGeometry(
+  wire: Wire,
+  jacks: readonly JackPosition[],
+  wires: Wire[],
+  surface?: WorkSurface,
+  options?: CordGeometryOptions,
+) {
   const a = jacks.find((jack) => jack.ref === wire.a)
   const b = jacks.find((jack) => jack.ref === wire.b)
   if (!a || !b) throw new Error(`Missing endpoints for wire ${wire.id}`)
   const end = (jack: JackPosition) =>
     plugPosition(
       jack,
-      wires.filter((item) => item.a === jack.ref || item.b === jack.ref).findIndex((item) => item.id === wire.id),
+      Math.max(
+        0,
+        wires.filter((item) => item.a === jack.ref || item.b === jack.ref).findIndex((item) => item.id === wire.id),
+      ),
     )
   const start = end(a)
   const finish = end(b)
-  const mainStart = start.exit.clone()
-  const mainFinish = finish.exit.clone()
-  if (a.normal[2] > 0.9 && b.normal[2] > 0.9) {
-    // Front-panel cords clear intervening module faces, rather than tunnelling through them.
+  const wireIndex = Math.max(
+    0,
+    wires.findIndex((item) => item.id === wire.id),
+  )
+  const radialSegments = options?.radialSegments ?? DEFAULT_RADIAL_SEGMENTS
+  const sameDevice = devicePrefix(wire.a) === devicePrefix(wire.b)
+
+  let interveningMaxZ: number | undefined
+  if (a.normal[2] > 0.85 && b.normal[2] > 0.85) {
     const left = Math.min(a.position[0], b.position[0]) - 0.03
     const right = Math.max(a.position[0], b.position[0]) + 0.03
     const bottom = Math.min(a.position[1], b.position[1]) - (wire.slack ?? 0.12) - 0.03
     const top = Math.max(a.position[1], b.position[1]) + 0.03
-    const faces = jacks.filter(
-      (jack) =>
-        jack.normal[2] > 0.9 &&
+    const maxEndZ = Math.max(start.exit.z, finish.exit.z)
+    // Only clear obstacles near the chord's Z plane (e.g. adjacent rack modules), not desktop instruments far in front.
+    const maxRelevantZ = maxEndZ + 0.1
+    let maxZ = maxEndZ
+    for (const jack of jacks) {
+      if (
+        jack.normal[2] > 0.85 &&
         jack.position[0] >= left &&
         jack.position[0] <= right &&
         jack.position[1] >= bottom &&
-        jack.position[1] <= top,
-    )
-    const clearance = Math.max(start.exit.z, finish.exit.z, ...faces.map((jack) => jack.position[2])) + 0.024
-    mainStart.z = clearance
-    mainFinish.z = clearance
+        jack.position[1] <= top &&
+        jack.position[2] <= maxRelevantZ
+      ) {
+        if (jack.position[2] > maxZ) maxZ = jack.position[2]
+      }
+    }
+    for (const zone of options?.avoidZones ?? []) {
+      if (
+        zone.maxX >= left &&
+        zone.minX <= right &&
+        zone.maxY >= bottom &&
+        zone.minY <= top &&
+        zone.frontZ <= maxRelevantZ
+      ) {
+        if (zone.frontZ > maxZ) maxZ = zone.frontZ
+      }
+    }
+    interveningMaxZ = maxZ
   }
-  const points = clampCordPoints(cordPoints(mainStart.toArray(), mainFinish.toArray(), wire.slack ?? 0.12, 32), surface)
-  const plug = (endpoint: ReturnType<typeof plugPosition>) =>
-    new CylinderGeometry(0.004, 0.004, 0.007, 8).applyMatrix4(
-      new Matrix4().compose(
-        endpoint.point,
-        new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), endpoint.normal),
-        new Vector3(1, 1, 1),
-      ),
-    )
+
+  const routed = routePatchCord({
+    startPoint: start.point.toArray(),
+    startExit: start.exit.toArray(),
+    startNormal: start.normal.toArray(),
+    endPoint: finish.point.toArray(),
+    endExit: finish.exit.toArray(),
+    endNormal: finish.normal.toArray(),
+    sameDevice,
+    slack: wire.slack,
+    bendOffset: options?.bendOffsetOverride ?? wire.bendOffset,
+    wireIndex,
+    interveningMaxZ,
+    avoidZones: options?.avoidZones,
+    workSurface: surface,
+  })
+
   const geometry = joinedGeometry([
-    tube(points),
-    tube([start.point.toArray(), start.exit.toArray(), mainStart.toArray()]),
-    tube([mainFinish.toArray(), finish.exit.toArray(), finish.point.toArray()]),
-    plug(start),
-    plug(finish),
+    tube(routed.points, CORD_RADIUS, radialSegments),
+    ...steppedPlugParts(start, radialSegments),
+    ...steppedPlugParts(finish, radialSegments),
   ])
+
   if (wire.color === 'yellowGreen') {
     const green = new Color('rgb(38, 129, 72)')
     const yellow = new Color('rgb(236, 188, 29)')
     const uv = geometry.getAttribute('uv')
+    const stripeCount = Math.max(24, routed.points.length - 1)
     const values: number[] = []
     for (let index = 0; index < uv.count; index++) {
-      const color = Math.floor(uv.getX(index) * 16) % 2 === 0 ? green : yellow
+      const color = Math.floor(uv.getX(index) * stripeCount) % 2 === 0 ? green : yellow
       values.push(color.r, color.g, color.b)
     }
     geometry.setAttribute('color', new Float32BufferAttribute(values, 3))
   }
-  // World-space centreline from plug to plug, used for screen-space wire picking.
-  const path: Point3[] = [
-    start.point.toArray(),
-    start.exit.toArray(),
-    ...points,
-    finish.exit.toArray(),
-    finish.point.toArray(),
-  ]
-  return { geometry, midpoint: new Vector3(...(points[16] ?? points[0] ?? a.position)), path }
+
+  return {
+    geometry,
+    midpoint: new Vector3(...routed.midpoint),
+    path: routed.points,
+  }
 }
 
 export function draftCordGeometry(start: Point3, end: Point3, surface?: WorkSurface) {
-  return tube(clampCordPoints(cordPoints(start, end, 0.08, 24), surface))
+  return tube(clampCordPoints(cordPoints(start, end, 0.08, 24), surface), CORD_RADIUS, 8)
 }
 
 export { joinedGeometry }

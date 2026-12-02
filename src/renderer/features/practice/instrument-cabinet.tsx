@@ -1,13 +1,14 @@
 import { useDraggable } from '@dnd-kit/react'
 import type { Instrument } from '@shared/schema/instrument'
-import { ChevronDown, ChevronRight, GripVertical, Plus, Trash2 } from 'lucide-react'
+import { ChevronDown, ChevronRight, GripVertical, Plus, RotateCcw, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
 import { useBenchView } from '@/three/bench-view'
 import { INSTRUMENT_DRAG_TYPE, useInstrumentPlacement } from './instrument-placement'
 import { instrumentCatalog } from './practice-content'
-import { circuitStore, placeInstrumentInFirstSlot, slotDisplayName, useCircuit } from './wiring-state'
+import { circuitStore, desktopSlots, placeInstrumentInFirstSlot, slotDisplayName, useCircuit } from './wiring-state'
 
 function CabinetInstrument({
   instrument,
@@ -151,18 +152,57 @@ export function InstrumentCabinet({
                     return (
                       <li
                         key={instrument.instanceId}
-                        className="flex items-center gap-2 py-2"
+                        className="flex items-center gap-1.5 py-1.5"
                         data-placed-instrument={instrument.instanceId}
                         data-instance-id={instrument.instanceId}
                         data-slot-id={instrument.slot}
-                        title={`${displayName} · ${slotLabel}（${instrument.slot} / ${instrument.instanceId}）`}
+                        title={`${displayName} · ${slotLabel}${instrument.offsetXZ ? '（已微调）' : ''}`}
                       >
-                        <div className="min-w-0 flex-1 text-xs">
-                          <p className="truncate">{displayName}</p>
-                          <p className="truncate text-muted-foreground">{slotLabel}</p>
-                        </div>
+                        <span className="min-w-0 flex-1 truncate text-xs">{displayName}</span>
+                        <Select
+                          value={instrument.slot}
+                          disabled={powered}
+                          onValueChange={(nextSlot) =>
+                            circuitStore.getState().moveInstrument(instrument.instanceId, nextSlot)
+                          }
+                        >
+                          <SelectTrigger
+                            size="sm"
+                            aria-label={`调整 ${displayName} 台面位置`}
+                            className="h-6 w-24 shrink-0 px-1.5 text-xs"
+                          >
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {desktopSlots.map((slot) => {
+                              const occupiedBy = placed.find(
+                                (other) => other.instanceId !== instrument.instanceId && other.slot === slot.id,
+                              )
+                              return (
+                                <SelectItem key={slot.id} value={slot.id}>
+                                  {slotDisplayName(slot.id)}
+                                  {occupiedBy ? '（互换）' : ''}
+                                </SelectItem>
+                              )
+                            })}
+                          </SelectContent>
+                        </Select>
+                        {instrument.offsetXZ && (
+                          <Button
+                            size="icon-xs"
+                            variant="ghost"
+                            aria-label={`归位 ${instrument.instanceId}`}
+                            title="恢复到当前台面标准安装位（保持接线）"
+                            disabled={powered}
+                            onClick={() =>
+                              circuitStore.getState().moveInstrument(instrument.instanceId, instrument.slot)
+                            }
+                          >
+                            <RotateCcw className="size-3" />
+                          </Button>
+                        )}
                         <Button
-                          size="icon-sm"
+                          size="icon-xs"
                           variant="ghost"
                           aria-label={`移除 ${instrument.instanceId}`}
                           disabled={powered}

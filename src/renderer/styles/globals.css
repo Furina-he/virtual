@@ -179,6 +179,32 @@ html[data-font-scale="1.25"] {
   transition: stroke 150ms ease-out, fill 150ms ease-out, stroke-width 150ms ease-out;
 }
 
+.schematic-viewer [data-schematic-wired="true"],
+.schematic-viewer [data-schematic-wired="true"] circle {
+  stroke: var(--success);
+  stroke-width: 3;
+}
+
+.schematic-viewer [data-schematic-guide-line="true"] {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 3;
+  stroke-dasharray: 7 5;
+  pointer-events: none;
+}
+
+.schematic-viewer [data-schematic-guide-line="true"][data-schematic-guide-tone="warning"] {
+  stroke: var(--warning);
+}
+
+.schematic-viewer [data-schematic-guide-line="true"][data-schematic-guide-tone="destructive"] {
+  stroke: var(--destructive);
+}
+
+.schematic-enlarged-viewport {
+  height: min(70dvh, 40rem);
+}
+
 .schematic-viewer [data-schematic-highlighted="true"],
 .schematic-viewer [data-schematic-highlighted="true"] circle {
   stroke: var(--primary);
