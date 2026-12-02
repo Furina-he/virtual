@@ -3,18 +3,54 @@
   "group": "直流电路",
   "title": "电气仪表的使用和测量误差的计算",
   "type": "basic",
-  "modules": [{ "instanceId": "comp1", "moduleId": "mod-dc-components", "slot": "SLOT_BOX_L1" }],
-  "allowedInstruments": ["ins-multimeter"],
+  "modules": [
+    {
+      "instanceId": "comp1",
+      "moduleId": "mod-dc-components",
+      "slot": "SLOT_BOX_L1"
+    }
+  ],
+  "allowedInstruments": [
+    "ins-multimeter"
+  ],
   "reference": {
     "nets": [
-      ["ins-dc-power.CH1P", "comp1.IM_IN"],
-      ["comp1.IM_OUT", "comp1.RB_1"],
-      ["comp1.RB_2", "comp1.RC_1"],
-      ["comp1.RC_2", "ins-dc-power.CH1N"]
+      [
+        "ins-dc-power.CH1P",
+        "comp1.IM_IN"
+      ],
+      [
+        "comp1.IM_OUT",
+        "comp1.RB_1"
+      ],
+      [
+        "comp1.RB_2",
+        "comp1.RC_1"
+      ],
+      [
+        "comp1.RC_2",
+        "ins-dc-power.CH1N"
+      ]
     ],
     "measurePoints": [
-      { "id": "u_rc", "kind": "voltage", "mode": "dcv", "between": ["comp1.RC_1", "comp1.RC_2"] },
-      { "id": "i_loop", "kind": "current", "mode": "dca", "branch": ["comp1.IM_A", "comp1.IM_B"] }
+      {
+        "id": "u_rc",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "comp1.RC_1",
+          "comp1.RC_2"
+        ]
+      },
+      {
+        "id": "i_loop",
+        "kind": "current",
+        "mode": "dca",
+        "branch": [
+          "comp1.IM_A",
+          "comp1.IM_B"
+        ]
+      }
     ]
   },
   "steps": [
@@ -22,43 +58,104 @@
       "id": "prepare",
       "text": "保持断电，阅读实训指导书与原理图；将直流稳压电源 CH1 设为 12 V、限流 1 A，并从仪表柜选取数字万用表放至台面空闲位。",
       "measurePoints": [],
-      "dataTable": "meter_error"
+      "dataTable": "meter_error",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "ins-dc-power.ch1_i": 1
+      }
     },
     {
       "id": "wire",
       "text": "断电按图连接高阻串联分压电路：CH1+ → I进，I出 → RB1，RB2 → RC1，RC2 → CH1−；点击“检查接线”确认回路拓扑正确。",
       "measurePoints": [],
       "checkWiring": true,
-      "dataTable": "meter_error"
+      "dataTable": "meter_error",
+      "settings": {
+        "ins-dc-power.ch1_v": 12
+      }
     },
     {
       "id": "volt_loading",
       "text": "将固定直流电压表（20 V 档）并联至 RC1（+）与 RC2（−）。上电依次切换输入内阻 10 MΩ、10 kΩ、1 kΩ，在“电压表输入内阻引起的加载测量误差”表中填入对应内阻、记录实测 U_RC 并填入理论开路电压 10 V 计算相对误差。",
-      "measurePoints": ["u_rc"],
-      "expect": { "measurePoint": "u_rc", "min": 3.6, "max": 10.1 },
+      "measurePoints": [
+        "u_rc"
+      ],
+      "expect": {
+        "measurePoint": "u_rc",
+        "min": 3.6,
+        "max": 10.1
+      },
       "dataTable": "meter_error",
       "trials": [
-        { "row": 1, "label": "电压表内阻 10 MΩ", "settings": { "ins-dc-voltmeter.internalR": 10000000 } },
-        { "row": 2, "label": "电压表内阻 10 kΩ", "settings": { "ins-dc-voltmeter.internalR": 10000 } },
-        { "row": 3, "label": "电压表内阻 1 kΩ", "settings": { "ins-dc-voltmeter.internalR": 1000 } }
-      ]
+        {
+          "row": 1,
+          "label": "电压表内阻 10 MΩ",
+          "settings": {
+            "ins-dc-voltmeter.internalR": 10000000
+          }
+        },
+        {
+          "row": 2,
+          "label": "电压表内阻 10 kΩ",
+          "settings": {
+            "ins-dc-voltmeter.internalR": 10000
+          }
+        },
+        {
+          "row": 3,
+          "label": "电压表内阻 1 kΩ",
+          "settings": {
+            "ins-dc-voltmeter.internalR": 1000
+          }
+        }
+      ],
+      "settings": {
+        "ins-dc-power.ch1_v": 12
+      }
     },
     {
       "id": "range_polarity",
       "text": "保持电压表 10 MΩ，切至 2 V 档观察超量程溢出提示 OL.；恢复 20 V 档后断电反接表笔，再上电观察负值读数并恢复正确极性。",
-      "measurePoints": ["u_rc"],
-      "dataTable": "meter_error"
+      "measurePoints": [
+        "u_rc"
+      ],
+      "dataTable": "meter_error",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "ins-dc-voltmeter.internalR": 10000000
+      }
     },
     {
       "id": "current_error",
       "text": "先断电并拆除电压表表线，将固定直流毫安表串入电流插座 I+ / I−，分别在 2 mA 档（内阻 100 Ω）与 20 mA 档（内阻 10 Ω）下上电记录回路电流 I 至“直流毫安表不同量程内阻误差对比”表，比较量程内阻与分辨率权衡。",
-      "measurePoints": ["i_loop"],
-      "expect": { "measurePoint": "i_loop", "min": 0.00095, "max": 0.00105 },
+      "measurePoints": [
+        "i_loop"
+      ],
+      "expect": {
+        "measurePoint": "i_loop",
+        "min": 0.00095,
+        "max": 0.00105
+      },
       "dataTable": "current_range",
       "trials": [
-        { "row": 1, "label": "毫安表 2 mA 档", "settings": { "ins-dc-ammeter.range": "r2m" } },
-        { "row": 2, "label": "毫安表 20 mA 档", "settings": { "ins-dc-ammeter.range": "r20m" } }
-      ]
+        {
+          "row": 1,
+          "label": "毫安表 2 mA 档",
+          "settings": {
+            "ins-dc-ammeter.range": "r2m"
+          }
+        },
+        {
+          "row": 2,
+          "label": "毫安表 20 mA 档",
+          "settings": {
+            "ins-dc-ammeter.range": "r20m"
+          }
+        }
+      ],
+      "settings": {
+        "ins-dc-power.ch1_v": 12
+      }
     },
     {
       "id": "multimeter_passive",
@@ -74,15 +171,48 @@
       "title": "电压表输入内阻引起的加载测量误差",
       "rows": 3,
       "columns": [
-        { "id": "r_in", "title": "电压表内阻 Rv", "unit": "Ω" },
-        { "id": "u_meas", "title": "实测电压 U_RC", "unit": "V", "measurePoint": "u_rc" },
-        { "id": "u_ideal", "title": "理想开路电压 U0", "unit": "V" },
-        { "id": "rel_err", "title": "相对误差 γ", "unit": "%", "computed": "(u_meas-u_ideal)/u_ideal*100" }
+        {
+          "id": "r_in",
+          "title": "电压表内阻 Rv",
+          "unit": "Ω"
+        },
+        {
+          "id": "u_meas",
+          "title": "实测电压 U_RC",
+          "unit": "V",
+          "measurePoint": "u_rc"
+        },
+        {
+          "id": "u_ideal",
+          "title": "理想开路电压 U0",
+          "unit": "V"
+        },
+        {
+          "id": "rel_err",
+          "title": "相对误差 γ",
+          "unit": "%",
+          "computed": "(u_meas-u_ideal)/u_ideal*100"
+        }
       ],
       "sanity": [
-        { "column": "r_in", "min": 1000, "max": 10000000, "message": "直流电压表可选输入内阻为 1000 Ω、10000 Ω 或 10000000 Ω。" },
-        { "column": "u_meas", "min": 3.0, "max": 10.5, "message": "CH1=12 V 经 2 kΩ 与 10 kΩ 分压时，RC 端电压应位于 3.7 V ~ 10.0 V。" },
-        { "column": "u_ideal", "min": 9.8, "max": 10.2, "message": "理论无加载开路分压 U0 = 12 × 10/(2+10) = 10.00 V。" }
+        {
+          "column": "r_in",
+          "min": 1000,
+          "max": 10000000,
+          "message": "直流电压表可选输入内阻为 1000 Ω、10000 Ω 或 10000000 Ω。"
+        },
+        {
+          "column": "u_meas",
+          "min": 3,
+          "max": 10.5,
+          "message": "CH1=12 V 经 2 kΩ 与 10 kΩ 分压时，RC 端电压应位于 3.7 V ~ 10.0 V。"
+        },
+        {
+          "column": "u_ideal",
+          "min": 9.8,
+          "max": 10.2,
+          "message": "理论无加载开路分压 U0 = 12 × 10/(2+10) = 10.00 V。"
+        }
       ]
     },
     {
@@ -90,12 +220,31 @@
       "title": "直流毫安表不同量程内阻误差对比",
       "rows": 2,
       "columns": [
-        { "id": "range_ma", "title": "电流量程", "unit": "mA" },
-        { "id": "i_meas", "title": "实测回路电流 I", "unit": "A", "measurePoint": "i_loop" }
+        {
+          "id": "range_ma",
+          "title": "电流量程",
+          "unit": "mA"
+        },
+        {
+          "id": "i_meas",
+          "title": "实测回路电流 I",
+          "unit": "A",
+          "measurePoint": "i_loop"
+        }
       ],
       "sanity": [
-        { "column": "range_ma", "min": 2, "max": 200, "message": "请记录 2 mA 与 20 mA 两个量程档位。" },
-        { "column": "i_meas", "min": 0.0009, "max": 0.0011, "message": "本列单位为 A，约 1.00 mA 应记录为 0.00100 A 左右。" }
+        {
+          "column": "range_ma",
+          "min": 2,
+          "max": 200,
+          "message": "请记录 2 mA 与 20 mA 两个量程档位。"
+        },
+        {
+          "column": "i_meas",
+          "min": 0.0009,
+          "max": 0.0011,
+          "message": "本列单位为 A，约 1.00 mA 应记录为 0.00100 A 左右。"
+        }
       ]
     }
   ],
@@ -105,7 +254,9 @@
       "title": "电压表输入内阻与实测分压 U_RC 关系",
       "table": "meter_error",
       "x": "r_in",
-      "y": ["u_meas"],
+      "y": [
+        "u_meas"
+      ],
       "kind": "line"
     }
   ],

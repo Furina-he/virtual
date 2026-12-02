@@ -58,6 +58,32 @@ describe('content:lint', () => {
     expect(issues).toHaveLength(1)
     expect(issues[0]).toMatchObject({ path: 'steps[0].referenceNets[0][1]', message: 'dc1 上没有插孔 UNKNOWN' })
   })
+
+  it('validates step.settings for signal wave names, dc power ranges and rejects invalid values', () => {
+    const root = copyContentFixture('virtual-step-settings-')
+    const file = join(root, 'projects', 'MD-14', 'project.json')
+    const data = JSON.parse(readFileSync(file, 'utf8'))
+    data.steps[1].settings = {
+      'ins-dc-power.ch1_v': 12,
+      'ins-dc-power.is_range': 2,
+      'ins-func-gen.ch1_wave': 'square',
+      'ins-func-gen.ch1_freq': 1000,
+      'ins-func-gen.ch1_amp': 4,
+    }
+    writeFileSync(file, JSON.stringify(data))
+    expect(lintContent(root)).toEqual([])
+
+    data.steps[1].settings = {
+      'ins-func-gen.ch1_wave': 'invalid-wave',
+      'ins-dc-power.ch1_v': 999,
+    }
+    writeFileSync(file, JSON.stringify(data))
+    const issues = lintContent(root)
+    expect(issues.map((i) => i.path)).toEqual([
+      'steps[1].settings.ins-func-gen.ch1_wave',
+      'steps[1].settings.ins-dc-power.ch1_v',
+    ])
+  })
 })
 
 describe('T1.10 NFR-07 项目 guide.md 六项结构、原理图与学习资源 Markdown 章节门禁', () => {

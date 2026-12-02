@@ -6,6 +6,8 @@ import { basename, dirname, join, relative, resolve, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import type { z } from 'zod'
 import { injectFault } from '../src/domain/circuit/fault.ts'
+import { powerSettingValid } from '../src/domain/instruments/power.ts'
+import { scopeSettingValid } from '../src/domain/instruments/scope.ts'
 import { signalSettingValid } from '../src/domain/instruments/signal.ts'
 import { clampKnobValue } from '../src/shared/knob-value.ts'
 import { BenchScene, Instrument, LearnResource, Module, Project } from '../src/shared/schema/index.ts'
@@ -305,29 +307,38 @@ export function lintContent(root: string): LintIssue[] {
         checkRef(ref, `reference.nets[${i}][${j}]`)
       })
     })
+    const checkSetting = (ref: string, value: number | string, path: string) => {
+      const [owner = '', key = ''] = ref.split('.')
+      const module = p.modules.find((entry) => entry.instanceId === owner)
+      const knob = module && modules.get(module.moduleId)?.controls.find((control) => control.id === key)
+      const instrument = jacksOf.has(owner) ? instruments.get(owner) : undefined
+      const control = instrument?.settingsControls?.find((entry) => entry.id === key)
+      let valid = false
+      if (knob?.steps && typeof value === 'number') valid = knob.steps.includes(value)
+      else if (knob?.range && typeof value === 'number')
+        valid = clampKnobValue(value, knob.range[0], knob.range[1], knob.step ?? 1) === value
+      else if (control && typeof value === 'number')
+        valid = clampKnobValue(value, control.min, control.max, control.step) === value
+      else if (instrument)
+        valid =
+          key === 'range'
+            ? instrument.ranges.some((r) => r.id === value)
+            : key === 'channel'
+              ? Boolean(instrument.inputChannels?.some((ch) => ch.id === value))
+              : key === 'internalR' && typeof value === 'number'
+                ? instrument.internalROptions?.includes(value) === true
+                : powerSettingValid(instrument, key, value) === true ||
+                  signalSettingValid(instrument, key, value) === true ||
+                  scopeSettingValid(instrument, key, value) === true
+      if (!valid) issues.push({ file, path, message: '面板无法选择该工况设定' })
+    }
     p.steps.forEach((step, i) => {
+      for (const [ref, value] of Object.entries(step.settings ?? {})) {
+        checkSetting(ref, value, `steps[${i}].settings.${ref}`)
+      }
       step.trials?.forEach((trial, j) => {
         for (const [ref, value] of Object.entries(trial.settings ?? {})) {
-          const [owner = '', key = ''] = ref.split('.')
-          const module = p.modules.find((entry) => entry.instanceId === owner)
-          const knob = module && modules.get(module.moduleId)?.controls.find((control) => control.id === key)
-          const instrument = jacksOf.has(owner) ? instruments.get(owner) : undefined
-          const control = instrument?.settingsControls?.find((entry) => entry.id === key)
-          let valid = false
-          if (knob?.steps && typeof value === 'number') valid = knob.steps.includes(value)
-          else if (knob?.range && typeof value === 'number')
-            valid = clampKnobValue(value, knob.range[0], knob.range[1], knob.step ?? 1) === value
-          else if (control && typeof value === 'number')
-            valid = clampKnobValue(value, control.min, control.max, control.step) === value
-          else if (instrument)
-            valid =
-              key === 'range'
-                ? instrument.ranges.some((r) => r.id === value)
-                : key === 'internalR' && typeof value === 'number'
-                  ? instrument.internalROptions?.includes(value) === true
-                  : signalSettingValid(instrument, key, value) === true
-          if (!valid)
-            issues.push({ file, path: `steps[${i}].trials[${j}].settings.${ref}`, message: '面板无法选择该工况设定' })
+          checkSetting(ref, value, `steps[${i}].trials[${j}].settings.${ref}`)
         }
         for (const ref of Object.keys(trial.levels ?? {})) {
           if (!p.reference.measurePoints.some((mp) => mp.indicator === ref && step.measurePoints?.includes(mp.id)))

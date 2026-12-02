@@ -3,20 +3,70 @@
   "group": "综合性应用仿真实训项目",
   "title": "声光控制节能路灯电路",
   "type": "integrated",
-  "modules": [{ "instanceId": "stl1", "moduleId": "mod-app-street-light", "slot": "SLOT_BOX_L1" }],
-  "allowedInstruments": ["ins-multimeter", "ins-oscilloscope"],
+  "modules": [
+    {
+      "instanceId": "stl1",
+      "moduleId": "mod-app-street-light",
+      "slot": "SLOT_BOX_L1"
+    }
+  ],
+  "allowedInstruments": [
+    "ins-multimeter",
+    "ins-oscilloscope"
+  ],
   "reference": {
     "nets": [
-      ["ins-dc-power.V5P", "stl1.VCC"],
-      ["ins-dc-power.CH1P", "stl1.LAMP_V12"],
-      ["ins-dc-power.V5N", "ins-dc-power.CH1N", "stl1.GND", "stl1.LAMP_GND"],
-      ["stl1.DRV_OUT", "stl1.REL_IN"],
-      ["stl1.REL_NO", "stl1.LAMP_IN"]
+      [
+        "ins-dc-power.V5P",
+        "stl1.VCC"
+      ],
+      [
+        "ins-dc-power.CH1P",
+        "stl1.LAMP_V12"
+      ],
+      [
+        "ins-dc-power.V5N",
+        "ins-dc-power.CH1N",
+        "stl1.GND",
+        "stl1.LAMP_GND"
+      ],
+      [
+        "stl1.DRV_OUT",
+        "stl1.REL_IN"
+      ],
+      [
+        "stl1.REL_NO",
+        "stl1.LAMP_IN"
+      ]
     ],
     "measurePoints": [
-      { "id": "v_ldr", "kind": "voltage", "mode": "dcv", "between": ["stl1.LDR_OUT", "stl1.GND"] },
-      { "id": "v_drv", "kind": "voltage", "mode": "dcv", "between": ["stl1.DRV_OUT", "stl1.GND"] },
-      { "id": "v_lamp", "kind": "voltage", "mode": "dcv", "between": ["stl1.LAMP_IN", "stl1.LAMP_GND"] }
+      {
+        "id": "v_ldr",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "stl1.LDR_OUT",
+          "stl1.GND"
+        ]
+      },
+      {
+        "id": "v_drv",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "stl1.DRV_OUT",
+          "stl1.GND"
+        ]
+      },
+      {
+        "id": "v_lamp",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "stl1.LAMP_IN",
+          "stl1.LAMP_GND"
+        ]
+      }
     ]
   },
   "steps": [
@@ -36,24 +86,57 @@
     {
       "id": "day_block",
       "text": "设直流稳压源 CH1=12 V，将直流电压表接 路灯输入端 与 路灯负端；将环境光照设为 500 lx (白天)、声控设为“拍手声 (触发)”，上电验证白天有声音时路灯仍保持熄灭（路灯电压 U_L < 0.5 V），记录第 1 行。",
-      "measurePoints": ["v_lamp"],
-      "expect": { "measurePoint": "v_lamp", "min": -0.2, "max": 0.5 },
-      "dataTable": "stl_test"
+      "measurePoints": [
+        "v_lamp"
+      ],
+      "expect": {
+        "measurePoint": "v_lamp",
+        "min": -0.2,
+        "max": 0.5
+      },
+      "dataTable": "stl_test",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "stl1.LIGHT_LUX": 500,
+        "stl1.SOUND_LVL": 1
+      }
     },
     {
       "id": "night_quiet",
       "text": "将环境光照切至 0 lx (黑夜)、声控切至“安静 (无声)”，观察“黑夜光敏有效”亮起 (H)，但无声音时路灯仍熄灭（路灯电压 U_L < 0.5 V），记录第 2 行。",
-      "measurePoints": ["v_lamp"],
-      "expect": { "measurePoint": "v_lamp", "min": -0.2, "max": 0.5 },
-      "dataTable": "stl_test"
+      "measurePoints": [
+        "v_lamp"
+      ],
+      "expect": {
+        "measurePoint": "v_lamp",
+        "min": -0.2,
+        "max": 0.5
+      },
+      "dataTable": "stl_test",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "stl1.LIGHT_LUX": 0,
+        "stl1.SOUND_LVL": 0
+      }
     },
     {
       "id": "night_sound",
       "text": "保持黑夜 (0 lx)，将声控切至“拍手声 (触发)”，观察继电器吸合、路灯点亮（L_LAMP=H，路灯电压 U_L ≈ 12 V），记录第 3 行；随后切回“安静”观察延时保持后自动熄灭，断电完成思考题。",
-      "measurePoints": ["v_lamp"],
-      "expect": { "measurePoint": "v_lamp", "min": 10.5, "max": 12.5 },
+      "measurePoints": [
+        "v_lamp"
+      ],
+      "expect": {
+        "measurePoint": "v_lamp",
+        "min": 10.5,
+        "max": 12.5
+      },
       "recordTable": "stl_test",
-      "dataTable": "stl_test"
+      "dataTable": "stl_test",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "stl1.LIGHT_LUX": 0,
+        "stl1.SOUND_LVL": 1
+      }
     }
   ],
   "dataTables": [
@@ -62,12 +145,47 @@
       "title": "声光控制节能路灯工况测试记录表",
       "rows": 3,
       "columns": [
-        { "id": "v_ldr", "title": "光敏电压 v_LDR", "unit": "V", "measurePoint": "v_ldr", "captureSteps": ["day_block", "night_quiet", "night_sound"] },
-        { "id": "v_drv", "title": "延时驱动 v_DRV", "unit": "V", "measurePoint": "v_drv", "captureSteps": ["day_block", "night_quiet", "night_sound"] },
-        { "id": "v_lamp", "title": "路灯电压 v_LAMP", "unit": "V", "measurePoint": "v_lamp", "captureSteps": ["day_block", "night_quiet", "night_sound"] }
+        {
+          "id": "v_ldr",
+          "title": "光敏电压 v_LDR",
+          "unit": "V",
+          "measurePoint": "v_ldr",
+          "captureSteps": [
+            "day_block",
+            "night_quiet",
+            "night_sound"
+          ]
+        },
+        {
+          "id": "v_drv",
+          "title": "延时驱动 v_DRV",
+          "unit": "V",
+          "measurePoint": "v_drv",
+          "captureSteps": [
+            "day_block",
+            "night_quiet",
+            "night_sound"
+          ]
+        },
+        {
+          "id": "v_lamp",
+          "title": "路灯电压 v_LAMP",
+          "unit": "V",
+          "measurePoint": "v_lamp",
+          "captureSteps": [
+            "day_block",
+            "night_quiet",
+            "night_sound"
+          ]
+        }
       ],
       "sanity": [
-        { "column": "v_lamp", "min": -0.5, "max": 13.5, "message": "路灯端电压应在 0 V（熄灭）至 12 V（点亮）之间。" }
+        {
+          "column": "v_lamp",
+          "min": -0.5,
+          "max": 13.5,
+          "message": "路灯端电压应在 0 V（熄灭）至 12 V（点亮）之间。"
+        }
       ]
     }
   ],

@@ -12,6 +12,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { learnCatalog } from '@/features/learn/learn-content'
 import { getInstrumentReading, subscribeInstrumentReadings } from '@/lib/instrument-readings'
+import { cn } from '@/lib/utils'
+import { useTask } from '@/stores/task'
 import type { Module } from '../../../shared/schema/module'
 import { FaultPanel } from './fault-panel'
 import { moduleCatalog } from './practice-content'
@@ -144,8 +146,13 @@ export function ModuleProperties({ project, stepGuide }: { project?: Project; st
   const location = useLocation()
   const tab = moduleSelection((state) => state.tab)
   const selected = moduleSelection((state) => state.instanceId)
+  const guideMode = useTask((state) => state.guideMode)
   const placements = useActivePlacements()
   const values = useCircuit((state) => state.controlValues)
+  const guidedModuleDiffs =
+    guideMode === 'guided' && stepGuide
+      ? stepGuide.targetSettingIssues.filter((group) => group.ownerKind === 'module').flatMap((group) => group.diffs)
+      : []
   const modules = placements.flatMap((placement) => {
     const module = moduleCatalog.find((entry) => entry.id === placement.assetId)
     const hasInteractive = Boolean(
@@ -217,8 +224,18 @@ export function ModuleProperties({ project, stepGuide }: { project?: Project; st
             const actual = values[`${active.instanceId}.${control.id}`] ?? control.default
             const min = steps ? 0 : (control.range?.[0] ?? 0)
             const max = steps ? steps.length - 1 : (control.range?.[1] ?? 1)
+            const diff = guidedModuleDiffs.find((entry) => entry.ref === `${active.instanceId}.${control.id}`)
             return (
-              <div key={control.id} data-control-id={control.id}>
+              <div
+                key={control.id}
+                data-control-id={control.id}
+                className={cn(diff && 'space-y-1 rounded-sm bg-primary/5 p-1.5 ring-1 ring-primary/60')}
+              >
+                {diff && (
+                  <span className="block text-xs font-medium text-primary" data-guided-target-hint={diff.ref}>
+                    本步目标：{diff.targetText}
+                  </span>
+                )}
                 <RotaryKnob
                   label={control.label ?? control.id}
                   value={steps ? steps.indexOf(actual) : actual}
@@ -232,6 +249,16 @@ export function ModuleProperties({ project, stepGuide }: { project?: Project; st
                   }))}
                   onChange={(value) => setModuleControl(active.instanceId, control.id, steps?.[value] ?? value)}
                 />
+                {diff && !steps && typeof diff.targetValue === 'number' && (
+                  <Button
+                    size="xs"
+                    variant="secondary"
+                    data-guided-preset={diff.ref}
+                    onClick={() => setModuleControl(active.instanceId, control.id, diff.targetValue as number)}
+                  >
+                    设为 {diff.targetText}
+                  </Button>
+                )}
               </div>
             )
           })}

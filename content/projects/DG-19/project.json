@@ -3,18 +3,60 @@
   "group": "暂态电路",
   "title": "一阶电路暂态过程的研究",
   "type": "basic",
-  "modules": [{ "instanceId": "rlc1", "moduleId": "mod-rlc-transient", "slot": "SLOT_BOX_L1" }],
-  "allowedInstruments": ["ins-func-gen", "ins-oscilloscope"],
+  "modules": [
+    {
+      "instanceId": "rlc1",
+      "moduleId": "mod-rlc-transient",
+      "slot": "SLOT_BOX_L1"
+    }
+  ],
+  "allowedInstruments": [
+    "ins-func-gen",
+    "ins-oscilloscope"
+  ],
   "reference": {
     "nets": [
-      ["ins-func-gen.CH1", "rlc1.TR_1"],
-      ["rlc1.TR_2", "rlc1.TC_1"],
-      ["rlc1.TC_2", "ins-func-gen.GND"]
+      [
+        "ins-func-gen.CH1",
+        "rlc1.TR_1"
+      ],
+      [
+        "rlc1.TR_2",
+        "rlc1.TC_1"
+      ],
+      [
+        "rlc1.TC_2",
+        "ins-func-gen.GND"
+      ]
     ],
     "measurePoints": [
-      { "id": "u_in", "kind": "waveform", "quantity": "vpp", "between": ["rlc1.TR_1", "rlc1.TC_2"] },
-      { "id": "u_rc", "kind": "waveform", "quantity": "vpp", "between": ["rlc1.TC_1", "rlc1.TC_2"] },
-      { "id": "u_rl", "kind": "waveform", "quantity": "vpp", "between": ["rlc1.RS_1", "rlc1.RS_2"] }
+      {
+        "id": "u_in",
+        "kind": "waveform",
+        "quantity": "vpp",
+        "between": [
+          "rlc1.TR_1",
+          "rlc1.TC_2"
+        ]
+      },
+      {
+        "id": "u_rc",
+        "kind": "waveform",
+        "quantity": "vpp",
+        "between": [
+          "rlc1.TC_1",
+          "rlc1.TC_2"
+        ]
+      },
+      {
+        "id": "u_rl",
+        "kind": "waveform",
+        "quantity": "vpp",
+        "between": [
+          "rlc1.RS_1",
+          "rlc1.RS_2"
+        ]
+      }
     ]
   },
   "steps": [
@@ -22,31 +64,85 @@
       "id": "prepare",
       "text": "保持断电，从仪表柜拖出双通道函数信号发生器和双通道数字示波器；设置信号发生器 CH1 输出方波（100 Hz、4 Vpp、直流偏置 2 V，即 0 ↔ 4 V 脉冲），挂箱暂态电阻 Rt 设 1 kΩ、暂态电容 Ct 设 0.1 µF（τ ≈ 0.105 ms）。",
       "measurePoints": [],
-      "dataTable": "tau_measure"
+      "dataTable": "tau_measure",
+      "settings": {
+        "ins-func-gen.ch1_wave": "square",
+        "ins-func-gen.ch1_freq": 100,
+        "ins-func-gen.ch1_amp": 4,
+        "ins-func-gen.ch1_offset": 2,
+        "rlc1.SW_TAU_R": 1000,
+        "rlc1.SW_TAU_C": 1
+      }
     },
     {
       "id": "rc_transient",
       "text": "阶段 1（一阶 RC 零状态/零输入响应与 τ 测定）：断电按图连接信号发生器 CH1→Rt1、Rt2→Ct1、Ct2→信号发生器 GND；示波器 CH1 接 Rt1（输入方波）、CH2 接 Ct1（电容电压 u_C）、GND 接 Ct2，点击“检查接线”。上电后调时基至 200 µs/div 或 500 µs/div，启用示波器双光标依次在 Rt = 1 kΩ、5 kΩ、10 kΩ 下测出 u_C 上升至 0.632·U_m 处的时间常数 τ。",
-      "measurePoints": ["u_in", "u_rc"],
+      "measurePoints": [
+        "u_in",
+        "u_rc"
+      ],
       "checkWiring": true,
       "dataTable": "tau_measure",
       "trials": [
-        { "row": 1, "label": "暂态电阻 1 kΩ", "settings": { "rlc1.SW_TAU_R": 1000 } },
-        { "row": 2, "label": "暂态电阻 5 kΩ", "settings": { "rlc1.SW_TAU_R": 5000 } },
-        { "row": 3, "label": "暂态电阻 10 kΩ", "settings": { "rlc1.SW_TAU_R": 10000 } }
-      ]
+        {
+          "row": 1,
+          "label": "暂态电阻 1 kΩ",
+          "settings": {
+            "rlc1.SW_TAU_R": 1000
+          }
+        },
+        {
+          "row": 2,
+          "label": "暂态电阻 5 kΩ",
+          "settings": {
+            "rlc1.SW_TAU_R": 5000
+          }
+        },
+        {
+          "row": 3,
+          "label": "暂态电阻 10 kΩ",
+          "settings": {
+            "rlc1.SW_TAU_R": 10000
+          }
+        }
+      ],
+      "settings": {
+        "ins-func-gen.ch1_wave": "square",
+        "ins-func-gen.ch1_freq": 100,
+        "ins-func-gen.ch1_amp": 4,
+        "ins-func-gen.ch1_offset": 2,
+        "rlc1.SW_TAU_C": 1
+      }
     },
     {
       "id": "rl_transient",
       "text": "阶段 2（一阶 RL 暂态响应测定）：断电改接信号发生器 CH1→L1（10 mH）、L2→Rs1（51 Ω）、Rs2→信号发生器 GND；示波器 CH1 接 L1、CH2 接 Rs1、GND 接 Rs2，点击“检查接线”。上电调信号频率至 1 kHz，用光标观测电感支路电流波形（由 u_R 反映）的指数上升时间常数 τ = L / R_total ≈ 94 µs。",
       "referenceNets": [
-        ["ins-func-gen.CH1", "rlc1.LS_1"],
-        ["rlc1.LS_2", "rlc1.RS_1"],
-        ["rlc1.RS_2", "ins-func-gen.GND"]
+        [
+          "ins-func-gen.CH1",
+          "rlc1.LS_1"
+        ],
+        [
+          "rlc1.LS_2",
+          "rlc1.RS_1"
+        ],
+        [
+          "rlc1.RS_2",
+          "ins-func-gen.GND"
+        ]
       ],
-      "measurePoints": ["u_rl"],
+      "measurePoints": [
+        "u_rl"
+      ],
       "checkWiring": true,
-      "dataTable": "tau_measure"
+      "dataTable": "tau_measure",
+      "settings": {
+        "ins-func-gen.ch1_wave": "square",
+        "ins-func-gen.ch1_freq": 1000,
+        "ins-func-gen.ch1_amp": 4,
+        "ins-func-gen.ch1_offset": 2,
+        "rlc1.SW_RLC_R": 51
+      }
     },
     {
       "id": "analyse",
@@ -62,13 +158,39 @@
       "title": "一阶 RC（C=0.1 µF）与 RL 电路时间常数 τ 测定记录",
       "rows": 3,
       "columns": [
-        { "id": "r_kohm", "title": "电阻 R", "unit": "kΩ" },
-        { "id": "tau_ms", "title": "实测时间常数 τ", "unit": "ms" },
-        { "id": "u_rc_vpp", "title": "电容输出 Vpp", "unit": "V", "measurePoint": "u_rc", "captureSteps": ["rc_transient"] }
+        {
+          "id": "r_kohm",
+          "title": "电阻 R",
+          "unit": "kΩ"
+        },
+        {
+          "id": "tau_ms",
+          "title": "实测时间常数 τ",
+          "unit": "ms"
+        },
+        {
+          "id": "u_rc_vpp",
+          "title": "电容输出 Vpp",
+          "unit": "V",
+          "measurePoint": "u_rc",
+          "captureSteps": [
+            "rc_transient"
+          ]
+        }
       ],
       "sanity": [
-        { "column": "r_kohm", "min": 0.5, "max": 12, "message": "请依次记录 Rt = 1、5、10 kΩ 三组 RC 暂态时间常数。" },
-        { "column": "tau_ms", "min": 0.05, "max": 1.3, "message": "C=0.1 µF 时 1/5/10 kΩ 理论时间常数分别约 0.105、0.505、1.005 ms。" }
+        {
+          "column": "r_kohm",
+          "min": 0.5,
+          "max": 12,
+          "message": "请依次记录 Rt = 1、5、10 kΩ 三组 RC 暂态时间常数。"
+        },
+        {
+          "column": "tau_ms",
+          "min": 0.05,
+          "max": 1.3,
+          "message": "C=0.1 µF 时 1/5/10 kΩ 理论时间常数分别约 0.105、0.505、1.005 ms。"
+        }
       ]
     }
   ],
@@ -78,7 +200,9 @@
       "title": "一阶 RC 电路时间常数 τ 随电阻 R 变化曲线",
       "table": "tau_measure",
       "x": "r_kohm",
-      "y": ["tau_ms"],
+      "y": [
+        "tau_ms"
+      ],
       "kind": "line"
     }
   ],

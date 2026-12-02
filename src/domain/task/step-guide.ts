@@ -34,6 +34,14 @@ import {
   type TaskState,
   tableRowComplete,
 } from './progress.ts'
+import {
+  compactDeviceName,
+  effectiveStepSettings,
+  evaluateTargetSettings,
+  explicitStepSettings,
+  formatSettingSummary,
+  type TargetSettingGroupIssue,
+} from './step-settings.ts'
 
 export type GuideLinkKind =
   | 'wire'
@@ -214,6 +222,8 @@ export type StepPrimaryAction = {
   instrumentId?: string
   instrumentInstanceId?: string
   control?: string
+  /** 当前待调的电源/信号源/模块参数组（用于导航卡结构化差值展示及仪表面板目标控件高亮）。 */
+  settingGroup?: TargetSettingGroupIssue
   locateTarget?: StepLocateTarget
 }
 
@@ -235,6 +245,8 @@ export type StepGuide = {
   }
   measurements: StepMeasureGuideItem[]
   settingIssues: StepSettingIssue[]
+  /** 电源、信号发生器与模块控件的参数偏差组（由 step.settings 与 trials[].settings 统一推导）。 */
+  targetSettingIssues: TargetSettingGroupIssue[]
   missingTableColumns: string[]
   /** 此刻唯一核心动作（供左栏单动作导航卡与 3D 左上角 HUD 共享唯一真源）。 */
   action: StepPrimaryAction
@@ -260,6 +272,8 @@ export type StepGuideInput = {
   snapshot?: MeasurementSnapshot
   /** 各台仪表当前的低频档位/量程/通道设置（来自 useInstrumentPanels）。 */
   instrumentSettings?: Readonly<Record<string, Record<string, unknown>>>
+  /** 各实训模块控件的当前数值（来自 circuitStore.controlValues）。 */
+  controlValues?: Readonly<Record<string, number>>
   /** 本步骤已通过真实仿真采集的测量点 ID 集合（用于单步多测点分时轮测）。 */
   capturedMeasurePoints?: ReadonlySet<string>
   faultFlow?: FaultFlowState
@@ -279,42 +293,7 @@ export type QuickTargetAvoid = {
   reason: string
 }
 
-const COMPACT_DEVICE_NAMES: Readonly<Record<string, string>> = {
-  直流稳压电源: '直流电源',
-  三相调压交流电源: '交流电源',
-  双通道函数信号发生器: '信号发生器',
-  双通道数字示波器: '示波器',
-  双通道交流毫伏表: '交流毫伏表',
-  直流数字电压表: '直流电压表',
-  直流数字毫安表: '直流毫安表',
-  交流数字电压表: '交流电压表',
-  交流数字电流表: '交流电流表',
-  单相功率与功率因数表: '功率表',
-  指针式检流计: '检流计',
-  '电路基础实验挂箱（一）': '电路挂箱(一)',
-  '电路基础实验挂箱（二）/元件箱': '元件箱',
-  '动态电路与 RLC 综合实验挂箱': 'RLC 挂箱',
-  基本逻辑门与译码显示实验箱: '逻辑门实验箱',
-  编码译码与数据选择实验箱: '编解码实验箱',
-  全加器与数值比较器实验箱: '全加器/比较器箱',
-  触发器功能实验箱: '触发器实验箱',
-  双向移位寄存器实验箱: '移位寄存器箱',
-  计数与译码显示实验箱: '计数器实验箱',
-  数字电路综合实验挂箱: '数字综合挂箱',
-  共射极单管放大器实验板: '单管放大板',
-}
-
-export function compactDeviceName(name: string): string {
-  const mapped = COMPACT_DEVICE_NAMES[name]
-  if (mapped) return mapped
-  if (name.length <= 8) return name
-  const trimmed = name
-    .replace(/综合实验挂箱$/, '挂箱')
-    .replace(/实验挂箱$/, '挂箱')
-    .replace(/实验箱$/, '箱')
-    .replace(/实验板$/, '板')
-  return trimmed
-}
+export { compactDeviceName }
 
 function shortJackLabel(input: CheckInput | undefined, jackRef: string): string {
   if (!input) {
@@ -486,33 +465,6 @@ export function summarizeStepTitle(
   // 兜底：取首句简洁主干
   const firstClause = step.text.split(/[。；;！!]/)[0]?.trim() ?? ''
   return firstClause.length > 16 ? `${firstClause.slice(0, 15)}…` : firstClause || `步骤 ${stepIndex + 1}`
-}
-
-/**
- * 从步骤原文提取关键参数设定短提示（如电源电压、信号频率、挡位或旋钮值），供精简动作卡就地提醒。
- */
-export function extractParamReminder(stepText: string): string | undefined {
-  const hints: string[] = []
-  const patterns: RegExp[] = [
-    /(?:CH[12]|电源|供电)[^。；，,]{0,12}?(?:设(?:置|为)?|=)\s*\d+(?:\.\d+)?\s*(?:V|mV|A|mA)/g,
-    /(?:正弦波|方波|三角波|锯齿波)[^。；，,]{0,18}?(?:Hz|kHz|Vpp|mVpp)/g,
-    /(?:频率|f\s*=|扫频)[^。；，,]{0,16}?(?:Hz|kHz)/g,
-    /(?:RW|Rs|Rt|Ct|Rp|RL)\s*(?:=|调至|设为|改|切至|恢复|保持)?\s*\d+(?:\.\d+)?\s*(?:Ω|kΩ|MΩ|µF|uF|nF|pF)/g,
-    /SW_[A-Z0-9]+\s*=\s*[01]/g,
-  ]
-  for (const regex of patterns) {
-    const matches = stepText.match(regex)
-    if (!matches) continue
-    for (const m of matches) {
-      const clean = m.trim()
-      if (clean && !hints.some((existing) => existing.includes(clean) || clean.includes(existing))) {
-        hints.push(clean)
-      }
-      if (hints.length >= 2) break
-    }
-    if (hints.length >= 2) break
-  }
-  return hints.length > 0 ? hints.join(' · ') : undefined
 }
 
 function isCurrentSocketPair(input: CheckInput, a: string, b: string): boolean {
@@ -1119,6 +1071,7 @@ export function deriveStepGuide({
   selectedTable,
   selectedRow = 0,
   instrumentSettings,
+  controlValues,
   capturedMeasurePoints,
   instrumentStatuses,
   faultFlow,
@@ -1135,6 +1088,7 @@ export function deriveStepGuide({
       wires: { show: false, total: 0, connected: 0, missing: [], blocked: [], extra: [] },
       measurements: [],
       settingIssues: [],
+      targetSettingIssues: [],
       missingTableColumns: [],
       action: {
         kind: 'all-done',
@@ -1189,7 +1143,18 @@ export function deriveStepGuide({
   const expectedOpenSockets = buildExpectedPartition(checkInput, ref.nets, currentSocketJacks)
   const mpLabels = measurePointLabelMap(project, checkInput, step)
   const stepTitle = summarizeStepTitle(project, step, stepIndex, mpLabels)
-  const paramReminder = extractParamReminder(step.text)
+  const targetSettings = effectiveStepSettings(step, trial)
+  const explicitSettings = explicitStepSettings(step, trial)
+  const paramReminder = formatSettingSummary({ settings: explicitSettings, checkInput, instrumentCatalog })
+  const targetSettingIssues = isAnalyseStep
+    ? []
+    : evaluateTargetSettings({
+        targetSettings,
+        explicitKeys: new Set(Object.keys(explicitSettings)),
+        checkInput,
+        instrumentSettings,
+        controlValues,
+      })
 
   // 1. 拓扑分析（排除需由电流表串联闭合的支路，防止普通导线旁路电流表）
   const seriesBranches = wiringIds
@@ -1358,6 +1323,15 @@ export function deriveStepGuide({
           requiredInstrumentsMap.set(missingIns.id, '主电路连线所需')
         }
       }
+    }
+  }
+
+  // 若本步结构化 settings 显式引用了台式仪表（例如准备步预调信号发生器），也纳入待上台清单
+  for (const ref of Object.keys(explicitSettings)) {
+    const owner = ref.slice(0, ref.indexOf('.'))
+    const catalogIns = instrumentCatalog.find((entry) => entry.id === owner && entry.mounting === 'desktop')
+    if (catalogIns && !requiredInstrumentsMap.has(catalogIns.id)) {
+      requiredInstrumentsMap.set(catalogIns.id, catalogIns.kind === 'funcGen' ? '主电路信号源' : '本步参数设定')
     }
   }
 
@@ -2197,6 +2171,13 @@ export function deriveStepGuide({
       ok: false,
       severity: settingIssues[0]?.severity ?? 'warning',
     })
+  } else if (targetSettingIssues.length > 0) {
+    readinessItems.push({
+      id: 'target-settings',
+      label: targetSettingIssues[0]?.summary ?? '请按步骤要求调节仪表或模块参数',
+      ok: false,
+      severity: 'warning',
+    })
   } else if (reversedMeasures.length > 0) {
     readinessItems.push({
       id: 'measure-polarity',
@@ -2205,7 +2186,13 @@ export function deriveStepGuide({
       severity: 'warning',
     })
   }
-  if (reqMeasureIds.length > 0 && pendingMeasures.length === 0 && settingIssues.length === 0 && !powered) {
+  if (
+    reqMeasureIds.length > 0 &&
+    pendingMeasures.length === 0 &&
+    settingIssues.length === 0 &&
+    targetSettingIssues.length === 0 &&
+    !powered
+  ) {
     const allSequentialDone = isSequentialStep && capturedCount === measurements.length
     if (!allSequentialDone) {
       readinessItems.push({
@@ -2432,6 +2419,36 @@ export function deriveStepGuide({
       instrumentId: issue.instrumentId,
       instrumentInstanceId: issue.instanceId,
     }
+  } else if (targetSettingIssues[0]) {
+    const group = targetSettingIssues[0]
+    const remaining = targetSettingIssues.length
+    if (group.ownerKind === 'instrument') {
+      const targetName = group.channelId ? `${group.shortName} ${group.channelId}` : group.shortName
+      action = {
+        kind: 'adjust-instrument',
+        tone: 'warning',
+        title: `调整 ${targetName}`,
+        detail: group.summary,
+        hudSummary: group.summary,
+        ...(remaining > 1 ? { progressText: `待调 ${remaining} 项` } : {}),
+        ctaLabel: `打开${targetName}`,
+        instrumentId: group.ownerId,
+        instrumentInstanceId: group.instanceId,
+        settingGroup: group,
+      }
+    } else {
+      action = {
+        kind: 'open-controls',
+        tone: 'warning',
+        title: `调节 ${group.shortName}`,
+        detail: group.summary,
+        hudSummary: group.summary,
+        ...(remaining > 1 ? { progressText: `待调 ${remaining} 项` } : {}),
+        ctaLabel: '打开模块控件',
+        ...(group.diffs[0] ? { control: group.diffs[0].ref } : {}),
+        settingGroup: group,
+      }
+    }
   } else if (faultHint) {
     action = {
       kind: 'open-fault',
@@ -2542,6 +2559,7 @@ export function deriveStepGuide({
     },
     measurements,
     settingIssues,
+    targetSettingIssues,
     missingTableColumns,
     action,
     ...(activeHighlight ? { activeHighlight } : {}),

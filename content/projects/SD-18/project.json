@@ -3,22 +3,82 @@
   "group": "综合性应用仿真实训项目",
   "title": "8 线数据传输电路",
   "type": "integrated",
-  "modules": [{ "instanceId": "mux1", "moduleId": "mod-dig-mux-bus", "slot": "SLOT_BOX_L1" }],
-  "allowedInstruments": ["ins-oscilloscope", "ins-multimeter"],
+  "modules": [
+    {
+      "instanceId": "mux1",
+      "moduleId": "mod-dig-mux-bus",
+      "slot": "SLOT_BOX_L1"
+    }
+  ],
+  "allowedInstruments": [
+    "ins-oscilloscope",
+    "ins-multimeter"
+  ],
   "reference": {
     "nets": [
-      ["ins-dc-power.V5P", "mux1.VCC", "mux1.CNT_CLR"],
-      ["ins-dc-power.V5N", "mux1.GND"],
-      ["mux1.CP_MAN", "mux1.CNT_CP"],
-      ["mux1.CNT_A0", "mux1.TX_A0", "mux1.RX_A0"],
-      ["mux1.CNT_A1", "mux1.TX_A1", "mux1.RX_A1"],
-      ["mux1.CNT_A2", "mux1.TX_A2", "mux1.RX_A2"],
-      ["mux1.TX_Y", "mux1.RX_DIN"]
+      [
+        "ins-dc-power.V5P",
+        "mux1.VCC",
+        "mux1.CNT_CLR"
+      ],
+      [
+        "ins-dc-power.V5N",
+        "mux1.GND"
+      ],
+      [
+        "mux1.CP_MAN",
+        "mux1.CNT_CP"
+      ],
+      [
+        "mux1.CNT_A0",
+        "mux1.TX_A0",
+        "mux1.RX_A0"
+      ],
+      [
+        "mux1.CNT_A1",
+        "mux1.TX_A1",
+        "mux1.RX_A1"
+      ],
+      [
+        "mux1.CNT_A2",
+        "mux1.TX_A2",
+        "mux1.RX_A2"
+      ],
+      [
+        "mux1.TX_Y",
+        "mux1.RX_DIN"
+      ]
     ],
     "measurePoints": [
-      { "id": "v_bus", "kind": "voltage", "mode": "dcv", "between": ["mux1.TX_Y", "mux1.GND"] },
-      { "id": "f_clk", "kind": "waveform", "quantity": "frequency", "minCycles": 2, "between": ["mux1.CNT_CP", "mux1.GND"] },
-      { "id": "f_a2", "kind": "waveform", "quantity": "frequency", "minCycles": 2, "between": ["mux1.CNT_A2", "mux1.GND"] }
+      {
+        "id": "v_bus",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "mux1.TX_Y",
+          "mux1.GND"
+        ]
+      },
+      {
+        "id": "f_clk",
+        "kind": "waveform",
+        "quantity": "frequency",
+        "minCycles": 2,
+        "between": [
+          "mux1.CNT_CP",
+          "mux1.GND"
+        ]
+      },
+      {
+        "id": "f_a2",
+        "kind": "waveform",
+        "quantity": "frequency",
+        "minCycles": 2,
+        "between": [
+          "mux1.CNT_A2",
+          "mux1.GND"
+        ]
+      }
     ]
   },
   "steps": [
@@ -38,26 +98,71 @@
     {
       "id": "step_verify",
       "text": "保持默认“发送数据低 4 位 D3~D0”=5 (0101：D0=1,D1=0,D2=1,D3=0)、“发送数据高 4 位 D7~D4”=10 (1010：D4=0,D5=1,D6=0,D7=1)；上电观察地址 000 时“串行总线 TX_Y”=H 且仅接收通道 RX0=H；逐次翻转“单次脉冲按键 CP”步进地址 0→7，核对每个通道 RXk 与发送位 Dk 一一对应，并记录直流电压表测得的总线电平。",
-      "measurePoints": ["v_bus"],
-      "expect": { "measurePoint": "v_bus", "min": 2.7, "max": 4.2 },
-      "dataTable": "mux_test"
+      "measurePoints": [
+        "v_bus"
+      ],
+      "expect": {
+        "measurePoint": "v_bus",
+        "min": 2.7,
+        "max": 4.2
+      },
+      "dataTable": "mux_test",
+      "settings": {
+        "mux1.TX_LOW": 5,
+        "mux1.TX_HIGH": 10
+      }
     },
     {
       "id": "continuous_scan",
       "text": "断电改接连续脉冲 CLK→地址时钟 CP（设“连续脉冲频率”=10 Hz），示波器 CH1 接地址时钟 CP、CH2 接地址输出 A2，上电观察 8 通道自动循环扫描与 f_A2 = f_CLK / 8 ≈ 1.25 Hz，记录并断电完成思考题。",
-      "measurePoints": ["f_clk", "f_a2"],
-      "referenceNets": [
-        ["ins-dc-power.V5P", "mux1.VCC", "mux1.CNT_CLR"],
-        ["ins-dc-power.V5N", "mux1.GND"],
-        ["mux1.CLK_OUT", "mux1.CNT_CP"],
-        ["mux1.CNT_A0", "mux1.TX_A0", "mux1.RX_A0"],
-        ["mux1.CNT_A1", "mux1.TX_A1", "mux1.RX_A1"],
-        ["mux1.CNT_A2", "mux1.TX_A2", "mux1.RX_A2"],
-        ["mux1.TX_Y", "mux1.RX_DIN"]
+      "measurePoints": [
+        "f_clk",
+        "f_a2"
       ],
-      "expect": { "measurePoint": "f_a2", "min": 1.15, "max": 1.35 },
+      "referenceNets": [
+        [
+          "ins-dc-power.V5P",
+          "mux1.VCC",
+          "mux1.CNT_CLR"
+        ],
+        [
+          "ins-dc-power.V5N",
+          "mux1.GND"
+        ],
+        [
+          "mux1.CLK_OUT",
+          "mux1.CNT_CP"
+        ],
+        [
+          "mux1.CNT_A0",
+          "mux1.TX_A0",
+          "mux1.RX_A0"
+        ],
+        [
+          "mux1.CNT_A1",
+          "mux1.TX_A1",
+          "mux1.RX_A1"
+        ],
+        [
+          "mux1.CNT_A2",
+          "mux1.TX_A2",
+          "mux1.RX_A2"
+        ],
+        [
+          "mux1.TX_Y",
+          "mux1.RX_DIN"
+        ]
+      ],
+      "expect": {
+        "measurePoint": "f_a2",
+        "min": 1.15,
+        "max": 1.35
+      },
       "recordTable": "mux_test",
-      "dataTable": "mux_test"
+      "dataTable": "mux_test",
+      "settings": {
+        "mux1.CLK_RATE": 10
+      }
     }
   ],
   "dataTables": [
@@ -66,12 +171,41 @@
       "title": "8 线时分复用数据传输测量记录",
       "rows": 2,
       "columns": [
-        { "id": "v_bus", "title": "串行总线电平 TX_Y", "unit": "V", "measurePoint": "v_bus", "captureSteps": ["step_verify"] },
-        { "id": "f_clk", "title": "扫描时钟 f_CLK", "unit": "Hz", "measurePoint": "f_clk", "captureSteps": ["continuous_scan"] },
-        { "id": "f_a2", "title": "帧周期频率 f_A2", "unit": "Hz", "measurePoint": "f_a2", "captureSteps": ["continuous_scan"] }
+        {
+          "id": "v_bus",
+          "title": "串行总线电平 TX_Y",
+          "unit": "V",
+          "measurePoint": "v_bus",
+          "captureSteps": [
+            "step_verify"
+          ]
+        },
+        {
+          "id": "f_clk",
+          "title": "扫描时钟 f_CLK",
+          "unit": "Hz",
+          "measurePoint": "f_clk",
+          "captureSteps": [
+            "continuous_scan"
+          ]
+        },
+        {
+          "id": "f_a2",
+          "title": "帧周期频率 f_A2",
+          "unit": "Hz",
+          "measurePoint": "f_a2",
+          "captureSteps": [
+            "continuous_scan"
+          ]
+        }
       ],
       "sanity": [
-        { "column": "f_a2", "min": 0.1, "max": 3, "message": "10 Hz 扫描时钟下 8 通道帧频应约 1.25 Hz。" }
+        {
+          "column": "f_a2",
+          "min": 0.1,
+          "max": 3,
+          "message": "10 Hz 扫描时钟下 8 通道帧频应约 1.25 Hz。"
+        }
       ]
     }
   ],

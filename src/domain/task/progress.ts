@@ -1,7 +1,14 @@
 import { evaluateFormula, formulaColumns } from '../../shared/formula.ts'
 import type { DataTable, Project, Step } from '../../shared/schema/project.ts'
 import type { FaultFlowState } from './fault-flow.ts'
-import { type CapturedMeasurement, captureMeasurePoint, type MeasurementSnapshot, tableValue } from './measurements.ts'
+import {
+  type CapturedMeasurement,
+  captureMeasurePoint,
+  type MeasurementSnapshot,
+  measurementUnit,
+  tableValue,
+} from './measurements.ts'
+import { settingValueMatches } from './step-settings.ts'
 
 export type TaskState = {
   completedSteps: string[]
@@ -20,12 +27,21 @@ export type CompletionEvidence = {
   /** Real ngspice-captured readings recorded during this step (for multi-point sequential probing such as SD-01~08). */
   recordedCaptures?: Readonly<Record<string, CapturedMeasurement>>
 }
+export type RangeFailureInfo = {
+  measurePoint: string
+  title: string
+  measuredSI: number
+  unit: string
+  min: number
+  max: number
+}
 export type TaskUpdate = {
   ok: boolean
   state: TaskState
   message: string
   warnings: string[]
   measurement?: CapturedMeasurement
+  rangeFailure?: RangeFailureInfo
 }
 
 export function createTaskState(project: Project): TaskState {
@@ -203,9 +219,17 @@ export function pendingTrial(step: Step | undefined, state: TaskState) {
 }
 
 export function trialSettingsMatch(trial: NonNullable<Step['trials']>[number], snapshot?: MeasurementSnapshot) {
+  const instruments = snapshot?.plan.checkInput.instruments.map((entry) => entry.instrument)
+  const modules = snapshot?.plan.checkInput.modules
   return Boolean(
     snapshot?.current &&
-      Object.entries(trial.settings ?? {}).every(([key, value]) => snapshot.settings?.[key] === value) &&
+      Object.entries(trial.settings ?? {}).every(([key, value]) =>
+        settingValueMatches(key, value, snapshot.settings?.[key], {
+          instruments,
+          modules,
+          allActual: snapshot.settings,
+        }),
+      ) &&
       Object.entries(trial.levels ?? {}).every(([ref, high]) => {
         const led = snapshot.plan.leds.find((item) => `${item.instanceId}.${item.indicatorId}` === ref)
         const voltage = snapshot.indicatorVoltages?.[ref]
@@ -311,8 +335,31 @@ export function checkStepMeasurements(
     } else {
       return failure(state, capture.message)
     }
-    if (!measurementInRange(step, measurement, evidence.row ?? 0))
-      return failure(state, `「${title}」的当前实测读数尚未满足步骤范围，请核对设置并重新记录。`)
+    if (!measurementInRange(step, measurement, evidence.row ?? 0)) {
+      const failedExpect = expectations(step).find(
+        (range) =>
+          range.measurePoint === measurement.measurePoint &&
+          (measurement.referenceValueSI < range.min || measurement.referenceValueSI > range.max),
+      )
+      return {
+        ok: false,
+        state,
+        message: `「${title}」的当前实测读数尚未满足步骤范围，请核对设置并重新记录。`,
+        warnings: [],
+        ...(failedExpect
+          ? {
+              rangeFailure: {
+                measurePoint: measurement.measurePoint,
+                title,
+                measuredSI: measurement.referenceValueSI,
+                unit: measurementUnit(point),
+                min: failedExpect.min,
+                max: failedExpect.max,
+              },
+            }
+          : {}),
+      }
+    }
   }
   return { ok: true, state, message: '', warnings: [] }
 }

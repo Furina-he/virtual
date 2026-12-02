@@ -4,32 +4,115 @@
   "title": "伺服电机测速与时钟脉冲测频电路",
   "type": "integrated",
   "modules": [
-    { "instanceId": "dig1", "moduleId": "mod-digital-logic", "slot": "SLOT_BOX_L1" },
-    { "instanceId": "spd1", "moduleId": "mod-motor-speed", "slot": "SLOT_BOX_S1" }
+    {
+      "instanceId": "dig1",
+      "moduleId": "mod-digital-logic",
+      "slot": "SLOT_BOX_L1"
+    },
+    {
+      "instanceId": "spd1",
+      "moduleId": "mod-motor-speed",
+      "slot": "SLOT_BOX_S1"
+    }
   ],
-  "allowedInstruments": ["ins-oscilloscope", "ins-multimeter"],
+  "allowedInstruments": [
+    "ins-oscilloscope",
+    "ins-multimeter"
+  ],
   "reference": {
     "nets": [
-      ["ins-dc-power.V5P", "dig1.VCC", "spd1.VCC"],
-      ["ins-dc-power.CH1P", "spd1.VM_IN"],
-      ["ins-dc-power.V5N", "ins-dc-power.CH1N", "dig1.GND", "spd1.GND"],
-      ["spd1.ENC_RAW", "spd1.SCH_IN"],
-      ["spd1.TACH_OUT", "spd1.AND_A"],
-      ["spd1.GATE_OUT", "spd1.AND_B"],
-      ["spd1.COUNT_OUT", "dig1.U1_CP0"],
-      ["spd1.RST_AUTO", "dig1.U1_R0", "dig1.U2_R0"],
-      ["dig1.U1_Q0", "dig1.U1_CP1", "dig1.D1_A"],
-      ["dig1.U1_Q1", "dig1.D1_B"],
-      ["dig1.U1_Q2", "dig1.D1_C"],
-      ["dig1.U1_Q3", "dig1.D1_D", "dig1.U2_CP0"],
-      ["dig1.U2_Q0", "dig1.U2_CP1", "dig1.D2_A"],
-      ["dig1.U2_Q1", "dig1.D2_B"],
-      ["dig1.U2_Q2", "dig1.D2_C"],
-      ["dig1.U2_Q3", "dig1.D2_D"]
+      [
+        "ins-dc-power.V5P",
+        "dig1.VCC",
+        "spd1.VCC"
+      ],
+      [
+        "ins-dc-power.CH1P",
+        "spd1.VM_IN"
+      ],
+      [
+        "ins-dc-power.V5N",
+        "ins-dc-power.CH1N",
+        "dig1.GND",
+        "spd1.GND"
+      ],
+      [
+        "spd1.ENC_RAW",
+        "spd1.SCH_IN"
+      ],
+      [
+        "spd1.TACH_OUT",
+        "spd1.AND_A"
+      ],
+      [
+        "spd1.GATE_OUT",
+        "spd1.AND_B"
+      ],
+      [
+        "spd1.COUNT_OUT",
+        "dig1.U1_CP0"
+      ],
+      [
+        "spd1.RST_AUTO",
+        "dig1.U1_R0",
+        "dig1.U2_R0"
+      ],
+      [
+        "dig1.U1_Q0",
+        "dig1.U1_CP1",
+        "dig1.D1_A"
+      ],
+      [
+        "dig1.U1_Q1",
+        "dig1.D1_B"
+      ],
+      [
+        "dig1.U1_Q2",
+        "dig1.D1_C"
+      ],
+      [
+        "dig1.U1_Q3",
+        "dig1.D1_D",
+        "dig1.U2_CP0"
+      ],
+      [
+        "dig1.U2_Q0",
+        "dig1.U2_CP1",
+        "dig1.D2_A"
+      ],
+      [
+        "dig1.U2_Q1",
+        "dig1.D2_B"
+      ],
+      [
+        "dig1.U2_Q2",
+        "dig1.D2_C"
+      ],
+      [
+        "dig1.U2_Q3",
+        "dig1.D2_D"
+      ]
     ],
     "measurePoints": [
-      { "id": "f_tach", "kind": "waveform", "quantity": "frequency", "minCycles": 2, "between": ["spd1.TACH_OUT", "spd1.GND"] },
-      { "id": "v_arm", "kind": "voltage", "mode": "dcv", "between": ["spd1.VM_MON", "spd1.GND"] }
+      {
+        "id": "f_tach",
+        "kind": "waveform",
+        "quantity": "frequency",
+        "minCycles": 2,
+        "between": [
+          "spd1.TACH_OUT",
+          "spd1.GND"
+        ]
+      },
+      {
+        "id": "v_arm",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "spd1.VM_MON",
+          "spd1.GND"
+        ]
+      }
     ]
   },
   "steps": [
@@ -48,18 +131,42 @@
     },
     {
       "id": "speed_30",
-      "text": "设直流稳压源 CH1=12 V、“电机设定转速”=30 r/min、“测频闸门模式”=1 s 闸门，示波器 CH1 接 整形测速脉冲、CH2 接 1 s 闸门信号（关闭示波器内置信号源，时基 50 ms/div）；上电实测 f_TACH ≈ 30.0 Hz，并观察数字挂箱二位数码管在 1 s 闸门结束时锁存显示“30”，记录第 1 行。",
-      "measurePoints": ["f_tach", "v_arm"],
-      "expect": { "measurePoint": "f_tach", "min": 28.5, "max": 31.5 },
-      "dataTable": "spd_test"
+      "text": "设直流稳压源 CH1=12 V、“电机设定转速”=30 r/min、“测频闸门模式”=1 s 闸门，示波器 CH1 接 整形测速脉冲、CH2 接 1 s 闸门信号（时基 50 ms/div）；上电实测 f_TACH ≈ 30.0 Hz，并观察数字挂箱二位数码管在 1 s 闸门结束时锁存显示“30”，记录第 1 行。",
+      "measurePoints": [
+        "f_tach",
+        "v_arm"
+      ],
+      "expect": {
+        "measurePoint": "f_tach",
+        "min": 28.5,
+        "max": 31.5
+      },
+      "dataTable": "spd_test",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "spd1.SPEED_SET": 30,
+        "spd1.GATE_MODE": 1
+      }
     },
     {
       "id": "speed_60",
       "text": "在线将“电机设定转速”调至 60 r/min，观察电枢电压上升、示波器测得 f_TACH ≈ 60.0 Hz 且数字挂箱二位数码管下一周期刷新显示“60”，记录第 2 行并断电完成思考题。",
-      "measurePoints": ["f_tach", "v_arm"],
-      "expect": { "measurePoint": "f_tach", "min": 57.5, "max": 62.5 },
+      "measurePoints": [
+        "f_tach",
+        "v_arm"
+      ],
+      "expect": {
+        "measurePoint": "f_tach",
+        "min": 57.5,
+        "max": 62.5
+      },
       "recordTable": "spd_test",
-      "dataTable": "spd_test"
+      "dataTable": "spd_test",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "spd1.SPEED_SET": 60,
+        "spd1.GATE_MODE": 1
+      }
     }
   ],
   "dataTables": [
@@ -68,11 +175,34 @@
       "title": "伺服电机电枢电压、光电测速频率与数码管测速记录",
       "rows": 2,
       "columns": [
-        { "id": "v_arm", "title": "电枢电压 V_arm", "unit": "V", "measurePoint": "v_arm", "captureSteps": ["speed_30", "speed_60"] },
-        { "id": "f_tach", "title": "测速脉冲 f_TACH", "unit": "Hz", "measurePoint": "f_tach", "captureSteps": ["speed_30", "speed_60"] }
+        {
+          "id": "v_arm",
+          "title": "电枢电压 V_arm",
+          "unit": "V",
+          "measurePoint": "v_arm",
+          "captureSteps": [
+            "speed_30",
+            "speed_60"
+          ]
+        },
+        {
+          "id": "f_tach",
+          "title": "测速脉冲 f_TACH",
+          "unit": "Hz",
+          "measurePoint": "f_tach",
+          "captureSteps": [
+            "speed_30",
+            "speed_60"
+          ]
+        }
       ],
       "sanity": [
-        { "column": "f_tach", "min": 5, "max": 90, "message": "15~75 r/min 档位下 60 槽光电码盘输出频率应为 15~75 Hz。" }
+        {
+          "column": "f_tach",
+          "min": 5,
+          "max": 90,
+          "message": "15~75 r/min 档位下 60 槽光电码盘输出频率应为 15~75 Hz。"
+        }
       ]
     }
   ],

@@ -3,18 +3,54 @@
   "group": "直流电路",
   "title": "常用供电电路特点和电子电路最大功率输出条件的研究",
   "type": "basic",
-  "modules": [{ "instanceId": "comp1", "moduleId": "mod-dc-components", "slot": "SLOT_BOX_L1" }],
-  "allowedInstruments": ["ins-multimeter"],
+  "modules": [
+    {
+      "instanceId": "comp1",
+      "moduleId": "mod-dc-components",
+      "slot": "SLOT_BOX_L1"
+    }
+  ],
+  "allowedInstruments": [
+    "ins-multimeter"
+  ],
   "reference": {
     "nets": [
-      ["ins-dc-power.CH1P", "comp1.R0_1"],
-      ["comp1.R0_2", "comp1.IM_IN"],
-      ["comp1.IM_OUT", "comp1.RBOX_1"],
-      ["comp1.RBOX_2", "ins-dc-power.CH1N"]
+      [
+        "ins-dc-power.CH1P",
+        "comp1.R0_1"
+      ],
+      [
+        "comp1.R0_2",
+        "comp1.IM_IN"
+      ],
+      [
+        "comp1.IM_OUT",
+        "comp1.RBOX_1"
+      ],
+      [
+        "comp1.RBOX_2",
+        "ins-dc-power.CH1N"
+      ]
     ],
     "measurePoints": [
-      { "id": "u_load", "kind": "voltage", "mode": "dcv", "between": ["comp1.RBOX_1", "comp1.RBOX_2"] },
-      { "id": "i_load", "kind": "current", "mode": "dca", "branch": ["comp1.IM_A", "comp1.IM_B"] }
+      {
+        "id": "u_load",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "comp1.RBOX_1",
+          "comp1.RBOX_2"
+        ]
+      },
+      {
+        "id": "i_load",
+        "kind": "current",
+        "mode": "dca",
+        "branch": [
+          "comp1.IM_A",
+          "comp1.IM_B"
+        ]
+      }
     ]
   },
   "steps": [
@@ -22,49 +58,140 @@
       "id": "prepare",
       "text": "保持断电，阅读指导书与原理图；直流稳压电源 CH1 设 10 V、限流 1 A，将元件箱“可选电源内阻 R0”设为 100 Ω，电阻箱 Rbox 初值设为 20 Ω；电压表置 20 V 档，毫安表置 200 mA 档。",
       "measurePoints": [],
-      "dataTable": "max_power"
+      "dataTable": "max_power",
+      "settings": {
+        "ins-dc-power.ch1_v": 10,
+        "ins-dc-power.ch1_i": 1,
+        "comp1.SW_R0": 100,
+        "comp1.RBOX": 20
+      }
     },
     {
       "id": "wire",
       "text": "断电搭建有内阻电源供电回路：CH1+ → R01，R02 → I进，I出 → Rbox1，Rbox2 → CH1−；电压表并联 Rbox1/Rbox2，毫安表串入 I+/I−，点击“检查接线”。",
       "measurePoints": [],
       "checkWiring": true,
-      "dataTable": "max_power"
+      "dataTable": "max_power",
+      "settings": {
+        "ins-dc-power.ch1_v": 10,
+        "comp1.SW_R0": 100
+      }
     },
     {
       "id": "sweep_low",
       "text": "上电后依次调节负载电阻箱为 20 Ω、50 Ω、80 Ω，待读数稳定后分别将 RL、U_L、I_L 记入“最大功率传输测量”表第 1~3 行，观察负载功率 P_L = U_L·I_L 随 RL 增大而上升。",
-      "measurePoints": ["u_load", "i_load"],
-      "expect": { "measurePoint": "u_load", "min": 1.5, "max": 4.6 },
+      "measurePoints": [
+        "u_load",
+        "i_load"
+      ],
+      "expect": {
+        "measurePoint": "u_load",
+        "min": 1.5,
+        "max": 4.6
+      },
       "dataTable": "max_power",
       "trials": [
-        { "row": 1, "label": "电阻箱 20 Ω", "settings": { "comp1.RBOX": 20 } },
-        { "row": 2, "label": "电阻箱 50 Ω", "settings": { "comp1.RBOX": 50 } },
-        { "row": 3, "label": "电阻箱 80 Ω", "settings": { "comp1.RBOX": 80 } }
-      ]
+        {
+          "row": 1,
+          "label": "电阻箱 20 Ω",
+          "settings": {
+            "comp1.RBOX": 20
+          }
+        },
+        {
+          "row": 2,
+          "label": "电阻箱 50 Ω",
+          "settings": {
+            "comp1.RBOX": 50
+          }
+        },
+        {
+          "row": 3,
+          "label": "电阻箱 80 Ω",
+          "settings": {
+            "comp1.RBOX": 80
+          }
+        }
+      ],
+      "settings": {
+        "ins-dc-power.ch1_v": 10,
+        "comp1.SW_R0": 100
+      }
     },
     {
       "id": "match_point",
       "text": "将 Rbox 调至阻抗匹配点 100 Ω（RL = R0），记录第 4 行数据：此时负载电压约为电源电动势一半（约 4.98 V），输出功率达极大值 P_max ≈ 0.248 W，传输效率 η ≈ 50%。",
-      "measurePoints": ["u_load", "i_load"],
-      "expect": { "measurePoint": "u_load", "min": 4.85, "max": 5.1 },
-      "expects": [{ "measurePoint": "i_load", "min": 0.048, "max": 0.052 }],
+      "measurePoints": [
+        "u_load",
+        "i_load"
+      ],
+      "expect": {
+        "measurePoint": "u_load",
+        "min": 4.85,
+        "max": 5.1
+      },
+      "expects": [
+        {
+          "measurePoint": "i_load",
+          "min": 0.048,
+          "max": 0.052
+        }
+      ],
       "dataTable": "max_power",
       "trials": [
-        { "row": 4, "label": "电阻箱 100 Ω", "settings": { "comp1.RBOX": 100 } }
-      ]
+        {
+          "row": 4,
+          "label": "电阻箱 100 Ω",
+          "settings": {
+            "comp1.RBOX": 100
+          }
+        }
+      ],
+      "settings": {
+        "ins-dc-power.ch1_v": 10,
+        "comp1.SW_R0": 100
+      }
     },
     {
       "id": "sweep_high",
       "text": "继续增大 Rbox 至 150 Ω、200 Ω、400 Ω，依次记录第 5~7 行数据，观察负载功率回落但供电效率 η 持续上升的规律。",
-      "measurePoints": ["u_load", "i_load"],
-      "expect": { "measurePoint": "u_load", "min": 5.8, "max": 8.2 },
+      "measurePoints": [
+        "u_load",
+        "i_load"
+      ],
+      "expect": {
+        "measurePoint": "u_load",
+        "min": 5.8,
+        "max": 8.2
+      },
       "dataTable": "max_power",
       "trials": [
-        { "row": 5, "label": "电阻箱 150 Ω", "settings": { "comp1.RBOX": 150 } },
-        { "row": 6, "label": "电阻箱 200 Ω", "settings": { "comp1.RBOX": 200 } },
-        { "row": 7, "label": "电阻箱 400 Ω", "settings": { "comp1.RBOX": 400 } }
-      ]
+        {
+          "row": 5,
+          "label": "电阻箱 150 Ω",
+          "settings": {
+            "comp1.RBOX": 150
+          }
+        },
+        {
+          "row": 6,
+          "label": "电阻箱 200 Ω",
+          "settings": {
+            "comp1.RBOX": 200
+          }
+        },
+        {
+          "row": 7,
+          "label": "电阻箱 400 Ω",
+          "settings": {
+            "comp1.RBOX": 400
+          }
+        }
+      ],
+      "settings": {
+        "ins-dc-power.ch1_v": 10,
+        "comp1.SW_R0": 100
+      }
     },
     {
       "id": "analyse",
@@ -80,22 +207,79 @@
       "title": "有内阻电源（E=10 V, R0=100 Ω）最大功率传输测量记录",
       "rows": 7,
       "columns": [
-        { "id": "r_load", "title": "负载电阻 RL", "unit": "Ω" },
-        { "id": "u_load", "title": "负载电压 U_L", "unit": "V", "measurePoint": "u_load" },
-        { "id": "i_load", "title": "负载电流 I_L", "unit": "A", "measurePoint": "i_load" },
-        { "id": "p_load", "title": "负载功率 P_L", "unit": "W", "computed": "u_load*i_load" },
-        { "id": "efficiency", "title": "传输效率 η", "unit": "%", "computed": "u_load/10*100" }
+        {
+          "id": "r_load",
+          "title": "负载电阻 RL",
+          "unit": "Ω"
+        },
+        {
+          "id": "u_load",
+          "title": "负载电压 U_L",
+          "unit": "V",
+          "measurePoint": "u_load"
+        },
+        {
+          "id": "i_load",
+          "title": "负载电流 I_L",
+          "unit": "A",
+          "measurePoint": "i_load"
+        },
+        {
+          "id": "p_load",
+          "title": "负载功率 P_L",
+          "unit": "W",
+          "computed": "u_load*i_load"
+        },
+        {
+          "id": "efficiency",
+          "title": "传输效率 η",
+          "unit": "%",
+          "computed": "u_load/10*100"
+        }
       ],
       "sanity": [
-        { "column": "r_load", "min": 10, "max": 1000, "message": "本实验推荐扫测负载电阻 20 ~ 400 Ω。" },
-        { "column": "u_load", "min": 1, "max": 9.5, "message": "10 V 电源串联 100 Ω 内阻，负载电压应位于 1.6 V ~ 8.1 V。" },
-        { "column": "i_load", "min": 0.01, "max": 0.1, "message": "回路电流不超过短路电流 0.100 A（注意本列单位为 A）。" }
+        {
+          "column": "r_load",
+          "min": 10,
+          "max": 1000,
+          "message": "本实验推荐扫测负载电阻 20 ~ 400 Ω。"
+        },
+        {
+          "column": "u_load",
+          "min": 1,
+          "max": 9.5,
+          "message": "10 V 电源串联 100 Ω 内阻，负载电压应位于 1.6 V ~ 8.1 V。"
+        },
+        {
+          "column": "i_load",
+          "min": 0.01,
+          "max": 0.1,
+          "message": "回路电流不超过短路电流 0.100 A（注意本列单位为 A）。"
+        }
       ]
     }
   ],
   "charts": [
-    { "id": "p-rl-curve", "title": "负载功率 P_L 随负载电阻 RL 变化曲线（P–RL）", "table": "max_power", "x": "r_load", "y": ["p_load"], "kind": "line" },
-    { "id": "u-i-curve", "title": "有内阻供电电路外特性曲线（U_L–I_L）", "table": "max_power", "x": "i_load", "y": ["u_load"], "kind": "line" }
+    {
+      "id": "p-rl-curve",
+      "title": "负载功率 P_L 随负载电阻 RL 变化曲线（P–RL）",
+      "table": "max_power",
+      "x": "r_load",
+      "y": [
+        "p_load"
+      ],
+      "kind": "line"
+    },
+    {
+      "id": "u-i-curve",
+      "title": "有内阻供电电路外特性曲线（U_L–I_L）",
+      "table": "max_power",
+      "x": "i_load",
+      "y": [
+        "u_load"
+      ],
+      "kind": "line"
+    }
   ],
   "questions": [
     "为什么负载电阻 RL 等于电源等效内阻 R0 时输出功率最大？此时电源内阻消耗了多少比例的总功率？",

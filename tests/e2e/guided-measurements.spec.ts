@@ -58,7 +58,9 @@ test('T3.5 DG-02 五个工况逐行实测，重复档位不推进，换灯时选
       if (i < 4) {
         await expect(steps).toHaveAttribute('data-current-step', 'resistor')
         await expect(cell(i, 'u')).toHaveAttribute('data-captured-from', 'ins-dc-voltmeter')
-        await action('record-reading').click()
+        // 记完当前行后，引导卡立即提示调节至下一行电压档位；若此时直接点顶栏“记录读数”，重复档位仍不推进
+        await expect(action('adjust-instrument')).toBeVisible()
+        await page.getByRole('button', { name: '记录读数', exact: true }).click()
         await expect(cell(i + 1, 'u')).toHaveValue('')
       }
     }

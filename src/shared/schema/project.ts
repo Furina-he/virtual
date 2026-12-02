@@ -129,6 +129,8 @@ export const Step = z.object({
   sequentialMeasurePoints: z.array(z.string().min(1)).min(2).optional(),
   faultMilestone: z.enum(['drawn', 'measured', 'verified']).optional(),
   overloadHint: z.object({ control: JackRef, text: z.string().min(1) }).optional(),
+  /** 本步骤前置仪表与模块设定（如电源电压、信号源波形/频率/幅值、模块前置开关档位），供引导与诊断复用。 */
+  settings: z.record(z.string(), z.union([z.number(), z.string()])).optional(),
   trials: z
     .array(
       z.object({

@@ -163,22 +163,83 @@ function CompetitionBanner({ project }: { project: Project }) {
   )
 }
 
-function TaskFeedback({ live = true }: { live?: boolean }) {
+function TaskFeedback({
+  live = true,
+  onFocusBenchInstrument,
+  onFocusModuleControl,
+}: {
+  live?: boolean
+  onFocusBenchInstrument?: (instanceId: string, options?: { channelIndex?: number }) => void
+  onFocusModuleControl?: (controlRef?: string) => void
+}) {
   const notice = useTask((state) => state.notice)
   const noticeDetail = useTask((state) => state.noticeDetail)
+  const diagnostic = useTask((state) => state.diagnostic)
+  const guideMode = useTask((state) => state.guideMode)
   const warnings = useTask((state) => state.warnings)
-  if (!notice && !warnings.length) return null
+  const settingGroups = guideMode === 'guided' ? (diagnostic?.settingGroups ?? []) : []
+  if (!notice && !warnings.length && !settingGroups.length) return null
   return (
     <div
       role={live ? 'status' : undefined}
       aria-live={live ? 'polite' : undefined}
       aria-atomic="true"
-      className="space-y-1"
+      className="space-y-1.5"
     >
       {notice && (
         <p data-task-notice title={noticeDetail ?? notice} className="text-xs leading-relaxed">
           {notice}
         </p>
+      )}
+      {settingGroups.length > 0 && (
+        <ul data-task-diagnostic-actions className="space-y-1">
+          {settingGroups.map((group) => {
+            const scopeName = group.channelId ? `${group.shortName} ${group.channelId}` : group.shortName
+            return (
+              <li
+                key={group.key}
+                className="flex flex-wrap items-center justify-between gap-1.5 rounded-sm border border-warning/50 bg-warning/5 px-2 py-1 text-xs"
+              >
+                <span className="min-w-0 flex-1 text-foreground">
+                  <span className="font-medium">{scopeName}：</span>
+                  {group.diffs
+                    .map((d) => {
+                      const lbl =
+                        group.channelId && d.label.startsWith(`${group.channelId} `)
+                          ? d.label.slice(group.channelId.length + 1)
+                          : d.label
+                      return `${lbl} ${d.currentText} → ${d.targetText}`
+                    })
+                    .join('，')}
+                </span>
+                {group.ownerKind === 'instrument' && onFocusBenchInstrument && (
+                  <Button
+                    size="xs"
+                    variant="outline"
+                    className="h-5 shrink-0 px-1.5"
+                    onClick={() =>
+                      onFocusBenchInstrument(group.instanceId, {
+                        ...(group.channelIndex !== undefined ? { channelIndex: group.channelIndex } : {}),
+                      })
+                    }
+                  >
+                    打开{scopeName}
+                  </Button>
+                )}
+                {group.ownerKind === 'module' && onFocusModuleControl && (
+                  <Button
+                    size="xs"
+                    variant="outline"
+                    className="h-5 shrink-0 px-1.5"
+                    onClick={() => onFocusModuleControl(group.diffs[0]?.ref)}
+                  >
+                    打开模块控件
+                  </Button>
+                )}
+              </li>
+            )
+          })}
+        </ul>
       )}
       {!!warnings.length && (
         <ul data-task-warnings className="list-disc space-y-1 pl-4 text-xs text-warning">
@@ -313,7 +374,15 @@ function TaskCellInput({
   )
 }
 
-export function TaskDataPanel({ project }: { project?: Project }) {
+export function TaskDataPanel({
+  project,
+  onFocusBenchInstrument,
+  onFocusModuleControl,
+}: {
+  project?: Project
+  onFocusBenchInstrument?: (instanceId: string, options?: { channelIndex?: number }) => void
+  onFocusModuleControl?: (controlRef?: string) => void
+}) {
   const state = useTask((value) => value)
   const panels = useInstrumentPanels((value) => value.panels)
   const tableSelectId = useId()
@@ -494,7 +563,7 @@ export function TaskDataPanel({ project }: { project?: Project }) {
           )}
         </>
       )}
-      <TaskFeedback />
+      <TaskFeedback onFocusBenchInstrument={onFocusBenchInstrument} onFocusModuleControl={onFocusModuleControl} />
       <section aria-label="报告波形截图" data-report-screenshots className="space-y-2 border-t pt-3">
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-xs font-medium">报告波形截图（{state.screenshots.length}）</h3>
@@ -600,13 +669,15 @@ export function TaskStepsPanel({
   stepGuide,
   onFocusInstrumentCabinet,
   onFocusBenchInstrument,
+  onFocusModuleControl,
   onPlaceInstrument,
   onExecuteGuideAction,
 }: {
   project?: Project
   stepGuide?: StepGuide
   onFocusInstrumentCabinet?: (instrumentId: string) => void
-  onFocusBenchInstrument?: (instanceId: string) => void
+  onFocusBenchInstrument?: (instanceId: string, options?: { channelIndex?: number }) => void
+  onFocusModuleControl?: (controlRef?: string) => void
   onPlaceInstrument?: (instrumentId: string) => void
   onExecuteGuideAction?: (action: StepPrimaryAction) => void
 }) {
@@ -734,7 +805,11 @@ export function TaskStepsPanel({
           </>
         )}
         <CompetitionBanner project={project} />
-        <TaskFeedback live={state.bottomTab !== 'data'} />
+        <TaskFeedback
+          live={state.bottomTab !== 'data'}
+          onFocusBenchInstrument={onFocusBenchInstrument}
+          onFocusModuleControl={onFocusModuleControl}
+        />
       </div>
 
       {/* 引导模式首屏核心：此刻唯一动作导航卡 */}
@@ -759,11 +834,32 @@ export function TaskStepsPanel({
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium leading-snug text-foreground">{action.title}</p>
-                {(!action.from || !action.to || action.kind === 'remove-wire') && (
+                {(!action.from || !action.to || action.kind === 'remove-wire') && !action.settingGroup && (
                   <p className="mt-0.5 text-xs leading-snug text-muted-foreground">{action.detail}</p>
                 )}
               </div>
             </div>
+
+            {action.settingGroup && (
+              <ul data-guided-setting-diffs className="space-y-1 rounded-sm bg-background px-2.5 py-2 text-xs">
+                {action.settingGroup.diffs.map((diff) => {
+                  const cleanLabel =
+                    action.settingGroup?.channelId && diff.label.startsWith(`${action.settingGroup.channelId} `)
+                      ? diff.label.slice(action.settingGroup.channelId.length + 1)
+                      : diff.label
+                  return (
+                    <li key={diff.ref} data-setting-diff={diff.ref} className="flex items-center justify-between gap-2">
+                      <span className="truncate text-muted-foreground">{cleanLabel}</span>
+                      <span className="shrink-0 font-mono tabular-nums">
+                        <span className="text-muted-foreground">{diff.currentText}</span>
+                        <span className="mx-1 text-muted-foreground">→</span>
+                        <span className="font-medium text-foreground">{diff.targetText}</span>
+                      </span>
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
 
             {action.from && action.to && (
               <div data-guided-action-endpoints className="space-y-1.5 rounded-sm bg-background px-2.5 py-2 text-xs">

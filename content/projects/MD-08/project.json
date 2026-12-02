@@ -4,25 +4,90 @@
   "title": "整流、滤波及稳压电路的研究",
   "type": "basic",
   "modules": [
-    { "instanceId": "ab1", "moduleId": "mod-analog-base", "slot": "SLOT_BOX_L1" },
-    { "instanceId": "reg1", "moduleId": "mod-power-reg", "slot": "SLOT_BOX_L2" }
+    {
+      "instanceId": "ab1",
+      "moduleId": "mod-analog-base",
+      "slot": "SLOT_BOX_L1"
+    },
+    {
+      "instanceId": "reg1",
+      "moduleId": "mod-power-reg",
+      "slot": "SLOT_BOX_L2"
+    }
   ],
-  "allowedInstruments": ["ins-oscilloscope", "ins-multimeter"],
+  "allowedInstruments": [
+    "ins-oscilloscope",
+    "ins-multimeter"
+  ],
   "reference": {
     "nets": [
-      ["ins-ac-power.U", "ab1.AC_P1"],
-      ["ins-ac-power.N", "ab1.AC_P2"],
-      ["ab1.AC_S1", "reg1.AC_1"],
-      ["ab1.AC_CT", "reg1.AC_2"],
-      ["reg1.RECT_N", "reg1.REG_GND", "reg1.REG_GND2"],
-      ["reg1.RECT_P", "reg1.REG317_IN"],
-      ["reg1.REG317_OUT", "reg1.LOAD_IN"]
+      [
+        "ins-ac-power.U",
+        "ab1.AC_P1"
+      ],
+      [
+        "ins-ac-power.N",
+        "ab1.AC_P2"
+      ],
+      [
+        "ab1.AC_S1",
+        "reg1.AC_1"
+      ],
+      [
+        "ab1.AC_CT",
+        "reg1.AC_2"
+      ],
+      [
+        "reg1.RECT_N",
+        "reg1.REG_GND",
+        "reg1.REG_GND2"
+      ],
+      [
+        "reg1.RECT_P",
+        "reg1.REG317_IN"
+      ],
+      [
+        "reg1.REG317_OUT",
+        "reg1.LOAD_IN"
+      ]
     ],
     "measurePoints": [
-      { "id": "u_hw", "kind": "waveform", "quantity": "vpp", "between": ["reg1.HW_OUT", "reg1.REG_GND"] },
-      { "id": "u_rect", "kind": "voltage", "mode": "dcv", "between": ["reg1.RECT_P", "reg1.REG_GND"] },
-      { "id": "u_ripple", "kind": "waveform", "quantity": "vpp", "between": ["reg1.RECT_P", "reg1.REG_GND"] },
-      { "id": "u_317", "kind": "voltage", "mode": "dcv", "between": ["reg1.REG317_OUT", "reg1.REG_GND"] }
+      {
+        "id": "u_hw",
+        "kind": "waveform",
+        "quantity": "vpp",
+        "between": [
+          "reg1.HW_OUT",
+          "reg1.REG_GND"
+        ]
+      },
+      {
+        "id": "u_rect",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "reg1.RECT_P",
+          "reg1.REG_GND"
+        ]
+      },
+      {
+        "id": "u_ripple",
+        "kind": "waveform",
+        "quantity": "vpp",
+        "between": [
+          "reg1.RECT_P",
+          "reg1.REG_GND"
+        ]
+      },
+      {
+        "id": "u_317",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "reg1.REG317_OUT",
+          "reg1.REG_GND"
+        ]
+      }
     ]
   },
   "steps": [
@@ -30,7 +95,13 @@
       "id": "prepare",
       "text": "保持断电，从仪表柜拖出双通道数字示波器；将三相调压交流电源相电压设为 220 V（经模拟主板降压为 15 Vrms 单相交流），稳压板“滤波电容容量”先置“无滤波 (0 µF)”，负载置“轻载 (240 Ω)”，LM317 调压电阻 R2 置 1200 Ω。",
       "measurePoints": [],
-      "dataTable": "rect_filter"
+      "dataTable": "rect_filter",
+      "settings": {
+        "ins-ac-power.u_phase": 220,
+        "reg1.SW_CFILT": 0,
+        "reg1.SW_RLOAD": 1,
+        "reg1.R317_ADJ": 1200
+      }
     },
     {
       "id": "wire",
@@ -38,32 +109,99 @@
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "rect_filter",
-      "wiringMeasurePoints": ["u_rect", "u_ripple"]
+      "wiringMeasurePoints": [
+        "u_rect",
+        "u_ripple"
+      ]
     },
     {
       "id": "rect_filter",
       "text": "整流与三级电容滤波对比：上电观察无滤波时半波（50 Hz 脉动）与全波桥式（100 Hz 脉动，均值约为半波 2 倍）波形差异；随后带电依次将“滤波电容容量”切至 0 µF、100 µF、470 µF、1000 µF，记录直流均值 U_rect（由约 13 V 升至约 19.5 V）与纹波峰峰值显著压缩。",
-      "measurePoints": ["u_rect", "u_ripple"],
-      "expect": { "measurePoint": "u_rect", "min": 11.0, "max": 22.0 },
+      "measurePoints": [
+        "u_rect",
+        "u_ripple"
+      ],
+      "expect": {
+        "measurePoint": "u_rect",
+        "min": 11,
+        "max": 22
+      },
       "dataTable": "rect_filter",
       "trials": [
-        { "row": 1, "label": "滤波电容 0 µF", "settings": { "reg1.SW_CFILT": 0 } },
-        { "row": 2, "label": "滤波电容 100 µF", "settings": { "reg1.SW_CFILT": 1 } },
-        { "row": 3, "label": "滤波电容 470 µF", "settings": { "reg1.SW_CFILT": 2 } },
-        { "row": 4, "label": "滤波电容 1000 µF", "settings": { "reg1.SW_CFILT": 3 } }
-      ]
+        {
+          "row": 1,
+          "label": "滤波电容 0 µF",
+          "settings": {
+            "reg1.SW_CFILT": 0
+          }
+        },
+        {
+          "row": 2,
+          "label": "滤波电容 100 µF",
+          "settings": {
+            "reg1.SW_CFILT": 1
+          }
+        },
+        {
+          "row": 3,
+          "label": "滤波电容 470 µF",
+          "settings": {
+            "reg1.SW_CFILT": 2
+          }
+        },
+        {
+          "row": 4,
+          "label": "滤波电容 1000 µF",
+          "settings": {
+            "reg1.SW_CFILT": 3
+          }
+        }
+      ],
+      "settings": {
+        "ins-ac-power.u_phase": 220,
+        "reg1.SW_RLOAD": 1
+      }
     },
     {
       "id": "lm317_reg",
       "text": "LM317 可调三端稳压：保持滤波电容 470 µF，将直流电压表与示波器 CH2（AC 耦合）改接 LM317 可调输出端与 GND；带电依次将“LM317 调压电阻 R2”调至 400 Ω（约 3.35 V）、1200 Ω（约 7.56 V）、2000 Ω（约 11.77 V），验证 Vo = 1.25(1 + R2/240) 及 > 40 dB 纹波抑制。",
-      "measurePoints": ["u_317"],
-      "expect": { "measurePoint": "u_317", "min": 2.0, "max": 13.5 },
+      "measurePoints": [
+        "u_317"
+      ],
+      "expect": {
+        "measurePoint": "u_317",
+        "min": 2,
+        "max": 13.5
+      },
       "dataTable": "lm317_sweep",
       "trials": [
-        { "row": 1, "label": "调压电阻 400 Ω", "settings": { "reg1.R317_ADJ": 400 } },
-        { "row": 2, "label": "调压电阻 1200 Ω", "settings": { "reg1.R317_ADJ": 1200 } },
-        { "row": 3, "label": "调压电阻 2000 Ω", "settings": { "reg1.R317_ADJ": 2000 } }
-      ]
+        {
+          "row": 1,
+          "label": "调压电阻 400 Ω",
+          "settings": {
+            "reg1.R317_ADJ": 400
+          }
+        },
+        {
+          "row": 2,
+          "label": "调压电阻 1200 Ω",
+          "settings": {
+            "reg1.R317_ADJ": 1200
+          }
+        },
+        {
+          "row": 3,
+          "label": "调压电阻 2000 Ω",
+          "settings": {
+            "reg1.R317_ADJ": 2000
+          }
+        }
+      ],
+      "settings": {
+        "ins-ac-power.u_phase": 220,
+        "reg1.SW_CFILT": 2,
+        "reg1.SW_RLOAD": 1
+      }
     },
     {
       "id": "analyse",
@@ -79,13 +217,43 @@
       "title": "单相桥式整流不同滤波电容容量下直流输出与纹波记录",
       "rows": 4,
       "columns": [
-        { "id": "c_uf", "title": "滤波电容 C", "unit": "µF" },
-        { "id": "u_rect", "title": "整流直流均值 U_i", "unit": "V", "measurePoint": "u_rect", "captureSteps": ["rect_filter"] },
-        { "id": "u_rip", "title": "纹波峰峰值 ΔU", "unit": "V", "measurePoint": "u_ripple", "captureSteps": ["rect_filter"] }
+        {
+          "id": "c_uf",
+          "title": "滤波电容 C",
+          "unit": "µF"
+        },
+        {
+          "id": "u_rect",
+          "title": "整流直流均值 U_i",
+          "unit": "V",
+          "measurePoint": "u_rect",
+          "captureSteps": [
+            "rect_filter"
+          ]
+        },
+        {
+          "id": "u_rip",
+          "title": "纹波峰峰值 ΔU",
+          "unit": "V",
+          "measurePoint": "u_ripple",
+          "captureSteps": [
+            "rect_filter"
+          ]
+        }
       ],
       "sanity": [
-        { "column": "c_uf", "min": 0, "max": 1200, "message": "依次记录 0、100、470、1000 µF 四档滤波电容。" },
-        { "column": "u_rect", "min": 10, "max": 23, "message": "无滤波均值约 13 V，加电容后升至约 18~20 V。" }
+        {
+          "column": "c_uf",
+          "min": 0,
+          "max": 1200,
+          "message": "依次记录 0、100、470、1000 µF 四档滤波电容。"
+        },
+        {
+          "column": "u_rect",
+          "min": 10,
+          "max": 23,
+          "message": "无滤波均值约 13 V，加电容后升至约 18~20 V。"
+        }
       ]
     },
     {
@@ -93,12 +261,34 @@
       "title": "LM317 调压电阻 R2 与稳压输出电压 Vo 实测记录（R1 = 240 Ω）",
       "rows": 3,
       "columns": [
-        { "id": "r2_ohm", "title": "调压电阻 R2", "unit": "Ω" },
-        { "id": "u_317", "title": "实测输出 Vo", "unit": "V", "measurePoint": "u_317", "captureSteps": ["lm317_reg"] }
+        {
+          "id": "r2_ohm",
+          "title": "调压电阻 R2",
+          "unit": "Ω"
+        },
+        {
+          "id": "u_317",
+          "title": "实测输出 Vo",
+          "unit": "V",
+          "measurePoint": "u_317",
+          "captureSteps": [
+            "lm317_reg"
+          ]
+        }
       ],
       "sanity": [
-        { "column": "r2_ohm", "min": 200, "max": 2200, "message": "R2 调节范围 200 ~ 2200 Ω。" },
-        { "column": "u_317", "min": 2.0, "max": 13.5, "message": "输出应满足 Vo ≈ 1.25 × (1 + R2 / 240)。" }
+        {
+          "column": "r2_ohm",
+          "min": 200,
+          "max": 2200,
+          "message": "R2 调节范围 200 ~ 2200 Ω。"
+        },
+        {
+          "column": "u_317",
+          "min": 2,
+          "max": 13.5,
+          "message": "输出应满足 Vo ≈ 1.25 × (1 + R2 / 240)。"
+        }
       ]
     }
   ],
@@ -108,7 +298,9 @@
       "title": "LM317 输出电压 Vo 随调压电阻 R2 变化特性曲线",
       "table": "lm317_sweep",
       "x": "r2_ohm",
-      "y": ["u_317"],
+      "y": [
+        "u_317"
+      ],
       "kind": "line"
     }
   ],

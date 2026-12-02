@@ -280,7 +280,10 @@
           "timer1.C5_N",
           "timer1.SPK_P"
         ]
-      ]
+      ],
+      "settings": {
+        "ins-dc-power.ch1_v": 5
+      }
     },
     {
       "id": "wire-ambulance",
@@ -348,7 +351,10 @@
           "timer1.SPK_P"
         ]
       ],
-      "checkWiring": true
+      "checkWiring": true,
+      "settings": {
+        "ins-dc-power.ch1_v": 5
+      }
     },
     {
       "id": "supply",
@@ -425,6 +431,9 @@
         "measurePoint": "supply",
         "min": 4.9,
         "max": 5.1
+      },
+      "settings": {
+        "ins-dc-power.ch1_v": 5
       }
     },
     {
@@ -516,7 +525,10 @@
           "min": 3.1,
           "max": 3.6
         }
-      ]
+      ],
+      "settings": {
+        "ins-dc-power.ch1_v": 5
+      }
     },
     {
       "id": "ambulance-tone-low",
@@ -613,7 +625,10 @@
           "min": 3.31,
           "max": 3.34
         }
-      ]
+      ],
+      "settings": {
+        "ins-dc-power.ch1_v": 5
+      }
     },
     {
       "id": "ambulance-tone-high",
@@ -710,7 +725,10 @@
           "min": 2.49,
           "max": 2.51
         }
-      ]
+      ],
+      "settings": {
+        "ins-dc-power.ch1_v": 5
+      }
     },
     {
       "id": "ambulance-speaker",
@@ -781,7 +799,10 @@
         ]
       ],
       "checkWiring": true,
-      "dataTable": "ambulance"
+      "dataTable": "ambulance",
+      "settings": {
+        "ins-dc-power.ch1_v": 5
+      }
     },
     {
       "id": "record-ambulance",
@@ -1016,7 +1037,10 @@
           "min": 3.1,
           "max": 3.6
         }
-      ]
+      ],
+      "settings": {
+        "ins-dc-power.ch1_v": 5
+      }
     },
     {
       "id": "fire-buffered-cv",
@@ -1096,6 +1120,9 @@
         "measurePoint": "control-min",
         "min": 2.9,
         "max": 2.94
+      },
+      "settings": {
+        "ins-dc-power.ch1_v": 5
       }
     },
     {
@@ -1177,6 +1204,9 @@
         "measurePoint": "carrier-frequency",
         "min": 1020,
         "max": 1060
+      },
+      "settings": {
+        "ins-dc-power.ch1_v": 5
       }
     },
     {
@@ -1258,6 +1288,9 @@
         "measurePoint": "carrier-frequency",
         "min": 1090,
         "max": 1140
+      },
+      "settings": {
+        "ins-dc-power.ch1_v": 5
       }
     },
     {
@@ -1339,6 +1372,9 @@
         "measurePoint": "carrier-frequency",
         "min": 1170,
         "max": 1230
+      },
+      "settings": {
+        "ins-dc-power.ch1_v": 5
       }
     },
     {
@@ -1413,7 +1449,10 @@
         ]
       ],
       "checkWiring": true,
-      "dataTable": "fire-buffered"
+      "dataTable": "fire-buffered",
+      "settings": {
+        "ins-dc-power.ch1_v": 5
+      }
     },
     {
       "id": "record-fire-buffered",

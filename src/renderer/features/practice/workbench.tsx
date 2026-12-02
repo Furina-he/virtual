@@ -641,6 +641,7 @@ export function Workbench() {
   const panels = useInstrumentPanels((state) => state.panels)
   const placements = useActivePlacements()
   const wires = useCircuit((state) => state.wires)
+  const controlValues = useCircuit((state) => state.controlValues)
   const powered = useCircuit((state) => state.powered)
   const [instrumentStatuses, setInstrumentStatuses] = useState<Record<string, string>>({})
   useEffect(() => {
@@ -727,6 +728,7 @@ export function Workbench() {
       selectedTable: activeTableId || undefined,
       selectedRow: activeRow,
       instrumentSettings,
+      controlValues,
       capturedMeasurePoints,
       instrumentStatuses,
       faultFlow,
@@ -739,10 +741,15 @@ export function Workbench() {
     activeTableId,
     activeRow,
     instrumentSettings,
+    controlValues,
     capturedMeasurePoints,
     instrumentStatuses,
     faultFlow,
   ])
+  const guidedSettingGroups = useMemo(
+    () => (guideMode === 'guided' ? stepGuide?.targetSettingIssues : undefined),
+    [guideMode, stepGuide],
+  )
   const recommendedCabinetInstruments = useMemo(() => {
     if (guideMode !== 'guided' || !stepGuide) return []
     return stepGuide.instruments.filter((item) => !item.placed).map((item) => item.instrumentId)
@@ -761,12 +768,22 @@ export function Workbench() {
     setCabinetCollapsed(false)
     useBenchView.getState().highlightCabinetInstrument(instrumentId)
   }
-  const handleFocusBenchInstrument = (instanceId: string) => {
-    if (useInstrumentPanels.getState().panels.some((panel) => panel.id === instanceId)) {
+  const handleFocusBenchInstrument = (instanceId: string, options?: { channelIndex?: number }) => {
+    const panelsState = useInstrumentPanels.getState()
+    if (panelsState.panels.some((panel) => panel.id === instanceId)) {
+      if (options?.channelIndex !== undefined) {
+        panelsState.setSettings(instanceId, { display_ch: options.channelIndex })
+      }
       instrumentDockStore.getState().selectInstrument(instanceId, { expandFixed: true })
       taskStore.setState({ bottomTab: 'instruments' })
       if (!settingsStore.getState().presentationMode) bottomRef.current?.expand()
     }
+  }
+  const handleFocusModuleControl = (controlRef?: string) => {
+    rightRef.current?.expand()
+    const [instance, control] = controlRef?.split('.') ?? []
+    if (instance && control) selectModuleControl(instance, control)
+    else moduleSelection.setState({ tab: 'controls' })
   }
   const handleLocateStepTarget = (target: StepLocateTarget) => {
     useBenchView.getState().locateHighlight(target.jackRef, target.highlight)
@@ -808,8 +825,15 @@ export function Workbench() {
         break
       }
       case 'adjust-instrument': {
-        if (action.instrumentInstanceId) handleFocusBenchInstrument(action.instrumentInstanceId)
-        else if (action.instrumentId) handleFocusInstrumentCabinet(action.instrumentId)
+        if (action.instrumentInstanceId) {
+          handleFocusBenchInstrument(action.instrumentInstanceId, {
+            ...(action.settingGroup?.channelIndex !== undefined
+              ? { channelIndex: action.settingGroup.channelIndex }
+              : {}),
+          })
+        } else if (action.instrumentId) {
+          handleFocusInstrumentCabinet(action.instrumentId)
+        }
         break
       }
       case 'open-fault': {
@@ -818,9 +842,7 @@ export function Workbench() {
         break
       }
       case 'open-controls': {
-        rightRef.current?.expand()
-        const [instance, control] = action.control?.split('.') ?? []
-        if (instance && control) selectModuleControl(instance, control)
+        handleFocusModuleControl(action.control)
         break
       }
       case 'record-reading': {
@@ -1007,6 +1029,7 @@ export function Workbench() {
                     stepGuide={stepGuide}
                     onFocusInstrumentCabinet={handleFocusInstrumentCabinet}
                     onFocusBenchInstrument={handleFocusBenchInstrument}
+                    onFocusModuleControl={handleFocusModuleControl}
                     onPlaceInstrument={handlePlaceInstrument}
                     onExecuteGuideAction={handleExecuteGuideAction}
                   />
@@ -1073,10 +1096,18 @@ export function Workbench() {
                     <LiveReadingsBar project={project} />
                   </div>
                   <TabsContent value="instruments" className="flex min-h-0 flex-1 overflow-clip">
-                    <InstrumentDock project={project} />
+                    <InstrumentDock project={project} guidedSettingGroups={guidedSettingGroups} />
                   </TabsContent>
                   <TabsContent value="data" className="min-h-0 flex-1 overflow-auto">
-                    {project ? <TaskDataPanel project={project} /> : <Placeholder>该项目内容尚未交付。</Placeholder>}
+                    {project ? (
+                      <TaskDataPanel
+                        project={project}
+                        onFocusBenchInstrument={handleFocusBenchInstrument}
+                        onFocusModuleControl={handleFocusModuleControl}
+                      />
+                    ) : (
+                      <Placeholder>该项目内容尚未交付。</Placeholder>
+                    )}
                   </TabsContent>
                   <TabsContent value="charts" className="min-h-0 flex-1 overflow-auto">
                     {project ? <TaskChartsPanel project={project} /> : <Placeholder>曲线由数据记录生成。</Placeholder>}

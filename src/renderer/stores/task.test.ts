@@ -30,6 +30,7 @@ import {
   selectTaskRow,
   selectTaskSource,
   selectTaskTable,
+  setTaskGuideMode,
   taskCellKey,
   taskStore,
   writeTaskCell,
@@ -314,7 +315,9 @@ describe('recording current task measurements', () => {
     expect(recordTaskReadings(measured)).toBe(true)
     expect(taskStore.getState().task.tables.readings?.[0]?.u).toBe(0)
     expect(taskStore.getState().task.completedSteps).toEqual([])
-    expect(taskStore.getState().notice).toContain('尚未满足步骤范围')
+    expect(taskStore.getState().notice).toContain('低于本步期望范围')
+    expect(taskStore.getState().notice).toContain('0 V')
+    expect(taskStore.getState().diagnostic?.kind).toBe('out-of-range')
     expect(taskStore.getState().warnings.join(' ')).toContain('Check measured voltage')
     expect(writeTaskCell(measured, 'readings', 0, 'u', 1.234)).toBe(true)
     expect(completeCurrentTaskStep(measured)).toBe(false)
@@ -994,5 +997,58 @@ describe('正式项目配置真实任务入口回归测试（MD-05 / MD-03 / SD-
     expect(recordTaskReadings(dg05)).toBe(true)
     expect(taskStore.getState().task.tables.kirchhoff?.[0]?.i1).toBe(0.00191)
     expect(taskStore.getState().task.completedSteps).toEqual(['prepare', 'wire', 'i1'])
+  })
+
+  it('校验不达标时在引导模式精准定位偏离参数并提供跳转目标，在自主模式严格不泄露目标参数与期望上下限（WIR-08）', () => {
+    const fg = Instrument.parse(load('content/instruments/ins-func-gen/instrument.json'))
+    const diagnosed = Project.parse({
+      ...measuredProject('u'),
+      allowedInstruments: ['ins-func-gen'],
+      steps: [
+        {
+          id: 'measure',
+          text: '积分验证',
+          expects: [{ measurePoint: 'u', min: 3.6, max: 5.4 }],
+          settings: {
+            'ins-dc-power.ch1_v': 12,
+            'ins-func-gen.ch1_wave': 'square',
+            'ins-func-gen.ch1_freq': 1000,
+            'ins-func-gen.ch1_amp': 4,
+          },
+        },
+      ],
+    })
+    resetTask(diagnosed)
+    const wrongInput: AssembleInput = {
+      ...input(allWires),
+      instruments: [
+        ...input(allWires).instruments,
+        { instanceId: 'generator1', instrument: fg, settings: getInstrumentDefaults(fg) },
+      ],
+    }
+    runtime.powered = true
+    runtime.input.mockReturnValue(wrongInput)
+    runtime.snapshot.mockReturnValue(snapshot(allWires, 1.44))
+
+    // 1. 引导模式：参数不符时优先精准指出直流电源与信号发生器偏差项，并带可跳转 settingGroups
+    expect(recordTaskReadings(diagnosed)).toBe(true)
+    expect(taskStore.getState().diagnostic?.kind).toBe('setting-mismatch')
+    expect(taskStore.getState().diagnostic?.settingGroups?.map((g) => g.key)).toEqual([
+      'instrument:ins-dc-power',
+      'instrument:generator1:CH1',
+    ])
+    expect(taskStore.getState().notice).toContain('1.44 V')
+    expect(taskStore.getState().notice).toContain('方波')
+    expect(taskStore.getState().notice).toContain('4 Vpp')
+
+    // 2. 自主模式（WIR-08）：同一读数不达标，严禁泄露目标参数（方波/4 Vpp/12 V）与期望范围（3.6 V ~ 5.4 V）
+    setTaskGuideMode('free')
+    expect(recordTaskReadings(diagnosed)).toBe(true)
+    expect(taskStore.getState().diagnostic).toBeNull()
+    expect(taskStore.getState().notice).toContain('1.44 V')
+    expect(taskStore.getState().notice).not.toContain('方波')
+    expect(taskStore.getState().notice).not.toContain('4 Vpp')
+    expect(taskStore.getState().notice).not.toContain('3.6 V')
+    expect(taskStore.getState().notice).not.toContain('5.4 V')
   })
 })

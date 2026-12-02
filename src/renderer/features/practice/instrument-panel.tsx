@@ -6,6 +6,7 @@ import {
   WATTMETER_DISPLAY_MODES,
   type WattmeterDisplayMode,
 } from '@domain/instruments'
+import type { SettingDiffItem } from '@domain/task'
 import { memo, useId } from 'react'
 import { GalvanometerDisplay } from '@/components/instruments/galvanometer-display'
 import { RotaryKnob } from '@/components/instruments/rotary-knob'
@@ -45,14 +46,17 @@ function capacitanceLabel(value: number): string {
 export const InstrumentPanel = memo(function InstrumentPanel({
   panel,
   className,
+  guidedDiffs,
 }: {
   panel: PanelDef
   className?: string
+  guidedDiffs?: readonly SettingDiffItem[]
 }) {
   const setSettings = useInstrumentPanels((state) => state.setSettings)
   const resistanceId = useId()
   const instrument = panel.instrument
   const measurement = isMeasurementInstrument(instrument)
+  const diffFor = (key: string) => guidedDiffs?.find((entry) => entry.key === key)
   let config: ReturnType<typeof resolveInstrument> | undefined
   let configError: string | undefined
   if (measurement) {
@@ -67,18 +71,41 @@ export const InstrumentPanel = memo(function InstrumentPanel({
   const canChooseImpedance = config && (config.mode === 'dcv' || config.mode === 'acv') && instrument.internalROptions
   const settingsControls = instrument.settingsControls ?? []
   const syncedOutputs = (instrument.signalSources ?? []).filter((entry) => entry.syncTo)
+  const trackingDiff = diffFor('tracking')
+  const isRangeDiff = diffFor('is_range')
+  const channelDiff = diffFor('channel')
+  const rangeDiff = diffFor('range')
+  const internalRDiff = diffFor('internalR')
 
   const renderSettingsControls = () => (
     <div className="grid grid-cols-1 gap-3 @sm:grid-cols-2">
       {settingsControls.map((control) => {
         const currentValue =
           typeof panel.settings[control.id] === 'number' ? (panel.settings[control.id] as number) : control.default
+        const diff = diffFor(control.id)
         const voltagePresets =
           instrument.kind === 'dcSupply' && (control.id === 'ch1_v' || control.id === 'ch2_v')
             ? [5, 6, 12].filter((preset) => preset >= control.min && preset <= control.max)
             : []
+        const extraTargetPreset =
+          diff &&
+          typeof diff.targetValue === 'number' &&
+          !voltagePresets.some((preset) => Math.abs(preset - (diff.targetValue as number)) < 1e-6)
+            ? diff.targetValue
+            : undefined
         return (
-          <div key={control.id} className="flex min-w-0 flex-col gap-1.5">
+          <div
+            key={control.id}
+            className={cn(
+              'flex min-w-0 flex-col gap-1.5',
+              diff && 'rounded-sm bg-primary/5 p-1.5 ring-1 ring-primary/60',
+            )}
+          >
+            {diff && (
+              <span className="text-xs font-medium text-primary" data-guided-target-hint={diff.key}>
+                本步目标：{diff.targetText}
+              </span>
+            )}
             <RotaryKnob
               label={control.label}
               value={currentValue}
@@ -88,7 +115,7 @@ export const InstrumentPanel = memo(function InstrumentPanel({
               unit={control.unit}
               onChange={(value) => setSettings(panel.id, { [control.id]: value })}
             />
-            {voltagePresets.length > 0 && (
+            {(voltagePresets.length > 0 || extraTargetPreset !== undefined) && (
               <fieldset aria-label={`${control.label}常用预设`} className="flex flex-wrap gap-1 border-0 p-0">
                 {voltagePresets.map((preset) => (
                   <Button
@@ -100,6 +127,16 @@ export const InstrumentPanel = memo(function InstrumentPanel({
                     {preset} V
                   </Button>
                 ))}
+                {extraTargetPreset !== undefined && diff && (
+                  <Button
+                    size="xs"
+                    variant="secondary"
+                    data-guided-preset={diff.key}
+                    onClick={() => setSettings(panel.id, { [control.id]: extraTargetPreset })}
+                  >
+                    设为 {diff.targetText}
+                  </Button>
+                )}
               </fieldset>
             )}
           </div>
@@ -139,8 +176,15 @@ export const InstrumentPanel = memo(function InstrumentPanel({
                   <SevenSegDisplay instanceId={panel.id} screenId="V5" label="+5V 固定输出读数" />
                   <SevenSegDisplay instanceId={panel.id} screenId="IS" label="恒流源 Is 输出读数" />
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs text-muted-foreground">双路模式</span>
+                <div
+                  className={cn(
+                    'flex flex-wrap items-center justify-between gap-2',
+                    trackingDiff && 'rounded-sm bg-primary/5 p-1.5 ring-1 ring-primary/60',
+                  )}
+                >
+                  <span className="text-xs text-muted-foreground">
+                    双路模式{trackingDiff ? `（目标：${trackingDiff.targetText}）` : ''}
+                  </span>
                   <Button
                     size="xs"
                     variant={dc.tracking ? 'default' : 'outline'}
@@ -151,8 +195,15 @@ export const InstrumentPanel = memo(function InstrumentPanel({
                   </Button>
                 </div>
                 {dc.currentSource && (
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs text-muted-foreground">恒流源档位</span>
+                  <div
+                    className={cn(
+                      'flex flex-wrap items-center justify-between gap-2',
+                      isRangeDiff && 'rounded-sm bg-primary/5 p-1.5 ring-1 ring-primary/60',
+                    )}
+                  >
+                    <span className="text-xs text-muted-foreground">
+                      恒流源档位{isRangeDiff ? `（目标：${isRangeDiff.targetText}）` : ''}
+                    </span>
                     <fieldset className="flex gap-1 border-0 p-0" aria-label="恒流源档位选择">
                       {DC_CURRENT_SOURCE_RANGES.map((rangeMa, index) => (
                         <Button
@@ -212,6 +263,7 @@ export const InstrumentPanel = memo(function InstrumentPanel({
               settings={panel.settings}
               onChange={(patch) => setSettings(panel.id, patch)}
               hideSyncedNotes
+              guidedDiffs={guidedDiffs}
             />
           </div>
         </div>
@@ -244,8 +296,15 @@ export const InstrumentPanel = memo(function InstrumentPanel({
           {config && (
             <div className="flex min-w-0 flex-1 flex-col gap-3">
               {instrument.inputChannels && instrument.inputChannels.length > 1 && (
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-muted-foreground">输入通道</span>
+                <div
+                  className={cn(
+                    'flex items-center gap-2',
+                    channelDiff && 'rounded-sm bg-primary/5 p-1.5 ring-1 ring-primary/60',
+                  )}
+                >
+                  <span className="text-xs text-muted-foreground">
+                    输入通道{channelDiff ? `（目标：${channelDiff.targetText}）` : ''}
+                  </span>
                   <fieldset className="flex gap-1 border-0 p-0" aria-label="输入通道选择">
                     {instrument.inputChannels.map((channel) => (
                       <Button
@@ -261,22 +320,37 @@ export const InstrumentPanel = memo(function InstrumentPanel({
                 </div>
               )}
               {instrument.ranges.length > 1 && (
-                <RotaryKnob
-                  label={instrument.kind === 'multimeter' ? '档位' : '量程'}
-                  value={rangeIndex}
-                  min={0}
-                  max={instrument.ranges.length - 1}
-                  options={instrument.ranges.map((range, index) => ({ value: index, label: range.label ?? range.id }))}
-                  onChange={(index) => {
-                    const next = instrument.ranges[index]
-                    if (next) setSettings(panel.id, { range: next.id })
-                  }}
-                />
+                <div className={cn(rangeDiff && 'rounded-sm bg-primary/5 p-1.5 ring-1 ring-primary/60')}>
+                  {rangeDiff && (
+                    <span className="mb-1 block text-xs font-medium text-primary" data-guided-target-hint="range">
+                      本步目标：{rangeDiff.targetText}
+                    </span>
+                  )}
+                  <RotaryKnob
+                    label={instrument.kind === 'multimeter' ? '档位' : '量程'}
+                    value={rangeIndex}
+                    min={0}
+                    max={instrument.ranges.length - 1}
+                    options={instrument.ranges.map((range, index) => ({
+                      value: index,
+                      label: range.label ?? range.id,
+                    }))}
+                    onChange={(index) => {
+                      const next = instrument.ranges[index]
+                      if (next) setSettings(panel.id, { range: next.id })
+                    }}
+                  />
+                </div>
               )}
               {canChooseImpedance && (
-                <div className="flex flex-col gap-1">
+                <div
+                  className={cn(
+                    'flex flex-col gap-1',
+                    internalRDiff && 'rounded-sm bg-primary/5 p-1.5 ring-1 ring-primary/60',
+                  )}
+                >
                   <label htmlFor={resistanceId} className="text-xs text-muted-foreground">
-                    输入内阻
+                    输入内阻{internalRDiff ? `（本步目标：${internalRDiff.targetText}）` : ''}
                   </label>
                   <Select
                     value={String(config.internalR)}

@@ -1,6 +1,6 @@
 import { useStore } from 'zustand'
 import { createStore } from 'zustand/vanilla'
-import type { ResolvedInstrument } from '../../domain/instruments'
+import { adjustableSources, type ResolvedInstrument, resolveSource } from '../../domain/instruments'
 import { buildMeasurementPlan } from '../../domain/measurement/plan'
 import {
   allowsSequentialCapture,
@@ -14,11 +14,15 @@ import {
   createFaultFlowState,
   createTaskState,
   currentTaskStep,
+  effectiveStepSettings,
   evaluateCompetition,
+  evaluateTargetSettings,
+  explicitStepSettings,
   type FaultFlowState,
   type FaultKind,
   type FaultSelectionMode,
   findNextIncompleteRow,
+  formatSettingEngineering,
   type GuideMode,
   type MeasurementSnapshot,
   measureColumn,
@@ -28,6 +32,7 @@ import {
   normalizeQuestionAnswers,
   observeFaultSymptom,
   pendingTrial,
+  type RangeFailureInfo,
   recordCurrentReading,
   recordFaultMeasurement,
   repairFault,
@@ -37,6 +42,7 @@ import {
   startCompetition,
   startFaultSession,
   submitFaultDiagnosis,
+  type TargetSettingGroupIssue,
   type TaskState,
   tickCompetition,
   trialSettingsMatch,
@@ -66,6 +72,11 @@ export type ReportScreenshot = {
   frozen: boolean
   summaryText: string
 }
+export type TaskDiagnostic = {
+  kind: 'setting-mismatch' | 'out-of-range'
+  summary: string
+  settingGroups?: TargetSettingGroupIssue[]
+}
 export type TaskUiState = {
   projectId?: string
   task: TaskState
@@ -76,6 +87,7 @@ export type TaskUiState = {
   bottomTab: TaskBottomTab
   notice: string | null
   noticeDetail: string | null
+  diagnostic: TaskDiagnostic | null
   warnings: string[]
   captures: Record<string, CapturedMeasurement>
   /** 按步骤聚合的真实仿真采集缓存（用于单步多测点分时轮测，绝不混入手动填写值）。 */
@@ -98,6 +110,7 @@ export const taskStore = createStore<TaskUiState>()(() => ({
   bottomTab: 'instruments',
   notice: null,
   noticeDetail: null,
+  diagnostic: null,
   warnings: [],
   captures: {},
   stepCaptures: {},
@@ -154,6 +167,7 @@ export function resetTask(project?: Project, defaultGuideMode: GuideMode = 'guid
     bottomTab: 'instruments',
     notice: null,
     noticeDetail: null,
+    diagnostic: null,
     warnings: [],
     captures: {},
     stepCaptures: {},
@@ -386,6 +400,133 @@ function requestedWindowSeconds(project: Project, step?: Step): number[] {
   ]
 }
 
+function formatSettingDiffSummary(groups: readonly TargetSettingGroupIssue[]): string {
+  return groups
+    .map((group) => {
+      const scope = group.channelId ? `${group.ownerName} ${group.channelId}` : group.ownerName
+      const detail = group.diffs
+        .map((d) => {
+          const cleanLabel =
+            group.channelId && d.label.startsWith(`${group.channelId} `)
+              ? d.label.slice(group.channelId.length + 1)
+              : d.label
+          return `${cleanLabel}当前为 ${d.currentText}（要求 ${d.targetText}）`
+        })
+        .join('、')
+      return `${scope}：${detail}`
+    })
+    .join('；')
+}
+
+function detectWiredSourceDisabledNotice(): string {
+  try {
+    const input = benchCircuitInput(circuitStore.getState())
+    const wiredJacks = new Set<string>()
+    for (const w of input.wires) {
+      wiredJacks.add(w.a)
+      wiredJacks.add(w.b)
+    }
+    const disabledLabels: string[] = []
+    for (const entry of input.instruments) {
+      if (entry.instrument.kind !== 'funcGen') continue
+      for (const source of adjustableSources(entry.instrument)) {
+        if (!wiredJacks.has(`${entry.instanceId}.${source.positiveJack}`)) continue
+        const resolved = resolveSource(entry.instrument, entry.settings, source)
+        if (!resolved.enabled) {
+          disabledLabels.push(`${entry.instrument.name} ${source.label}`)
+        }
+      }
+    }
+    return disabledLabels.length ? `注意：已接线的 ${disabledLabels.join('、')} 当前输出处于关闭状态。` : ''
+  } catch {
+    return ''
+  }
+}
+
+function buildFailureDiagnostic(params: {
+  step: Step | undefined
+  trial?: NonNullable<Step['trials']>[number]
+  rangeFailure?: RangeFailureInfo
+  guideMode: GuideMode
+}): { message: string; diagnostic: TaskDiagnostic | null } {
+  const { step, trial, rangeFailure, guideMode } = params
+  if (!step) return { message: '', diagnostic: null }
+
+  const measuredText = rangeFailure ? formatEngineeringValue(rangeFailure.measuredSI, rangeFailure.unit) : undefined
+
+  // 自主模式严格遵循 WIR-08：不泄露目标设定值与期望范围上下限
+  if (guideMode === 'free') {
+    const offNote = detectWiredSourceDisabledNotice()
+    if (rangeFailure && measuredText) {
+      return {
+        message: `「${rangeFailure.title}」当前实测 ${measuredText} 尚未满足本步要求，请核对仪表与电路设置后重新记录。${offNote}`,
+        diagnostic: null,
+      }
+    }
+    if (trial) {
+      return {
+        message: `第 ${trial.row} 行需要${trial.label}，请调整后等待读数稳定，再记录。${offNote}`,
+        diagnostic: null,
+      }
+    }
+    return { message: offNote, diagnostic: null }
+  }
+
+  let settingGroups: TargetSettingGroupIssue[] = []
+  try {
+    const input = benchCircuitInput(circuitStore.getState())
+    const targetSettings = effectiveStepSettings(step, trial)
+    const explicitSettings = explicitStepSettings(step, trial)
+    const instrumentSettings = Object.fromEntries(input.instruments.map((entry) => [entry.instanceId, entry.settings]))
+    settingGroups = evaluateTargetSettings({
+      targetSettings,
+      explicitKeys: new Set(Object.keys(explicitSettings)),
+      checkInput: {
+        modules: input.modules.map(({ instanceId, module }) => ({ instanceId, module })),
+        instruments: input.instruments.map(({ instanceId, instrument }) => ({ instanceId, instrument })),
+        wires: input.wires,
+      },
+      instrumentSettings,
+      controlValues: input.controlValues,
+    })
+  } catch {
+    settingGroups = []
+  }
+
+  if (settingGroups.length > 0) {
+    const diffText = formatSettingDiffSummary(settingGroups)
+    const prefix =
+      rangeFailure && measuredText
+        ? `「${rangeFailure.title}」当前实测 ${measuredText} 未达标`
+        : trial
+          ? `第 ${trial.row} 行工况尚未就绪`
+          : '仪表或模块参数与本步要求不符'
+    const message = `${prefix}。检测到 ${diffText}，请调整后重新记录。`
+    return {
+      message,
+      diagnostic: {
+        kind: 'setting-mismatch',
+        summary: diffText,
+        settingGroups,
+      },
+    }
+  }
+
+  if (rangeFailure && measuredText) {
+    const minText = formatSettingEngineering(rangeFailure.min, rangeFailure.unit)
+    const maxText = formatSettingEngineering(rangeFailure.max, rangeFailure.unit)
+    const direction = rangeFailure.measuredSI < rangeFailure.min ? '低于' : '高于'
+    const offNote = detectWiredSourceDisabledNotice()
+    const message = `「${rangeFailure.title}」当前实测 ${measuredText}，${direction}本步期望范围（${minText} ~ ${maxText}）。${offNote || '请核对电路元件调节、示波器耦合/时基设置并等待稳态后重新记录。'}`
+    return {
+      message,
+      diagnostic: { kind: 'out-of-range', summary: message },
+    }
+  }
+
+  return { message: '', diagnostic: null }
+}
+
 export function recordTaskReadings(project: Project): boolean {
   taskStore.setState({ bottomTab: 'data', leftTab: 'steps' })
   if (!active(project)) return false
@@ -408,7 +549,11 @@ export function recordTaskReadings(project: Project): boolean {
   }
   const correctCondition = !trial || trialSettingsMatch(trial, snapshot)
   if (trial && !correctCondition && step?.trials && step.trials.length > 1) {
-    taskStore.setState({ notice: `第 ${trial.row} 行需要${trial.label}，请调整后等待读数稳定，再记录。` })
+    const diag = buildFailureDiagnostic({ step, trial, guideMode: state.guideMode })
+    taskStore.setState({
+      notice: diag.message || `第 ${trial.row} 行需要${trial.label}，请调整后等待读数稳定，再记录。`,
+      diagnostic: diag.diagnostic,
+    })
     return false
   }
   const meters = selectedMeters(project, state.selectedSource)
@@ -476,6 +621,7 @@ export function recordTaskReadings(project: Project): boolean {
     return false
   }
   let completionMessage = ''
+  let diagnostic: TaskDiagnostic | null = null
   if (step && required.some((id) => successful.some((capture) => capture.measurePoint === id))) {
     const wiring = step.checkWiring ? freshWiring(project, step) : undefined
     const evidence = {
@@ -497,8 +643,21 @@ export function recordTaskReadings(project: Project): boolean {
         check.ok && correctCondition,
       )
     const completion = check.ok ? completeTaskStep(project, task, step.id, evidence) : check
-    if (completion.ok) task = completion.state
-    completionMessage = `${completion.message}${wiring && !wiring.correct ? wiring.messages.join(' ') : ''}`
+    if (completion.ok) {
+      task = completion.state
+      completionMessage = completion.message
+    } else if (completion.rangeFailure || (trial && !correctCondition)) {
+      const diag = buildFailureDiagnostic({
+        step,
+        trial,
+        rangeFailure: completion.rangeFailure,
+        guideMode: state.guideMode,
+      })
+      diagnostic = diag.diagnostic
+      completionMessage = `${diag.message || completion.message}${wiring && !wiring.correct ? wiring.messages.join(' ') : ''}`
+    } else {
+      completionMessage = `${completion.message}${wiring && !wiring.correct ? wiring.messages.join(' ') : ''}`
+    }
   }
   const nextStep = currentTaskStep(project, task)
   const nextTable = nextStep?.dataTable ?? table?.id ?? state.selectedTable
@@ -530,6 +689,7 @@ export function recordTaskReadings(project: Project): boolean {
     stepCaptures,
     notice: `已记录 ${successful.length} 项：${feedbackEntries.map((entry) => entry.summary).join('；')}。${completionMessage}`,
     noticeDetail: feedbackEntries.map((entry) => entry.detail).join('\n'),
+    diagnostic,
     warnings: sanityWarnings(project, task),
   })
   return true
@@ -576,14 +736,25 @@ export function completeCurrentTaskStep(project: Project): boolean {
       : shouldAdvanceRow
         ? findNextIncompleteRow(project, update.state, nextTable, Math.min(currentRow + 1, nextRows - 1))
         : Math.min(currentRow, nextRows - 1)
+  const pendingForFail = pendingTrial(step, state.task)
+  const failDiag =
+    !update.ok && (update.rangeFailure || pendingForFail)
+      ? buildFailureDiagnostic({
+          step,
+          trial: pendingForFail,
+          rangeFailure: update.rangeFailure,
+          guideMode: state.guideMode,
+        })
+      : { message: '', diagnostic: null }
   taskStore.setState({
     task: update.state,
     focusedStepId: update.ok ? (nextStep?.id ?? project.steps.at(-1)?.id ?? state.focusedStepId) : state.focusedStepId,
     selectedTable: nextTable,
     selectedRow: nextSelectedRow,
     leftTab: 'steps',
-    notice: `${update.message}${wiring && !wiring.correct ? wiring.messages.join(' ') : ''}`,
+    notice: `${failDiag.message || update.message}${wiring && !wiring.correct ? wiring.messages.join(' ') : ''}`,
     noticeDetail: null,
+    diagnostic: update.ok ? null : failDiag.diagnostic,
     warnings: [...new Set([...sanityWarnings(project, update.state), ...(wiring?.messages ?? [])])],
   })
   return update.ok
@@ -678,6 +849,7 @@ export function setTaskGuideMode(mode: GuideMode): void {
   const policy = resolveGuideModePolicy(mode)
   taskStore.setState({
     guideMode: mode,
+    diagnostic: null,
     notice: policy.statusNotice,
   })
 }
@@ -833,6 +1005,7 @@ export function restoreTaskFromSave(project: Project, save: SaveFile, noticeMess
     selectedRow: (pendingTrial(nextStep, restored)?.row ?? 1) - 1,
     selectedSource: 'auto',
     notice: noticeMessage ?? '已恢复存档进度，当前处于断电状态。',
+    diagnostic: null,
     warnings: sanityWarnings(project, restored),
     captures: save.cellCaptures ?? {},
     stepCaptures: save.sequentialReadings ?? {},

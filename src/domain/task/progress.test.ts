@@ -567,4 +567,23 @@ describe('Explicit waveform phase expectations', () => {
     expect(recorded.measurement?.window).toEqual(measured?.window)
     expect(completeTaskStep(steadyProject, createTaskState(steadyProject), 'steady', { snapshot }).ok).toBe(true)
   })
+
+  it('populates structured rangeFailure metadata when measurement falls outside step expect bounds', () => {
+    const bounded = Project.parse({
+      ...project,
+      steps: [{ id: 'measure', text: 'Measure', expects: [{ measurePoint: 'u', min: 3.6, max: 5.4 }] }],
+    })
+    const res = completeTaskStep(bounded, createTaskState(bounded), 'measure', {
+      snapshot: snapshot(wiring, 1.44),
+    })
+    expect(res.ok).toBe(false)
+    expect(res.rangeFailure).toEqual({
+      measurePoint: 'u',
+      title: 'U',
+      measuredSI: 1.44,
+      min: 3.6,
+      max: 5.4,
+      unit: 'V',
+    })
+  })
 })

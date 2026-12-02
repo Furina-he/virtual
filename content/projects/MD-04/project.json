@@ -3,21 +3,91 @@
   "group": "基本放大电路",
   "title": "两级放大电路及负反馈放大电路的研究",
   "type": "basic",
-  "modules": [{ "instanceId": "fb1", "moduleId": "mod-analog-fb", "slot": "SLOT_BOX_L1" }],
-  "allowedInstruments": ["ins-func-gen", "ins-oscilloscope", "ins-ac-millivoltmeter", "ins-multimeter"],
+  "modules": [
+    {
+      "instanceId": "fb1",
+      "moduleId": "mod-analog-fb",
+      "slot": "SLOT_BOX_L1"
+    }
+  ],
+  "allowedInstruments": [
+    "ins-func-gen",
+    "ins-oscilloscope",
+    "ins-ac-millivoltmeter",
+    "ins-multimeter"
+  ],
   "reference": {
     "nets": [
-      ["ins-dc-power.CH1P", "fb1.FB_VCC"],
-      ["ins-dc-power.CH1N", "fb1.FB_GND1", "fb1.FB_GND2", "ins-func-gen.GND"],
-      ["ins-func-gen.CH1", "fb1.FB_US"]
+      [
+        "ins-dc-power.CH1P",
+        "fb1.FB_VCC"
+      ],
+      [
+        "ins-dc-power.CH1N",
+        "fb1.FB_GND1",
+        "fb1.FB_GND2",
+        "ins-func-gen.GND"
+      ],
+      [
+        "ins-func-gen.CH1",
+        "fb1.FB_US"
+      ]
     ],
     "measurePoints": [
-      { "id": "uc1", "kind": "voltage", "mode": "dcv", "between": ["fb1.FB_C1", "fb1.FB_GND1"] },
-      { "id": "uc2", "kind": "voltage", "mode": "dcv", "between": ["fb1.FB_C2", "fb1.FB_GND1"] },
-      { "id": "ui_vpp", "kind": "waveform", "quantity": "vpp", "between": ["fb1.FB_UI", "fb1.FB_GND2"] },
-      { "id": "uo_vpp", "kind": "waveform", "quantity": "vpp", "between": ["fb1.FB_UO", "fb1.FB_GND2"] },
-      { "id": "ui_mv", "kind": "voltage", "mode": "acv", "between": ["fb1.FB_UI", "fb1.FB_GND2"] },
-      { "id": "uo_mv", "kind": "voltage", "mode": "acv", "between": ["fb1.FB_UO", "fb1.FB_GND2"] }
+      {
+        "id": "uc1",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "fb1.FB_C1",
+          "fb1.FB_GND1"
+        ]
+      },
+      {
+        "id": "uc2",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "fb1.FB_C2",
+          "fb1.FB_GND1"
+        ]
+      },
+      {
+        "id": "ui_vpp",
+        "kind": "waveform",
+        "quantity": "vpp",
+        "between": [
+          "fb1.FB_UI",
+          "fb1.FB_GND2"
+        ]
+      },
+      {
+        "id": "uo_vpp",
+        "kind": "waveform",
+        "quantity": "vpp",
+        "between": [
+          "fb1.FB_UO",
+          "fb1.FB_GND2"
+        ]
+      },
+      {
+        "id": "ui_mv",
+        "kind": "voltage",
+        "mode": "acv",
+        "between": [
+          "fb1.FB_UI",
+          "fb1.FB_GND2"
+        ]
+      },
+      {
+        "id": "uo_mv",
+        "kind": "voltage",
+        "mode": "acv",
+        "between": [
+          "fb1.FB_UO",
+          "fb1.FB_GND2"
+        ]
+      }
     ]
   },
   "steps": [
@@ -25,7 +95,12 @@
       "id": "prepare",
       "text": "保持断电，从仪表柜拖出双通道函数信号发生器、双通道数字示波器与交流毫伏表；直流稳压电源 CH1 设 12 V，实验板“电压串联负反馈深度”置“开环 (无反馈)”，“负载电阻 RL”置“带载 (3.3kΩ)”。",
       "measurePoints": [],
-      "dataTable": "fb_compare"
+      "dataTable": "fb_compare",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "fb1.SW_FB": 0,
+        "fb1.SW_RL": 1
+      }
     },
     {
       "id": "wire",
@@ -33,23 +108,66 @@
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "fb_compare",
-      "wiringMeasurePoints": ["ui_vpp", "uo_vpp"]
+      "wiringMeasurePoints": [
+        "ui_vpp",
+        "uo_vpp"
+      ],
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "fb1.SW_FB": 0,
+        "fb1.SW_RL": 1
+      }
     },
     {
       "id": "open_loop",
       "text": "工况 1（开环两级放大，“电压串联负反馈深度” = 开环）：信号源设为 1 kHz、0.03 Vpp 正弦波，上电测录输入 Ui 与同相放大输出 Uo（开环电压增益 Au = Uo / Ui 约 140~220），并观察二级集电极直流电位 UC1 ≈ 6.5 V、UC2 ≈ 7.2 V。",
-      "measurePoints": ["ui_vpp", "uo_vpp"],
-      "dataTable": "fb_compare"
+      "measurePoints": [
+        "ui_vpp",
+        "uo_vpp"
+      ],
+      "dataTable": "fb_compare",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "fb1.SW_FB": 0,
+        "fb1.SW_RL": 1,
+        "ins-func-gen.ch1_wave": "sine",
+        "ins-func-gen.ch1_freq": 1000,
+        "ins-func-gen.ch1_amp": 0.03,
+        "ins-func-gen.ch1_offset": 0
+      }
     },
     {
       "id": "neg_feedback",
       "text": "工况 2（引入电压串联负反馈）：依次切换“电压串联负反馈深度”至“浅负反馈 (Rf=6.8kΩ)”与“深负反馈 (Rf=2.2kΩ)”，并将信号源幅值适当增大至 0.1 Vpp，记录闭环增益 Auf（分别降至约 55 与 21，贴近 1 + Rf/Re1a）；随后将频率提高至 50 kHz 对比开环与闭环高频衰减，验证负反馈展宽通频带。",
-      "measurePoints": ["ui_vpp", "uo_vpp"],
+      "measurePoints": [
+        "ui_vpp",
+        "uo_vpp"
+      ],
       "dataTable": "fb_compare",
       "trials": [
-        { "row": 2, "label": "浅负反馈", "settings": { "fb1.SW_FB": 2 } },
-        { "row": 3, "label": "深负反馈", "settings": { "fb1.SW_FB": 1 } }
-      ]
+        {
+          "row": 2,
+          "label": "浅负反馈",
+          "settings": {
+            "fb1.SW_FB": 2
+          }
+        },
+        {
+          "row": 3,
+          "label": "深负反馈",
+          "settings": {
+            "fb1.SW_FB": 1
+          }
+        }
+      ],
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "fb1.SW_RL": 1,
+        "ins-func-gen.ch1_wave": "sine",
+        "ins-func-gen.ch1_freq": 1000,
+        "ins-func-gen.ch1_amp": 0.1,
+        "ins-func-gen.ch1_offset": 0
+      }
     },
     {
       "id": "analyse",
@@ -65,14 +183,51 @@
       "title": "两级放大器开环与电压串联负反馈增益对比记录（f = 1 kHz, RL = 3.3 kΩ）",
       "rows": 3,
       "columns": [
-        { "id": "fb_mode", "title": "反馈档 (0:开环 1:深反馈 2:浅反馈)", "unit": "" },
-        { "id": "ui_vpp", "title": "输入 Ui Vpp", "unit": "V", "measurePoint": "ui_vpp", "captureSteps": ["open_loop", "neg_feedback"] },
-        { "id": "uo_vpp", "title": "输出 Uo Vpp", "unit": "V", "measurePoint": "uo_vpp", "captureSteps": ["open_loop", "neg_feedback"] },
-        { "id": "gain", "title": "电压增益 Au = Uo/Ui", "unit": "", "computed": "uo_vpp/ui_vpp" }
+        {
+          "id": "fb_mode",
+          "title": "反馈档 (0:开环 1:深反馈 2:浅反馈)",
+          "unit": ""
+        },
+        {
+          "id": "ui_vpp",
+          "title": "输入 Ui Vpp",
+          "unit": "V",
+          "measurePoint": "ui_vpp",
+          "captureSteps": [
+            "open_loop",
+            "neg_feedback"
+          ]
+        },
+        {
+          "id": "uo_vpp",
+          "title": "输出 Uo Vpp",
+          "unit": "V",
+          "measurePoint": "uo_vpp",
+          "captureSteps": [
+            "open_loop",
+            "neg_feedback"
+          ]
+        },
+        {
+          "id": "gain",
+          "title": "电压增益 Au = Uo/Ui",
+          "unit": "",
+          "computed": "uo_vpp/ui_vpp"
+        }
       ],
       "sanity": [
-        { "column": "fb_mode", "min": 0, "max": 2, "message": "依次记录开环(0)、深负反馈(1)与浅负反馈(2)三种状态。" },
-        { "column": "gain", "min": 10, "max": 350, "message": "深反馈闭环增益约 20~24，浅反馈约 48~62，开环增益高于 120。" }
+        {
+          "column": "fb_mode",
+          "min": 0,
+          "max": 2,
+          "message": "依次记录开环(0)、深负反馈(1)与浅负反馈(2)三种状态。"
+        },
+        {
+          "column": "gain",
+          "min": 10,
+          "max": 350,
+          "message": "深反馈闭环增益约 20~24，浅反馈约 48~62，开环增益高于 120。"
+        }
       ]
     }
   ],
@@ -82,7 +237,9 @@
       "title": "不同负反馈深度下两级放大器电压增益对比",
       "table": "fb_compare",
       "x": "fb_mode",
-      "y": ["gain"],
+      "y": [
+        "gain"
+      ],
       "kind": "line"
     }
   ],

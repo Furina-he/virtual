@@ -3,19 +3,76 @@
   "group": "综合性应用实训",
   "title": "用气敏传感器和电压比较器制作烟雾报警器（电子产品线路）",
   "type": "integrated",
-  "modules": [{ "instanceId": "smk1", "moduleId": "mod-app-smoke", "slot": "SLOT_BOX_L1" }],
-  "allowedInstruments": ["ins-multimeter", "ins-oscilloscope"],
+  "modules": [
+    {
+      "instanceId": "smk1",
+      "moduleId": "mod-app-smoke",
+      "slot": "SLOT_BOX_L1"
+    }
+  ],
+  "allowedInstruments": [
+    "ins-multimeter",
+    "ins-oscilloscope"
+  ],
   "reference": {
     "nets": [
-      ["ins-dc-power.V5P", "smk1.SMK_VCC"],
-      ["ins-dc-power.V5N", "smk1.SMK_GND1", "smk1.SMK_GND2", "smk1.SMK_SND_N"]
+      [
+        "ins-dc-power.V5P",
+        "smk1.SMK_VCC"
+      ],
+      [
+        "ins-dc-power.V5N",
+        "smk1.SMK_GND1",
+        "smk1.SMK_GND2",
+        "smk1.SMK_SND_N"
+      ]
     ],
     "measurePoints": [
-      { "id": "u_vs", "kind": "voltage", "mode": "dcv", "between": ["smk1.SMK_VS", "smk1.SMK_GND1"] },
-      { "id": "u_vref", "kind": "voltage", "mode": "dcv", "between": ["smk1.SMK_VREF", "smk1.SMK_GND1"] },
-      { "id": "u_cmp", "kind": "voltage", "mode": "dcv", "between": ["smk1.SMK_CMP", "smk1.SMK_GND1"] },
-      { "id": "u_alm_k", "kind": "voltage", "mode": "dcv", "between": ["smk1.SMK_ALM_K", "smk1.SMK_GND1"] },
-      { "id": "u_buz", "kind": "waveform", "quantity": "vpp", "between": ["smk1.SMK_SND_P", "smk1.SMK_SND_N"] }
+      {
+        "id": "u_vs",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "smk1.SMK_VS",
+          "smk1.SMK_GND1"
+        ]
+      },
+      {
+        "id": "u_vref",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "smk1.SMK_VREF",
+          "smk1.SMK_GND1"
+        ]
+      },
+      {
+        "id": "u_cmp",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "smk1.SMK_CMP",
+          "smk1.SMK_GND1"
+        ]
+      },
+      {
+        "id": "u_alm_k",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "smk1.SMK_ALM_K",
+          "smk1.SMK_GND1"
+        ]
+      },
+      {
+        "id": "u_buz",
+        "kind": "waveform",
+        "quantity": "vpp",
+        "between": [
+          "smk1.SMK_SND_P",
+          "smk1.SMK_SND_N"
+        ]
+      }
     ]
   },
   "steps": [
@@ -23,7 +80,11 @@
       "id": "prepare",
       "text": "保持断电，从仪表柜拖出数字万用表；使用直流电源固定 +5 V 供电，烟雾报警板“模拟烟雾浓度”先置“洁净空气 (0 ppm)”，“报警阈值电位器”置 50%（Vref = 2.50 V）。",
       "measurePoints": [],
-      "dataTable": "smoke_alarm"
+      "dataTable": "smoke_alarm",
+      "settings": {
+        "smk1.SMOKE_PPM": 0,
+        "smk1.VREF_POT": 50
+      }
     },
     {
       "id": "wire",
@@ -31,28 +92,83 @@
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "smoke_alarm",
-      "wiringMeasurePoints": ["u_vs", "u_cmp"]
+      "wiringMeasurePoints": [
+        "u_vs",
+        "u_cmp"
+      ]
     },
     {
       "id": "clean_air",
       "text": "洁净空气待机状态检查：上电核实 0 ppm 下气敏采样电压 Vs ≈ 0.95 V（低于阈值 2.50 V），LM393 输出低电平 Vo < 0.25 V，驱动管截止、报警 LED 熄灭且蜂鸣器静音，记入第 1 行。",
-      "measurePoints": ["u_vs", "u_cmp"],
-      "expect": { "measurePoint": "u_vs", "min": 0.75, "max": 1.2 },
-      "expects": [{ "measurePoint": "u_cmp", "min": -0.05, "max": 0.35 }],
-      "dataTable": "smoke_alarm"
+      "measurePoints": [
+        "u_vs",
+        "u_cmp"
+      ],
+      "expect": {
+        "measurePoint": "u_vs",
+        "min": 0.75,
+        "max": 1.2
+      },
+      "expects": [
+        {
+          "measurePoint": "u_cmp",
+          "min": -0.05,
+          "max": 0.35
+        }
+      ],
+      "dataTable": "smoke_alarm",
+      "settings": {
+        "smk1.SMOKE_PPM": 0,
+        "smk1.VREF_POT": 50
+      }
     },
     {
       "id": "smoke_trigger",
       "text": "烟雾浓度升高声光报警测试：带电将“模拟烟雾浓度”依次切至 200 ppm（Vs ≈ 2.03 V，仍待机）、500 ppm（Vs ≈ 3.10 V > 2.50 V，比较器翻转高电平，LED 点亮且 2.4 kHz 蜂鸣器实时鸣响！）与 1000 ppm（Vs ≈ 3.91 V），记录四档数据；再微调“报警阈值电位器”验证灵敏度阈值可调。",
-      "measurePoints": ["u_vs", "u_cmp"],
-      "expect": { "measurePoint": "u_vs", "min": 2.8, "max": 4.2 },
-      "expects": [{ "measurePoint": "u_cmp", "min": 2.4, "max": 5.0 }],
+      "measurePoints": [
+        "u_vs",
+        "u_cmp"
+      ],
+      "expect": {
+        "measurePoint": "u_vs",
+        "min": 2.8,
+        "max": 4.2
+      },
+      "expects": [
+        {
+          "measurePoint": "u_cmp",
+          "min": 2.4,
+          "max": 5
+        }
+      ],
       "dataTable": "smoke_alarm",
       "trials": [
-        { "row": 2, "label": "烟雾浓度 200 ppm", "settings": { "smk1.SMOKE_PPM": 200 }, "checkRange": false },
-        { "row": 3, "label": "烟雾浓度 500 ppm", "settings": { "smk1.SMOKE_PPM": 500 } },
-        { "row": 4, "label": "烟雾浓度 1000 ppm", "settings": { "smk1.SMOKE_PPM": 1000 } }
-      ]
+        {
+          "row": 2,
+          "label": "烟雾浓度 200 ppm",
+          "settings": {
+            "smk1.SMOKE_PPM": 200
+          },
+          "checkRange": false
+        },
+        {
+          "row": 3,
+          "label": "烟雾浓度 500 ppm",
+          "settings": {
+            "smk1.SMOKE_PPM": 500
+          }
+        },
+        {
+          "row": 4,
+          "label": "烟雾浓度 1000 ppm",
+          "settings": {
+            "smk1.SMOKE_PPM": 1000
+          }
+        }
+      ],
+      "settings": {
+        "smk1.VREF_POT": 50
+      }
     },
     {
       "id": "analyse",
@@ -68,13 +184,45 @@
       "title": "MQ-2 气敏烟雾报警器不同浓度下采样电压 Vs 与比较器输出 Vo 实测表（Vref = 2.50 V）",
       "rows": 4,
       "columns": [
-        { "id": "ppm", "title": "烟雾浓度", "unit": "ppm" },
-        { "id": "u_vs", "title": "气敏电压 Vs", "unit": "V", "measurePoint": "u_vs", "captureSteps": ["clean_air", "smoke_trigger"] },
-        { "id": "u_cmp", "title": "比较器输出 Vo", "unit": "V", "measurePoint": "u_cmp", "captureSteps": ["clean_air", "smoke_trigger"] }
+        {
+          "id": "ppm",
+          "title": "烟雾浓度",
+          "unit": "ppm"
+        },
+        {
+          "id": "u_vs",
+          "title": "气敏电压 Vs",
+          "unit": "V",
+          "measurePoint": "u_vs",
+          "captureSteps": [
+            "clean_air",
+            "smoke_trigger"
+          ]
+        },
+        {
+          "id": "u_cmp",
+          "title": "比较器输出 Vo",
+          "unit": "V",
+          "measurePoint": "u_cmp",
+          "captureSteps": [
+            "clean_air",
+            "smoke_trigger"
+          ]
+        }
       ],
       "sanity": [
-        { "column": "ppm", "min": 0, "max": 1200, "message": "依次记录 0、200、500、1000 ppm 四档浓度。" },
-        { "column": "u_vs", "min": 0.5, "max": 4.5, "message": "烟雾越浓 MQ-2 阻值越小，分压 Vs 单调升高。" }
+        {
+          "column": "ppm",
+          "min": 0,
+          "max": 1200,
+          "message": "依次记录 0、200、500、1000 ppm 四档浓度。"
+        },
+        {
+          "column": "u_vs",
+          "min": 0.5,
+          "max": 4.5,
+          "message": "烟雾越浓 MQ-2 阻值越小，分压 Vs 单调升高。"
+        }
       ]
     }
   ],
@@ -84,7 +232,10 @@
       "title": "MQ-2 烟雾浓度与采样电压 Vs、比较器输出 Vo 响应曲线",
       "table": "smoke_alarm",
       "x": "ppm",
-      "y": ["u_vs", "u_cmp"],
+      "y": [
+        "u_vs",
+        "u_cmp"
+      ],
       "kind": "line"
     }
   ],

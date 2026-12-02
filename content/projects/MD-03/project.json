@@ -3,182 +3,856 @@
   "group": "基本放大电路",
   "title": "单管放大电路的研究",
   "type": "basic",
-  "modules": [{ "instanceId": "amp1", "moduleId": "mod-analog-amp", "slot": "SLOT_BOX_L1" }],
-  "allowedInstruments": ["ins-func-gen", "ins-oscilloscope", "ins-multimeter"],
+  "modules": [
+    {
+      "instanceId": "amp1",
+      "moduleId": "mod-analog-amp",
+      "slot": "SLOT_BOX_L1"
+    }
+  ],
+  "allowedInstruments": [
+    "ins-func-gen",
+    "ins-oscilloscope",
+    "ins-multimeter"
+  ],
   "reference": {
     "nets": [
-      ["ins-dc-power.CH1P", "amp1.AMP_VCC"],
-      ["ins-dc-power.CH1N", "amp1.AMP_GND1", "amp1.AMP_GND2", "ins-func-gen.GND"],
-      ["ins-func-gen.CH1", "amp1.AMP_US"]
+      [
+        "ins-dc-power.CH1P",
+        "amp1.AMP_VCC"
+      ],
+      [
+        "ins-dc-power.CH1N",
+        "amp1.AMP_GND1",
+        "amp1.AMP_GND2",
+        "ins-func-gen.GND"
+      ],
+      [
+        "ins-func-gen.CH1",
+        "amp1.AMP_US"
+      ]
     ],
     "measurePoints": [
-      { "id": "vcc", "kind": "voltage", "mode": "dcv", "between": ["amp1.AMP_VCC", "amp1.AMP_GND1"] },
-      { "id": "ub", "kind": "voltage", "mode": "dcv", "between": ["amp1.AMP_UB", "amp1.AMP_GND1"] },
-      { "id": "uc", "kind": "voltage", "mode": "dcv", "between": ["amp1.AMP_UC", "amp1.AMP_GND1"] },
-      { "id": "ue", "kind": "voltage", "mode": "dcv", "between": ["amp1.AMP_UE", "amp1.AMP_GND1"] },
-      { "id": "us_vpp", "kind": "waveform", "quantity": "vpp", "between": ["amp1.AMP_US", "amp1.AMP_GND2"] },
-      { "id": "ui_vpp", "kind": "waveform", "quantity": "vpp", "between": ["amp1.AMP_UI", "amp1.AMP_GND2"] },
-      { "id": "uo_vpp", "kind": "waveform", "quantity": "vpp", "between": ["amp1.AMP_UO", "amp1.AMP_GND2"] },
-      { "id": "signal_frequency", "kind": "waveform", "quantity": "frequency", "between": ["amp1.AMP_UI", "amp1.AMP_GND2"] },
-      { "id": "collector_frequency", "kind": "waveform", "quantity": "frequency", "between": ["amp1.AMP_UC", "amp1.AMP_GND2"] },
-      { "id": "uc_vpp", "kind": "waveform", "quantity": "vpp", "between": ["amp1.AMP_UC", "amp1.AMP_GND2"] },
-      { "id": "vce_min", "kind": "waveform", "quantity": "min", "between": ["amp1.AMP_UC", "amp1.AMP_UE"] },
-      { "id": "vce_max", "kind": "waveform", "quantity": "max", "between": ["amp1.AMP_UC", "amp1.AMP_UE"] },
-      { "id": "vce_mean", "kind": "waveform", "quantity": "mean", "between": ["amp1.AMP_UC", "amp1.AMP_UE"] }
+      {
+        "id": "vcc",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "amp1.AMP_VCC",
+          "amp1.AMP_GND1"
+        ]
+      },
+      {
+        "id": "ub",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "amp1.AMP_UB",
+          "amp1.AMP_GND1"
+        ]
+      },
+      {
+        "id": "uc",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "amp1.AMP_UC",
+          "amp1.AMP_GND1"
+        ]
+      },
+      {
+        "id": "ue",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "amp1.AMP_UE",
+          "amp1.AMP_GND1"
+        ]
+      },
+      {
+        "id": "us_vpp",
+        "kind": "waveform",
+        "quantity": "vpp",
+        "between": [
+          "amp1.AMP_US",
+          "amp1.AMP_GND2"
+        ]
+      },
+      {
+        "id": "ui_vpp",
+        "kind": "waveform",
+        "quantity": "vpp",
+        "between": [
+          "amp1.AMP_UI",
+          "amp1.AMP_GND2"
+        ]
+      },
+      {
+        "id": "uo_vpp",
+        "kind": "waveform",
+        "quantity": "vpp",
+        "between": [
+          "amp1.AMP_UO",
+          "amp1.AMP_GND2"
+        ]
+      },
+      {
+        "id": "signal_frequency",
+        "kind": "waveform",
+        "quantity": "frequency",
+        "between": [
+          "amp1.AMP_UI",
+          "amp1.AMP_GND2"
+        ]
+      },
+      {
+        "id": "collector_frequency",
+        "kind": "waveform",
+        "quantity": "frequency",
+        "between": [
+          "amp1.AMP_UC",
+          "amp1.AMP_GND2"
+        ]
+      },
+      {
+        "id": "uc_vpp",
+        "kind": "waveform",
+        "quantity": "vpp",
+        "between": [
+          "amp1.AMP_UC",
+          "amp1.AMP_GND2"
+        ]
+      },
+      {
+        "id": "vce_min",
+        "kind": "waveform",
+        "quantity": "min",
+        "between": [
+          "amp1.AMP_UC",
+          "amp1.AMP_UE"
+        ]
+      },
+      {
+        "id": "vce_max",
+        "kind": "waveform",
+        "quantity": "max",
+        "between": [
+          "amp1.AMP_UC",
+          "amp1.AMP_UE"
+        ]
+      },
+      {
+        "id": "vce_mean",
+        "kind": "waveform",
+        "quantity": "mean",
+        "between": [
+          "amp1.AMP_UC",
+          "amp1.AMP_UE"
+        ]
+      }
     ]
   },
   "steps": [
-    { "id": "prepare", "text": "阅读指导和原理图，保持断电；将偏置电位器 RW 设为 22 kΩ、发射极旁路 CE 设为接入；函数信号发生器 CH1、CH2 输出均保持关闭。", "measurePoints": [], "dataTable": "static" },
-    { "id": "wire", "text": "放上函数信号发生器和示波器。电源 CH1 设 12 V 接 +12V / GND；信号源 CH1 接 Us、GND 接另一 GND 孔（两 GND 孔板内相连），先保持输出关闭；静态测量前示波器不接 B/C/E，点击“检查接线”。", "measurePoints": [], "checkWiring": true, "dataTable": "static" },
-    { "id": "static-vcc", "text": "固定直流电压表用 20 V 档、10 MΩ 输入内阻，正端接 +12V、负端接 GND。上电后记录实际 VCC；移动表线前先断电。", "measurePoints": ["vcc"], "dataTable": "static" },
-    { "id": "static-b", "text": "断电并移走原正端表线，将电压表正端接 B、负端接 GND。保持 20 V 档与 10 MΩ，重新上电并记录 UB。", "measurePoints": ["ub"], "dataTable": "static" },
-    { "id": "static-c", "text": "断电后将电压表正端移到 C、负端接 GND，上电并记录 UC。信号源保持关闭，示波器探头保持不接线。", "measurePoints": ["uc"], "dataTable": "static" },
-    { "id": "static-e", "text": "断电后将电压表正端移到 E、负端接 GND，用 20 V 档上电记录 UE。表格将按实测分次电压自动计算 UCE 与 RC 压降法 IC 估算。", "measurePoints": ["ue"], "dataTable": "static", "recordTable": "static" },
+    {
+      "id": "prepare",
+      "text": "阅读指导和原理图，保持断电；将偏置电位器 RW 设为 22 kΩ、发射极旁路 CE 设为接入；函数信号发生器 CH1、CH2 输出均保持关闭。",
+      "measurePoints": [],
+      "dataTable": "static",
+      "settings": {
+        "amp1.RW": 22000
+      }
+    },
+    {
+      "id": "wire",
+      "text": "放上函数信号发生器和示波器。电源 CH1 设 12 V 接 +12V / GND；信号源 CH1 接 Us、GND 接另一 GND 孔（两 GND 孔板内相连），先保持输出关闭；静态测量前示波器不接 B/C/E，点击“检查接线”。",
+      "measurePoints": [],
+      "checkWiring": true,
+      "dataTable": "static",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "ins-func-gen.ch1_on": 0,
+        "amp1.RW": 22000,
+        "amp1.KCE": 1
+      }
+    },
+    {
+      "id": "static-vcc",
+      "text": "固定直流电压表用 20 V 档、10 MΩ 输入内阻，正端接 +12V、负端接 GND。上电后记录实际 VCC；移动表线前先断电。",
+      "measurePoints": [
+        "vcc"
+      ],
+      "dataTable": "static",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "ins-func-gen.ch1_on": 0,
+        "amp1.RW": 22000,
+        "amp1.KCE": 1
+      }
+    },
+    {
+      "id": "static-b",
+      "text": "断电并移走原正端表线，将电压表正端接 B、负端接 GND。保持 20 V 档与 10 MΩ，重新上电并记录 UB。",
+      "measurePoints": [
+        "ub"
+      ],
+      "dataTable": "static",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "ins-func-gen.ch1_on": 0,
+        "amp1.RW": 22000,
+        "amp1.KCE": 1
+      }
+    },
+    {
+      "id": "static-c",
+      "text": "断电后将电压表正端移到 C、负端接 GND，上电并记录 UC。信号源保持关闭，示波器探头保持不接线。",
+      "measurePoints": [
+        "uc"
+      ],
+      "dataTable": "static",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "ins-func-gen.ch1_on": 0,
+        "amp1.RW": 22000,
+        "amp1.KCE": 1
+      }
+    },
+    {
+      "id": "static-e",
+      "text": "断电后将电压表正端移到 E、负端接 GND，用 20 V 档上电记录 UE。表格将按实测分次电压自动计算 UCE 与 RC 压降法 IC 估算。",
+      "measurePoints": [
+        "ue"
+      ],
+      "dataTable": "static",
+      "recordTable": "static",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "ins-func-gen.ch1_on": 0,
+        "amp1.RW": 22000,
+        "amp1.KCE": 1
+      }
+    },
     {
       "id": "gain",
       "text": "断电并拆除固定电压表表线。用导线接通 Uo 与 RL；示波器 CH1 接 Ui、CH2 接 Uo、GND 接 GND（两通道 DC 耦合）。信号源设为正弦 1 kHz、0.1 Vpp、偏置 0 并开启输出，保持 RW=22 kΩ、CE 接入。上电待波形稳定后记录频率与 Ui/Uo Vpp，观察反相放大波形。",
-      "measurePoints": ["signal_frequency", "ui_vpp", "uo_vpp"],
+      "measurePoints": [
+        "signal_frequency",
+        "ui_vpp",
+        "uo_vpp"
+      ],
       "referenceNets": [
-        ["ins-dc-power.CH1P", "amp1.AMP_VCC"],
-        ["ins-dc-power.CH1N", "amp1.AMP_GND1", "amp1.AMP_GND2", "ins-func-gen.GND"],
-        ["ins-func-gen.CH1", "amp1.AMP_US"],
-        ["amp1.AMP_UO", "amp1.AMP_RL"]
+        [
+          "ins-dc-power.CH1P",
+          "amp1.AMP_VCC"
+        ],
+        [
+          "ins-dc-power.CH1N",
+          "amp1.AMP_GND1",
+          "amp1.AMP_GND2",
+          "ins-func-gen.GND"
+        ],
+        [
+          "ins-func-gen.CH1",
+          "amp1.AMP_US"
+        ],
+        [
+          "amp1.AMP_UO",
+          "amp1.AMP_RL"
+        ]
       ],
       "dataTable": "gain",
-      "recordTable": "gain"
+      "recordTable": "gain",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "ins-func-gen.ch1_wave": "sine",
+        "ins-func-gen.ch1_freq": 1000,
+        "ins-func-gen.ch1_amp": 0.1,
+        "ins-func-gen.ch1_offset": 0,
+        "ins-func-gen.ch1_on": 1,
+        "amp1.RW": 22000,
+        "amp1.KCE": 1
+      }
     },
     {
       "id": "ri",
       "text": "断电后将示波器 CH1 改接 Us、CH2 改接 Ui，GND 保持接板地（Uo 与 RL 保持接通）。保持 RW=22 kΩ、CE 接入，信号源改为 5 kHz、0.1 Vpp，示波器建议 20 µs/div。待稳定后记录两端 Vpp 与频率，由串联 5.1 kΩ 电阻估算输入电阻 Ri。",
-      "measurePoints": ["signal_frequency", "us_vpp", "ui_vpp"],
+      "measurePoints": [
+        "signal_frequency",
+        "us_vpp",
+        "ui_vpp"
+      ],
       "referenceNets": [
-        ["ins-dc-power.CH1P", "amp1.AMP_VCC"],
-        ["ins-dc-power.CH1N", "amp1.AMP_GND1", "amp1.AMP_GND2", "ins-func-gen.GND"],
-        ["ins-func-gen.CH1", "amp1.AMP_US"],
-        ["amp1.AMP_UO", "amp1.AMP_RL"]
+        [
+          "ins-dc-power.CH1P",
+          "amp1.AMP_VCC"
+        ],
+        [
+          "ins-dc-power.CH1N",
+          "amp1.AMP_GND1",
+          "amp1.AMP_GND2",
+          "ins-func-gen.GND"
+        ],
+        [
+          "ins-func-gen.CH1",
+          "amp1.AMP_US"
+        ],
+        [
+          "amp1.AMP_UO",
+          "amp1.AMP_RL"
+        ]
       ],
       "dataTable": "ri",
-      "recordTable": "ri"
+      "recordTable": "ri",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "ins-func-gen.ch1_wave": "sine",
+        "ins-func-gen.ch1_freq": 5000,
+        "ins-func-gen.ch1_amp": 0.1,
+        "ins-func-gen.ch1_offset": 0,
+        "ins-func-gen.ch1_on": 1,
+        "amp1.RW": 22000,
+        "amp1.KCE": 1
+      }
     },
-    { "id": "ro-open", "text": "保持 5 kHz、0.1 Vpp、RW=22 kΩ、CE 接入。断电后拆除 Uo 与 RL 短线，将示波器 CH1 接 Ui、CH2 接 Uo。上电记录空载 Ui/Uo 与频率（此时仅接入示波器 1 MΩ 输入电阻，近似空载）。", "measurePoints": ["signal_frequency", "ui_vpp", "uo_vpp"], "dataTable": "ro" },
+    {
+      "id": "ro-open",
+      "text": "保持 5 kHz、0.1 Vpp、RW=22 kΩ、CE 接入。断电后拆除 Uo 与 RL 短线，将示波器 CH1 接 Ui、CH2 接 Uo。上电记录空载 Ui/Uo 与频率（此时仅接入示波器 1 MΩ 输入电阻，近似空载）。",
+      "measurePoints": [
+        "signal_frequency",
+        "ui_vpp",
+        "uo_vpp"
+      ],
+      "dataTable": "ro",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "ins-func-gen.ch1_wave": "sine",
+        "ins-func-gen.ch1_freq": 5000,
+        "ins-func-gen.ch1_amp": 0.1,
+        "ins-func-gen.ch1_offset": 0,
+        "ins-func-gen.ch1_on": 1,
+        "amp1.RW": 22000,
+        "amp1.KCE": 1
+      }
+    },
     {
       "id": "ro-load",
       "text": "断电后用导线重新接通 Uo 与 RL，保持其余设置与示波器接线不变。重新上电记录带载 Ui/Uo 与频率，由 RL=2.4 kΩ 及空载/带载归一化增益计算输出电阻 Ro。",
-      "measurePoints": ["signal_frequency", "ui_vpp", "uo_vpp"],
+      "measurePoints": [
+        "signal_frequency",
+        "ui_vpp",
+        "uo_vpp"
+      ],
       "referenceNets": [
-        ["ins-dc-power.CH1P", "amp1.AMP_VCC"],
-        ["ins-dc-power.CH1N", "amp1.AMP_GND1", "amp1.AMP_GND2", "ins-func-gen.GND"],
-        ["ins-func-gen.CH1", "amp1.AMP_US"],
-        ["amp1.AMP_UO", "amp1.AMP_RL"]
+        [
+          "ins-dc-power.CH1P",
+          "amp1.AMP_VCC"
+        ],
+        [
+          "ins-dc-power.CH1N",
+          "amp1.AMP_GND1",
+          "amp1.AMP_GND2",
+          "ins-func-gen.GND"
+        ],
+        [
+          "ins-func-gen.CH1",
+          "amp1.AMP_US"
+        ],
+        [
+          "amp1.AMP_UO",
+          "amp1.AMP_RL"
+        ]
       ],
       "dataTable": "ro",
-      "recordTable": "ro"
+      "recordTable": "ro",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "ins-func-gen.ch1_wave": "sine",
+        "ins-func-gen.ch1_freq": 5000,
+        "ins-func-gen.ch1_amp": 0.1,
+        "ins-func-gen.ch1_offset": 0,
+        "ins-func-gen.ch1_on": 1,
+        "amp1.RW": 22000,
+        "amp1.KCE": 1
+      }
     },
     {
       "id": "cutoff",
       "text": "断电后将示波器 CH1 接 C、CH2 接 E、GND 保持接板地（切勿把地夹接 E），保持 Uo 与 RL 接通。两通道 DC 耦合，建议 CH1 用 2 V/div（-3 div 位移）、CH2 用 1 V/div 防止显示截断。信号源设 1 kHz、2 Vpp，RW 调至 100 kΩ、CE 接入；上电待稳定后记录 C 频率/Vpp 及同步差分 VCE 极值与均值，观察截止失真平顶。",
-      "measurePoints": ["collector_frequency", "uc_vpp", "vce_min", "vce_max", "vce_mean"],
-      "referenceNets": [
-        ["ins-dc-power.CH1P", "amp1.AMP_VCC"],
-        ["ins-dc-power.CH1N", "amp1.AMP_GND1", "amp1.AMP_GND2", "ins-func-gen.GND"],
-        ["ins-func-gen.CH1", "amp1.AMP_US"],
-        ["amp1.AMP_UO", "amp1.AMP_RL"]
+      "measurePoints": [
+        "collector_frequency",
+        "uc_vpp",
+        "vce_min",
+        "vce_max",
+        "vce_mean"
       ],
-      "dataTable": "distortion"
+      "referenceNets": [
+        [
+          "ins-dc-power.CH1P",
+          "amp1.AMP_VCC"
+        ],
+        [
+          "ins-dc-power.CH1N",
+          "amp1.AMP_GND1",
+          "amp1.AMP_GND2",
+          "ins-func-gen.GND"
+        ],
+        [
+          "ins-func-gen.CH1",
+          "amp1.AMP_US"
+        ],
+        [
+          "amp1.AMP_UO",
+          "amp1.AMP_RL"
+        ]
+      ],
+      "dataTable": "distortion",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "ins-func-gen.ch1_wave": "sine",
+        "ins-func-gen.ch1_freq": 1000,
+        "ins-func-gen.ch1_amp": 2,
+        "ins-func-gen.ch1_offset": 0,
+        "ins-func-gen.ch1_on": 1,
+        "amp1.RW": 100000,
+        "amp1.KCE": 1
+      }
     },
     {
       "id": "saturation",
       "text": "保持 CH1 接 C、CH2 接 E、GND 接板地及 Uo–RL 负载接通，两通道保持 DC 耦合。信号源改为 1 kHz、1 Vpp，RW 调至 18 kΩ、CE 接入。待波形稳定后观察饱和削顶并记录 C 频率/Vpp 与同步差分 VCE 各量。",
-      "measurePoints": ["collector_frequency", "uc_vpp", "vce_min", "vce_max", "vce_mean"],
+      "measurePoints": [
+        "collector_frequency",
+        "uc_vpp",
+        "vce_min",
+        "vce_max",
+        "vce_mean"
+      ],
       "referenceNets": [
-        ["ins-dc-power.CH1P", "amp1.AMP_VCC"],
-        ["ins-dc-power.CH1N", "amp1.AMP_GND1", "amp1.AMP_GND2", "ins-func-gen.GND"],
-        ["ins-func-gen.CH1", "amp1.AMP_US"],
-        ["amp1.AMP_UO", "amp1.AMP_RL"]
+        [
+          "ins-dc-power.CH1P",
+          "amp1.AMP_VCC"
+        ],
+        [
+          "ins-dc-power.CH1N",
+          "amp1.AMP_GND1",
+          "amp1.AMP_GND2",
+          "ins-func-gen.GND"
+        ],
+        [
+          "ins-func-gen.CH1",
+          "amp1.AMP_US"
+        ],
+        [
+          "amp1.AMP_UO",
+          "amp1.AMP_RL"
+        ]
       ],
       "dataTable": "distortion",
-      "recordTable": "distortion"
+      "recordTable": "distortion",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "ins-func-gen.ch1_wave": "sine",
+        "ins-func-gen.ch1_freq": 1000,
+        "ins-func-gen.ch1_amp": 1,
+        "ins-func-gen.ch1_offset": 0,
+        "ins-func-gen.ch1_on": 1,
+        "amp1.RW": 18000,
+        "amp1.KCE": 1
+      }
     },
-    { "id": "analyse", "text": "断电并核对五张数据表，总结幅值增益与反相特性、输入/输出电阻幅度法测量与仪表加载影响，以及截止/饱和失真与示波器显示截断的区别，完成思考题。", "measurePoints": [], "dataTable": "distortion", "recordTable": "distortion" }
+    {
+      "id": "analyse",
+      "text": "断电并核对五张数据表，总结幅值增益与反相特性、输入/输出电阻幅度法测量与仪表加载影响，以及截止/饱和失真与示波器显示截断的区别，完成思考题。",
+      "measurePoints": [],
+      "dataTable": "distortion",
+      "recordTable": "distortion"
+    }
   ],
   "dataTables": [
     {
-      "id": "static", "title": "静态工作点记录", "rows": 1,
+      "id": "static",
+      "title": "静态工作点记录",
+      "rows": 1,
       "columns": [
-        { "id": "vcc", "title": "VCC", "unit": "V", "measurePoint": "vcc", "captureSteps": ["static-vcc"] },
-        { "id": "ub", "title": "UB", "unit": "V", "measurePoint": "ub", "captureSteps": ["static-b"] },
-        { "id": "uc", "title": "UC", "unit": "V", "measurePoint": "uc", "captureSteps": ["static-c"] },
-        { "id": "ue", "title": "UE", "unit": "V", "measurePoint": "ue", "captureSteps": ["static-e"] },
-        { "id": "uce", "title": "UCE计算", "unit": "V", "computed": "uc-ue" },
-        { "id": "ic_est", "title": "IC压降法估算", "unit": "A", "computed": "(vcc-uc)/2400" }
+        {
+          "id": "vcc",
+          "title": "VCC",
+          "unit": "V",
+          "measurePoint": "vcc",
+          "captureSteps": [
+            "static-vcc"
+          ]
+        },
+        {
+          "id": "ub",
+          "title": "UB",
+          "unit": "V",
+          "measurePoint": "ub",
+          "captureSteps": [
+            "static-b"
+          ]
+        },
+        {
+          "id": "uc",
+          "title": "UC",
+          "unit": "V",
+          "measurePoint": "uc",
+          "captureSteps": [
+            "static-c"
+          ]
+        },
+        {
+          "id": "ue",
+          "title": "UE",
+          "unit": "V",
+          "measurePoint": "ue",
+          "captureSteps": [
+            "static-e"
+          ]
+        },
+        {
+          "id": "uce",
+          "title": "UCE计算",
+          "unit": "V",
+          "computed": "uc-ue"
+        },
+        {
+          "id": "ic_est",
+          "title": "IC压降法估算",
+          "unit": "A",
+          "computed": "(vcc-uc)/2400"
+        }
       ],
       "sanity": [
-        { "column": "vcc", "min": 11.5, "max": 12.5, "message": "本实验建议12 V供电。请记录实际读数，检查源设置和电源正负线。" },
-        { "column": "ub", "min": 0, "max": 12.5, "message": "UB超出本实验供电范围，检查B点与参考地、极性和电压表量程。" },
-        { "column": "uc", "min": 0, "max": 12.5, "message": "UC超出本实验供电范围，确认测C点而非Uo，检查极性与参考地。" },
-        { "column": "ue", "min": 0, "max": 12.5, "message": "UE超出本实验供电范围，检查E点、地线与量程。" }
+        {
+          "column": "vcc",
+          "min": 11.5,
+          "max": 12.5,
+          "message": "本实验建议12 V供电。请记录实际读数，检查源设置和电源正负线。"
+        },
+        {
+          "column": "ub",
+          "min": 0,
+          "max": 12.5,
+          "message": "UB超出本实验供电范围，检查B点与参考地、极性和电压表量程。"
+        },
+        {
+          "column": "uc",
+          "min": 0,
+          "max": 12.5,
+          "message": "UC超出本实验供电范围，确认测C点而非Uo，检查极性与参考地。"
+        },
+        {
+          "column": "ue",
+          "min": 0,
+          "max": 12.5,
+          "message": "UE超出本实验供电范围，检查E点、地线与量程。"
+        }
       ]
     },
     {
-      "id": "gain", "title": "带载幅值增益记录", "rows": 1,
+      "id": "gain",
+      "title": "带载幅值增益记录",
+      "rows": 1,
       "columns": [
-        { "id": "frequency", "title": "频率", "unit": "Hz", "measurePoint": "signal_frequency", "captureSteps": ["gain"] },
-        { "id": "ui_vpp", "title": "Ui Vpp", "unit": "V", "measurePoint": "ui_vpp", "captureSteps": ["gain"] },
-        { "id": "uo_vpp", "title": "Uo Vpp", "unit": "V", "measurePoint": "uo_vpp", "captureSteps": ["gain"] },
-        { "id": "au", "title": "幅值增益", "computed": "uo_vpp/ui_vpp" }
+        {
+          "id": "frequency",
+          "title": "频率",
+          "unit": "Hz",
+          "measurePoint": "signal_frequency",
+          "captureSteps": [
+            "gain"
+          ]
+        },
+        {
+          "id": "ui_vpp",
+          "title": "Ui Vpp",
+          "unit": "V",
+          "measurePoint": "ui_vpp",
+          "captureSteps": [
+            "gain"
+          ]
+        },
+        {
+          "id": "uo_vpp",
+          "title": "Uo Vpp",
+          "unit": "V",
+          "measurePoint": "uo_vpp",
+          "captureSteps": [
+            "gain"
+          ]
+        },
+        {
+          "id": "au",
+          "title": "幅值增益",
+          "computed": "uo_vpp/ui_vpp"
+        }
       ],
       "sanity": [
-        { "column": "frequency", "min": 950, "max": 1050, "message": "增益记录采用1 kHz小信号条件。请核对真实频率与示波器接线。" },
-        { "column": "ui_vpp", "min": 0.0001, "max": 0.1, "message": "Ui可能未接入或已偏离小信号条件。先检查信号输出、输入幅值与实际波形，不用固定增益替代。" }
+        {
+          "column": "frequency",
+          "min": 950,
+          "max": 1050,
+          "message": "增益记录采用1 kHz小信号条件。请核对真实频率与示波器接线。"
+        },
+        {
+          "column": "ui_vpp",
+          "min": 0.0001,
+          "max": 0.1,
+          "message": "Ui可能未接入或已偏离小信号条件。先检查信号输出、输入幅值与实际波形，不用固定增益替代。"
+        }
       ]
     },
     {
-      "id": "ri", "title": "输入电阻幅度法估算", "rows": 1,
+      "id": "ri",
+      "title": "输入电阻幅度法估算",
+      "rows": 1,
       "columns": [
-        { "id": "frequency", "title": "频率", "unit": "Hz", "measurePoint": "signal_frequency", "captureSteps": ["ri"] },
-        { "id": "us_vpp", "title": "Us Vpp", "unit": "V", "measurePoint": "us_vpp", "captureSteps": ["ri"] },
-        { "id": "ui_vpp", "title": "Ui Vpp", "unit": "V", "measurePoint": "ui_vpp", "captureSteps": ["ri"] },
-        { "id": "ri_est", "title": "Ri幅度法估算", "unit": "Ω", "computed": "5100*ui_vpp/(us_vpp-ui_vpp)" }
+        {
+          "id": "frequency",
+          "title": "频率",
+          "unit": "Hz",
+          "measurePoint": "signal_frequency",
+          "captureSteps": [
+            "ri"
+          ]
+        },
+        {
+          "id": "us_vpp",
+          "title": "Us Vpp",
+          "unit": "V",
+          "measurePoint": "us_vpp",
+          "captureSteps": [
+            "ri"
+          ]
+        },
+        {
+          "id": "ui_vpp",
+          "title": "Ui Vpp",
+          "unit": "V",
+          "measurePoint": "ui_vpp",
+          "captureSteps": [
+            "ri"
+          ]
+        },
+        {
+          "id": "ri_est",
+          "title": "Ri幅度法估算",
+          "unit": "Ω",
+          "computed": "5100*ui_vpp/(us_vpp-ui_vpp)"
+        }
       ],
       "sanity": [
-        { "column": "frequency", "min": 4750, "max": 5250, "message": "Ri幅度法记录建议5 kHz，以减小耦合和旁路容抗影响；结果仍不等于全频带复阻抗。" },
-        { "column": "ri_est", "min": 0, "max": 1000000, "message": "Ri估算无物理意义，检查Us是否大于Ui、同频条件、测量插孔和地线。" }
+        {
+          "column": "frequency",
+          "min": 4750,
+          "max": 5250,
+          "message": "Ri幅度法记录建议5 kHz，以减小耦合和旁路容抗影响；结果仍不等于全频带复阻抗。"
+        },
+        {
+          "column": "ri_est",
+          "min": 0,
+          "max": 1000000,
+          "message": "Ri估算无物理意义，检查Us是否大于Ui、同频条件、测量插孔和地线。"
+        }
       ]
     },
     {
-      "id": "ro", "title": "空载与带载输出电阻估算", "rows": 1,
+      "id": "ro",
+      "title": "空载与带载输出电阻估算",
+      "rows": 1,
       "columns": [
-        { "id": "frequency_open", "title": "空载频率", "unit": "Hz", "measurePoint": "signal_frequency", "captureSteps": ["ro-open"] },
-        { "id": "ui_open_vpp", "title": "空载Ui Vpp", "unit": "V", "measurePoint": "ui_vpp", "captureSteps": ["ro-open"] },
-        { "id": "uo_open_vpp", "title": "空载Uo Vpp", "unit": "V", "measurePoint": "uo_vpp", "captureSteps": ["ro-open"] },
-        { "id": "frequency_load", "title": "带载频率", "unit": "Hz", "measurePoint": "signal_frequency", "captureSteps": ["ro-load"] },
-        { "id": "ui_load_vpp", "title": "带载Ui Vpp", "unit": "V", "measurePoint": "ui_vpp", "captureSteps": ["ro-load"] },
-        { "id": "uo_load_vpp", "title": "带载Uo Vpp", "unit": "V", "measurePoint": "uo_vpp", "captureSteps": ["ro-load"] },
-        { "id": "ro_est", "title": "Ro归一化估算", "unit": "Ω", "computed": "2400*(uo_open_vpp/ui_open_vpp/(uo_load_vpp/ui_load_vpp)-1)" }
+        {
+          "id": "frequency_open",
+          "title": "空载频率",
+          "unit": "Hz",
+          "measurePoint": "signal_frequency",
+          "captureSteps": [
+            "ro-open"
+          ]
+        },
+        {
+          "id": "ui_open_vpp",
+          "title": "空载Ui Vpp",
+          "unit": "V",
+          "measurePoint": "ui_vpp",
+          "captureSteps": [
+            "ro-open"
+          ]
+        },
+        {
+          "id": "uo_open_vpp",
+          "title": "空载Uo Vpp",
+          "unit": "V",
+          "measurePoint": "uo_vpp",
+          "captureSteps": [
+            "ro-open"
+          ]
+        },
+        {
+          "id": "frequency_load",
+          "title": "带载频率",
+          "unit": "Hz",
+          "measurePoint": "signal_frequency",
+          "captureSteps": [
+            "ro-load"
+          ]
+        },
+        {
+          "id": "ui_load_vpp",
+          "title": "带载Ui Vpp",
+          "unit": "V",
+          "measurePoint": "ui_vpp",
+          "captureSteps": [
+            "ro-load"
+          ]
+        },
+        {
+          "id": "uo_load_vpp",
+          "title": "带载Uo Vpp",
+          "unit": "V",
+          "measurePoint": "uo_vpp",
+          "captureSteps": [
+            "ro-load"
+          ]
+        },
+        {
+          "id": "ro_est",
+          "title": "Ro归一化估算",
+          "unit": "Ω",
+          "computed": "2400*(uo_open_vpp/ui_open_vpp/(uo_load_vpp/ui_load_vpp)-1)"
+        }
       ],
       "sanity": [
-        { "column": "frequency_open", "min": 4750, "max": 5250, "message": "Ro空载记录应保持5 kHz与小信号条件。" },
-        { "column": "frequency_load", "min": 4750, "max": 5250, "message": "Ro带载记录应与空载保持同一频率、RW和CE设置。" },
-        { "column": "ro_est", "min": 100, "max": 100000, "message": "Ro估算异常。检查Uo与RL外接线是否按阶段断开/接通，输入是否稳定，勿把两列填成同一次测量。" }
+        {
+          "column": "frequency_open",
+          "min": 4750,
+          "max": 5250,
+          "message": "Ro空载记录应保持5 kHz与小信号条件。"
+        },
+        {
+          "column": "frequency_load",
+          "min": 4750,
+          "max": 5250,
+          "message": "Ro带载记录应与空载保持同一频率、RW和CE设置。"
+        },
+        {
+          "column": "ro_est",
+          "min": 100,
+          "max": 100000,
+          "message": "Ro估算异常。检查Uo与RL外接线是否按阶段断开/接通，输入是否稳定，勿把两列填成同一次测量。"
+        }
       ]
     },
     {
-      "id": "distortion", "title": "截止与饱和失真观察", "rows": 1,
+      "id": "distortion",
+      "title": "截止与饱和失真观察",
+      "rows": 1,
       "columns": [
-        { "id": "frequency_cutoff", "title": "截止C频率", "unit": "Hz", "measurePoint": "collector_frequency", "captureSteps": ["cutoff"] },
-        { "id": "vce_cutoff_min", "title": "截止VCE最小", "unit": "V", "measurePoint": "vce_min", "captureSteps": ["cutoff"] },
-        { "id": "vce_cutoff_max", "title": "截止VCE最大", "unit": "V", "measurePoint": "vce_max", "captureSteps": ["cutoff"] },
-        { "id": "vce_cutoff_mean", "title": "截止VCE均值", "unit": "V", "measurePoint": "vce_mean", "captureSteps": ["cutoff"] },
-        { "id": "uc_cutoff_vpp", "title": "截止C Vpp", "unit": "V", "measurePoint": "uc_vpp", "captureSteps": ["cutoff"] },
-        { "id": "frequency_saturation", "title": "饱和C频率", "unit": "Hz", "measurePoint": "collector_frequency", "captureSteps": ["saturation"] },
-        { "id": "vce_saturation_min", "title": "饱和VCE最小", "unit": "V", "measurePoint": "vce_min", "captureSteps": ["saturation"] },
-        { "id": "vce_saturation_max", "title": "饱和VCE最大", "unit": "V", "measurePoint": "vce_max", "captureSteps": ["saturation"] },
-        { "id": "vce_saturation_mean", "title": "饱和VCE均值", "unit": "V", "measurePoint": "vce_mean", "captureSteps": ["saturation"] },
-        { "id": "uc_saturation_vpp", "title": "饱和C Vpp", "unit": "V", "measurePoint": "uc_vpp", "captureSteps": ["saturation"] }
+        {
+          "id": "frequency_cutoff",
+          "title": "截止C频率",
+          "unit": "Hz",
+          "measurePoint": "collector_frequency",
+          "captureSteps": [
+            "cutoff"
+          ]
+        },
+        {
+          "id": "vce_cutoff_min",
+          "title": "截止VCE最小",
+          "unit": "V",
+          "measurePoint": "vce_min",
+          "captureSteps": [
+            "cutoff"
+          ]
+        },
+        {
+          "id": "vce_cutoff_max",
+          "title": "截止VCE最大",
+          "unit": "V",
+          "measurePoint": "vce_max",
+          "captureSteps": [
+            "cutoff"
+          ]
+        },
+        {
+          "id": "vce_cutoff_mean",
+          "title": "截止VCE均值",
+          "unit": "V",
+          "measurePoint": "vce_mean",
+          "captureSteps": [
+            "cutoff"
+          ]
+        },
+        {
+          "id": "uc_cutoff_vpp",
+          "title": "截止C Vpp",
+          "unit": "V",
+          "measurePoint": "uc_vpp",
+          "captureSteps": [
+            "cutoff"
+          ]
+        },
+        {
+          "id": "frequency_saturation",
+          "title": "饱和C频率",
+          "unit": "Hz",
+          "measurePoint": "collector_frequency",
+          "captureSteps": [
+            "saturation"
+          ]
+        },
+        {
+          "id": "vce_saturation_min",
+          "title": "饱和VCE最小",
+          "unit": "V",
+          "measurePoint": "vce_min",
+          "captureSteps": [
+            "saturation"
+          ]
+        },
+        {
+          "id": "vce_saturation_max",
+          "title": "饱和VCE最大",
+          "unit": "V",
+          "measurePoint": "vce_max",
+          "captureSteps": [
+            "saturation"
+          ]
+        },
+        {
+          "id": "vce_saturation_mean",
+          "title": "饱和VCE均值",
+          "unit": "V",
+          "measurePoint": "vce_mean",
+          "captureSteps": [
+            "saturation"
+          ]
+        },
+        {
+          "id": "uc_saturation_vpp",
+          "title": "饱和C Vpp",
+          "unit": "V",
+          "measurePoint": "uc_vpp",
+          "captureSteps": [
+            "saturation"
+          ]
+        }
       ],
       "sanity": [
-        { "column": "frequency_cutoff", "min": 950, "max": 1050, "message": "截止观察采用1 kHz大信号。确认不是停采、GND耦合或信号源未输出。" },
-        { "column": "frequency_saturation", "min": 950, "max": 1050, "message": "饱和观察采用1 kHz大信号，保持真实RL负载和DC耦合。" }
+        {
+          "column": "frequency_cutoff",
+          "min": 950,
+          "max": 1050,
+          "message": "截止观察采用1 kHz大信号。确认不是停采、GND耦合或信号源未输出。"
+        },
+        {
+          "column": "frequency_saturation",
+          "min": 950,
+          "max": 1050,
+          "message": "饱和观察采用1 kHz大信号，保持真实RL负载和DC耦合。"
+        }
       ]
     }
   ],

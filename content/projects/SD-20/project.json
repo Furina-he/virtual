@@ -3,21 +3,75 @@
   "group": "综合性应用仿真实训项目",
   "title": "秒脉冲信号发生器",
   "type": "integrated",
-  "modules": [{ "instanceId": "sec1", "moduleId": "mod-app-second-pulse", "slot": "SLOT_BOX_L1" }],
-  "allowedInstruments": ["ins-oscilloscope", "ins-multimeter"],
+  "modules": [
+    {
+      "instanceId": "sec1",
+      "moduleId": "mod-app-second-pulse",
+      "slot": "SLOT_BOX_L1"
+    }
+  ],
+  "allowedInstruments": [
+    "ins-oscilloscope",
+    "ins-multimeter"
+  ],
   "reference": {
     "nets": [
-      ["ins-dc-power.V5P", "sec1.VCC"],
-      ["ins-dc-power.V5N", "sec1.GND"],
-      ["sec1.XTAL_OUT", "sec1.C4060_PHI"],
-      ["sec1.K_MR", "sec1.C4060_MR"],
-      ["sec1.C4060_Q14", "sec1.FF_CP"],
-      ["sec1.FF_NQ", "sec1.FF_D"]
+      [
+        "ins-dc-power.V5P",
+        "sec1.VCC"
+      ],
+      [
+        "ins-dc-power.V5N",
+        "sec1.GND"
+      ],
+      [
+        "sec1.XTAL_OUT",
+        "sec1.C4060_PHI"
+      ],
+      [
+        "sec1.K_MR",
+        "sec1.C4060_MR"
+      ],
+      [
+        "sec1.C4060_Q14",
+        "sec1.FF_CP"
+      ],
+      [
+        "sec1.FF_NQ",
+        "sec1.FF_D"
+      ]
     ],
     "measurePoints": [
-      { "id": "f_q12", "kind": "waveform", "quantity": "frequency", "minCycles": 2, "between": ["sec1.C4060_Q12", "sec1.GND"] },
-      { "id": "f_q14", "kind": "waveform", "quantity": "frequency", "minCycles": 2, "between": ["sec1.C4060_Q14", "sec1.GND"] },
-      { "id": "f_1hz", "kind": "waveform", "quantity": "frequency", "minCycles": 2, "between": ["sec1.FF_Q", "sec1.GND"] }
+      {
+        "id": "f_q12",
+        "kind": "waveform",
+        "quantity": "frequency",
+        "minCycles": 2,
+        "between": [
+          "sec1.C4060_Q12",
+          "sec1.GND"
+        ]
+      },
+      {
+        "id": "f_q14",
+        "kind": "waveform",
+        "quantity": "frequency",
+        "minCycles": 2,
+        "between": [
+          "sec1.C4060_Q14",
+          "sec1.GND"
+        ]
+      },
+      {
+        "id": "f_1hz",
+        "kind": "waveform",
+        "quantity": "frequency",
+        "minCycles": 2,
+        "between": [
+          "sec1.FF_Q",
+          "sec1.GND"
+        ]
+      }
     ]
   },
   "steps": [
@@ -36,16 +90,29 @@
     },
     {
       "id": "verify_chain",
-      "text": "将示波器 CH1 接“Q14 (2 Hz)”、CH2 接“1 Hz 秒脉冲 Q”、GND 接“公共地 GND”（关闭示波器内置信号源，设时基 500 ms/div）；上电观察实时 1 Hz 秒脉冲 LED 以每秒一次节奏规律闪烁，实测 f_Q14 ≈ 2.00 Hz、f_1Hz ≈ 1.00 Hz，记录数据。",
-      "measurePoints": ["f_q14", "f_1hz"],
-      "expect": { "measurePoint": "f_1hz", "min": 0.94, "max": 1.06 },
+      "text": "将示波器 CH1 接“Q14 (2 Hz)”、CH2 接“1 Hz 秒脉冲 Q”、GND 接“公共地 GND”（设时基 500 ms/div）；上电观察实时 1 Hz 秒脉冲 LED 以每秒一次节奏规律闪烁，实测 f_Q14 ≈ 2.00 Hz、f_1Hz ≈ 1.00 Hz，记录数据。",
+      "measurePoints": [
+        "f_q14",
+        "f_1hz"
+      ],
+      "expect": {
+        "measurePoint": "f_1hz",
+        "min": 0.94,
+        "max": 1.06
+      },
       "recordTable": "sec_test",
-      "dataTable": "sec_test"
+      "dataTable": "sec_test",
+      "settings": {
+        "sec1.SW_MR": 0
+      }
     },
     {
       "id": "mr_check",
       "text": "可切换“CD4060 清零开关 MR”至“清零复位 (1)”验证分频链立即停振清零，复归“正常分频 (0)”恢复 1 Hz 脉冲输出；断电并完成思考题。",
-      "measurePoints": ["f_q14", "f_1hz"],
+      "measurePoints": [
+        "f_q14",
+        "f_1hz"
+      ],
       "dataTable": "sec_test"
     }
   ],
@@ -55,12 +122,44 @@
       "title": "32768 Hz 晶振分频链与 1 Hz 秒脉冲测量记录",
       "rows": 2,
       "columns": [
-        { "id": "f_q12", "title": "Q12 (2^12 分频)", "unit": "Hz", "measurePoint": "f_q12", "captureSteps": ["verify_chain", "mr_check"] },
-        { "id": "f_q14", "title": "Q14 (2^14 分频)", "unit": "Hz", "measurePoint": "f_q14", "captureSteps": ["verify_chain", "mr_check"] },
-        { "id": "f_1hz", "title": "74LS74 输出 f_1Hz", "unit": "Hz", "measurePoint": "f_1hz", "captureSteps": ["verify_chain", "mr_check"] }
+        {
+          "id": "f_q12",
+          "title": "Q12 (2^12 分频)",
+          "unit": "Hz",
+          "measurePoint": "f_q12",
+          "captureSteps": [
+            "verify_chain",
+            "mr_check"
+          ]
+        },
+        {
+          "id": "f_q14",
+          "title": "Q14 (2^14 分频)",
+          "unit": "Hz",
+          "measurePoint": "f_q14",
+          "captureSteps": [
+            "verify_chain",
+            "mr_check"
+          ]
+        },
+        {
+          "id": "f_1hz",
+          "title": "74LS74 输出 f_1Hz",
+          "unit": "Hz",
+          "measurePoint": "f_1hz",
+          "captureSteps": [
+            "verify_chain",
+            "mr_check"
+          ]
+        }
       ],
       "sanity": [
-        { "column": "f_1hz", "min": 0.8, "max": 1.2, "message": "正常分频下秒脉冲输出频率应严格为 1.00 Hz。" }
+        {
+          "column": "f_1hz",
+          "min": 0.8,
+          "max": 1.2,
+          "message": "正常分频下秒脉冲输出频率应严格为 1.00 Hz。"
+        }
       ]
     }
   ],

@@ -207,16 +207,160 @@ describe('step-guide 语义化引导与真机实测 Bug 回归', () => {
     expect(peakDefaultGuide.action.kind).toBe('adjust-instrument')
     expect(peakDefaultGuide.settingIssues[0]?.message).toContain('3 V')
 
+    const fg = instrumentCatalog.find((entry) => entry.id === 'ins-func-gen')
+    if (!fg) throw new Error('Missing ins-func-gen')
     const peak3VGuide = deriveStepGuide({
       project,
       taskState: peakState,
       checkInput: peakInput,
       instrumentCatalog,
       powered: false,
-      instrumentSettings: { millivolt1: { ...getInstrumentDefaults(mv), range: 'r3v' } },
+      instrumentSettings: {
+        millivolt1: { ...getInstrumentDefaults(mv), range: 'r3v' },
+        generator1: getInstrumentDefaults(fg),
+      },
     })
     expect(peak3VGuide.settingIssues).toEqual([])
-    expect(peak3VGuide.action.kind).toBe('power-on')
+    // 量程就绪后，继续引导将函数信号发生器频率从默认 1 kHz 调至谐振点 5033 Hz
+    expect(peak3VGuide.action.kind).toBe('adjust-instrument')
+    expect(peak3VGuide.action.settingGroup?.instanceId).toBe('generator1')
+    expect(peak3VGuide.action.settingGroup?.diffs.map((d) => d.key)).toEqual(['ch1_freq'])
+
+    const peakReadyGuide = deriveStepGuide({
+      project,
+      taskState: peakState,
+      checkInput: peakInput,
+      instrumentCatalog,
+      powered: false,
+      instrumentSettings: {
+        millivolt1: { ...getInstrumentDefaults(mv), range: 'r3v' },
+        generator1: { ...getInstrumentDefaults(fg), ch1_wave: 0, ch1_freq: 5033, ch1_amp: 2, ch1_offset: 0 },
+      },
+    })
+    expect(peakReadyGuide.targetSettingIssues).toEqual([])
+    expect(peakReadyGuide.action.kind).toBe('power-on')
+  })
+
+  it('MD-14：引导模式在接线并上电后逐步提示调节 ±12 V 电源与信号发生器参数（不断电热调），第 3 步摘要完整无截断', () => {
+    const project = findProject('MD-14')
+    const dcIns = instrumentCatalog.find((e) => e.id === 'ins-dc-power')
+    const fgIns = instrumentCatalog.find((e) => e.id === 'ins-func-gen')
+    const scopeIns = instrumentCatalog.find((e) => e.id === 'ins-oscilloscope')
+    if (!dcIns || !fgIns || !scopeIns) throw new Error('Missing instruments for MD-14')
+
+    // 1. 第 2 步（integrator）：接好主电路与示波器 CH1/CH2 并已上电，但电源 CH1 仍在默认 6 V、信号源仍在默认正弦 1 kHz 2 Vpp
+    const s2State = { ...createTaskState(project), completedSteps: ['prepare'] }
+    const s2Wires = [
+      { id: 'w1', a: 'ins-dc-power.CH1P', b: 'oa1.OA_VP' },
+      { id: 'w2', a: 'ins-dc-power.CH1N', b: 'ins-dc-power.CH2P' },
+      { id: 'w3', a: 'ins-dc-power.CH1N', b: 'oa1.OA_GND1' },
+      { id: 'w4', a: 'oa1.OA_GND1', b: 'oa1.OA_GND2' },
+      { id: 'w5', a: 'oa1.OA_GND2', b: 'oa1.OA1_PIN' },
+      { id: 'w6', a: 'oa1.OA_GND2', b: 'generator1.GND' },
+      { id: 'w7', a: 'ins-dc-power.CH2N', b: 'oa1.OA_VM' },
+      { id: 'w8', a: 'generator1.CH1', b: 'oa1.OA1_IN1' },
+      { id: 'w9', a: 'oa1.OA1_SUM', b: 'oa1.OA1_C1' },
+      { id: 'w10', a: 'oa1.OA1_C2', b: 'oa1.OA1_OUT' },
+      { id: 'w11', a: 'scope1.CH1', b: 'generator1.CH1' },
+      { id: 'w12', a: 'scope1.CH2', b: 'oa1.OA1_OUT' },
+      { id: 'w13', a: 'scope1.GND', b: 'oa1.OA_GND1' },
+    ]
+    const s2Input = makeCheckInput(project, ['ins-func-gen', 'ins-oscilloscope'], s2Wires)
+
+    const g1 = deriveStepGuide({
+      project,
+      taskState: s2State,
+      checkInput: s2Input,
+      instrumentCatalog,
+      powered: true,
+      instrumentSettings: {
+        'ins-dc-power': getInstrumentDefaults(dcIns),
+        generator1: getInstrumentDefaults(fgIns),
+        scope1: getInstrumentDefaults(scopeIns),
+      },
+    })
+    // 已上电调参数绝不要求先断电
+    expect(g1.action.kind).toBe('adjust-instrument')
+    expect(g1.action.settingGroup?.instanceId).toBe('ins-dc-power')
+    expect(g1.action.settingGroup?.diffs.map((d) => [d.key, d.currentText, d.targetText])).toEqual([
+      ['ch1_v', '6 V', '12 V'],
+    ])
+
+    // 调好 CH1 = 12 V 后，下一步直接指向信号发生器 CH1：方波、4 Vpp
+    const g2 = deriveStepGuide({
+      project,
+      taskState: s2State,
+      checkInput: s2Input,
+      instrumentCatalog,
+      powered: true,
+      instrumentSettings: {
+        'ins-dc-power': { ...getInstrumentDefaults(dcIns), ch1_v: 12, ch2_v: 12 },
+        generator1: getInstrumentDefaults(fgIns),
+        scope1: getInstrumentDefaults(scopeIns),
+      },
+    })
+    expect(g2.action.kind).toBe('adjust-instrument')
+    expect(g2.action.settingGroup?.instanceId).toBe('generator1')
+    expect(g2.action.settingGroup?.channelIndex).toBe(0)
+    expect(g2.action.settingGroup?.diffs.map((d) => [d.key, d.currentText, d.targetText])).toEqual([
+      ['ch1_wave', '正弦波', '方波'],
+      ['ch1_amp', '2 Vpp', '4 Vpp'],
+    ])
+
+    // 调准信号源为 1 kHz 4 Vpp 方波后，立即进入记录读数
+    const g3 = deriveStepGuide({
+      project,
+      taskState: s2State,
+      checkInput: s2Input,
+      instrumentCatalog,
+      powered: true,
+      instrumentSettings: {
+        'ins-dc-power': { ...getInstrumentDefaults(dcIns), ch1_v: 12, ch2_v: 12 },
+        generator1: { ...getInstrumentDefaults(fgIns), ch1_wave: 1, ch1_freq: 1000, ch1_amp: 4, ch1_offset: 0 },
+        scope1: getInstrumentDefaults(scopeIns),
+      },
+    })
+    expect(g3.action.kind).toBe('record-reading')
+
+    // 2. 第 3 步（differentiator）：摘要完整展示 500 Hz 4 Vpp 三角波且绝无残缺括号，上电后引导从方波 1 kHz 切换为三角波 500 Hz
+    const s3State = { ...createTaskState(project), completedSteps: ['prepare', 'integrator'] }
+    const s3Wires = [
+      { id: 'w1', a: 'ins-dc-power.CH1P', b: 'oa1.OA_VP' },
+      { id: 'w2', a: 'ins-dc-power.CH1N', b: 'ins-dc-power.CH2P' },
+      { id: 'w3', a: 'ins-dc-power.CH1N', b: 'oa1.OA_GND1' },
+      { id: 'w4', a: 'oa1.OA_GND1', b: 'oa1.OA_GND2' },
+      { id: 'w5', a: 'oa1.OA_GND2', b: 'oa1.OA1_PIN' },
+      { id: 'w6', a: 'oa1.OA_GND2', b: 'generator1.GND' },
+      { id: 'w7', a: 'ins-dc-power.CH2N', b: 'oa1.OA_VM' },
+      { id: 'w8', a: 'generator1.CH1', b: 'oa1.OA1_C1' },
+      { id: 'w9', a: 'oa1.OA1_C2', b: 'oa1.OA1_SUM' },
+      { id: 'w10', a: 'oa1.OA1_FB', b: 'oa1.OA1_OUT' },
+      { id: 'w11', a: 'scope1.CH1', b: 'generator1.CH1' },
+      { id: 'w12', a: 'scope1.CH2', b: 'oa1.OA1_OUT' },
+      { id: 'w13', a: 'scope1.GND', b: 'oa1.OA_GND1' },
+    ]
+    const s3Input = makeCheckInput(project, ['ins-func-gen', 'ins-oscilloscope'], s3Wires)
+    const g4 = deriveStepGuide({
+      project,
+      taskState: s3State,
+      checkInput: s3Input,
+      instrumentCatalog,
+      powered: true,
+      instrumentSettings: {
+        'ins-dc-power': { ...getInstrumentDefaults(dcIns), ch1_v: 12, ch2_v: 12 },
+        generator1: { ...getInstrumentDefaults(fgIns), ch1_wave: 1, ch1_freq: 1000, ch1_amp: 4, ch1_offset: 0 },
+        scope1: getInstrumentDefaults(scopeIns),
+      },
+    })
+    expect(g4.paramReminder).toContain('三角波')
+    expect(g4.paramReminder).toContain('500 Hz')
+    expect(g4.paramReminder).toContain('4 Vpp')
+    expect(g4.paramReminder).not.toContain('）：')
+    expect(g4.action.kind).toBe('adjust-instrument')
+    expect(g4.action.settingGroup?.diffs.map((d) => [d.key, d.currentText, d.targetText])).toEqual([
+      ['ch1_wave', '方波', '三角波'],
+      ['ch1_freq', '1 kHz', '500 Hz'],
+    ])
   })
 
   it('DG-05：电流插座 I1 提示串入毫安表，换步至 I2 / U_FA 时自动识别旧表线并先拆再接', () => {
@@ -547,6 +691,7 @@ describe('step-guide 语义化引导与真机实测 Bug 回归', () => {
       powered: false,
       selectedTable: 'gate_truth',
       selectedRow: 1,
+      controlValues: { 'dg1.SW_K0': 0, 'dg1.SW_K1': 1 },
     })
 
     // 同一时间只允许 1 个活跃测点占用电压表 POS：应先测仍已接好的 u_xor，其余 5 项排队，严禁同时给 u_nand 分配 POS
@@ -671,6 +816,7 @@ describe('step-guide 语义化引导与真机实测 Bug 回归', () => {
           (w.a === 'timer1.T1_TH' || w.b === 'timer1.T1_TH'),
       ),
     ).toBe(false)
+    const dcPower = instrumentCatalog.find((e) => e.id === 'ins-dc-power')
     const step3 = deriveStepGuide({
       project,
       taskState,
@@ -678,6 +824,7 @@ describe('step-guide 语义化引导与真机实测 Bug 回归', () => {
       instrumentCatalog,
       powered: false,
       selectedTable: cvStep?.dataTable,
+      instrumentSettings: dcPower ? { 'ins-dc-power': { ...getInstrumentDefaults(dcPower), ch1_v: 5 } } : undefined,
     })
     expect(step3.action.kind).toBe('power-on')
 
@@ -829,13 +976,33 @@ describe('step-guide 语义化引导与真机实测 Bug 回归', () => {
     }
   })
 
-  it('T3.5 全量 61 项目 × 324 步骤接线导航：保留跨步导线，逐根核对真实可操作端点', () => {
+  it('T3.5 全量 61 项目 × 324 步骤接线与参数导航：保留跨步导线，逐项调节参数并守卫全部文案完整性', () => {
+    const assertBalancedCopy = (text: string | undefined, context: string) => {
+      if (!text) return
+      const count = (ch: string) => text.split(ch).length - 1
+      expect(count('（'), `${context} unbalanced （）: ${text}`).toBe(count('）'))
+      expect(count('('), `${context} unbalanced (): ${text}`).toBe(count(')'))
+      expect(count('“'), `${context} unbalanced “”: ${text}`).toBe(count('”'))
+      expect(text, `${context} dangling punctuation: ${text}`).not.toMatch(/^[）：:，、·]|[（(：:]$/)
+      expect(text, `${context} raw internal id: ${text}`).not.toMatch(/\b(SLOT_[A-Z0-9_]+|ins-[a-z-]+)\b/)
+    }
+
     let passedSteps = 0
+    let targetSettingAdjustments = 0
+    let moduleControlAdjustments = 0
     for (const project of allProjects) {
       let taskState = createTaskState(project)
       const placedDesktop: { instanceId: string; instrument: Instrument }[] = []
       const settings: Record<string, Record<string, unknown>> = {}
       for (const fi of fixedInstruments) settings[fi.instanceId] = getInstrumentDefaults(fi.instrument)
+      const controlValues: Record<string, number> = {}
+      for (const { instanceId, moduleId } of project.modules) {
+        const mod = moduleCatalog.get(moduleId)
+        if (!mod) throw new Error(`Missing module ${moduleId}`)
+        for (const ctrl of mod.controls) {
+          controlValues[`${instanceId}.${ctrl.id}`] = ctrl.default
+        }
+      }
 
       let wires: { id: string; a: string; b: string }[] = []
       let wireSeq = 1
@@ -887,12 +1054,18 @@ describe('step-guide 语义化引导与真机实测 Bug 回归', () => {
           selectedTable,
           selectedRow: 0,
           instrumentSettings: settings,
+          controlValues,
           capturedMeasurePoints: stepCaptures,
         })
 
         const act = guide.action
         expect(act.title.length, `${project.id}:${step.id} action title`).toBeGreaterThan(0)
         expect(act.ctaLabel.length, `${project.id}:${step.id} action cta`).toBeGreaterThan(0)
+        assertBalancedCopy(guide.stepTitle, `${project.id}:${step.id} stepTitle`)
+        assertBalancedCopy(guide.paramReminder, `${project.id}:${step.id} paramReminder`)
+        assertBalancedCopy(act.title, `${project.id}:${step.id} action.title`)
+        assertBalancedCopy(act.detail, `${project.id}:${step.id} action.detail`)
+        assertBalancedCopy(act.hudSummary, `${project.id}:${step.id} action.hudSummary`)
 
         if (act.kind === 'power-off-first') {
           powered = false
@@ -921,7 +1094,27 @@ describe('step-guide 语义化引导与真机实测 Bug 回归', () => {
           wires.push({ id: `w${wireSeq++}`, a: act.from.jackRef, b: act.to.jackRef })
           continue
         }
+        if (act.kind === 'open-controls') {
+          expect(act.settingGroup, `${project.id}:${step.id} module settingGroup`).toBeDefined()
+          if (!act.settingGroup) break
+          for (const diff of act.settingGroup.diffs) {
+            expect(typeof diff.targetValue, `${project.id}:${step.id} numeric module control`).toBe('number')
+            controlValues[diff.ref] = diff.targetValue as number
+          }
+          moduleControlAdjustments++
+          continue
+        }
         if (act.kind === 'adjust-instrument') {
+          if (act.settingGroup) {
+            const instanceId = act.settingGroup.instanceId
+            const next = { ...(settings[instanceId] ?? {}) }
+            for (const diff of act.settingGroup.diffs) {
+              next[diff.key] = diff.targetValue
+            }
+            settings[instanceId] = next
+            targetSettingAdjustments++
+            continue
+          }
           const entry = checkInput.instruments.find((i) => i.instanceId === act.instrumentInstanceId)
           expect(entry, `${project.id}:${step.id} adjust target`).toBeDefined()
           if (!entry) break
@@ -1001,5 +1194,7 @@ describe('step-guide 语义化引导与真机实测 Bug 回归', () => {
       expect(currentTaskStep(project, taskState), `${project.id} finished all steps`).toBeUndefined()
     }
     expect(passedSteps).toBe(324)
+    expect(targetSettingAdjustments).toBeGreaterThan(50)
+    expect(moduleControlAdjustments).toBeGreaterThan(20)
   })
 })

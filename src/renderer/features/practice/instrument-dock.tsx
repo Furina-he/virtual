@@ -1,4 +1,5 @@
 import { findLearnResourceForBenchTarget } from '@domain/learn/catalog'
+import type { SettingDiffItem, TargetSettingGroupIssue } from '@domain/task'
 import type { Project } from '@shared/schema/project'
 import { BookOpen, ExternalLink, Maximize2, Undo2 } from 'lucide-react'
 import { Fragment, useEffect, useMemo, useRef } from 'react'
@@ -22,12 +23,14 @@ function DockPanelCard({
   isFocused,
   isWired,
   slotRole,
+  guidedDiffs,
 }: {
   panel: PanelDef
   isPopped: boolean
   isFocused: boolean
   isWired: boolean
   slotRole: 'primary' | 'secondary'
+  guidedDiffs?: readonly SettingDiffItem[]
 }) {
   const navigate = useNavigate()
   const location = useLocation()
@@ -111,7 +114,7 @@ function DockPanelCard({
         <p className="p-3 text-muted-foreground">已在独立窗口中显示。关闭该窗口即回到这里。</p>
       ) : (
         <ScrollArea className="min-h-0 flex-1">
-          <InstrumentPanel panel={panel} />
+          <InstrumentPanel panel={panel} guidedDiffs={guidedDiffs} />
         </ScrollArea>
       )}
     </section>
@@ -124,7 +127,20 @@ function DockPanelCard({
  * - 支持一键双表对比模式（最多并排 2 台，shadcn ResizablePanelGroup）；
  * - 支持站内大尺寸 Dialog 放大与独立窗口弹出。
  */
-export function InstrumentDock({ project }: { project?: Project }) {
+export function InstrumentDock({
+  project,
+  guidedSettingGroups,
+}: {
+  project?: Project
+  guidedSettingGroups?: readonly TargetSettingGroupIssue[]
+}) {
+  const diffsForPanel = (instanceId: string): SettingDiffItem[] | undefined => {
+    if (!guidedSettingGroups?.length) return undefined
+    const diffs = guidedSettingGroups
+      .filter((group) => group.ownerKind === 'instrument' && group.instanceId === instanceId)
+      .flatMap((group) => group.diffs)
+    return diffs.length > 0 ? diffs : undefined
+  }
   const panels = useInstrumentPanels((state) => state.panels)
   const panelIds = useMemo(() => new Set(panels.map((panel) => panel.id)), [panels])
   const primaryId = useInstrumentDock((state) => state.primaryId)
@@ -195,6 +211,7 @@ export function InstrumentDock({ project }: { project?: Project }) {
             isFocused={focused === singlePanel.id}
             isWired={wiredIds.has(singlePanel.id)}
             slotRole="primary"
+            guidedDiffs={diffsForPanel(singlePanel.id)}
           />
         </div>
       ) : (
@@ -213,6 +230,7 @@ export function InstrumentDock({ project }: { project?: Project }) {
                   isFocused={focused === panel.id}
                   isWired={wiredIds.has(panel.id)}
                   slotRole={index === 0 ? 'primary' : 'secondary'}
+                  guidedDiffs={diffsForPanel(panel.id)}
                 />
               </ResizablePanel>
             </Fragment>
@@ -249,7 +267,7 @@ export function InstrumentDock({ project }: { project?: Project }) {
               </Button>
             </DialogHeader>
             <ScrollArea className="min-h-0 flex-1">
-              <InstrumentPanel panel={expandedPanel} className="p-4" />
+              <InstrumentPanel panel={expandedPanel} className="p-4" guidedDiffs={diffsForPanel(expandedPanel.id)} />
             </ScrollArea>
           </DialogContent>
         )}

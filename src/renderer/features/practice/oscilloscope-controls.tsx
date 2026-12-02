@@ -17,8 +17,11 @@ import { RotaryKnob } from '@/components/instruments/rotary-knob'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { acquireScope } from '@/lib/scope-acquisition'
-import { addReportScreenshot, useTask } from '@/stores/task'
+import { instrumentDockStore } from '@/stores/instrument-dock'
+import { useInstrumentPanels } from '@/stores/instrument-panels'
+import { addReportScreenshot, taskStore, useTask } from '@/stores/task'
 import { SettingSelect, SignalSourceControls } from './signal-generator-controls'
+import { useCircuit } from './wiring-state'
 
 type Settings = Record<string, unknown>
 type Change = (patch: Record<string, number>) => void
@@ -45,6 +48,8 @@ export function OscilloscopeControls({
   const screenshotCount = useTask(
     (state) => state.screenshots.filter((entry) => entry.instanceId === instanceId).length,
   )
+  const wires = useCircuit((state) => state.wires)
+  const funcGenPanel = useInstrumentPanels((state) => state.panels.find((panel) => panel.instrument.kind === 'funcGen'))
   const cursorLimit = scope.cursors.mode === 'voltage' ? config.divisions.y / 2 : config.divisions.x / 2
 
   const handleCaptureToReport = () => {
@@ -259,15 +264,57 @@ export function OscilloscopeControls({
               </>
             )}
           </section>
-          {(instrument.signalSources ?? []).map((source) => (
-            <section key={source.id} aria-label={source.label} className="flex flex-col gap-2">
-              <Separator />
-              <h4 className="text-xs font-medium">
-                {source.label}（{source.positiveJack} 对 {source.negativeJack}）
-              </h4>
-              <SignalSourceControls instrument={instrument} source={source} settings={settings} onChange={onChange} />
-            </section>
-          ))}
+          {(instrument.signalSources ?? []).map((source) => {
+            const outJackRef = `${instanceId}.${source.positiveJack}`
+            const outWired = wires.some((w) => w.a === outJackRef || w.b === outJackRef)
+            return (
+              <section
+                key={source.id}
+                aria-label={source.label}
+                data-builtin-source-wired={outWired ? 'true' : 'false'}
+                className="flex flex-col gap-2"
+              >
+                <Separator />
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <h4 className="text-xs font-medium">
+                    {source.label}（{source.positiveJack} 对 {source.negativeJack}）
+                  </h4>
+                  <span
+                    className={
+                      outWired
+                        ? 'rounded-sm border border-success/40 bg-success/10 px-1.5 py-0.5 text-xs text-success'
+                        : 'rounded-sm border bg-muted px-1.5 py-0.5 text-xs text-muted-foreground'
+                    }
+                  >
+                    {outWired ? `已接 ${source.positiveJack} 孔` : `未接 ${source.positiveJack} 孔 · 未接入电路`}
+                  </span>
+                </div>
+                {!outWired && funcGenPanel && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-sm border bg-muted/40 px-2 py-1.5 text-xs text-muted-foreground">
+                    <span>电路激励请调节台面上的「{funcGenPanel.title}」</span>
+                    <Button
+                      size="xs"
+                      variant="outline"
+                      onClick={() => {
+                        taskStore.setState({ bottomTab: 'instruments' })
+                        instrumentDockStore.getState().setExpandedDialogId(null)
+                        instrumentDockStore.getState().selectInstrument(funcGenPanel.id)
+                      }}
+                    >
+                      前往信号发生器
+                    </Button>
+                  </div>
+                )}
+                <SignalSourceControls
+                  instrument={instrument}
+                  source={source}
+                  settings={settings}
+                  onChange={onChange}
+                  unwired={!outWired}
+                />
+              </section>
+            )
+          })}
         </div>
       </div>
     </div>

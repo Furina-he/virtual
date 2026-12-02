@@ -36,6 +36,15 @@ export function adjustableSources(instrument: Instrument): SignalSource[] {
   return (instrument.signalSources ?? []).filter((source) => !source.syncTo)
 }
 
+export function normalizeSignalWaveIndex(source: Pick<SignalSource, 'waveforms'>, v: unknown): number | undefined {
+  if (typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < source.waveforms.length) return v
+  if (typeof v === 'string') {
+    const idx = source.waveforms.indexOf(v as SignalWaveform)
+    if (idx >= 0) return idx
+  }
+  return undefined
+}
+
 export function resolveSource(
   instrument: Instrument,
   settings: Record<string, unknown>,
@@ -43,7 +52,7 @@ export function resolveSource(
 ): ResolvedSource {
   const master = source.syncTo ? instrument.signalSources?.find((entry) => entry.id === source.syncTo) : undefined
   const timing = master ?? source
-  const waveIndex = value(settings, sourceKey(source, 'wave'), 0)
+  const waveIndex = normalizeSignalWaveIndex(source, settings[sourceKey(source, 'wave')]) ?? 0
   const waveform = source.waveforms[waveIndex] ?? (source.waveforms[0] as SignalWaveform)
   const masterOn = master ? value(settings, sourceKey(master, 'on'), 1) === 1 : true
   return {
@@ -129,8 +138,8 @@ export function signalSettingValid(instrument: Instrument, key: string, v: unkno
     const prefix = `${source.id.toLowerCase()}_`
     if (!key.startsWith(prefix)) continue
     const field = key.slice(prefix.length)
+    if (field === 'wave') return normalizeSignalWaveIndex(source, v) !== undefined
     if (typeof v !== 'number' || !Number.isFinite(v)) return false
-    if (field === 'wave') return Number.isInteger(v) && v >= 0 && v < source.waveforms.length
     if (field === 'on') return v === 0 || v === 1
     const bounds = { freq: source.frequency, amp: source.amplitude, offset: source.offset, duty: source.duty }[field]
     if (bounds) return v >= bounds.min && v <= bounds.max

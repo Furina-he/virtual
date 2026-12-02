@@ -3,18 +3,64 @@
   "group": "综合性应用实训",
   "title": "典型复合互补 OTL 功率放大电路调试（电子产品线路）",
   "type": "integrated",
-  "modules": [{ "instanceId": "otl1", "moduleId": "mod-analog-otl", "slot": "SLOT_BOX_L1" }],
-  "allowedInstruments": ["ins-func-gen", "ins-oscilloscope", "ins-multimeter"],
+  "modules": [
+    {
+      "instanceId": "otl1",
+      "moduleId": "mod-analog-otl",
+      "slot": "SLOT_BOX_L1"
+    }
+  ],
+  "allowedInstruments": [
+    "ins-func-gen",
+    "ins-oscilloscope",
+    "ins-multimeter"
+  ],
   "reference": {
     "nets": [
-      ["ins-dc-power.CH1P", "otl1.OTL_VCC"],
-      ["ins-dc-power.CH1N", "otl1.OTL_GND1", "otl1.OTL_GND2", "otl1.OTL_SPK_N", "ins-func-gen.GND"],
-      ["ins-func-gen.CH1", "otl1.OTL_IN"]
+      [
+        "ins-dc-power.CH1P",
+        "otl1.OTL_VCC"
+      ],
+      [
+        "ins-dc-power.CH1N",
+        "otl1.OTL_GND1",
+        "otl1.OTL_GND2",
+        "otl1.OTL_SPK_N",
+        "ins-func-gen.GND"
+      ],
+      [
+        "ins-func-gen.CH1",
+        "otl1.OTL_IN"
+      ]
     ],
     "measurePoints": [
-      { "id": "u_mid", "kind": "voltage", "mode": "dcv", "between": ["otl1.OTL_MID", "otl1.OTL_GND1"] },
-      { "id": "u_bias_ud", "kind": "voltage", "mode": "dcv", "between": ["otl1.OTL_BUP", "otl1.OTL_BDN"] },
-      { "id": "u_spk_vpp", "kind": "waveform", "quantity": "vpp", "between": ["otl1.OTL_SPK_P", "otl1.OTL_SPK_N"] }
+      {
+        "id": "u_mid",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "otl1.OTL_MID",
+          "otl1.OTL_GND1"
+        ]
+      },
+      {
+        "id": "u_bias_ud",
+        "kind": "voltage",
+        "mode": "dcv",
+        "between": [
+          "otl1.OTL_BUP",
+          "otl1.OTL_BDN"
+        ]
+      },
+      {
+        "id": "u_spk_vpp",
+        "kind": "waveform",
+        "quantity": "vpp",
+        "between": [
+          "otl1.OTL_SPK_P",
+          "otl1.OTL_SPK_N"
+        ]
+      }
     ]
   },
   "steps": [
@@ -22,7 +68,16 @@
       "id": "prepare",
       "text": "保持断电，从仪表柜拖出双通道函数信号发生器、双通道数字示波器与数字万用表；直流电源 CH1 设 12 V，信号源 CH1 设 1 kHz 正弦波 0.4 Vpp；OTL 板“中点偏置电位器 RP1”置 50%，“交越偏置开关”置“正常三管偏置”。",
       "measurePoints": [],
-      "dataTable": "otl_debug"
+      "dataTable": "otl_debug",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "ins-func-gen.ch1_wave": "sine",
+        "ins-func-gen.ch1_freq": 1000,
+        "ins-func-gen.ch1_amp": 0.4,
+        "ins-func-gen.ch1_offset": 0,
+        "otl1.RP_MID": 50,
+        "otl1.SW_XOVER": 0
+      }
     },
     {
       "id": "wire",
@@ -30,26 +85,78 @@
       "measurePoints": [],
       "checkWiring": true,
       "dataTable": "otl_debug",
-      "wiringMeasurePoints": ["u_mid", "u_spk_vpp"]
+      "wiringMeasurePoints": [
+        "u_mid",
+        "u_spk_vpp"
+      ]
     },
     {
       "id": "midpoint_tune",
       "text": "静态中点电压调整：上电观察直流电压表读数，带电调节“中点偏置电位器 RP1”（20%、50%、80%），实测中点电压 U_K 随偏置平滑变化，最终调回约 VCC/2 = 6.0 V（5.4~6.6 V 之间），记录各档中点电压与 8 Ω 扬声器不失真输出幅值。",
-      "measurePoints": ["u_mid"],
-      "expect": { "measurePoint": "u_mid", "min": 5.3, "max": 6.7 },
+      "measurePoints": [
+        "u_mid"
+      ],
+      "expect": {
+        "measurePoint": "u_mid",
+        "min": 5.3,
+        "max": 6.7
+      },
       "dataTable": "otl_debug",
       "trials": [
-        { "row": 1, "label": "中点偏置电位器 20 %", "settings": { "otl1.RP_MID": 20 }, "checkRange": false },
-        { "row": 2, "label": "中点偏置电位器 50 %", "settings": { "otl1.RP_MID": 50 } },
-        { "row": 3, "label": "中点偏置电位器 80 %", "settings": { "otl1.RP_MID": 80 }, "checkRange": false }
-      ]
+        {
+          "row": 1,
+          "label": "中点偏置电位器 20 %",
+          "settings": {
+            "otl1.RP_MID": 20
+          },
+          "checkRange": false
+        },
+        {
+          "row": 2,
+          "label": "中点偏置电位器 50 %",
+          "settings": {
+            "otl1.RP_MID": 50
+          }
+        },
+        {
+          "row": 3,
+          "label": "中点偏置电位器 80 %",
+          "settings": {
+            "otl1.RP_MID": 80
+          },
+          "checkRange": false
+        }
+      ],
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "ins-func-gen.ch1_wave": "sine",
+        "ins-func-gen.ch1_freq": 1000,
+        "ins-func-gen.ch1_amp": 0.4,
+        "ins-func-gen.ch1_offset": 0,
+        "otl1.SW_XOVER": 0
+      }
     },
     {
       "id": "xover_test",
       "text": "交越失真观测与消除：保持 U_K ≈ 6.0 V，带电将“交越偏置开关”切至“短接偏置管（演示交越失真）”，在示波器观察 1 kHz 输出波形过零处出现明显台阶死区且幅值跌落；再切回“正常三管偏置”，确认过零平滑、8 Ω 扬声器清晰发声。",
-      "measurePoints": ["u_spk_vpp"],
-      "expect": { "measurePoint": "u_spk_vpp", "min": 1.2, "max": 11.5 },
-      "dataTable": "otl_debug"
+      "measurePoints": [
+        "u_spk_vpp"
+      ],
+      "expect": {
+        "measurePoint": "u_spk_vpp",
+        "min": 1.2,
+        "max": 11.5
+      },
+      "dataTable": "otl_debug",
+      "settings": {
+        "ins-dc-power.ch1_v": 12,
+        "ins-func-gen.ch1_wave": "sine",
+        "ins-func-gen.ch1_freq": 1000,
+        "ins-func-gen.ch1_amp": 0.4,
+        "ins-func-gen.ch1_offset": 0,
+        "otl1.RP_MID": 50,
+        "otl1.SW_XOVER": 0
+      }
     },
     {
       "id": "analyse",
@@ -65,13 +172,44 @@
       "title": "复合互补 OTL 功放中点电位器调节与 8 Ω 输出调试记录（VCC = 12 V，1 kHz）",
       "rows": 3,
       "columns": [
-        { "id": "rp_pct", "title": "电位器位置", "unit": "%" },
-        { "id": "u_mid", "title": "中点电压 U_K", "unit": "V", "measurePoint": "u_mid", "captureSteps": ["midpoint_tune"] },
-        { "id": "u_spk", "title": "扬声器输出 Vpp", "unit": "V", "measurePoint": "u_spk_vpp", "captureSteps": ["midpoint_tune", "xover_test"] }
+        {
+          "id": "rp_pct",
+          "title": "电位器位置",
+          "unit": "%"
+        },
+        {
+          "id": "u_mid",
+          "title": "中点电压 U_K",
+          "unit": "V",
+          "measurePoint": "u_mid",
+          "captureSteps": [
+            "midpoint_tune"
+          ]
+        },
+        {
+          "id": "u_spk",
+          "title": "扬声器输出 Vpp",
+          "unit": "V",
+          "measurePoint": "u_spk_vpp",
+          "captureSteps": [
+            "midpoint_tune",
+            "xover_test"
+          ]
+        }
       ],
       "sanity": [
-        { "column": "rp_pct", "min": 0, "max": 100, "message": "请在 20%、50%、80% 三个典型位置记录调试数据。" },
-        { "column": "u_mid", "min": 3.0, "max": 9.5, "message": "正常工作时应将中点电压 U_K 调整至 VCC/2 ≈ 6.0 V。" }
+        {
+          "column": "rp_pct",
+          "min": 0,
+          "max": 100,
+          "message": "请在 20%、50%、80% 三个典型位置记录调试数据。"
+        },
+        {
+          "column": "u_mid",
+          "min": 3,
+          "max": 9.5,
+          "message": "正常工作时应将中点电压 U_K 调整至 VCC/2 ≈ 6.0 V。"
+        }
       ]
     }
   ],
@@ -81,7 +219,9 @@
       "title": "OTL 功放中点电位器位置与静态中点电压特性曲线",
       "table": "otl_debug",
       "x": "rp_pct",
-      "y": ["u_mid"],
+      "y": [
+        "u_mid"
+      ],
       "kind": "line"
     }
   ],

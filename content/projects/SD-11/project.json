@@ -3,24 +3,88 @@
   "group": "数字逻辑基础",
   "title": "可逆十进制计数电路功能测试",
   "type": "basic",
-  "modules": [{ "instanceId": "cnt1", "moduleId": "mod-dig-cnt-ud", "slot": "SLOT_BOX_L1" }],
-  "allowedInstruments": ["ins-oscilloscope", "ins-multimeter"],
+  "modules": [
+    {
+      "instanceId": "cnt1",
+      "moduleId": "mod-dig-cnt-ud",
+      "slot": "SLOT_BOX_L1"
+    }
+  ],
+  "allowedInstruments": [
+    "ins-oscilloscope",
+    "ins-multimeter"
+  ],
   "reference": {
     "nets": [
-      ["ins-dc-power.V5P", "cnt1.VCC", "cnt1.C192_DN"],
-      ["ins-dc-power.V5N", "cnt1.GND"],
-      ["cnt1.CLK_OUT", "cnt1.C192_UP"],
-      ["cnt1.K0", "cnt1.C192_CLR"],
-      ["cnt1.K1", "cnt1.C192_LD"],
-      ["cnt1.C192_Q0", "cnt1.DISP_A"],
-      ["cnt1.C192_Q1", "cnt1.DISP_B"],
-      ["cnt1.C192_Q2", "cnt1.DISP_C"],
-      ["cnt1.C192_Q3", "cnt1.DISP_D"]
+      [
+        "ins-dc-power.V5P",
+        "cnt1.VCC",
+        "cnt1.C192_DN"
+      ],
+      [
+        "ins-dc-power.V5N",
+        "cnt1.GND"
+      ],
+      [
+        "cnt1.CLK_OUT",
+        "cnt1.C192_UP"
+      ],
+      [
+        "cnt1.K0",
+        "cnt1.C192_CLR"
+      ],
+      [
+        "cnt1.K1",
+        "cnt1.C192_LD"
+      ],
+      [
+        "cnt1.C192_Q0",
+        "cnt1.DISP_A"
+      ],
+      [
+        "cnt1.C192_Q1",
+        "cnt1.DISP_B"
+      ],
+      [
+        "cnt1.C192_Q2",
+        "cnt1.DISP_C"
+      ],
+      [
+        "cnt1.C192_Q3",
+        "cnt1.DISP_D"
+      ]
     ],
     "measurePoints": [
-      { "id": "f_up", "kind": "waveform", "quantity": "frequency", "minCycles": 2, "between": ["cnt1.C192_UP", "cnt1.GND"] },
-      { "id": "f_co", "kind": "waveform", "quantity": "frequency", "minCycles": 2, "between": ["cnt1.C192_CO", "cnt1.GND"] },
-      { "id": "f_bo", "kind": "waveform", "quantity": "frequency", "minCycles": 2, "between": ["cnt1.C192_BO", "cnt1.GND"] }
+      {
+        "id": "f_up",
+        "kind": "waveform",
+        "quantity": "frequency",
+        "minCycles": 2,
+        "between": [
+          "cnt1.C192_UP",
+          "cnt1.GND"
+        ]
+      },
+      {
+        "id": "f_co",
+        "kind": "waveform",
+        "quantity": "frequency",
+        "minCycles": 2,
+        "between": [
+          "cnt1.C192_CO",
+          "cnt1.GND"
+        ]
+      },
+      {
+        "id": "f_bo",
+        "kind": "waveform",
+        "quantity": "frequency",
+        "minCycles": 2,
+        "between": [
+          "cnt1.C192_BO",
+          "cnt1.GND"
+        ]
+      }
     ]
   },
   "steps": [
@@ -40,9 +104,21 @@
     {
       "id": "up_count",
       "text": "设“连续脉冲频率”=10 Hz、逻辑开关 K0=0、逻辑开关 K1=1，接示波器 CH1→192 加计数 UP、CH2→192 进位 /CO、GND→GND（时基 0.5 s/div）；上电观察数码管 0→9→0 加计数及进位低脉冲 /CO，测记加计数频率 f_UP（≈10 Hz）与进位频率 f_CO（≈1 Hz）。",
-      "measurePoints": ["f_up", "f_co"],
-      "expect": { "measurePoint": "f_co", "min": 0.9, "max": 1.1 },
-      "dataTable": "cnt192_test"
+      "measurePoints": [
+        "f_up",
+        "f_co"
+      ],
+      "expect": {
+        "measurePoint": "f_co",
+        "min": 0.9,
+        "max": 1.1
+      },
+      "dataTable": "cnt192_test",
+      "settings": {
+        "cnt1.CLK_RATE": 10,
+        "cnt1.SW_K0": 0,
+        "cnt1.SW_K1": 1
+      }
     },
     {
       "id": "preset_clear",
@@ -53,21 +129,60 @@
     {
       "id": "down_count",
       "text": "断电改接减计数（+5V 电源→192 加计数 UP、连续脉冲 CLK→192 减计数 DN），将示波器 CH2 改接 192 借位 /BO，上电观察数码管 9→8→…→0→9 倒计数与借位低脉冲 /BO（借位频率 f_BO ≈ 1 Hz）；断电核对数据并完成思考题。",
-      "measurePoints": ["f_bo"],
-      "referenceNets": [
-        ["ins-dc-power.V5P", "cnt1.VCC", "cnt1.C192_UP"],
-        ["ins-dc-power.V5N", "cnt1.GND"],
-        ["cnt1.CLK_OUT", "cnt1.C192_DN"],
-        ["cnt1.K0", "cnt1.C192_CLR"],
-        ["cnt1.K1", "cnt1.C192_LD"],
-        ["cnt1.C192_Q0", "cnt1.DISP_A"],
-        ["cnt1.C192_Q1", "cnt1.DISP_B"],
-        ["cnt1.C192_Q2", "cnt1.DISP_C"],
-        ["cnt1.C192_Q3", "cnt1.DISP_D"]
+      "measurePoints": [
+        "f_bo"
       ],
-      "expect": { "measurePoint": "f_bo", "min": 0.9, "max": 1.1 },
+      "referenceNets": [
+        [
+          "ins-dc-power.V5P",
+          "cnt1.VCC",
+          "cnt1.C192_UP"
+        ],
+        [
+          "ins-dc-power.V5N",
+          "cnt1.GND"
+        ],
+        [
+          "cnt1.CLK_OUT",
+          "cnt1.C192_DN"
+        ],
+        [
+          "cnt1.K0",
+          "cnt1.C192_CLR"
+        ],
+        [
+          "cnt1.K1",
+          "cnt1.C192_LD"
+        ],
+        [
+          "cnt1.C192_Q0",
+          "cnt1.DISP_A"
+        ],
+        [
+          "cnt1.C192_Q1",
+          "cnt1.DISP_B"
+        ],
+        [
+          "cnt1.C192_Q2",
+          "cnt1.DISP_C"
+        ],
+        [
+          "cnt1.C192_Q3",
+          "cnt1.DISP_D"
+        ]
+      ],
+      "expect": {
+        "measurePoint": "f_bo",
+        "min": 0.9,
+        "max": 1.1
+      },
       "recordTable": "cnt192_test",
-      "dataTable": "cnt192_test"
+      "dataTable": "cnt192_test",
+      "settings": {
+        "cnt1.CLK_RATE": 10,
+        "cnt1.SW_K0": 0,
+        "cnt1.SW_K1": 1
+      }
     }
   ],
   "dataTables": [
@@ -76,13 +191,47 @@
       "title": "74LS192 加/减计数进位 /CO 与借位 /BO 分频测试",
       "rows": 2,
       "columns": [
-        { "id": "f_up", "title": "时钟频率 f_CLK", "unit": "Hz", "measurePoint": "f_up", "captureSteps": ["up_count"] },
-        { "id": "f_co", "title": "加计数进位 f_/CO", "unit": "Hz", "measurePoint": "f_co", "captureSteps": ["up_count"] },
-        { "id": "f_bo", "title": "减计数借位 f_/BO", "unit": "Hz", "measurePoint": "f_bo", "captureSteps": ["down_count"] },
-        { "id": "div_ratio", "title": "十分频比 f_CLK/f_/CO", "unit": "", "computed": "f_up/f_co" }
+        {
+          "id": "f_up",
+          "title": "时钟频率 f_CLK",
+          "unit": "Hz",
+          "measurePoint": "f_up",
+          "captureSteps": [
+            "up_count"
+          ]
+        },
+        {
+          "id": "f_co",
+          "title": "加计数进位 f_/CO",
+          "unit": "Hz",
+          "measurePoint": "f_co",
+          "captureSteps": [
+            "up_count"
+          ]
+        },
+        {
+          "id": "f_bo",
+          "title": "减计数借位 f_/BO",
+          "unit": "Hz",
+          "measurePoint": "f_bo",
+          "captureSteps": [
+            "down_count"
+          ]
+        },
+        {
+          "id": "div_ratio",
+          "title": "十分频比 f_CLK/f_/CO",
+          "unit": "",
+          "computed": "f_up/f_co"
+        }
       ],
       "sanity": [
-        { "column": "f_co", "min": 0.08, "max": 2.5, "message": "进位脉冲频率应为输入时钟的 1/10。" }
+        {
+          "column": "f_co",
+          "min": 0.08,
+          "max": 2.5,
+          "message": "进位脉冲频率应为输入时钟的 1/10。"
+        }
       ]
     }
   ],
