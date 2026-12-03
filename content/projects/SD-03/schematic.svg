@@ -69,15 +69,15 @@
   <g id="JACK_msi1_K1" data-jack="msi1.K1"><circle cx="188" cy="230" r="5" class="jack"/><text x="174" y="234" text-anchor="end" class="jlabel">K1</text></g>
   <g id="JACK_msi1_K2" data-jack="msi1.K2"><circle cx="188" cy="275" r="5" class="jack"/><text x="174" y="279" text-anchor="end" class="jlabel">K2</text></g>
   <g id="JACK_msi1_K3" data-jack="msi1.K3"><circle cx="188" cy="330" r="5" class="jack"/><text x="174" y="334" text-anchor="end" class="jlabel">K3</text></g>
-  <g id="JACK_msi1_SEL_A" data-jack="msi1.SEL_A"><circle cx="270" cy="185" r="5" class="jack"/><text x="270" y="175" text-anchor="middle" class="jlabel">SEL_A</text></g>
-  <g id="JACK_msi1_SEL_B" data-jack="msi1.SEL_B"><circle cx="270" cy="230" r="5" class="jack"/><text x="270" y="220" text-anchor="middle" class="jlabel">SEL_B</text></g>
-  <g id="JACK_msi1_SEL_C" data-jack="msi1.SEL_C"><circle cx="270" cy="275" r="5" class="jack"/><text x="270" y="265" text-anchor="middle" class="jlabel">SEL_C</text></g>
-  <g id="JACK_msi1_DEC_G1" data-jack="msi1.DEC_G1"><circle cx="390" cy="330" r="5" class="jack"/><text x="390" y="320" text-anchor="middle" class="jlabel">DEC_G1</text></g>
-  <g id="JACK_msi1_DEC_Y0" data-jack="msi1.DEC_Y0"><circle cx="765" cy="175" r="5" class="jack"/><text x="777" y="179" text-anchor="start" class="jlabel">DEC_Y0 (/Y0)</text></g>
-  <g id="JACK_msi1_DEC_Y3" data-jack="msi1.DEC_Y3"><circle cx="765" cy="215" r="5" class="jack"/><text x="777" y="219" text-anchor="start" class="jlabel">DEC_Y3 (/Y3)</text></g>
-  <g id="JACK_msi1_DEC_Y5" data-jack="msi1.DEC_Y5"><circle cx="765" cy="255" r="5" class="jack"/><text x="777" y="259" text-anchor="start" class="jlabel">DEC_Y5 (/Y5)</text></g>
-  <g id="JACK_msi1_DEC_Y7" data-jack="msi1.DEC_Y7"><circle cx="765" cy="295" r="5" class="jack"/><text x="777" y="299" text-anchor="start" class="jlabel">DEC_Y7 (/Y7)</text></g>
-  <g id="JACK_msi1_MUX151_Y" data-jack="msi1.MUX151_Y"><circle cx="765" cy="380" r="5" class="jack"/><text x="777" y="384" text-anchor="start" class="jlabel">MUX151_Y</text></g>
-  <g id="JACK_msi1_MUX153_1Y" data-jack="msi1.MUX153_1Y"><circle cx="765" cy="425" r="5" class="jack"/><text x="777" y="429" text-anchor="start" class="jlabel">MUX153_1Y</text></g>
+  <g id="JACK_msi1_SEL_A" data-jack="msi1.SEL_A"><circle cx="270" cy="185" r="5" class="jack"/><text x="270" y="175" text-anchor="middle" class="jlabel">地址 A</text></g>
+  <g id="JACK_msi1_SEL_B" data-jack="msi1.SEL_B"><circle cx="270" cy="230" r="5" class="jack"/><text x="270" y="220" text-anchor="middle" class="jlabel">地址 B</text></g>
+  <g id="JACK_msi1_SEL_C" data-jack="msi1.SEL_C"><circle cx="270" cy="275" r="5" class="jack"/><text x="270" y="265" text-anchor="middle" class="jlabel">地址 C</text></g>
+  <g id="JACK_msi1_DEC_G1" data-jack="msi1.DEC_G1"><circle cx="390" cy="330" r="5" class="jack"/><text x="390" y="320" text-anchor="middle" class="jlabel">使能 G1</text></g>
+  <g id="JACK_msi1_DEC_Y0" data-jack="msi1.DEC_Y0"><circle cx="765" cy="175" r="5" class="jack"/><text x="777" y="179" text-anchor="start" class="jlabel">138 /Y0</text></g>
+  <g id="JACK_msi1_DEC_Y3" data-jack="msi1.DEC_Y3"><circle cx="765" cy="215" r="5" class="jack"/><text x="777" y="219" text-anchor="start" class="jlabel">138 /Y3</text></g>
+  <g id="JACK_msi1_DEC_Y5" data-jack="msi1.DEC_Y5"><circle cx="765" cy="255" r="5" class="jack"/><text x="777" y="259" text-anchor="start" class="jlabel">138 /Y5</text></g>
+  <g id="JACK_msi1_DEC_Y7" data-jack="msi1.DEC_Y7"><circle cx="765" cy="295" r="5" class="jack"/><text x="777" y="299" text-anchor="start" class="jlabel">138 /Y7</text></g>
+  <g id="JACK_msi1_MUX151_Y" data-jack="msi1.MUX151_Y"><circle cx="765" cy="380" r="5" class="jack"/><text x="777" y="384" text-anchor="start" class="jlabel">151 输出 Y</text></g>
+  <g id="JACK_msi1_MUX153_1Y" data-jack="msi1.MUX153_1Y"><circle cx="765" cy="425" r="5" class="jack"/><text x="777" y="429" text-anchor="start" class="jlabel">153 输出 1Y</text></g>
   <text x="480" y="526" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>
 </svg>

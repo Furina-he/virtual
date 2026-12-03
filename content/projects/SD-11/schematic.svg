@@ -70,22 +70,22 @@
   <g id="JACK_cnt1_VCC" data-jack="cnt1.VCC"><circle cx="417" cy="80" r="5" class="jack-pwr"/><text x="417" y="69" text-anchor="middle" class="jlabel">VCC</text></g>
   <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="90" cy="478" r="5" class="jack-gnd"/><text x="90" y="496" text-anchor="middle" class="jlabel">GND (V5N)</text></g>
   <g id="JACK_cnt1_GND" data-jack="cnt1.GND"><circle cx="417" cy="478" r="5" class="jack-gnd"/><text x="417" y="496" text-anchor="middle" class="jlabel">GND</text></g>
-  <g id="JACK_cnt1_CLK_OUT" data-jack="cnt1.CLK_OUT"><circle cx="180" cy="185" r="5" class="jack"/><text x="168" y="189" text-anchor="end" class="jlabel">CLK_OUT</text></g>
+  <g id="JACK_cnt1_CLK_OUT" data-jack="cnt1.CLK_OUT"><circle cx="180" cy="185" r="5" class="jack"/><text x="168" y="189" text-anchor="end" class="jlabel">脉冲 CLK</text></g>
   <g id="JACK_cnt1_K0" data-jack="cnt1.K0"><circle cx="180" cy="295" r="5" class="jack"/><text x="168" y="299" text-anchor="end" class="jlabel">K0</text></g>
   <g id="JACK_cnt1_K1" data-jack="cnt1.K1"><circle cx="180" cy="350" r="5" class="jack"/><text x="168" y="354" text-anchor="end" class="jlabel">K1</text></g>
-  <g id="JACK_cnt1_C192_UP" data-jack="cnt1.C192_UP"><circle cx="280" cy="185" r="5" class="jack"/><text x="280" y="175" text-anchor="middle" class="jlabel">C192_UP</text></g>
-  <g id="JACK_cnt1_C192_DN" data-jack="cnt1.C192_DN"><circle cx="280" cy="235" r="5" class="jack"/><text x="280" y="225" text-anchor="middle" class="jlabel">C192_DN</text></g>
-  <g id="JACK_cnt1_C192_CLR" data-jack="cnt1.C192_CLR"><circle cx="280" cy="295" r="5" class="jack"/><text x="280" y="285" text-anchor="middle" class="jlabel">C192_CLR</text></g>
-  <g id="JACK_cnt1_C192_LD" data-jack="cnt1.C192_LD"><circle cx="280" cy="350" r="5" class="jack"/><text x="280" y="340" text-anchor="middle" class="jlabel">C192_LD</text></g>
-  <g id="JACK_cnt1_C192_Q0" data-jack="cnt1.C192_Q0"><circle cx="555" cy="185" r="5" class="jack"/><text x="555" y="175" text-anchor="middle" class="jlabel">C192_Q0</text></g>
-  <g id="JACK_cnt1_C192_Q1" data-jack="cnt1.C192_Q1"><circle cx="555" cy="230" r="5" class="jack"/><text x="555" y="220" text-anchor="middle" class="jlabel">C192_Q1</text></g>
-  <g id="JACK_cnt1_C192_Q2" data-jack="cnt1.C192_Q2"><circle cx="555" cy="275" r="5" class="jack"/><text x="555" y="265" text-anchor="middle" class="jlabel">C192_Q2</text></g>
-  <g id="JACK_cnt1_C192_Q3" data-jack="cnt1.C192_Q3"><circle cx="555" cy="320" r="5" class="jack"/><text x="555" y="310" text-anchor="middle" class="jlabel">C192_Q3</text></g>
-  <g id="JACK_cnt1_C192_CO" data-jack="cnt1.C192_CO"><circle cx="595" cy="368" r="5" class="jack"/><text x="607" y="372" text-anchor="start" class="jlabel">C192_CO</text></g>
-  <g id="JACK_cnt1_C192_BO" data-jack="cnt1.C192_BO"><circle cx="595" cy="405" r="5" class="jack"/><text x="607" y="409" text-anchor="start" class="jlabel">C192_BO</text></g>
-  <g id="JACK_cnt1_DISP_A" data-jack="cnt1.DISP_A"><circle cx="630" cy="185" r="5" class="jack"/><text x="630" y="175" text-anchor="middle" class="jlabel">DISP_A</text></g>
-  <g id="JACK_cnt1_DISP_B" data-jack="cnt1.DISP_B"><circle cx="630" cy="230" r="5" class="jack"/><text x="630" y="220" text-anchor="middle" class="jlabel">DISP_B</text></g>
-  <g id="JACK_cnt1_DISP_C" data-jack="cnt1.DISP_C"><circle cx="630" cy="275" r="5" class="jack"/><text x="630" y="265" text-anchor="middle" class="jlabel">DISP_C</text></g>
-  <g id="JACK_cnt1_DISP_D" data-jack="cnt1.DISP_D"><circle cx="630" cy="320" r="5" class="jack"/><text x="630" y="310" text-anchor="middle" class="jlabel">DISP_D</text></g>
+  <g id="JACK_cnt1_C192_UP" data-jack="cnt1.C192_UP"><circle cx="280" cy="185" r="5" class="jack"/><text x="280" y="175" text-anchor="middle" class="jlabel">加 UP</text></g>
+  <g id="JACK_cnt1_C192_DN" data-jack="cnt1.C192_DN"><circle cx="280" cy="235" r="5" class="jack"/><text x="280" y="225" text-anchor="middle" class="jlabel">减 DN</text></g>
+  <g id="JACK_cnt1_C192_CLR" data-jack="cnt1.C192_CLR"><circle cx="280" cy="295" r="5" class="jack"/><text x="280" y="285" text-anchor="middle" class="jlabel">清零 CLR</text></g>
+  <g id="JACK_cnt1_C192_LD" data-jack="cnt1.C192_LD"><circle cx="280" cy="350" r="5" class="jack"/><text x="280" y="340" text-anchor="middle" class="jlabel">置数 /LD</text></g>
+  <g id="JACK_cnt1_C192_Q0" data-jack="cnt1.C192_Q0"><circle cx="555" cy="185" r="5" class="jack"/><text x="555" y="175" text-anchor="middle" class="jlabel">Q0</text></g>
+  <g id="JACK_cnt1_C192_Q1" data-jack="cnt1.C192_Q1"><circle cx="555" cy="230" r="5" class="jack"/><text x="555" y="220" text-anchor="middle" class="jlabel">Q1</text></g>
+  <g id="JACK_cnt1_C192_Q2" data-jack="cnt1.C192_Q2"><circle cx="555" cy="275" r="5" class="jack"/><text x="555" y="265" text-anchor="middle" class="jlabel">Q2</text></g>
+  <g id="JACK_cnt1_C192_Q3" data-jack="cnt1.C192_Q3"><circle cx="555" cy="320" r="5" class="jack"/><text x="555" y="310" text-anchor="middle" class="jlabel">Q3</text></g>
+  <g id="JACK_cnt1_C192_CO" data-jack="cnt1.C192_CO"><circle cx="595" cy="368" r="5" class="jack"/><text x="607" y="372" text-anchor="start" class="jlabel">进位 /CO</text></g>
+  <g id="JACK_cnt1_C192_BO" data-jack="cnt1.C192_BO"><circle cx="595" cy="405" r="5" class="jack"/><text x="607" y="409" text-anchor="start" class="jlabel">借位 /BO</text></g>
+  <g id="JACK_cnt1_DISP_A" data-jack="cnt1.DISP_A"><circle cx="630" cy="185" r="5" class="jack"/><text x="630" y="175" text-anchor="middle" class="jlabel">译码 A</text></g>
+  <g id="JACK_cnt1_DISP_B" data-jack="cnt1.DISP_B"><circle cx="630" cy="230" r="5" class="jack"/><text x="630" y="220" text-anchor="middle" class="jlabel">译码 B</text></g>
+  <g id="JACK_cnt1_DISP_C" data-jack="cnt1.DISP_C"><circle cx="630" cy="275" r="5" class="jack"/><text x="630" y="265" text-anchor="middle" class="jlabel">译码 C</text></g>
+  <g id="JACK_cnt1_DISP_D" data-jack="cnt1.DISP_D"><circle cx="630" cy="320" r="5" class="jack"/><text x="630" y="310" text-anchor="middle" class="jlabel">译码 D</text></g>
   <text x="490" y="526" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>
 </svg>

@@ -218,17 +218,39 @@ describe('T1.10 NFR-07 项目 guide.md 六项结构、原理图与学习资源 M
     )
     expect(ambiguousIssues).toEqual([expect.objectContaining({ message: expect.stringContaining('spd1.GND') })])
 
-    // 复现审查 #5：已绑定外部电源/信号源端子的原理图必须覆盖参考网表中的全部外接端子（如 CH1N、generator1.CH1/GND）
+    // 复现审查 #5 + T3.5-WIR-SCH：所有正式项目原理图均须无条件覆盖参考网表中的全部外接电源/信号源端子（即使未声明任何外接端子也不得放过）
     const extMissingIssues = lintProjectSchematic(
       'schematic.svg',
-      '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0 H10 M0 10 H10 M0 20 H10"/><circle data-jack="ins-dc-power.CH1P" cx="10" cy="10" r="4"/><circle data-jack="lm1.AMP_VS" cx="20" cy="10" r="4"/><circle data-jack="lm1.AMP_IN" cx="30" cy="10" r="4"/></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0 H10 M0 10 H10 M0 20 H10"/><circle data-jack="lm1.AMP_VS" cx="20" cy="10" r="4"/><circle data-jack="lm1.AMP_IN" cx="30" cy="10" r="4"/></svg>',
       {
         requiredModuleJacks: ['lm1.AMP_VS', 'lm1.AMP_IN'],
         requiredExternalJacks: ['ins-dc-power.CH1P', 'generator1.CH1', 'generator1.GND'],
         availableJackRefs: ['lm1.AMP_VS', 'lm1.AMP_IN', 'ins-dc-power.CH1P', 'generator1.CH1', 'generator1.GND'],
       },
     )
-    expect(extMissingIssues).toEqual([expect.objectContaining({ message: expect.stringContaining('generator1.CH1') })])
+    expect(extMissingIssues).toEqual([
+      expect.objectContaining({ message: expect.stringContaining('ins-dc-power.CH1P') }),
+    ])
+
+    // T3.5-WIR-SCH：禁止仅用 rect + line 拼凑方框图代替标准电路符号，且可见 <text> 不得裸露内部 slug/代码标识/双转义符，但允许标准物理下标
+    const blockAndLeakIssues = lintProjectSchematic(
+      'schematic.svg',
+      '<svg xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="80" height="40"/><line x1="0" y1="20" x2="10" y2="20"/><line x1="0" y1="30" x2="10" y2="30"/><line x1="0" y1="40" x2="10" y2="40"/><circle data-jack="mod1.A" cx="10" cy="20" r="4"/><circle data-jack="mod1.B" cx="10" cy="40" r="4"/><text x="20" y="25">mod-dc-circuit</text><text x="20" y="35">OTL_VCC &amp;amp; ab1.AC_P1</text></svg>',
+      { requiredModuleJacks: ['mod1.A', 'mod1.B'], availableJackRefs: ['mod1.A', 'mod1.B'] },
+    )
+    expect(blockAndLeakIssues).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ message: expect.stringContaining('标准电路符号路径图元') }),
+        expect.objectContaining({ message: expect.stringContaining('mod-dc-circuit') }),
+      ]),
+    )
+
+    const validMathSubscriptIssues = lintProjectSchematic(
+      'schematic.svg',
+      '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0 H10 M0 10 H10 M0 20 H10"/><circle data-jack="mod1.A" cx="10" cy="20" r="4"/><circle data-jack="mod1.B" cx="10" cy="40" r="4"/><text x="20" y="25">U_FA + U_RC · C_boot 100µF</text></svg>',
+      { requiredModuleJacks: ['mod1.A', 'mod1.B'], availableJackRefs: ['mod1.A', 'mod1.B'] },
+    )
+    expect(validMathSubscriptIssues).toEqual([])
   })
 
   it('NFR-07 T1.10 校验学习资源四项 Markdown 章节、本地 3D 模型与跨文件引用', () => {

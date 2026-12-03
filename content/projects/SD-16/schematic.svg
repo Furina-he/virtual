@@ -49,17 +49,17 @@
   <path class="wire" d="M574 325 H596 M574 334 H596"/><text x="603" y="333" text-anchor="start" class="small">C 100 nF</text>
   <path class="wire" d="M585 305 V325 M585 334 V440"/>
   <path class="ext" d="M790 265 V180 H716 M660 180 H585 V305 M585 305 V265"/>
-  <text x="687" y="395" text-anchor="middle" class="small">阶段 2 拆 FG 并连 S106_OUT→OSC_R、OSC_C→S106_IN 起振</text>
+  <text x="687" y="395" text-anchor="middle" class="small">阶段 2 拆信号源并连 40106 Y→反馈 R、电容 C→40106 A 起振</text>
   <g id="JACK_ins_dc_power_V5P" data-jack="ins-dc-power.V5P"><circle cx="95" cy="80" r="5" class="jack-pwr"/><text x="95" y="69" text-anchor="middle" class="jlabel">+5V (V5P)</text></g>
   <g id="JACK_pls1_VCC" data-jack="pls1.VCC"><circle cx="450" cy="80" r="5" class="jack-pwr"/><text x="450" y="69" text-anchor="middle" class="jlabel">VCC</text></g>
   <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="95" cy="440" r="5" class="jack-gnd"/><text x="95" y="458" text-anchor="middle" class="jlabel">GND (V5N)</text></g>
   <g id="JACK_pls1_GND" data-jack="pls1.GND"><circle cx="450" cy="440" r="5" class="jack-gnd"/><text x="450" y="458" text-anchor="middle" class="jlabel">GND</text></g>
-  <g id="JACK_pls1_S14_IN" data-jack="pls1.S14_IN"><circle cx="185" cy="255" r="5" class="jack"/><text x="185" y="243" text-anchor="middle" class="jlabel">S14_IN</text></g>
-  <g id="JACK_pls1_S14_OUT" data-jack="pls1.S14_OUT"><circle cx="380" cy="255" r="5" class="jack"/><text x="380" y="243" text-anchor="middle" class="jlabel">S14_OUT</text></g>
-  <g id="JACK_pls1_S106_IN" data-jack="pls1.S106_IN"><circle cx="560" cy="265" r="5" class="jack"/><text x="560" y="253" text-anchor="middle" class="jlabel">S106_IN</text></g>
-  <g id="JACK_pls1_OSC_C" data-jack="pls1.OSC_C"><circle cx="585" cy="305" r="5" class="jack"/><text x="573" y="309" text-anchor="end" class="jlabel">OSC_C</text></g>
-  <g id="JACK_pls1_OSC_R" data-jack="pls1.OSC_R"><circle cx="755" cy="180" r="5" class="jack"/><text x="755" y="168" text-anchor="middle" class="jlabel">OSC_R</text></g>
-  <g id="JACK_pls1_S106_OUT" data-jack="pls1.S106_OUT"><circle cx="835" cy="265" r="5" class="jack"/><text x="835" y="253" text-anchor="middle" class="jlabel">S106_OUT</text></g>
+  <g id="JACK_pls1_S14_IN" data-jack="pls1.S14_IN"><circle cx="185" cy="255" r="5" class="jack"/><text x="185" y="243" text-anchor="middle" class="jlabel">LS14 A</text></g>
+  <g id="JACK_pls1_S14_OUT" data-jack="pls1.S14_OUT"><circle cx="380" cy="255" r="5" class="jack"/><text x="380" y="243" text-anchor="middle" class="jlabel">LS14 Y</text></g>
+  <g id="JACK_pls1_S106_IN" data-jack="pls1.S106_IN"><circle cx="560" cy="265" r="5" class="jack"/><text x="560" y="253" text-anchor="middle" class="jlabel">40106 A</text></g>
+  <g id="JACK_pls1_OSC_C" data-jack="pls1.OSC_C"><circle cx="585" cy="305" r="5" class="jack"/><text x="573" y="309" text-anchor="end" class="jlabel">电容 C</text></g>
+  <g id="JACK_pls1_OSC_R" data-jack="pls1.OSC_R"><circle cx="755" cy="180" r="5" class="jack"/><text x="755" y="168" text-anchor="middle" class="jlabel">反馈 R</text></g>
+  <g id="JACK_pls1_S106_OUT" data-jack="pls1.S106_OUT"><circle cx="835" cy="265" r="5" class="jack"/><text x="835" y="253" text-anchor="middle" class="jlabel">40106 Y</text></g>
   <g id="JACK_generator1_CH1" data-jack="generator1.CH1"><circle cx="142" cy="255" r="5" class="jack"/><text x="142" y="243" text-anchor="middle" class="jlabel">FG CH1</text></g>
   <g id="JACK_generator1_GND" data-jack="generator1.GND"><circle cx="95" cy="365" r="5" class="jack-gnd"/><text x="107" y="369" text-anchor="start" class="jlabel">FG GND</text></g>
   <text x="480" y="486" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>

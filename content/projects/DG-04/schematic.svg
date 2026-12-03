@@ -4,15 +4,18 @@
   <style>
     text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 15px; }
     .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5 4; stroke-linecap: round; }
     .box { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
     .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .ext-jack { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; cursor: pointer; }
     .ref { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5 4; }
     .small { font-size: 13px; fill: #52525b; }
+    .ext-label { font-size: 12px; fill: #1d4ed8; font-weight: 600; }
     .center { text-anchor: middle; }
   </style>
   <rect width="820" height="480" fill="#ffffff"/>
   <text x="410" y="34" class="center" style="font-size: 20px; font-weight: 600">DG-04 双电源直流网络电位测定与参考点切换</text>
-  <text x="410" y="58" class="center small">mod-dc-circuit 上半部 · K1=1, K2=1, K3=0 (R5) · CH1=6 V, CH2=12 V</text>
+  <text x="410" y="58" class="center small">直流电路挂箱上半部 · K1=1, K2=1, K3=0 (R5) · CH1=6 V, CH2=12 V</text>
 
   <g class="wire">
     <path d="M130 140 H220 M290 140 H410 H520 M590 140 H690"/>
@@ -39,10 +42,20 @@
   <text x="130" y="258" class="center">−</text>
   <text x="690" y="234" class="center">+</text>
   <text x="690" y="258" class="center">−</text>
-  <text x="72" y="236" class="center">CH1</text>
-  <text x="72" y="256" class="center small">6 V</text>
-  <text x="748" y="236" class="center">CH2</text>
-  <text x="748" y="256" class="center small">12 V</text>
+  <text x="52" y="236" class="center">CH1</text>
+  <text x="52" y="256" class="center small">6 V 外接</text>
+  <text x="768" y="236" class="center">CH2</text>
+  <text x="768" y="256" class="center small">12 V 外接</text>
+
+  <!-- 直流稳压电源外接接线（蓝色虚线） -->
+  <g class="ext">
+    <path d="M51 185 H125 M51 295 H125"/>
+    <path d="M695 185 H769 M695 295 H769"/>
+  </g>
+  <g data-jack="ins-dc-power.CH1P"><circle cx="46" cy="185" r="5" class="ext-jack"/><text x="46" y="170" class="center ext-label">CH1+</text></g>
+  <g data-jack="ins-dc-power.CH1N"><circle cx="46" cy="295" r="5" class="ext-jack"/><text x="46" y="316" class="center ext-label">CH1−</text></g>
+  <g data-jack="ins-dc-power.CH2P"><circle cx="774" cy="185" r="5" class="ext-jack"/><text x="774" y="170" class="center ext-label">CH2+</text></g>
+  <g data-jack="ins-dc-power.CH2N"><circle cx="774" cy="295" r="5" class="ext-jack"/><text x="774" y="316" class="center ext-label">CH2−</text></g>
 
   <!-- 参考地标注（D / E 两种选择） -->
   <path d="M410 340 V385 M396 385 H424 M401 392 H419 M406 399 H414" class="ref"/>
@@ -54,6 +67,10 @@
   <circle id="JACK_KH_U1N" data-jack="dc1.KH_U1N" cx="130" cy="295" r="4.5" class="jack"/>
   <circle id="JACK_KH_U2P" data-jack="dc1.KH_U2P" cx="690" cy="185" r="4.5" class="jack"/>
   <circle id="JACK_KH_U2N" data-jack="dc1.KH_U2N" cx="690" cy="295" r="4.5" class="jack"/>
+  <text x="144" y="189" class="small">U1+</text>
+  <text x="144" y="299" class="small">U1−</text>
+  <text x="676" y="189" class="small" text-anchor="end">U2+</text>
+  <text x="676" y="299" class="small" text-anchor="end">U2−</text>
   <circle id="JACK_KH_F" data-jack="dc1.KH_F" cx="130" cy="140" r="5" class="jack"/>
   <circle id="JACK_KH_A" data-jack="dc1.KH_A" cx="410" cy="140" r="5" class="jack"/>
   <circle id="JACK_KH_B" data-jack="dc1.KH_B" cx="690" cy="140" r="5" class="jack"/>
@@ -64,9 +81,9 @@
   <text x="130" y="122" class="center" style="font-weight: 600">F (1)</text>
   <text x="410" y="122" class="center" style="font-weight: 600">A (2)</text>
   <text x="690" y="122" class="center" style="font-weight: 600">B (3)</text>
-  <text x="108" y="346" class="small" style="font-weight: 600">E (6)</text>
+  <text x="116" y="346" class="small" text-anchor="end" style="font-weight: 600">E (6)</text>
   <text x="430" y="360" class="small" style="font-weight: 600">D (5)</text>
-  <text x="712" y="346" class="small" style="font-weight: 600">C (4)</text>
+  <text x="706" y="346" class="small" style="font-weight: 600">C (4)</text>
 
   <text x="410" y="454" class="center small">电压表负端接参考点（D 或 E），正端依次点测其余 5 个节点；本项目自绘离线原理图</text>
 </svg>

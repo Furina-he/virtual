@@ -74,7 +74,7 @@ test('T1.8 TSK-02 首页项目分组、设置持久化、演示模式字号 ×1.
     // 5. 原理图与 3D 台面/接线面板双向高亮联动（TSK-02）
     await page.getByRole('tab', { name: '原理图', exact: true }).click()
     await expect(schematic(page)).toBeVisible()
-    await expect(schematic(page)).toHaveAttribute('data-schematic-linked-count', '16')
+    await expect(schematic(page)).toHaveAttribute('data-schematic-linked-count', '20')
 
     // 方向 A：悬停原理图中的插孔 dc1.KH_I1A -> 3D 实训台 data-hovered-jack 同步高亮
     const svgJack = schematic(page).locator('[data-linked-jack="dc1.KH_I1A"]')

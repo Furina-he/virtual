@@ -633,13 +633,17 @@ function SchematicSyncBridge({
         : effectiveLink?.kind?.startsWith('measure-')
           ? 'warning'
           : 'primary'
+    const pendingJackInfo = pendingJack ? jacks.find((jack) => jack.ref === pendingJack) : undefined
     return {
       projectId: project?.id ?? null,
       projectTitle: project?.title ?? '',
+      hideReferenceWiring: guideMode === 'free',
       availableJackRefs: jacks.map((jack) => jack.ref),
       wiredJacks: [...wiredJacks],
+      wiredPairs: wires.map((wire) => ({ id: wire.id, a: wire.a, b: wire.b, color: wire.color })),
       activeJack: hoveredJack ?? pendingJack ?? null,
       pendingJack,
+      pendingJackLabel: pendingJackInfo ? `${pendingJackInfo.deviceName} · ${pendingJackInfo.label}` : null,
       pendingRewire: Boolean(pendingRewire),
       guideHighlightedJacks,
       guidePair,
@@ -1121,6 +1125,7 @@ export function Workbench() {
                   <SchematicViewer
                     project={project}
                     autoHighlight={guideMode === 'guided' ? stepGuide?.activeHighlight : undefined}
+                    stepGuide={guideMode === 'guided' ? stepGuide : undefined}
                   />
                 ) : (
                   <Placeholder>该项目的原理图尚未交付。</Placeholder>

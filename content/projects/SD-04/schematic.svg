@@ -25,7 +25,7 @@
   </style>
   <rect width="940" height="520" fill="#ffffff"/>
   <text x="470" y="30" class="title">SD-04 一位全加器与四位超前进位加法器（74LS283）原理图</text>
-  <text x="470" y="52" class="sub">全加器与数值比较器实验箱 · 左：1 位全加器（A + B + Ci → S, Co）；右：74LS283 4 位加法器（OP_A / OP_B 旋钮可调，默认 5+3）</text>
+  <text x="470" y="52" class="sub">全加器与数值比较器实验箱 · 左：1 位全加器（A + B + Ci → S, Co）；右：74LS283 4 位加法器（操作数 A / B 旋钮可调，默认 5+3）</text>
   <path class="pwr" d="M60 82 H880"/>
   <path class="gnd" d="M60 456 H880"/>
   <path class="gnd" d="M880 456 V466 M870 466 H890 M874 471 H886 M877.5 476 H882.5"/>
@@ -44,8 +44,8 @@
   <rect x="620" y="145" width="195" height="215" rx="4" class="ic"/>
   <text x="717.5" y="167" text-anchor="middle" style="font-weight:600">74LS283</text>
   <text x="717.5" y="184" text-anchor="middle" class="small">4 位超前进位全加器</text>
-  <text x="628" y="209" class="pin">A3..0 (OP_A 旋钮)</text>
-  <text x="628" y="234" class="pin">B3..0 (OP_B 旋钮)</text>
+  <text x="628" y="209" class="pin">A3..0 (操作数 A 旋钮)</text>
+  <text x="628" y="234" class="pin">B3..0 (操作数 B 旋钮)</text>
   <text x="628" y="259" class="pin">C0 (进位入)</text>
   <text x="807" y="209" text-anchor="end" class="pin">S0</text>
   <text x="807" y="259" text-anchor="end" class="pin">S3</text>
@@ -60,14 +60,14 @@
   <g id="JACK_ar1_K0" data-jack="ar1.K0"><circle cx="180" cy="195" r="5" class="jack"/><text x="166" y="199" text-anchor="end" class="jlabel">K0</text></g>
   <g id="JACK_ar1_K1" data-jack="ar1.K1"><circle cx="180" cy="250" r="5" class="jack"/><text x="166" y="254" text-anchor="end" class="jlabel">K1</text></g>
   <g id="JACK_ar1_K2" data-jack="ar1.K2"><circle cx="180" cy="305" r="5" class="jack"/><text x="166" y="309" text-anchor="end" class="jlabel">K2</text></g>
-  <g id="JACK_ar1_FA_A" data-jack="ar1.FA_A"><circle cx="285" cy="195" r="5" class="jack"/><text x="285" y="185" text-anchor="middle" class="jlabel">FA_A</text></g>
-  <g id="JACK_ar1_FA_B" data-jack="ar1.FA_B"><circle cx="285" cy="250" r="5" class="jack"/><text x="285" y="240" text-anchor="middle" class="jlabel">FA_B</text></g>
-  <g id="JACK_ar1_FA_CI" data-jack="ar1.FA_CI"><circle cx="285" cy="305" r="5" class="jack"/><text x="285" y="295" text-anchor="middle" class="jlabel">FA_CI</text></g>
-  <g id="JACK_ar1_FA_S" data-jack="ar1.FA_S"><circle cx="555" cy="215" r="5" class="jack"/><text x="555" y="205" text-anchor="middle" class="jlabel">FA_S</text></g>
-  <g id="JACK_ar1_FA_CO" data-jack="ar1.FA_CO"><circle cx="555" cy="285" r="5" class="jack"/><text x="555" y="275" text-anchor="middle" class="jlabel">FA_CO</text></g>
-  <g id="JACK_ar1_AD4_C0" data-jack="ar1.AD4_C0"><circle cx="595" cy="255" r="5" class="jack"/><text x="595" y="243" text-anchor="middle" class="jlabel">AD4_C0</text></g>
-  <g id="JACK_ar1_AD4_S0" data-jack="ar1.AD4_S0"><circle cx="865" cy="205" r="5" class="jack"/><text x="865" y="195" text-anchor="middle" class="jlabel">AD4_S0</text></g>
-  <g id="JACK_ar1_AD4_S3" data-jack="ar1.AD4_S3"><circle cx="865" cy="255" r="5" class="jack"/><text x="865" y="245" text-anchor="middle" class="jlabel">AD4_S3</text></g>
-  <g id="JACK_ar1_AD4_C4" data-jack="ar1.AD4_C4"><circle cx="865" cy="305" r="5" class="jack"/><text x="865" y="295" text-anchor="middle" class="jlabel">AD4_C4</text></g>
+  <g id="JACK_ar1_FA_A" data-jack="ar1.FA_A"><circle cx="285" cy="195" r="5" class="jack"/><text x="285" y="185" text-anchor="middle" class="jlabel">加数 A</text></g>
+  <g id="JACK_ar1_FA_B" data-jack="ar1.FA_B"><circle cx="285" cy="250" r="5" class="jack"/><text x="285" y="240" text-anchor="middle" class="jlabel">加数 B</text></g>
+  <g id="JACK_ar1_FA_CI" data-jack="ar1.FA_CI"><circle cx="285" cy="305" r="5" class="jack"/><text x="285" y="295" text-anchor="middle" class="jlabel">进位 Ci</text></g>
+  <g id="JACK_ar1_FA_S" data-jack="ar1.FA_S"><circle cx="555" cy="215" r="5" class="jack"/><text x="555" y="205" text-anchor="middle" class="jlabel">本位和 S</text></g>
+  <g id="JACK_ar1_FA_CO" data-jack="ar1.FA_CO"><circle cx="555" cy="285" r="5" class="jack"/><text x="555" y="275" text-anchor="middle" class="jlabel">进位 Co</text></g>
+  <g id="JACK_ar1_AD4_C0" data-jack="ar1.AD4_C0"><circle cx="595" cy="255" r="5" class="jack"/><text x="595" y="243" text-anchor="middle" class="jlabel">进位 C0</text></g>
+  <g id="JACK_ar1_AD4_S0" data-jack="ar1.AD4_S0"><circle cx="865" cy="205" r="5" class="jack"/><text x="865" y="195" text-anchor="middle" class="jlabel">和 S0</text></g>
+  <g id="JACK_ar1_AD4_S3" data-jack="ar1.AD4_S3"><circle cx="865" cy="255" r="5" class="jack"/><text x="865" y="245" text-anchor="middle" class="jlabel">和 S3</text></g>
+  <g id="JACK_ar1_AD4_C4" data-jack="ar1.AD4_C4"><circle cx="865" cy="305" r="5" class="jack"/><text x="865" y="295" text-anchor="middle" class="jlabel">进位 C4</text></g>
   <text x="470" y="506" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>
 </svg>

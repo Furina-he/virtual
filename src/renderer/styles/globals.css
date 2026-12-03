@@ -171,7 +171,19 @@ html[data-font-scale="1.25"] {
 .schematic-viewer svg {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+}
+
+/* 自主模式严禁泄露 SVG 底图中的参考接线与测点接表虚线（PRD WIR-08） */
+.schematic-viewer[data-hide-reference-wiring="true"] .ext,
+.schematic-viewer[data-hide-reference-wiring="true"] .external,
+.schematic-viewer[data-hide-reference-wiring="true"] .alt,
+.schematic-viewer[data-hide-reference-wiring="true"] .choice,
+.schematic-viewer[data-hide-reference-wiring="true"] .probe,
+.schematic-viewer[data-hide-reference-wiring="true"] .probe-txt,
+.schematic-viewer[data-hide-reference-wiring="true"] .meter-txt,
+.schematic-viewer[data-hide-reference-wiring="true"] circle.meter {
+  display: none;
 }
 
 .schematic-viewer [data-linked-jack] {
@@ -199,6 +211,49 @@ html[data-font-scale="1.25"] {
 
 .schematic-viewer [data-schematic-guide-line="true"][data-schematic-guide-tone="destructive"] {
   stroke: var(--destructive);
+}
+
+.schematic-viewer [data-schematic-wired-line="true"] {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.schematic-viewer [data-schematic-wired-line="true"][data-wire-color="red"] {
+  stroke: oklch(0.55 0.21 25);
+}
+
+.schematic-viewer [data-schematic-wired-line="true"][data-wire-color="black"] {
+  stroke: oklch(0.24 0.01 260);
+}
+
+.schematic-viewer [data-schematic-wired-line="true"][data-wire-color="blue"] {
+  stroke: oklch(0.5 0.16 250);
+}
+
+.schematic-viewer [data-schematic-wired-line="true"][data-wire-color="lightBlue"] {
+  stroke: oklch(0.64 0.12 225);
+}
+
+.schematic-viewer [data-schematic-wired-line="true"][data-wire-color="green"] {
+  stroke: oklch(0.54 0.16 150);
+}
+
+.schematic-viewer [data-schematic-wired-line="true"][data-wire-color="yellow"],
+.schematic-viewer [data-schematic-wired-line="true"][data-wire-color="yellowGreen"] {
+  stroke: oklch(0.72 0.17 85);
+}
+
+.schematic-viewer [data-schematic-wired-line="true"][data-wire-color="white"] {
+  stroke: oklch(0.55 0.01 260);
+}
+
+.schematic-viewer [data-schematic-wired-line="true"][data-wire-active="true"] {
+  stroke-width: 4;
+  opacity: 1;
 }
 
 .schematic-enlarged-viewport {

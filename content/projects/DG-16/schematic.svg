@@ -11,7 +11,7 @@
   </style>
   <rect width="820" height="450" fill="#ffffff"/>
   <text x="410" y="32" class="center" style="font-size: 20px; font-weight: 600">DG-16 三相三线对称负载星形（Y）与三角形（△）接法</text>
-  <text x="410" y="56" class="center small">mod-3ph-lamp · U相 = 127 V / U线 = 220 V · KA = KB = KC = 3</text>
+  <text x="410" y="56" class="center small">三相灯组负载挂箱 · U相 = 127 V / U线 = 220 V · KA = KB = KC = 3</text>
 
   <!-- 左：Y 接 -->
   <text x="200" y="90" class="center" style="font-weight: 600">阶段 1：星形（Y）接法</text>

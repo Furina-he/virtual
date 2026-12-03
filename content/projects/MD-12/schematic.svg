@@ -47,7 +47,7 @@
   <path class="gnd" d="M405 306 V436"/>
   <text x="414" y="325" class="pin">4 GND</text>
   <path class="wire" d="M380 192 V135 H422 M475 135 H475 V238"/>
-  <path class="wire" d="M422 124 V146 M431 124 V146"/><text x="416" y="127" text-anchor="end" class="pin">+</text><text x="426.5" y="121" text-anchor="middle" class="small">10 µF (SW_GAIN)</text>
+  <path class="wire" d="M422 124 V146 M431 124 V146"/><text x="416" y="127" text-anchor="end" class="pin">+</text><text x="426.5" y="110" text-anchor="middle" class="small">10 µF (增益开关)</text>
   <path class="wire" d="M431 135 H475"/>
   <path class="wire" d="M460 280 V345 M460 354 V436"/>
   <path class="wire" d="M449 345 H471 M449 354 H471"/><text x="446" y="343" text-anchor="end" class="pin">+</text><text x="478" y="353" text-anchor="start" class="small">C_byp 10µF</text>
@@ -60,18 +60,18 @@
   <g class="comp"><rect x="799" y="305" width="12" height="20"/><polygon points="811,305 827,293 827,337 811,325"/></g>
   <text x="835" y="319" class="small">8 Ω 扬声器</text>
   <g id="JACK_ins_dc_power_CH1P" data-jack="ins-dc-power.CH1P"><circle cx="90" cy="80" r="5" class="jack-pwr"/><text x="90" y="69" text-anchor="middle" class="jlabel">+9V (CH1P)</text></g>
-  <g id="JACK_lm1_AMP_VS" data-jack="lm1.AMP_VS"><circle cx="425" cy="80" r="5" class="jack-pwr"/><text x="425" y="69" text-anchor="middle" class="jlabel">AMP_VS</text></g>
+  <g id="JACK_lm1_AMP_VS" data-jack="lm1.AMP_VS"><circle cx="425" cy="80" r="5" class="jack-pwr"/><text x="425" y="69" text-anchor="middle" class="jlabel">+9V 电源</text></g>
   <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="90" cy="436" r="5" class="jack-gnd"/><text x="90" y="454" text-anchor="middle" class="jlabel">GND (CH1N)</text></g>
-  <g id="JACK_lm1_AMP_GND1" data-jack="lm1.AMP_GND1"><circle cx="315" cy="436" r="5" class="jack-gnd"/><text x="315" y="454" text-anchor="middle" class="jlabel">AMP_GND1</text></g>
-  <g id="JACK_lm1_AMP_GND2" data-jack="lm1.AMP_GND2"><circle cx="460" cy="436" r="5" class="jack-gnd"/><text x="460" y="454" text-anchor="middle" class="jlabel">AMP_GND2</text></g>
-  <g id="JACK_lm1_AMP_IN" data-jack="lm1.AMP_IN"><circle cx="175" cy="235" r="5" class="jack"/><text x="175" y="223" text-anchor="middle" class="jlabel">AMP_IN</text></g>
-  <g id="JACK_lm1_AMP_WIP" data-jack="lm1.AMP_WIP"><circle cx="295" cy="286" r="5" class="jack"/><text x="295" y="274" text-anchor="middle" class="jlabel">AMP_WIP</text></g>
-  <g id="JACK_lm1_AMP_G1" data-jack="lm1.AMP_G1"><circle cx="380" cy="135" r="5" class="jack"/><text x="370" y="139" text-anchor="end" class="jlabel">AMP_G1 (1脚)</text></g>
-  <g id="JACK_lm1_AMP_G8" data-jack="lm1.AMP_G8"><circle cx="475" cy="135" r="5" class="jack"/><text x="485" y="139" text-anchor="start" class="jlabel">AMP_G8 (8脚)</text></g>
-  <g id="JACK_lm1_AMP_BYP" data-jack="lm1.AMP_BYP"><circle cx="460" cy="315" r="5" class="jack"/><text x="472" y="319" text-anchor="start" class="jlabel">AMP_BYP (7脚)</text></g>
-  <g id="JACK_lm1_AMP_OUT" data-jack="lm1.AMP_OUT"><circle cx="560" cy="255" r="5" class="jack"/><text x="560" y="243" text-anchor="middle" class="jlabel">AMP_OUT (5脚)</text></g>
-  <g id="JACK_lm1_AMP_SPK_P" data-jack="lm1.AMP_SPK_P"><circle cx="785" cy="255" r="5" class="jack"/><text x="785" y="243" text-anchor="middle" class="jlabel">AMP_SPK_P</text></g>
-  <g id="JACK_lm1_AMP_SPK_N" data-jack="lm1.AMP_SPK_N"><circle cx="815" cy="395" r="5" class="jack"/><text x="803" y="399" text-anchor="end" class="jlabel">AMP_SPK_N</text></g>
+  <g id="JACK_lm1_AMP_GND1" data-jack="lm1.AMP_GND1"><circle cx="315" cy="436" r="5" class="jack-gnd"/><text x="315" y="454" text-anchor="middle" class="jlabel">GND 1</text></g>
+  <g id="JACK_lm1_AMP_GND2" data-jack="lm1.AMP_GND2"><circle cx="460" cy="436" r="5" class="jack-gnd"/><text x="460" y="454" text-anchor="middle" class="jlabel">GND 2</text></g>
+  <g id="JACK_lm1_AMP_IN" data-jack="lm1.AMP_IN"><circle cx="175" cy="235" r="5" class="jack"/><text x="175" y="253" text-anchor="middle" class="jlabel">音频 IN</text></g>
+  <g id="JACK_lm1_AMP_WIP" data-jack="lm1.AMP_WIP"><circle cx="295" cy="286" r="5" class="jack"/><text x="295" y="274" text-anchor="middle" class="jlabel">抽头 IN+</text></g>
+  <g id="JACK_lm1_AMP_G1" data-jack="lm1.AMP_G1"><circle cx="380" cy="135" r="5" class="jack"/><text x="370" y="139" text-anchor="end" class="jlabel">增益脚 1</text></g>
+  <g id="JACK_lm1_AMP_G8" data-jack="lm1.AMP_G8"><circle cx="475" cy="135" r="5" class="jack"/><text x="485" y="139" text-anchor="start" class="jlabel">增益脚 8</text></g>
+  <g id="JACK_lm1_AMP_BYP" data-jack="lm1.AMP_BYP"><circle cx="460" cy="315" r="5" class="jack"/><text x="472" y="319" text-anchor="start" class="jlabel">旁路脚 7</text></g>
+  <g id="JACK_lm1_AMP_OUT" data-jack="lm1.AMP_OUT"><circle cx="560" cy="255" r="5" class="jack"/><text x="560" y="243" text-anchor="middle" class="jlabel">输出脚 5</text></g>
+  <g id="JACK_lm1_AMP_SPK_P" data-jack="lm1.AMP_SPK_P"><circle cx="785" cy="255" r="5" class="jack"/><text x="785" y="243" text-anchor="middle" class="jlabel">扬声器 +</text></g>
+  <g id="JACK_lm1_AMP_SPK_N" data-jack="lm1.AMP_SPK_N"><circle cx="815" cy="395" r="5" class="jack"/><text x="803" y="399" text-anchor="end" class="jlabel">扬声器 −</text></g>
   <g id="JACK_generator1_CH1" data-jack="generator1.CH1"><circle cx="125" cy="235" r="5" class="jack"/><text x="125" y="223" text-anchor="middle" class="jlabel">FG CH1</text></g>
   <g id="JACK_generator1_GND" data-jack="generator1.GND"><circle cx="85" cy="355" r="5" class="jack-gnd"/><text x="97" y="359" text-anchor="start" class="jlabel">FG GND</text></g>
   <text x="480" y="486" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>

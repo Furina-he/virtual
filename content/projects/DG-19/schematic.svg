@@ -11,7 +11,7 @@
   </style>
   <rect width="800" height="440" fill="#ffffff"/>
   <text x="400" y="32" class="center" style="font-size: 20px; font-weight: 600">DG-19 一阶 RC / RL 暂态响应与时间常数 τ 测定电路</text>
-  <text x="400" y="56" class="center small">mod-rlc-transient · 方波激励 (0↔4 V) · 左：RC (1/5/10 kΩ + 0.1 µF) · 右：RL (10 mH + 51 Ω)</text>
+  <text x="400" y="56" class="center small">动态电路与 RLC 综合挂箱 · 方波激励 (0↔4 V) · 左：RC (1/5/10 kΩ + 0.1 µF) · 右：RL (10 mH + 51 Ω)</text>
 
   <!-- 左：RC -->
   <text x="200" y="90" class="center" style="font-weight: 600">阶段 1：一阶 RC 电路</text>

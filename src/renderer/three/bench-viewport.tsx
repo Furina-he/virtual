@@ -66,7 +66,7 @@ import {
 } from './asset-catalog'
 import { BenchOnboarding } from './bench-onboarding'
 import { focusedInstance, useBenchView } from './bench-view'
-import { type AvoidZone, jackStackCount, patchCordGeometry } from './cord-geometry'
+import { type AvoidZone, jackStackCount, type ObstacleBox, patchCordGeometry } from './cord-geometry'
 import { InstrumentControls3D, InstrumentKnobPopover } from './instrument-controls'
 import { InstrumentScreens } from './instrument-screens'
 import { createSlotTargets, pickInstrumentSlot, type SlotTarget } from './instrument-slot-picking'
@@ -264,6 +264,7 @@ function SceneMetrics({
   jacks,
   actualJacks,
   avoidZones,
+  obstacles,
   cords,
   slots,
   controls,
@@ -274,6 +275,7 @@ function SceneMetrics({
   jacks: WorldJack[]
   actualJacks: WiringJack[]
   avoidZones?: readonly AvoidZone[]
+  obstacles?: readonly ObstacleBox[]
   cords: (CordPath & { midpoint: Vector3 })[]
   slots: SlotTarget[]
   controls: WorldJack[]
@@ -428,7 +430,9 @@ function SceneMetrics({
       }),
     )
     const selectedWire = !pending && selectedWireId ? wires.find((entry) => entry.id === selectedWireId) : undefined
-    const selectedHandles = selectedWire ? wireEndpointPositions(selectedWire, actualJacks, wires, avoidZones) : null
+    const selectedHandles = selectedWire
+      ? wireEndpointPositions(selectedWire, actualJacks, wires, avoidZones, undefined, obstacles)
+      : null
     region.current.dataset.wireEndpointHandles = JSON.stringify(
       selectedWire && selectedHandles
         ? (['a', 'b'] as const).map((end) => {
@@ -823,20 +827,67 @@ function PreviewModels({
       }),
     [models],
   )
+  const obstacles = useMemo<ObstacleBox[]>(
+    () =>
+      models.flatMap((item) => {
+        if (item.asset.kind === 'bench') return []
+        const [widthMm, heightMm, depthMm] = item.asset.dimensionsMm
+        const halfW = widthMm / 2000
+        const h = heightMm / 1000
+        const halfD = depthMm / 2000
+        const rotation = new Euler(...(item.rotation ?? [0, 0, 0]))
+        const origin = new Vector3(...item.position)
+        const box = new Box3()
+        for (const x of [-halfW, halfW]) {
+          for (const y of [0, h]) {
+            for (const z of [-halfD, halfD]) {
+              box.expandByPoint(new Vector3(x, y, z).applyEuler(rotation).add(origin))
+            }
+          }
+        }
+        const isDesktop = Boolean(item.slot && desktopSlots.some((slot) => slot.id === item.slot))
+        const kind: ObstacleBox['kind'] =
+          item.asset.kind === 'module' ? 'module' : isDesktop ? 'desktop-instrument' : 'fixed-instrument'
+        return [
+          {
+            instanceId: item.instanceId,
+            kind,
+            minX: box.min.x,
+            maxX: box.max.x,
+            minY: box.min.y,
+            maxY: box.max.y,
+            minZ: box.min.z,
+            maxZ: box.max.z,
+            margin: kind === 'desktop-instrument' ? 0.012 : 0.008,
+            frontMargin: kind === 'desktop-instrument' ? 0.014 : 0.01,
+          },
+        ]
+      }),
+    [models],
+  )
   const cords = useMemo(
     () =>
       wires.map((wire) => {
         const { geometry, midpoint, path } = patchCordGeometry(wire, actualJacks, wires, wiringScene.workSurface, {
           avoidZones,
+          obstacles,
         })
         geometry.dispose()
         return { id: wire.id, midpoint, path: path.map((point) => new Vector3(...point)) }
       }),
-    [wires, actualJacks, avoidZones],
+    [wires, actualJacks, avoidZones, obstacles],
   )
   const layoutActive = enabled && arrangeLayout && !powered
   const layoutPreview = useRef<LayoutDragPreview | null>(null)
-  const interaction = useWiringInteraction(actualJacks, cords, solids, region, enabled && !layoutActive, avoidZones)
+  const interaction = useWiringInteraction(
+    actualJacks,
+    cords,
+    solids,
+    region,
+    enabled && !layoutActive,
+    avoidZones,
+    obstacles,
+  )
   useLayoutDragInteraction(groups, solids, layoutActive, layoutPreview)
   const draftMesh = useRef<Mesh>(null)
   const summary = useMemo(
@@ -861,6 +912,7 @@ function PreviewModels({
         jacks={worldJacks}
         actualJacks={actualJacks}
         avoidZones={avoidZones}
+        obstacles={obstacles}
         cords={cords}
         slots={slots}
         controls={worldControls}
@@ -871,14 +923,16 @@ function PreviewModels({
       <PatchCords3D
         jacks={actualJacks}
         avoidZones={avoidZones}
+        obstacles={obstacles}
         layoutPreview={layoutPreview}
         highlight={highlight}
         region={region}
       />
-      <DraftCord jacks={actualJacks} draft={interaction.draft} meshRef={draftMesh} />
+      <DraftCord jacks={actualJacks} obstacles={obstacles} draft={interaction.draft} meshRef={draftMesh} />
       <DiagnosticGuideCord
         jacks={actualJacks}
         avoidZones={avoidZones}
+        obstacles={obstacles}
         color={highlight}
         warningColor={warningColor}
         destructiveColor={destructiveColor}
@@ -890,6 +944,7 @@ function PreviewModels({
         <GuideCords
           jacks={actualJacks}
           avoidZones={avoidZones}
+          obstacles={obstacles}
           nets={guideNets}
           checkInput={checkInput}
           seriesBranches={seriesBranches}

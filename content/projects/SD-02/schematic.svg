@@ -71,14 +71,14 @@
   <g id="JACK_msi1_K1" data-jack="msi1.K1"><circle cx="220" cy="240" r="5" class="jack"/><text x="204" y="244" text-anchor="end" class="jlabel">K1</text></g>
   <g id="JACK_msi1_K2" data-jack="msi1.K2"><circle cx="220" cy="290" r="5" class="jack"/><text x="204" y="294" text-anchor="end" class="jlabel">K2</text></g>
   <g id="JACK_msi1_K3" data-jack="msi1.K3"><circle cx="220" cy="340" r="5" class="jack"/><text x="204" y="344" text-anchor="end" class="jlabel">K3</text></g>
-  <g id="JACK_msi1_E_I1" data-jack="msi1.E_I1"><circle cx="310" cy="175" r="5" class="jack"/><text x="310" y="165" text-anchor="middle" class="jlabel">E_I1</text></g>
-  <g id="JACK_msi1_E_I4" data-jack="msi1.E_I4"><circle cx="310" cy="225" r="5" class="jack"/><text x="310" y="215" text-anchor="middle" class="jlabel">E_I4</text></g>
-  <g id="JACK_msi1_E_I7" data-jack="msi1.E_I7"><circle cx="310" cy="275" r="5" class="jack"/><text x="310" y="265" text-anchor="middle" class="jlabel">E_I7</text></g>
-  <g id="JACK_msi1_E_EI" data-jack="msi1.E_EI"><circle cx="310" cy="325" r="5" class="jack"/><text x="310" y="315" text-anchor="middle" class="jlabel">E_EI</text></g>
-  <g id="JACK_msi1_E_A2" data-jack="msi1.E_A2"><circle cx="735" cy="185" r="5" class="jack"/><text x="747" y="189" text-anchor="start" class="jlabel">E_A2 (/A2)</text></g>
-  <g id="JACK_msi1_E_A1" data-jack="msi1.E_A1"><circle cx="735" cy="230" r="5" class="jack"/><text x="747" y="234" text-anchor="start" class="jlabel">E_A1 (/A1)</text></g>
-  <g id="JACK_msi1_E_A0" data-jack="msi1.E_A0"><circle cx="735" cy="275" r="5" class="jack"/><text x="747" y="279" text-anchor="start" class="jlabel">E_A0 (/A0)</text></g>
-  <g id="JACK_msi1_E_GS" data-jack="msi1.E_GS"><circle cx="735" cy="325" r="5" class="jack"/><text x="747" y="329" text-anchor="start" class="jlabel">E_GS (/GS)</text></g>
-  <g id="JACK_msi1_E_EO" data-jack="msi1.E_EO"><circle cx="735" cy="370" r="5" class="jack"/><text x="747" y="374" text-anchor="start" class="jlabel">E_EO (/EO)</text></g>
+  <g id="JACK_msi1_E_I1" data-jack="msi1.E_I1"><circle cx="310" cy="175" r="5" class="jack"/><text x="310" y="165" text-anchor="middle" class="jlabel">/I1</text></g>
+  <g id="JACK_msi1_E_I4" data-jack="msi1.E_I4"><circle cx="310" cy="225" r="5" class="jack"/><text x="310" y="215" text-anchor="middle" class="jlabel">/I4</text></g>
+  <g id="JACK_msi1_E_I7" data-jack="msi1.E_I7"><circle cx="310" cy="275" r="5" class="jack"/><text x="310" y="265" text-anchor="middle" class="jlabel">/I7</text></g>
+  <g id="JACK_msi1_E_EI" data-jack="msi1.E_EI"><circle cx="310" cy="325" r="5" class="jack"/><text x="310" y="315" text-anchor="middle" class="jlabel">/EI</text></g>
+  <g id="JACK_msi1_E_A2" data-jack="msi1.E_A2"><circle cx="735" cy="185" r="5" class="jack"/><text x="747" y="189" text-anchor="start" class="jlabel">148 /A2</text></g>
+  <g id="JACK_msi1_E_A1" data-jack="msi1.E_A1"><circle cx="735" cy="230" r="5" class="jack"/><text x="747" y="234" text-anchor="start" class="jlabel">148 /A1</text></g>
+  <g id="JACK_msi1_E_A0" data-jack="msi1.E_A0"><circle cx="735" cy="275" r="5" class="jack"/><text x="747" y="279" text-anchor="start" class="jlabel">148 /A0</text></g>
+  <g id="JACK_msi1_E_GS" data-jack="msi1.E_GS"><circle cx="735" cy="325" r="5" class="jack"/><text x="747" y="329" text-anchor="start" class="jlabel">有效 /GS</text></g>
+  <g id="JACK_msi1_E_EO" data-jack="msi1.E_EO"><circle cx="735" cy="370" r="5" class="jack"/><text x="747" y="374" text-anchor="start" class="jlabel">扩展 /EO</text></g>
   <text x="460" y="486" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>
 </svg>

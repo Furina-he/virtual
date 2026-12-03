@@ -1,44 +1,137 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 320" width="740" height="320" font-family="sans-serif" font-size="13">
-  <rect width="740" height="320" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="20" y="28" font-size="16" font-weight="bold" fill="#0f172a">SD-01 六种基本 TTL 逻辑门功能测试原理图（74LS00/02/04/08/32/86）</text>
-  <circle cx="52" cy="64" r="5" fill="#dc2626" data-jack="dg1.VCC"/>
-  <text x="64" y="68" fill="#dc2626">+5V (VCC)</text>
-  <circle cx="190" cy="64" r="5" fill="#0f172a" data-jack="dg1.GND"/>
-  <text x="202" y="68" fill="#0f172a">GND</text>
-  <rect x="40" y="100" width="115" height="110" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="58" y="126" font-weight="bold" fill="#1d4ed8">逻辑开关</text>
-  <circle cx="145" cy="152" r="5" fill="#d97706" data-jack="dg1.K0"/>
-  <text x="72" y="156">K0 (A)</text>
-  <circle cx="145" cy="188" r="5" fill="#d97706" data-jack="dg1.K1"/>
-  <text x="72" y="192">K1 (B)</text>
-  <line x1="150" y1="152" x2="230" y2="152" stroke="#0f172a" stroke-width="2"/>
-  <line x1="150" y1="188" x2="230" y2="188" stroke="#0f172a" stroke-width="2"/>
-  <circle cx="230" cy="152" r="5" fill="#d97706" data-jack="dg1.G_A"/>
-  <text x="220" y="140" font-size="11">G_A</text>
-  <circle cx="230" cy="188" r="5" fill="#d97706" data-jack="dg1.G_B"/>
-  <text x="220" y="208" font-size="11">G_B</text>
-  <rect x="275" y="72" width="230" height="218" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <text x="312" y="96" font-weight="bold" fill="#15803d">74LS 六门阵列 (A, B 共入)</text>
-  <text x="295" y="124">74LS00 与非  Y = (A·B)'</text>
-  <circle cx="505" cy="120" r="5" fill="#d97706" data-jack="dg1.Y_NAND"/>
-  <text x="295" y="154">74LS02 或非  Y = (A+B)'</text>
-  <circle cx="505" cy="150" r="5" fill="#d97706" data-jack="dg1.Y_NOR"/>
-  <text x="295" y="184">74LS04 非门  Y = A'</text>
-  <circle cx="505" cy="180" r="5" fill="#d97706" data-jack="dg1.Y_NOT"/>
-  <text x="295" y="214">74LS08 与门  Y = A·B</text>
-  <circle cx="505" cy="210" r="5" fill="#d97706" data-jack="dg1.Y_AND"/>
-  <text x="295" y="244">74LS32 或门  Y = A+B</text>
-  <circle cx="505" cy="240" r="5" fill="#d97706" data-jack="dg1.Y_OR"/>
-  <text x="295" y="274">74LS86 异或  Y = A⊕B</text>
-  <circle cx="505" cy="270" r="5" fill="#d97706" data-jack="dg1.Y_XOR"/>
-  <line x1="235" y1="152" x2="275" y2="152" stroke="#0f172a" stroke-width="2"/>
-  <line x1="235" y1="188" x2="275" y2="188" stroke="#0f172a" stroke-width="2"/>
-  <rect x="575" y="102" width="135" height="184" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
-  <text x="595" y="126" font-weight="bold" fill="#854d0e">H/L 电平指示</text>
-  <circle cx="575" cy="148" r="5" fill="#d97706" data-jack="dg1.LED0"/>
-  <text x="592" y="152">LED0 (接与非)</text>
-  <circle cx="575" cy="262" r="5" fill="#d97706" data-jack="dg1.LED1"/>
-  <text x="592" y="266">LED1 (接异或)</text>
-  <line x1="510" y1="120" x2="570" y2="148" stroke="#ca8a04" stroke-width="1.8" stroke-dasharray="4 3"/>
-  <line x1="510" y1="270" x2="570" y2="262" stroke="#ca8a04" stroke-width="1.8" stroke-dasharray="4 3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">SD-01 六种基本 TTL 逻辑门功能测试电路原理图（+5 V）</title>
+  <desc id="desc">逻辑开关 K0/K1 经外接线送入共用端 A/B · 74LS00/02/04/08/32/86 六门独立输出 · 接至 H/L 电平指示灯与万用表测电平</desc>
+  <style>
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .pin-bold { font-family: "JetBrains Mono Variable", monospace; font-size: 13px; font-weight: 700; fill: #18181b; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
+    .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+  </style>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">SD-01 六种基本 TTL 逻辑门功能测试电路原理图（+5 V）</text>
+  <text x="490" y="48" class="sub">逻辑开关 K0/K1 经外接线送入共用端 A/B · 74LS00/02/04/08/32/86 六门独立输出 · 接至 H/L 电平指示灯与万用表测电平</text>
+  <rect x="16" y="62" width="114" height="434" rx="6" class="zone-src"/><text x="26" y="79" class="sec">直流稳压电源</text>
+  <rect x="142" y="62" width="822" height="434" rx="6" class="zone"/><text x="152" y="79" class="sec">基本逻辑门与译码显示实验箱</text>
+  <path class="wire" d="M64 255 V98 H108 M64 295 V468 H108"/>
+  <path class="ext" d="M108 98 H192 M108 468 H192"/>
+  <path class="pwr" d="M192 98 H890"/>
+  <path class="gnd" d="M192 468 H926"/>
+  <path class="wire" d="M240 210 H270"/>
+  <path class="wire" d="M240 326 H270"/>
+  <path class="ext" d="M270 210 H352 M270 326 H352"/>
+  <path class="wire" d="M352 210 H408 M408 134 V434 M352 326 H434 M434 150 V450"/>
+  <path class="wire" d="M408 134 H486 M434 150 H486"/>
+  <path class="wire" d="M531 142 H678"/>
+  <path class="wire" d="M408 194 H486 M434 210 H486"/>
+  <path class="wire" d="M531 202 H678"/>
+  <path class="wire" d="M408 262 H486"/>
+  <path class="wire" d="M528 262 H678"/>
+  <path class="wire" d="M408 314 H486 M434 330 H486"/>
+  <path class="wire" d="M524 322 H678"/>
+  <path class="wire" d="M408 374 H486 M434 390 H486"/>
+  <path class="wire" d="M524 382 H678"/>
+  <path class="wire" d="M408 434 H486 M434 450 H486"/>
+  <path class="wire" d="M524 442 H678"/>
+  <path class="wire" d="M810 180 H844 M878 180 H902 V468"/>
+  <path class="wire" d="M810 402 H844 M878 402 H902 V468"/>
+  <path class="ext" d="M678 142 H766 V180 H810 M678 442 H766 V402 H810"/>
+  <path class="probe" d="M766 262 H874"/>
+  <circle cx="64" cy="275" r="20" class="comp"/>
+  <path class="gnd" d="M926 468 V478 M916 478 H936 M919.5 483 H932.5 M923 488 H929"/>
+  <rect x="164" y="190" width="76" height="40" rx="4" class="ic"/>
+  <rect x="164" y="306" width="76" height="40" rx="4" class="ic"/>
+  <circle cx="408" cy="210" r="3.2" class="node"/>
+  <circle cx="434" cy="326" r="3.2" class="node"/>
+  <circle cx="408" cy="134" r="3.2" class="node"/>
+  <circle cx="434" cy="150" r="3.2" class="node"/>
+  <path class="ic" d="M486 127 H508 A15 15 0 0 1 508 157 H486 Z"/>
+  <circle cx="527" cy="142" r="4" class="bubble"/>
+  <circle cx="408" cy="194" r="3.2" class="node"/>
+  <circle cx="434" cy="210" r="3.2" class="node"/>
+  <path class="ic" d="M486 187 H500 Q516 187 524 202 Q516 217 500 217 H486 Q496 202 486 187 Z"/>
+  <circle cx="528" cy="202" r="4" class="bubble"/>
+  <circle cx="408" cy="262" r="3.2" class="node"/>
+  <polygon points="486,248 486,276 520,262" class="ic"/>
+  <circle cx="524" cy="262" r="4" class="bubble"/>
+  <circle cx="408" cy="314" r="3.2" class="node"/>
+  <circle cx="434" cy="330" r="3.2" class="node"/>
+  <path class="ic" d="M486 307 H508 A15 15 0 0 1 508 337 H486 Z"/>
+  <circle cx="408" cy="374" r="3.2" class="node"/>
+  <circle cx="434" cy="390" r="3.2" class="node"/>
+  <path class="ic" d="M486 367 H500 Q516 367 524 382 Q516 397 500 397 H486 Q496 382 486 367 Z"/>
+  <circle cx="408" cy="434" r="3.2" class="node"/>
+  <circle cx="434" cy="450" r="3.2" class="node"/>
+  <path class="ic" d="M486 427 H500 Q516 427 524 442 Q516 457 500 457 H486 Q496 442 486 427 Z"/>
+  <path class="wire" d="M480 427 Q490 442 480 457"/>
+  <polygon points="851,171 851,189 869,180" class="comp"/><path class="wire" d="M869 171 V189"/>
+  <path class="probe" d="M858 168 L865 160 M864 170 L871 162"/>
+  <polygon points="851,393 851,411 869,402" class="comp"/><path class="wire" d="M869 393 V411"/>
+  <path class="probe" d="M858 390 L865 382 M864 392 L871 384"/>
+  <circle cx="892" cy="262" r="12" class="meter"/>
+  <g id="JACK_ins_dc_power_V5P" data-jack="ins-dc-power.V5P"><circle cx="108" cy="98" r="5.2" class="jack-pwr"/><text x="108" y="87" text-anchor="middle" class="jlabel">+5V</text></g>
+  <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="108" cy="468" r="5.2" class="jack-gnd"/><text x="108" y="486" text-anchor="middle" class="jlabel">5V −</text></g>
+  <g id="JACK_dg1_VCC" data-jack="dg1.VCC"><circle cx="192" cy="98" r="5.2" class="jack-pwr"/><text x="192" y="116" text-anchor="middle" class="jlabel">+5V 电源</text></g>
+  <g id="JACK_dg1_GND" data-jack="dg1.GND"><circle cx="192" cy="468" r="5.2" class="jack-gnd"/><text x="192" y="486" text-anchor="middle" class="jlabel">公共地 GND</text></g>
+  <g id="JACK_dg1_K0" data-jack="dg1.K0"><circle cx="270" cy="210" r="5.2" class="jack"/><text x="270" y="199" text-anchor="middle" class="jlabel">K0</text></g>
+  <g id="JACK_dg1_K1" data-jack="dg1.K1"><circle cx="270" cy="326" r="5.2" class="jack"/><text x="270" y="315" text-anchor="middle" class="jlabel">K1</text></g>
+  <g id="JACK_dg1_G_A" data-jack="dg1.G_A"><circle cx="352" cy="210" r="5.2" class="jack"/><text x="352" y="199" text-anchor="middle" class="jlabel">门输入 A</text></g>
+  <g id="JACK_dg1_G_B" data-jack="dg1.G_B"><circle cx="352" cy="326" r="5.2" class="jack"/><text x="352" y="344" text-anchor="middle" class="jlabel">门输入 B</text></g>
+  <g id="JACK_dg1_Y_NAND" data-jack="dg1.Y_NAND"><circle cx="678" cy="142" r="5.2" class="jack"/><text x="688" y="146" text-anchor="start" class="jlabel">74LS00 与非</text></g>
+  <g id="JACK_dg1_Y_NOR" data-jack="dg1.Y_NOR"><circle cx="678" cy="202" r="5.2" class="jack"/><text x="688" y="206" text-anchor="start" class="jlabel">74LS02 或非</text></g>
+  <g id="JACK_dg1_Y_NOT" data-jack="dg1.Y_NOT"><circle cx="678" cy="262" r="5.2" class="jack"/><text x="688" y="266" text-anchor="start" class="jlabel">74LS04 非</text></g>
+  <g id="JACK_dg1_Y_AND" data-jack="dg1.Y_AND"><circle cx="678" cy="322" r="5.2" class="jack"/><text x="688" y="326" text-anchor="start" class="jlabel">74LS08 与</text></g>
+  <g id="JACK_dg1_Y_OR" data-jack="dg1.Y_OR"><circle cx="678" cy="382" r="5.2" class="jack"/><text x="688" y="386" text-anchor="start" class="jlabel">74LS32 或</text></g>
+  <g id="JACK_dg1_Y_XOR" data-jack="dg1.Y_XOR"><circle cx="678" cy="442" r="5.2" class="jack"/><text x="688" y="446" text-anchor="start" class="jlabel">74LS86 异或</text></g>
+  <g id="JACK_dg1_LED0" data-jack="dg1.LED0"><circle cx="810" cy="180" r="5.2" class="jack"/><text x="810" y="169" text-anchor="middle" class="jlabel">指示 L0</text></g>
+  <g id="JACK_dg1_LED1" data-jack="dg1.LED1"><circle cx="810" cy="402" r="5.2" class="jack"/><text x="810" y="391" text-anchor="middle" class="jlabel">指示 L1</text></g>
+  <text x="64" y="281" text-anchor="middle" class="comp-name">+5V</text>
+  <text x="64" y="310" text-anchor="middle" class="comp-name">固定 +5 V</text>
+  <text x="64" y="324" text-anchor="middle" class="val">TTL 供电</text>
+  <text x="202" y="206" text-anchor="middle" class="comp-name">开关 K0 (A)</text>
+  <text x="202" y="222" text-anchor="middle" class="val">H(1) / L(0)</text>
+  <text x="202" y="322" text-anchor="middle" class="comp-name">开关 K1 (B)</text>
+  <text x="202" y="338" text-anchor="middle" class="val">H(1) / L(0)</text>
+  <text x="503" y="146" text-anchor="middle" class="pin">LS00</text>
+  <text x="540" y="132" text-anchor="start" class="val">Y = (A·B)′</text>
+  <text x="503" y="206" text-anchor="middle" class="pin">LS02</text>
+  <text x="540" y="192" text-anchor="start" class="val">Y = (A+B)′</text>
+  <text x="503" y="266" text-anchor="middle" class="pin">LS04</text>
+  <text x="540" y="252" text-anchor="start" class="val">Y = A′</text>
+  <text x="503" y="326" text-anchor="middle" class="pin">LS08</text>
+  <text x="540" y="312" text-anchor="start" class="val">Y = A·B</text>
+  <text x="503" y="386" text-anchor="middle" class="pin">LS32</text>
+  <text x="540" y="372" text-anchor="start" class="val">Y = A+B</text>
+  <text x="503" y="446" text-anchor="middle" class="pin">LS86</text>
+  <text x="540" y="432" text-anchor="start" class="val">Y = A⊕B</text>
+  <text x="860" y="201" text-anchor="middle" class="comp-name">H/L LED0</text>
+  <text x="860" y="423" text-anchor="middle" class="comp-name">H/L LED1</text>
+  <text x="892" y="266" text-anchor="middle" class="meter-txt">V</text>
+  <text x="892" y="286" text-anchor="middle" class="probe-txt">测高/低电平</text>
+  <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

@@ -1,36 +1,114 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 310" width="740" height="310" font-family="sans-serif" font-size="13">
-  <rect width="740" height="310" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="20" y="28" font-size="16" font-weight="bold" fill="#0f172a">MD-14 运放积分（方波→三角波）与微分（三角波→方波）原理图</text>
-  <circle cx="50" cy="60" r="5" fill="#dc2626" data-jack="oa1.OA_VP"/>
-  <text x="60" y="64" fill="#dc2626">+12V</text>
-  <circle cx="135" cy="60" r="5" fill="#2563eb" data-jack="oa1.OA_VM"/>
-  <text x="145" y="64" fill="#2563eb">−12V</text>
-  <circle cx="65" cy="145" r="5" fill="#d97706" data-jack="oa1.OA1_IN1"/>
-  <rect x="100" y="133" width="75" height="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="116" y="150" font-size="11">R1 10k</text>
-  <line x1="70" y1="145" x2="100" y2="145" stroke="#0f172a" stroke-width="2"/>
-  <line x1="175" y1="145" x2="310" y2="145" stroke="#0f172a" stroke-width="2"/>
-  <circle cx="245" cy="145" r="5" fill="#d97706" data-jack="oa1.OA1_SUM"/>
-  <line x1="245" y1="145" x2="245" y2="78" stroke="#0f172a" stroke-width="2"/>
-  <circle cx="290" cy="78" r="5" fill="#d97706" data-jack="oa1.OA1_C1"/>
-  <rect x="330" y="62" width="115" height="32" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
-  <text x="342" y="83" font-size="11">C 22nF // 500k</text>
-  <circle cx="485" cy="78" r="5" fill="#d97706" data-jack="oa1.OA1_C2"/>
-  <line x1="245" y1="78" x2="330" y2="78" stroke="#0f172a" stroke-width="2"/>
-  <line x1="445" y1="78" x2="555" y2="78" stroke="#0f172a" stroke-width="2"/>
-  <circle cx="485" cy="112" r="5" fill="#d97706" data-jack="oa1.OA1_FB"/>
-  <text x="496" y="116" font-size="11" fill="#475569">Rf 20k(微分)</text>
-  <polygon points="310,120 310,225 450,172" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <text x="322" y="150" font-weight="bold">−</text>
-  <text x="322" y="202" font-weight="bold">+</text>
-  <text x="352" y="176" font-weight="bold" fill="#15803d">OA1</text>
-  <circle cx="245" cy="198" r="5" fill="#d97706" data-jack="oa1.OA1_PIN"/>
-  <line x1="245" y1="198" x2="310" y2="198" stroke="#0f172a" stroke-width="2"/>
-  <line x1="450" y1="172" x2="625" y2="172" stroke="#dc2626" stroke-width="2"/>
-  <line x1="555" y1="78" x2="555" y2="172" stroke="#dc2626" stroke-width="2"/>
-  <circle cx="625" cy="172" r="5" fill="#dc2626" data-jack="oa1.OA1_OUT"/>
-  <text x="635" y="176" fill="#dc2626">UO1</text>
-  <line x1="45" y1="272" x2="685" y2="272" stroke="#0f172a" stroke-width="2.5"/>
-  <circle cx="200" cy="272" r="5" fill="#0f172a" data-jack="oa1.OA_GND1"/>
-  <circle cx="420" cy="272" r="5" fill="#0f172a" data-jack="oa1.OA_GND2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">MD-14 运放积分（方波→三角波）与微分（三角波→方波）电路原理图（±12 V）</title>
+  <desc id="desc">积分接法 (蓝虚线)：R1=10 kΩ 输入 + 电容支路 (22 nF ∥ 500 kΩ) 跨接反馈 · 微分接法 (青虚线)：电容支路输入 + Rf=20 kΩ 反馈</desc>
+  <style>
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .pin-bold { font-family: "JetBrains Mono Variable", monospace; font-size: 13px; font-weight: 700; fill: #18181b; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
+    .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+  </style>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">MD-14 运放积分（方波→三角波）与微分（三角波→方波）电路原理图（±12 V）</text>
+  <text x="490" y="48" class="sub">积分接法 (蓝虚线)：R1=10 kΩ 输入 + 电容支路 (22 nF ∥ 500 kΩ) 跨接反馈 · 微分接法 (青虚线)：电容支路输入 + Rf=20 kΩ 反馈</text>
+  <rect x="16" y="62" width="136" height="434" rx="6" class="zone-src"/><text x="26" y="79" class="sec">双电源与信号源</text>
+  <rect x="166" y="62" width="798" height="434" rx="6" class="zone"/><text x="176" y="79" class="sec">集成运放与波形发生综合挂箱 · 微积分运算区 (OA1)</text>
+  <path class="ext" d="M134 162 V200"/>
+  <path class="wire" d="M64 328 V308 H134"/>
+  <path class="wire" d="M64 364 V462 H134"/>
+  <path class="ext" d="M134 102 H540 M134 248 H158 V414 H540 M134 200 H152 V462 H250 M134 462 H250"/>
+  <path class="gnd" d="M250 462 H928"/>
+  <path class="pwr" d="M540 102 H574 V247"/>
+  <path class="pwr-neg" d="M540 414 H574 V303"/>
+  <path class="wire" d="M240 256 H286 M330 256 H540"/>
+  <path class="ext" d="M134 308 H204 V256 H240"/>
+  <path class="wire" d="M466 154 H504 M548 154 H582 M590 154 H648 M482 154 V116 H538 M582 116 H630 V154"/>
+  <path class="wire" d="M442 256 V206 H554 M598 206 H666"/>
+  <path class="ext" d="M442 256 V154 H466 M648 154 H778 V275"/>
+  <path class="alt" d="M204 256 V154 H422 M666 206 H754 V275"/>
+  <path class="wire" d="M626 275 H838"/>
+  <path class="probe" d="M838 275 H902 V244"/>
+  <path class="wire" d="M330 356 H386 M430 356 H488 V295 H540"/>
+  <path class="ext" d="M330 356 V462"/>
+  <circle cx="64" cy="346" r="18" class="comp"/>
+  <path class="gnd" d="M928 462 V472 M918 472 H938 M921.5 477 H934.5 M925 482 H931"/>
+  <polygon points="540,232 540,318 626,275" class="ic"/>
+  <rect x="286" y="249" width="44" height="14" class="comp"/>
+  <circle cx="482" cy="154" r="3.2" class="node"/>
+  <circle cx="630" cy="154" r="3.2" class="node"/>
+  <rect x="504" y="147" width="44" height="14" class="comp"/>
+  <path class="wire" d="M582 143 V165 M590 143 V165"/>
+  <rect x="538" y="109" width="44" height="14" class="comp"/>
+  <circle cx="442" cy="256" r="3.2" class="node"/>
+  <rect x="554" y="199" width="44" height="14" class="comp"/>
+  <circle cx="778" cy="275" r="3.2" class="node"/>
+  <circle cx="902" cy="228" r="12" class="meter"/>
+  <rect x="386" y="349" width="44" height="14" class="comp"/>
+  <g id="JACK_ins_dc_power_CH1P" data-jack="ins-dc-power.CH1P"><circle cx="134" cy="102" r="5.2" class="jack-pwr"/><text x="124" y="106" text-anchor="end" class="jlabel">+12V (CH1+)</text></g>
+  <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="134" cy="162" r="5.2" class="jack-gnd"/><text x="124" y="166" text-anchor="end" class="jlabel">CH1 −</text></g>
+  <g id="JACK_ins_dc_power_CH2P" data-jack="ins-dc-power.CH2P"><circle cx="134" cy="200" r="5.2" class="jack-gnd"/><text x="124" y="204" text-anchor="end" class="jlabel">CH2 +</text></g>
+  <g id="JACK_ins_dc_power_CH2N" data-jack="ins-dc-power.CH2N"><circle cx="134" cy="248" r="5.2" class="jack-neg"/><text x="126" y="265" text-anchor="end" class="jlabel">−12V (CH2−)</text></g>
+  <g id="JACK_generator1_CH1" data-jack="generator1.CH1"><circle cx="134" cy="308" r="5.2" class="jack"/><text x="126" y="298" text-anchor="end" class="jlabel">信号 CH1</text></g>
+  <g id="JACK_generator1_GND" data-jack="generator1.GND"><circle cx="134" cy="462" r="5.2" class="jack-gnd"/><text x="126" y="452" text-anchor="end" class="jlabel">信号 GND</text></g>
+  <g id="JACK_oa1_OA_VP" data-jack="oa1.OA_VP"><circle cx="540" cy="102" r="5.2" class="jack-pwr"/><text x="540" y="91" text-anchor="middle" class="jlabel">+12V 电源</text></g>
+  <g id="JACK_oa1_OA_VM" data-jack="oa1.OA_VM"><circle cx="540" cy="414" r="5.2" class="jack-neg"/><text x="540" y="432" text-anchor="middle" class="jlabel">−12V 电源</text></g>
+  <g id="JACK_oa1_OA_GND1" data-jack="oa1.OA_GND1"><circle cx="350" cy="462" r="5.2" class="jack-gnd"/><text x="350" y="480" text-anchor="middle" class="jlabel">公共地 1</text></g>
+  <g id="JACK_oa1_OA_GND2" data-jack="oa1.OA_GND2"><circle cx="740" cy="462" r="5.2" class="jack-gnd"/><text x="740" y="480" text-anchor="middle" class="jlabel">公共地 2</text></g>
+  <g id="JACK_oa1_OA1_IN1" data-jack="oa1.OA1_IN1"><circle cx="240" cy="256" r="5.2" class="jack"/><text x="240" y="245" text-anchor="middle" class="jlabel">输入 1 (10k)</text></g>
+  <g id="JACK_oa1_OA1_SUM" data-jack="oa1.OA1_SUM"><circle cx="442" cy="256" r="5.2" class="jack"/><text x="442" y="274" text-anchor="middle" class="jlabel">反相端 (−)</text></g>
+  <g id="JACK_oa1_OA1_C1" data-jack="oa1.OA1_C1"><circle cx="466" cy="154" r="5.2" class="jack"/><text x="456" y="158" text-anchor="end" class="jlabel">电容端 1</text></g>
+  <g id="JACK_oa1_OA1_C2" data-jack="oa1.OA1_C2"><circle cx="648" cy="154" r="5.2" class="jack"/><text x="658" y="158" text-anchor="start" class="jlabel">电容端 2</text></g>
+  <g id="JACK_oa1_OA1_FB" data-jack="oa1.OA1_FB"><circle cx="666" cy="206" r="5.2" class="jack"/><text x="676" y="210" text-anchor="start" class="jlabel">反馈端 (20k)</text></g>
+  <g id="JACK_oa1_OA1_OUT" data-jack="oa1.OA1_OUT"><circle cx="838" cy="275" r="5.2" class="jack-pwr"/><text x="838" y="264" text-anchor="middle" class="jlabel">运放输出 Uo1</text></g>
+  <g id="JACK_oa1_OA1_PIN" data-jack="oa1.OA1_PIN"><circle cx="330" cy="356" r="5.2" class="jack"/><text x="320" y="360" text-anchor="end" class="jlabel">同相入 (10k)</text></g>
+  <text x="26" y="126" text-anchor="start" class="val">CH1=CH2=12V</text>
+  <text x="28" y="184" text-anchor="start" class="probe-txt">串联共地</text>
+  <text x="64" y="352" text-anchor="middle" class="comp-name">~</text>
+  <text x="64" y="379" text-anchor="middle" class="comp-name">信号源</text>
+  <text x="64" y="393" text-anchor="middle" class="val">CH1</text>
+  <text x="550" y="261.08" text-anchor="middle" class="pin-bold">−</text>
+  <text x="550" y="298.92" text-anchor="middle" class="pin-bold">+</text>
+  <text x="577.84" y="273" text-anchor="middle" class="comp-name">OA1</text>
+  <text x="577.84" y="287" text-anchor="middle" class="val">LM324</text>
+  <text x="308" y="244" text-anchor="middle" class="comp-name">R1</text>
+  <text x="308" y="276" text-anchor="middle" class="val">10 kΩ</text>
+  <text x="526" y="174" text-anchor="middle" class="comp-name">Rd</text>
+  <text x="526" y="142" text-anchor="middle" class="val">470Ω</text>
+  <text x="586" y="138" text-anchor="middle" class="comp-name">C</text>
+  <text x="586" y="178" text-anchor="middle" class="val">22 nF</text>
+  <text x="560" y="104" text-anchor="middle" class="comp-name">R_leak</text>
+  <text x="560" y="136" text-anchor="middle" class="val">500 kΩ</text>
+  <text x="576" y="194" text-anchor="middle" class="comp-name">Rf (微分用)</text>
+  <text x="576" y="226" text-anchor="middle" class="val">20 kΩ</text>
+  <text x="312" y="146" text-anchor="middle" class="val">微分改接：CH1→电容端1，端2→反相端，反馈端→输出</text>
+  <text x="902" y="232" text-anchor="middle" class="meter-txt">OSC</text>
+  <text x="902" y="252" text-anchor="middle" class="probe-txt">CH1入/CH2出</text>
+  <text x="408" y="344" text-anchor="middle" class="comp-name">Rp1</text>
+  <text x="408" y="376" text-anchor="middle" class="val">10 kΩ</text>
+  <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

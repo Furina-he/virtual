@@ -35,12 +35,12 @@
   <rect x="128" y="206" width="18" height="28" class="comp"/>
   <text x="137" y="264" text-anchor="middle" class="small">XTAL 32768 Hz</text>
   <rect x="65" y="305" width="145" height="65" rx="4" class="ic"/>
-  <text x="137" y="342" text-anchor="middle" style="font-weight:600">清零开关 K_MR</text>
+  <text x="137" y="342" text-anchor="middle" style="font-weight:600">清零开关 MR</text>
   <rect x="320" y="140" width="220" height="235" rx="4" class="ic"/>
   <text x="430" y="162" text-anchor="middle" style="font-weight:600">CD4060</text>
   <text x="430" y="179" text-anchor="middle" class="small">14 级二进制串行分频器</text>
   <path class="wire" d="M320 215 L328 220 L320 225"/>
-  <text x="332" y="224" class="pin">PHI_I (时钟)</text>
+  <text x="332" y="224" class="pin">时钟 φI</text>
   <text x="328" y="339" class="pin">MR (高清零)</text>
   <text x="532" y="199" text-anchor="end" class="pin">Q10 (32 Hz)</text>
   <text x="532" y="244" text-anchor="end" class="pin">Q12 (8 Hz)</text>
@@ -63,15 +63,15 @@
   <g id="JACK_sec1_VCC" data-jack="sec1.VCC"><circle cx="430" cy="80" r="5" class="jack-pwr"/><text x="430" y="69" text-anchor="middle" class="jlabel">VCC</text></g>
   <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="90" cy="420" r="5" class="jack-gnd"/><text x="90" y="438" text-anchor="middle" class="jlabel">GND (V5N)</text></g>
   <g id="JACK_sec1_GND" data-jack="sec1.GND"><circle cx="430" cy="420" r="5" class="jack-gnd"/><text x="430" y="438" text-anchor="middle" class="jlabel">GND</text></g>
-  <g id="JACK_sec1_XTAL_OUT" data-jack="sec1.XTAL_OUT"><circle cx="225" cy="220" r="5" class="jack"/><text x="225" y="209" text-anchor="middle" class="jlabel">XTAL_OUT</text></g>
-  <g id="JACK_sec1_C4060_PHI" data-jack="sec1.C4060_PHI"><circle cx="305" cy="220" r="5" class="jack"/><text x="305" y="209" text-anchor="middle" class="jlabel">C4060_PHI</text></g>
-  <g id="JACK_sec1_K_MR" data-jack="sec1.K_MR"><circle cx="225" cy="335" r="5" class="jack"/><text x="225" y="324" text-anchor="middle" class="jlabel">K_MR</text></g>
-  <g id="JACK_sec1_C4060_MR" data-jack="sec1.C4060_MR"><circle cx="305" cy="335" r="5" class="jack"/><text x="305" y="324" text-anchor="middle" class="jlabel">C4060_MR</text></g>
+  <g id="JACK_sec1_XTAL_OUT" data-jack="sec1.XTAL_OUT"><circle cx="225" cy="220" r="5" class="jack"/><text x="225" y="209" text-anchor="middle" class="jlabel">晶振输出</text></g>
+  <g id="JACK_sec1_C4060_PHI" data-jack="sec1.C4060_PHI"><circle cx="305" cy="220" r="5" class="jack"/><text x="305" y="209" text-anchor="middle" class="jlabel">4060 时钟</text></g>
+  <g id="JACK_sec1_K_MR" data-jack="sec1.K_MR"><circle cx="225" cy="335" r="5" class="jack"/><text x="225" y="324" text-anchor="middle" class="jlabel">清零 MR</text></g>
+  <g id="JACK_sec1_C4060_MR" data-jack="sec1.C4060_MR"><circle cx="305" cy="335" r="5" class="jack"/><text x="305" y="324" text-anchor="middle" class="jlabel">4060 MR</text></g>
   <g id="JACK_sec1_C4060_Q12" data-jack="sec1.C4060_Q12"><circle cx="585" cy="240" r="5" class="jack"/><text x="585" y="229" text-anchor="middle" class="jlabel">Q12 (8 Hz)</text></g>
   <g id="JACK_sec1_C4060_Q14" data-jack="sec1.C4060_Q14"><circle cx="585" cy="330" r="5" class="jack"/><text x="585" y="319" text-anchor="middle" class="jlabel">Q14 (2 Hz)</text></g>
-  <g id="JACK_sec1_FF_D" data-jack="sec1.FF_D"><circle cx="648" cy="235" r="5" class="jack"/><text x="648" y="224" text-anchor="middle" class="jlabel">FF_D</text></g>
-  <g id="JACK_sec1_FF_CP" data-jack="sec1.FF_CP"><circle cx="648" cy="315" r="5" class="jack"/><text x="648" y="331" text-anchor="middle" class="jlabel">FF_CP</text></g>
-  <g id="JACK_sec1_FF_Q" data-jack="sec1.FF_Q"><circle cx="915" cy="225" r="5" class="jack"/><text x="915" y="214" text-anchor="middle" class="jlabel">FF_Q (1 Hz)</text></g>
-  <g id="JACK_sec1_FF_NQ" data-jack="sec1.FF_NQ"><circle cx="895" cy="305" r="5" class="jack"/><text x="895" y="294" text-anchor="middle" class="jlabel">FF_NQ</text></g>
+  <g id="JACK_sec1_FF_D" data-jack="sec1.FF_D"><circle cx="648" cy="235" r="5" class="jack"/><text x="648" y="224" text-anchor="middle" class="jlabel">74 数据 D</text></g>
+  <g id="JACK_sec1_FF_CP" data-jack="sec1.FF_CP"><circle cx="648" cy="315" r="5" class="jack"/><text x="648" y="331" text-anchor="middle" class="jlabel">74 时钟 CP</text></g>
+  <g id="JACK_sec1_FF_Q" data-jack="sec1.FF_Q"><circle cx="915" cy="225" r="5" class="jack"/><text x="915" y="214" text-anchor="middle" class="jlabel">1 Hz 秒脉冲 Q</text></g>
+  <g id="JACK_sec1_FF_NQ" data-jack="sec1.FF_NQ"><circle cx="895" cy="305" r="5" class="jack"/><text x="895" y="294" text-anchor="middle" class="jlabel">74 反相 /Q</text></g>
   <text x="490" y="466" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>
 </svg>

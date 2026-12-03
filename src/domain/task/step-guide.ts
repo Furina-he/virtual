@@ -112,6 +112,12 @@ export type StepWireGuideItem = {
   highlight: HighlightSpec
 }
 
+export type StepPlannedWireItem = StepWireGuideItem & {
+  connected: boolean
+  missingInstrumentId?: string
+  missingInstrumentName?: string
+}
+
 export type StepBlockedWireItem = {
   key: string
   instrumentId: string
@@ -239,6 +245,7 @@ export type StepGuide = {
     show: boolean
     total: number
     connected: number
+    planned: StepPlannedWireItem[]
     missing: StepWireGuideItem[]
     blocked: StepBlockedWireItem[]
     extra: StepExtraWireItem[]
@@ -1085,7 +1092,7 @@ export function deriveStepGuide({
       stepTitle: '实训已完成',
       phase: 'completed',
       instruments: [],
-      wires: { show: false, total: 0, connected: 0, missing: [], blocked: [], extra: [] },
+      wires: { show: false, total: 0, connected: 0, planned: [], missing: [], blocked: [], extra: [] },
       measurements: [],
       settingIssues: [],
       targetSettingIssues: [],
@@ -1209,6 +1216,41 @@ export function deriveStepGuide({
         ...(wireId ? { wireIds: [wireId] } : {}),
         endpointBadges: badges,
         source: issue.code === 'source-short' || issue.code === 'ammeter-across-source' ? 'danger' : 'step',
+      },
+    }
+  })
+
+  const plannedWireItems: StepPlannedWireItem[] = netAnalysis.plannedLinks.map((item, idx) => {
+    const from = resolveEndpoint(checkInput, item.a, instrumentCatalog)
+    const to = resolveEndpoint(checkInput, item.b, instrumentCatalog)
+    const label = formatEndpointPair(from, to, '→')
+    const ins = item.missingInstrumentId
+      ? instrumentCatalog.find((entry) => entry.id === item.missingInstrumentId)
+      : undefined
+    return {
+      key: `plan:${item.a}:${item.b}:${idx}`,
+      a: item.a,
+      b: item.b,
+      from,
+      to,
+      label,
+      connected: item.connected,
+      ...(item.missingInstrumentId
+        ? {
+            missingInstrumentId: item.missingInstrumentId,
+            missingInstrumentName: ins?.name ?? item.missingInstrumentId,
+          }
+        : {}),
+      highlight: {
+        kind: 'wire',
+        jacks: [item.a, item.b],
+        guidePair: [item.a, item.b],
+        endpointBadges: [
+          { jackRef: item.a, text: '① 起点', tone: 'primary' },
+          { jackRef: item.b, text: '② 终点', tone: 'primary' },
+        ],
+        ...(item.missingInstrumentId ? { instrumentId: item.missingInstrumentId } : {}),
+        source: 'step',
       },
     }
   })
@@ -2553,6 +2595,7 @@ export function deriveStepGuide({
       show: showWires,
       total: netAnalysis.totalLinks,
       connected: netAnalysis.connectedLinks,
+      planned: showWires ? plannedWireItems : [],
       missing: showWires ? missingWireItems : [],
       blocked: showWires ? blockedWireItems : [],
       extra: extraWires,

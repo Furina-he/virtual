@@ -44,8 +44,8 @@ export function SchematicPopoutWindow() {
         </h1>
         {synced.pendingJack && (
           <div className="flex shrink-0 items-center gap-1.5 text-xs">
-            <span className="font-mono text-primary">
-              {synced.pendingRewire ? '改接固定端' : '待接线起点'}：{synced.pendingJack}
+            <span className="font-mono text-primary" title={synced.pendingJack}>
+              {synced.pendingRewire ? '改接固定端' : '待接线起点'}：{synced.pendingJackLabel ?? synced.pendingJack}
             </span>
             <Button
               size="xs"
@@ -64,8 +64,10 @@ export function SchematicPopoutWindow() {
           schematicUrl={schematicUrl}
           svgText={svgText}
           imageAlt={`${project.id} 独立窗口原理图`}
+          hideReferenceWiring={Boolean(synced.hideReferenceWiring)}
           availableJackRefs={stableAvailableJackRefs}
           wiredJacks={wiredSet}
+          wiredPairs={synced.wiredPairs}
           activeJack={synced.activeJack}
           pendingJack={synced.pendingJack}
           guideHighlightedJacks={guideSet}

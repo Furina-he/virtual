@@ -1,49 +1,163 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 320" width="740" height="320" font-family="sans-serif" font-size="13">
-  <rect width="740" height="320" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="20" y="28" font-size="16" font-weight="bold" fill="#0f172a">MD-05 便携式助听器整机电路原理框图（+5 V 供电）</text>
-  <line x1="55" y1="62" x2="685" y2="62" stroke="#dc2626" stroke-width="2.5"/>
-  <circle cx="685" cy="62" r="5" fill="#dc2626" data-jack="ha1.HA_VCC"/>
-  <text x="694" y="66" fill="#dc2626">+5V</text>
-  <line x1="40" y1="275" x2="695" y2="275" stroke="#0f172a" stroke-width="2.5"/>
-  <circle cx="60" cy="275" r="5" fill="#0f172a" data-jack="ha1.HA_GND2"/>
-  <circle cx="685" cy="275" r="5" fill="#0f172a" data-jack="ha1.HA_GND1"/>
-  <text x="694" y="279" fill="#0f172a">GND</text>
-
-  <rect x="45" y="102" width="105" height="90" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
-  <text x="58" y="138" font-weight="bold" fill="#854d0e">驻极体话筒</text>
-  <text x="58" y="160" font-size="11" fill="#713f12">MIC_SPL 激励</text>
-  <circle cx="95" cy="102" r="5" fill="#ca8a04" data-jack="ha1.HA_MIC"/>
-  <text x="104" y="96" fill="#854d0e">MIC</text>
-  <circle cx="95" cy="222" r="5" fill="#ca8a04" data-jack="ha1.HA_EXT"/>
-  <text x="106" y="226" fill="#854d0e">EXT 外接测试</text>
-  <line x1="95" y1="222" x2="95" y2="192" stroke="#ca8a04" stroke-width="2"/>
-
-  <line x1="150" y1="148" x2="190" y2="148" stroke="#0f172a" stroke-width="2"/>
-  <rect x="190" y="108" width="110" height="80" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="206" y="144" font-weight="bold" fill="#1d4ed8">前置放大 Q1</text>
-  <text x="210" y="166" font-size="11" fill="#475569">S9013 低噪</text>
-  <circle cx="300" cy="148" r="5" fill="#2563eb" data-jack="ha1.HA_Q1C"/>
-  <text x="306" y="136" fill="#1d4ed8">C1</text>
-
-  <line x1="300" y1="148" x2="345" y2="148" stroke="#0f172a" stroke-width="2"/>
-  <rect x="345" y="114" width="85" height="68" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <text x="358" y="144" font-weight="bold" fill="#15803d">音量电位</text>
-  <text x="357" y="164" font-size="11" fill="#166534">VOL_POT</text>
-  <circle cx="430" cy="148" r="5" fill="#16a34a" data-jack="ha1.HA_VOL"/>
-  <text x="434" y="136" fill="#15803d">VOL</text>
-
-  <line x1="430" y1="148" x2="470" y2="148" stroke="#0f172a" stroke-width="2"/>
-  <rect x="470" y="108" width="110" height="80" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="486" y="144" font-weight="bold" fill="#1d4ed8">推动 + 射随</text>
-  <text x="492" y="166" font-size="11" fill="#475569">Q2 + Q3</text>
-  <circle cx="545" cy="108" r="5" fill="#2563eb" data-jack="ha1.HA_Q2C"/>
-  <text x="554" y="102" fill="#1d4ed8">C2</text>
-
-  <line x1="580" y1="148" x2="625" y2="148" stroke="#dc2626" stroke-width="2"/>
-  <rect x="625" y="118" width="75" height="60" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
-  <text x="636" y="146" font-weight="bold" fill="#b91c1c">32 Ω</text>
-  <text x="638" y="166" font-size="11" fill="#991b1b">耳机输出</text>
-  <circle cx="625" cy="148" r="5" fill="#dc2626" data-jack="ha1.HA_SPK_P"/>
-  <circle cx="662" cy="178" r="5" fill="#0f172a" data-jack="ha1.HA_SPK_N"/>
-  <line x1="662" y1="178" x2="662" y2="275" stroke="#0f172a" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">MD-05 便携式助听器整机电路原理图（+5 V 供电）</title>
+  <desc id="desc">驻极体话筒拾音 (含外接测试口 EXT) → 前级低噪放大 Q1 → 10 kΩ 音量电位器 → 推动级 Q2 → 射极跟随输出 Q3 + 32 Ω 耳机</desc>
+  <style>
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .pin-bold { font-family: "JetBrains Mono Variable", monospace; font-size: 13px; font-weight: 700; fill: #18181b; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
+    .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+  </style>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">MD-05 便携式助听器整机电路原理图（+5 V 供电）</text>
+  <text x="490" y="48" class="sub">驻极体话筒拾音 (含外接测试口 EXT) → 前级低噪放大 Q1 → 10 kΩ 音量电位器 → 推动级 Q2 → 射极跟随输出 Q3 + 32 Ω 耳机</text>
+  <rect x="16" y="62" width="114" height="434" rx="6" class="zone-src"/><text x="26" y="79" class="sec">直流稳压电源</text>
+  <rect x="142" y="62" width="822" height="434" rx="6" class="zone"/><text x="152" y="79" class="sec">助听器电路实验板</text>
+  <path class="wire" d="M64 255 V106 H108 M64 295 V462 H108"/>
+  <path class="ext" d="M108 106 H178 M108 462 H178"/>
+  <path class="pwr" d="M178 106 H854"/>
+  <path class="gnd" d="M178 462 H934"/>
+  <path class="wire" d="M204 106 V150 M204 192 V264 M204 294 V462"/>
+  <path class="wire" d="M204 224 H256 M264 224 H316 M204 374 H222 M266 374 H284 M292 374 H316 V224"/>
+  <path class="wire" d="M184 374 H222"/>
+  <path class="wire" d="M316 224 H380 M352 106 V142 M352 184 V224 M352 224 V274 M352 316 V462"/>
+  <path class="wire" d="M406 106 V136 M406 178 V200 M406 248 V318 M406 360 V462"/>
+  <path class="wire" d="M406 198 H484 M492 198 H516 V248 M516 292 V462 M530 270 H584 M592 270 H646"/>
+  <path class="wire" d="M618 106 V142 M618 184 V270 M618 270 V320 M618 362 V462"/>
+  <path class="wire" d="M672 106 V146 M672 188 V246 M672 294 V344 M672 386 V462"/>
+  <path class="wire" d="M672 232 H766"/>
+  <path class="wire" d="M792 106 V208 M792 256 V324 M792 366 V462"/>
+  <path class="wire" d="M792 282 H838 M846 282 H888 V318 M888 362 V418"/>
+  <path class="ext" d="M888 418 V462"/>
+  <path class="probe" d="M888 282 H934 V230"/>
+  <circle cx="64" cy="275" r="20" class="comp"/>
+  <path class="gnd" d="M934 462 V472 M924 472 H944 M927.5 477 H940.5 M931 482 H937"/>
+  <circle cx="204" cy="106" r="3.2" class="node"/>
+  <rect x="197" y="150" width="14" height="42" class="comp"/>
+  <circle cx="204" cy="279" r="15" class="comp"/><path class="wire" d="M186 265 V293"/>
+  <path class="wire" d="M256 213 V235 M264 213 V235"/>
+  <rect x="222" y="367" width="44" height="14" class="comp"/>
+  <path class="wire" d="M284 363 V385 M292 363 V385"/>
+  <circle cx="316" cy="224" r="3.2" class="node"/>
+  <circle cx="352" cy="106" r="3.2" class="node"/>
+  <circle cx="352" cy="224" r="3.2" class="node"/>
+  <rect x="345" y="142" width="14" height="42" class="comp"/>
+  <rect x="345" y="274" width="14" height="42" class="comp"/>
+  <circle cx="398" cy="224" r="18" class="comp"/>
+  <path class="wire" d="M380 224 H392 M392 213 V235 M392 219 L406 210 V200 M392 229 L406 238 V248"/>
+  <polygon points="406,238 399,236 402,231" class="node"/>
+  <circle cx="406" cy="106" r="3.2" class="node"/>
+  <rect x="399" y="136" width="14" height="42" class="comp"/>
+  <rect x="399" y="318" width="14" height="42" class="comp"/>
+  <circle cx="406" cy="198" r="3.2" class="node"/>
+  <path class="wire" d="M484 187 V209 M492 187 V209"/>
+  <rect x="509" y="248" width="14" height="44" class="comp"/>
+  <path class="wire" d="M537 270 H523"/><polygon points="523,270 530,266 530,274" class="node"/>
+  <path class="wire" d="M584 259 V281 M592 259 V281"/>
+  <circle cx="618" cy="106" r="3.2" class="node"/>
+  <circle cx="618" cy="270" r="3.2" class="node"/>
+  <rect x="611" y="142" width="14" height="42" class="comp"/>
+  <rect x="611" y="320" width="14" height="42" class="comp"/>
+  <circle cx="664" cy="270" r="18" class="comp"/>
+  <path class="wire" d="M646 270 H658 M658 259 V281 M658 265 L672 256 V246 M658 275 L672 284 V294"/>
+  <polygon points="672,284 665,282 668,277" class="node"/>
+  <circle cx="672" cy="106" r="3.2" class="node"/>
+  <rect x="665" y="146" width="14" height="42" class="comp"/>
+  <rect x="665" y="344" width="14" height="42" class="comp"/>
+  <circle cx="672" cy="232" r="3.2" class="node"/>
+  <circle cx="784" cy="232" r="18" class="comp"/>
+  <path class="wire" d="M766 232 H778 M778 221 V243 M778 227 L792 218 V208 M778 237 L792 246 V256"/>
+  <polygon points="792,246 785,244 788,239" class="node"/>
+  <circle cx="792" cy="106" r="3.2" class="node"/>
+  <rect x="785" y="324" width="14" height="42" class="comp"/>
+  <circle cx="792" cy="282" r="3.2" class="node"/>
+  <path class="wire" d="M838 271 V293 M846 271 V293"/>
+  <g class="comp"><rect x="874" y="330" width="11" height="20"/><polygon points="885,330 901,318 901,362 885,350"/></g>
+  <circle cx="934" cy="214" r="12" class="meter"/>
+  <g id="JACK_ins_dc_power_V5P" data-jack="ins-dc-power.V5P"><circle cx="108" cy="106" r="5.2" class="jack-pwr"/><text x="108" y="95" text-anchor="middle" class="jlabel">+5V</text></g>
+  <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="108" cy="462" r="5.2" class="jack-gnd"/><text x="108" y="480" text-anchor="middle" class="jlabel">5V −</text></g>
+  <g id="JACK_ha1_HA_VCC" data-jack="ha1.HA_VCC"><circle cx="178" cy="106" r="5.2" class="jack-pwr"/><text x="178" y="95" text-anchor="middle" class="jlabel">+5V 电源</text></g>
+  <g id="JACK_ha1_HA_GND1" data-jack="ha1.HA_GND1"><circle cx="260" cy="462" r="5.2" class="jack-gnd"/><text x="260" y="480" text-anchor="middle" class="jlabel">GND 1</text></g>
+  <g id="JACK_ha1_HA_GND2" data-jack="ha1.HA_GND2"><circle cx="640" cy="462" r="5.2" class="jack-gnd"/><text x="640" y="480" text-anchor="middle" class="jlabel">GND 2</text></g>
+  <g id="JACK_ha1_HA_MIC" data-jack="ha1.HA_MIC"><circle cx="204" cy="224" r="5.2" class="jack"/><text x="194" y="228" text-anchor="end" class="jlabel">话筒 MIC</text></g>
+  <g id="JACK_ha1_HA_EXT" data-jack="ha1.HA_EXT"><circle cx="184" cy="374" r="5.2" class="jack"/><text x="184" y="392" text-anchor="middle" class="jlabel">外接 EXT</text></g>
+  <g id="JACK_ha1_HA_Q1C" data-jack="ha1.HA_Q1C"><circle cx="452" cy="198" r="5.2" class="jack"/><text x="452" y="187" text-anchor="middle" class="jlabel">前级 C1</text></g>
+  <g id="JACK_ha1_HA_VOL" data-jack="ha1.HA_VOL"><circle cx="550" cy="270" r="5.2" class="jack"/><text x="550" y="288" text-anchor="middle" class="jlabel">音量抽头</text></g>
+  <g id="JACK_ha1_HA_Q2C" data-jack="ha1.HA_Q2C"><circle cx="724" cy="232" r="5.2" class="jack"/><text x="724" y="221" text-anchor="middle" class="jlabel">推动 C2</text></g>
+  <g id="JACK_ha1_HA_SPK_P" data-jack="ha1.HA_SPK_P"><circle cx="888" cy="282" r="5.2" class="jack-pwr"/><text x="888" y="271" text-anchor="middle" class="jlabel">耳机输出 +</text></g>
+  <g id="JACK_ha1_HA_SPK_N" data-jack="ha1.HA_SPK_N"><circle cx="888" cy="418" r="5.2" class="jack-gnd"/><text x="878" y="422" text-anchor="end" class="jlabel">耳机输出 −</text></g>
+  <text x="64" y="281" text-anchor="middle" class="comp-name">+5V</text>
+  <text x="64" y="310" text-anchor="middle" class="comp-name">固定 +5 V</text>
+  <text x="64" y="324" text-anchor="middle" class="val">直流电源</text>
+  <text x="217" y="168" text-anchor="start" class="comp-name">R_mic</text>
+  <text x="217" y="182" text-anchor="start" class="val">2.2k</text>
+  <text x="204" y="283" text-anchor="middle" class="pin">MIC</text>
+  <text x="204" y="308" text-anchor="middle" class="val">驻极体话筒</text>
+  <text x="252" y="223" text-anchor="end" class="pin">+</text>
+  <text x="260" y="208" text-anchor="middle" class="comp-name">C_m</text>
+  <text x="260" y="248" text-anchor="middle" class="val">10µF</text>
+  <text x="244" y="362" text-anchor="middle" class="comp-name">R_ext</text>
+  <text x="244" y="394" text-anchor="middle" class="val">2.2k</text>
+  <text x="288" y="358" text-anchor="middle" class="comp-name">C_e</text>
+  <text x="288" y="398" text-anchor="middle" class="val">10µF</text>
+  <text x="339" y="167" text-anchor="end" class="comp-name">33k</text>
+  <text x="339" y="299" text-anchor="end" class="comp-name">15k</text>
+  <text x="420" y="222" text-anchor="start" class="comp-name">Q1</text>
+  <text x="420" y="236" text-anchor="start" class="val">前级</text>
+  <text x="419" y="154" text-anchor="start" class="comp-name">Rc1</text>
+  <text x="419" y="168" text-anchor="start" class="val">2.2k</text>
+  <text x="419" y="336" text-anchor="start" class="comp-name">Re1</text>
+  <text x="419" y="350" text-anchor="start" class="val">762Ω</text>
+  <text x="480" y="197" text-anchor="end" class="pin">+</text>
+  <text x="488" y="182" text-anchor="middle" class="comp-name">Cv</text>
+  <text x="488" y="222" text-anchor="middle" class="val">10µF</text>
+  <text x="501" y="266" text-anchor="end" class="comp-name">音量电位器</text>
+  <text x="501" y="281" text-anchor="end" class="val">10 kΩ</text>
+  <text x="580" y="269" text-anchor="end" class="pin">+</text>
+  <text x="588" y="254" text-anchor="middle" class="comp-name">Cb2</text>
+  <text x="588" y="294" text-anchor="middle" class="val">10µF</text>
+  <text x="605" y="167" text-anchor="end" class="comp-name">33k</text>
+  <text x="605" y="345" text-anchor="end" class="comp-name">15k</text>
+  <text x="686" y="268" text-anchor="start" class="comp-name">Q2</text>
+  <text x="686" y="282" text-anchor="start" class="val">推动级</text>
+  <text x="685" y="164" text-anchor="start" class="comp-name">Rc2</text>
+  <text x="685" y="178" text-anchor="start" class="val">2.2k</text>
+  <text x="685" y="362" text-anchor="start" class="comp-name">Re2</text>
+  <text x="685" y="376" text-anchor="start" class="val">800Ω</text>
+  <text x="806" y="230" text-anchor="start" class="comp-name">Q3</text>
+  <text x="806" y="244" text-anchor="start" class="val">射随</text>
+  <text x="779" y="342" text-anchor="end" class="comp-name">Re3</text>
+  <text x="779" y="356" text-anchor="end" class="val">100Ω</text>
+  <text x="834" y="281" text-anchor="end" class="pin">+</text>
+  <text x="842" y="266" text-anchor="middle" class="comp-name">Co</text>
+  <text x="842" y="306" text-anchor="middle" class="val">100 µF</text>
+  <text x="907" y="344" text-anchor="start" class="val">32 Ω 耳机</text>
+  <text x="934" y="218" text-anchor="middle" class="meter-txt">OSC</text>
+  <text x="934" y="238" text-anchor="middle" class="probe-txt">耳机波形</text>
+  <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

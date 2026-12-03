@@ -11,7 +11,7 @@
   </style>
   <rect width="820" height="450" fill="#ffffff"/>
   <text x="410" y="32" class="center" style="font-size: 20px; font-weight: 600">DG-18 互感线圈串联测定与 220V/36V 铁芯变压器特性</text>
-  <text x="410" y="56" class="center small">mod-transformer · 左：L1/L2 (0.2 H, k=0.60, M=0.12 H) · 右：50 VA 220 V / 36 V 变压器</text>
+  <text x="410" y="56" class="center small">互感与铁芯变压器挂箱 · 左：L1/L2 (0.2 H, k=0.60, M=0.12 H) · 右：50 VA 220 V / 36 V 变压器</text>
 
   <!-- 左：互感 -->
   <text x="200" y="90" class="center" style="font-weight: 600">阶段 1：互感线圈顺串 / 反串</text>

@@ -32,7 +32,7 @@
   <circle cx="95" cy="245" r="22" class="comp"/><text x="95" y="250" text-anchor="middle">~</text>
   <text x="95" y="284" text-anchor="middle" class="small">FG 脉冲源</text>
   <rect x="55" y="325" width="95" height="60" rx="4" class="ic"/>
-  <text x="102" y="358" text-anchor="middle" style="font-weight:600">K_CLR</text>
+  <text x="102" y="358" text-anchor="middle" style="font-weight:600">清零 K0</text>
   <rect x="270" y="135" width="210" height="215" rx="4" class="ic"/>
   <text x="375" y="157" text-anchor="middle" style="font-weight:600">74LS121</text>
   <text x="375" y="174" text-anchor="middle" class="small">不可重触发单稳态</text>
@@ -64,12 +64,12 @@
   <g id="JACK_pls1_VCC" data-jack="pls1.VCC"><circle cx="375" cy="80" r="5" class="jack-pwr"/><text x="375" y="69" text-anchor="middle" class="jlabel">VCC</text></g>
   <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="95" cy="440" r="5" class="jack-gnd"/><text x="95" y="458" text-anchor="middle" class="jlabel">GND (V5N)</text></g>
   <g id="JACK_pls1_GND" data-jack="pls1.GND"><circle cx="375" cy="440" r="5" class="jack-gnd"/><text x="375" y="458" text-anchor="middle" class="jlabel">GND</text></g>
-  <g id="JACK_pls1_K_CLR" data-jack="pls1.K_CLR"><circle cx="150" cy="355" r="5" class="jack"/><text x="150" y="344" text-anchor="middle" class="jlabel">K_CLR</text></g>
-  <g id="JACK_pls1_M121_B" data-jack="pls1.M121_B"><circle cx="245" cy="205" r="5" class="jack"/><text x="245" y="194" text-anchor="middle" class="jlabel">M121_B</text></g>
-  <g id="JACK_pls1_M121_Q" data-jack="pls1.M121_Q"><circle cx="525" cy="225" r="5" class="jack"/><text x="525" y="214" text-anchor="middle" class="jlabel">M121_Q</text></g>
-  <g id="JACK_pls1_M123_B" data-jack="pls1.M123_B"><circle cx="580" cy="205" r="5" class="jack"/><text x="580" y="194" text-anchor="middle" class="jlabel">M123_B</text></g>
-  <g id="JACK_pls1_M123_CLR" data-jack="pls1.M123_CLR"><circle cx="580" cy="265" r="5" class="jack"/><text x="580" y="281" text-anchor="middle" class="jlabel">M123_CLR</text></g>
-  <g id="JACK_pls1_M123_Q" data-jack="pls1.M123_Q"><circle cx="885" cy="225" r="5" class="jack"/><text x="885" y="214" text-anchor="middle" class="jlabel">M123_Q</text></g>
+  <g id="JACK_pls1_K_CLR" data-jack="pls1.K_CLR"><circle cx="150" cy="355" r="5" class="jack"/><text x="150" y="344" text-anchor="middle" class="jlabel">清零 K0</text></g>
+  <g id="JACK_pls1_M121_B" data-jack="pls1.M121_B"><circle cx="245" cy="205" r="5" class="jack"/><text x="245" y="194" text-anchor="middle" class="jlabel">121 B</text></g>
+  <g id="JACK_pls1_M121_Q" data-jack="pls1.M121_Q"><circle cx="525" cy="225" r="5" class="jack"/><text x="525" y="214" text-anchor="middle" class="jlabel">121 Q</text></g>
+  <g id="JACK_pls1_M123_B" data-jack="pls1.M123_B"><circle cx="580" cy="205" r="5" class="jack"/><text x="580" y="194" text-anchor="middle" class="jlabel">123 1B</text></g>
+  <g id="JACK_pls1_M123_CLR" data-jack="pls1.M123_CLR"><circle cx="580" cy="265" r="5" class="jack"/><text x="580" y="281" text-anchor="middle" class="jlabel">123 /CLR</text></g>
+  <g id="JACK_pls1_M123_Q" data-jack="pls1.M123_Q"><circle cx="885" cy="225" r="5" class="jack"/><text x="885" y="214" text-anchor="middle" class="jlabel">123 1Q</text></g>
   <g id="JACK_generator1_CH1" data-jack="generator1.CH1"><circle cx="160" cy="245" r="5" class="jack"/><text x="160" y="234" text-anchor="middle" class="jlabel">FG CH1</text></g>
   <g id="JACK_generator1_GND" data-jack="generator1.GND"><circle cx="185" cy="405" r="5" class="jack-gnd"/><text x="195" y="409" text-anchor="start" class="jlabel">FG GND</text></g>
   <text x="480" y="486" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>

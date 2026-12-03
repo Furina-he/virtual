@@ -12,7 +12,7 @@
   </style>
   <rect width="760" height="440" fill="#ffffff"/>
   <text x="380" y="34" class="center" style="font-size: 20px; font-weight: 600">DG-01 高阻分压与仪表内阻加载误差测量电路</text>
-  <text x="380" y="58" class="center small">mod-dc-components · CH1 = 12 V · RB = 2 kΩ · RC = 10 kΩ · U0 = 10.00 V</text>
+  <text x="380" y="58" class="center small">电路基础元件箱 · CH1 = 12 V · RB = 2 kΩ · RC = 10 kΩ · U0 = 10.00 V</text>
 
   <g class="wire">
     <path d="M120 120 H220 M260 120 H340 M410 120 H500 V170 M500 250 V320 H120 V260 M120 180 V120"/>

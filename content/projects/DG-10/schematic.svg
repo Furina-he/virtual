@@ -12,7 +12,7 @@
   </style>
   <rect width="780" height="430" fill="#ffffff"/>
   <text x="390" y="34" class="center" style="font-size: 20px; font-weight: 600">DG-10 日光灯（RL 串联）启辉与电压相量测量电路</text>
-  <text x="390" y="58" class="center small">mod-ac-fluorescent · 50 Hz 调压交流源 · 镇流器 (60 Ω + 1.65 H) · 灯管 (240 Ω 稳态)</text>
+  <text x="390" y="58" class="center small">日光灯与功率因数挂箱 · 50 Hz 调压交流源 · 镇流器 (60 Ω + 1.65 H) · 灯管 (240 Ω 稳态)</text>
 
   <g class="wire">
     <path d="M90 120 H180 M220 120 H290 M330 120 H410 M495 120 H560 M635 120 H690 V300 H90 V240 M90 180 V120"/>

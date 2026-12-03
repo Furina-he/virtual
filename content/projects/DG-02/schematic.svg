@@ -12,7 +12,7 @@
   </style>
   <rect width="820" height="460" fill="#ffffff"/>
   <text x="410" y="32" class="center" style="font-size: 20px; font-weight: 600">DG-02 线性与非线性电路元件伏安特性测绘</text>
-  <text x="410" y="56" class="center small">mod-dc-components · 四类待测件：RA (1 kΩ) / EL1 (12 V/0.1 A) / VD1 (1N4007) / VZ1 (2CW51)</text>
+  <text x="410" y="56" class="center small">电路基础元件箱 · 四类待测件：RA (1 kΩ) / EL1 (12 V/0.1 A) / VD1 (1N4007) / VZ1 (2CW51)</text>
 
   <g class="wire">
     <path d="M100 120 H185 M255 120 H320 M360 120 H440 V310 H100 V250 M100 175 V120"/>

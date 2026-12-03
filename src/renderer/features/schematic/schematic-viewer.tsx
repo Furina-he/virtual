@@ -1,7 +1,21 @@
-import type { HighlightSpec } from '@domain/task'
-import { ExternalLink, Maximize2, RotateCcw, X, ZoomIn, ZoomOut } from 'lucide-react'
+import type { HighlightSpec, StepGuide } from '@domain/task'
+import {
+  Cable,
+  CheckCircle2,
+  ChevronDown,
+  ChevronRight,
+  Circle,
+  ExternalLink,
+  Maximize2,
+  RotateCcw,
+  X,
+  ZoomIn,
+  ZoomOut,
+} from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import {
   Dialog,
   DialogContent,
@@ -17,6 +31,12 @@ import { useTask } from '@/stores/task'
 import { useBenchView } from '@/three/bench-view'
 import type { Project } from '../../../shared/schema/project'
 import { extractSchematicJackLinks, resolveJackRefFromElement, resolveSchematicJackClick } from './schematic-link'
+import {
+  buildReferenceWiringGuide,
+  buildTerminalGroups,
+  filterRenderableWiredPairs,
+  type SchematicWiredPair,
+} from './wiring-reference'
 
 const MIN_ZOOM = 0.5
 const MAX_ZOOM = 3
@@ -76,12 +96,28 @@ function resolveSvgElementCenter(element: Element): { x: number; y: number } | n
   return null
 }
 
+function curvedOverlayPath(pa: { x: number; y: number }, pb: { x: number; y: number }, index: number): string {
+  const dx = pb.x - pa.x
+  const dy = pb.y - pa.y
+  const len = Math.hypot(dx, dy)
+  if (len < 1e-3) return `M${pa.x} ${pa.y} L${pb.x} ${pb.y}`
+  const nx = -dy / len
+  const ny = dx / len
+  const sign = index % 2 === 0 ? 1 : -1
+  const offset = Math.min(34, Math.max(12, len * 0.12)) * sign * (1 + Math.floor(index / 2) * 0.25)
+  const cx = (pa.x + pb.x) / 2 + nx * offset
+  const cy = (pa.y + pb.y) / 2 + ny * offset
+  return `M${pa.x.toFixed(1)} ${pa.y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${pb.x.toFixed(1)} ${pb.y.toFixed(1)}`
+}
+
 export function InteractiveSvgCanvas({
   schematicUrl,
   svgText,
   imageAlt,
+  hideReferenceWiring = false,
   availableJackRefs,
   wiredJacks,
+  wiredPairs,
   activeJack,
   pendingJack,
   guideHighlightedJacks,
@@ -99,8 +135,10 @@ export function InteractiveSvgCanvas({
   schematicUrl: string
   svgText: string
   imageAlt: string
+  hideReferenceWiring?: boolean
   availableJackRefs: readonly string[]
   wiredJacks?: ReadonlySet<string>
+  wiredPairs?: readonly SchematicWiredPair[]
   activeJack: string | null
   pendingJack: string | null
   guideHighlightedJacks: ReadonlySet<string>
@@ -129,6 +167,7 @@ export function InteractiveSvgCanvas({
   const [zoom, setZoom] = useState(1)
   const [pan, setPan] = useState({ x: 0, y: 0 })
   const [panning, setPanning] = useState(false)
+  const [showWiredLines, setShowWiredLines] = useState(true)
   const [viewportSize, setViewportSize] = useState<{ width: number; height: number } | null>(null)
 
   if (lastSvgText !== svgText) {
@@ -139,6 +178,15 @@ export function InteractiveSvgCanvas({
 
   const availableJacksKey = availableJackRefs.join('\n')
   const svgAspect = useMemo(() => parseSvgAspectRatio(svgText), [svgText])
+  const linkedJackSet = useMemo(() => {
+    const refs = availableJacksKey ? availableJacksKey.split('\n') : []
+    return new Set(extractSchematicJackLinks(svgText, refs).map((link) => link.jackRef))
+  }, [svgText, availableJacksKey])
+  const renderableWiredPairs = useMemo(
+    () => filterRenderableWiredPairs(wiredPairs, linkedJackSet),
+    [wiredPairs, linkedJackSet],
+  )
+  const hiddenMeterWireCount = Math.max(0, (wiredPairs?.length ?? 0) - renderableWiredPairs.length)
 
   useEffect(() => {
     if (!fitToViewport) {
@@ -287,7 +335,29 @@ export function InteractiveSvgCanvas({
 
     const svg = svgRootRef.current
     if (!svg) return
-    for (const old of Array.from(svg.querySelectorAll('[data-schematic-guide-line="true"]'))) old.remove()
+    for (const old of Array.from(
+      svg.querySelectorAll('[data-schematic-guide-line="true"], [data-schematic-wired-line="true"]'),
+    )) {
+      old.remove()
+    }
+    if (showWiredLines && renderableWiredPairs.length) {
+      renderableWiredPairs.forEach((pair, idx) => {
+        const aEl = linkedElementsRef.current.get(pair.a)?.[0]
+        const bEl = linkedElementsRef.current.get(pair.b)?.[0]
+        const pa = aEl ? resolveSvgElementCenter(aEl) : null
+        const pb = bEl ? resolveSvgElementCenter(bEl) : null
+        if (!pa || !pb) return
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+        path.setAttribute('d', curvedOverlayPath(pa, pb, idx))
+        path.setAttribute('data-schematic-wired-line', 'true')
+        path.setAttribute('data-wire-id', pair.id)
+        path.setAttribute('data-wire-color', pair.color)
+        if (activeJack && (pair.a === activeJack || pair.b === activeJack)) {
+          path.setAttribute('data-wire-active', 'true')
+        }
+        svg.appendChild(path)
+      })
+    }
     if (guidePair) {
       const aEl = linkedElementsRef.current.get(guidePair[0])?.[0]
       const bEl = linkedElementsRef.current.get(guidePair[1])?.[0]
@@ -304,7 +374,18 @@ export function InteractiveSvgCanvas({
         svg.appendChild(line)
       }
     }
-  }, [svgText, availableJacksKey, activeJack, pendingJack, wiredJacks, guideHighlightedJacks, guidePair, guideTone])
+  }, [
+    svgText,
+    availableJacksKey,
+    activeJack,
+    pendingJack,
+    wiredJacks,
+    renderableWiredPairs,
+    showWiredLines,
+    guideHighlightedJacks,
+    guidePair,
+    guideTone,
+  ])
 
   const resetView = useCallback(() => {
     setZoom(1)
@@ -385,9 +466,31 @@ export function InteractiveSvgCanvas({
           className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-md border bg-muted/30 px-2 py-1 text-xs"
         >
           <span className="text-muted-foreground">
-            {enableWheelZoom ? '滚轮缩放 · 拖动平移 · 点击插孔连线' : 'Ctrl+滚轮缩放 · 放大可自由平移'}
+            {hideReferenceWiring
+              ? '自主模式 · 已隐藏参考连线 · 点击插孔连线'
+              : enableWheelZoom
+                ? '滚轮缩放 · 拖动平移 · 点击插孔连线'
+                : 'Ctrl+滚轮缩放 · 放大可自由平移'}
           </span>
           <div className="flex items-center gap-1">
+            {renderableWiredPairs.length > 0 && (
+              <Button
+                size="xs"
+                variant={showWiredLines ? 'secondary' : 'ghost'}
+                aria-pressed={showWiredLines}
+                aria-label="在原理图叠加显示已接导线"
+                title={
+                  hiddenMeterWireCount > 0
+                    ? `图中可叠加 ${renderableWiredPairs.length} 根已接导线（另有 ${hiddenMeterWireCount} 根连接测量仪表，不在原理图叠加）`
+                    : `图中叠加显示全部 ${renderableWiredPairs.length} 根已接导线`
+                }
+                data-schematic-wired-overlay-toggle
+                onClick={() => setShowWiredLines((prev) => !prev)}
+              >
+                <Cable className="size-3" />
+                已接线 ({renderableWiredPairs.length})
+              </Button>
+            )}
             <Button
               size="icon-xs"
               variant="outline"
@@ -443,9 +546,17 @@ export function InteractiveSvgCanvas({
             src={schematicUrl}
             alt={imageAlt}
             draggable={false}
-            className={cn('block select-none object-contain', fitBox ? 'h-full w-full' : 'w-full')}
+            className={cn(
+              'block select-none object-contain',
+              fitBox ? 'h-full w-full' : 'w-full',
+              hideReferenceWiring && 'opacity-0',
+            )}
           />
-          <div ref={containerRef} className="schematic-viewer absolute inset-0" />
+          <div
+            ref={containerRef}
+            data-hide-reference-wiring={hideReferenceWiring ? 'true' : undefined}
+            className="schematic-viewer absolute inset-0"
+          />
         </div>
       </div>
     </div>
@@ -453,7 +564,15 @@ export function InteractiveSvgCanvas({
 }
 
 /** 交互式原理图查看器（PRD 14.3 #6、TSK-02、T1.9B）：支持缩放/平移/独立弹窗/双向高亮联动与两点直连。 */
-export function SchematicViewer({ project, autoHighlight }: { project: Project; autoHighlight?: HighlightSpec }) {
+export function SchematicViewer({
+  project,
+  autoHighlight,
+  stepGuide,
+}: {
+  project: Project
+  autoHighlight?: HighlightSpec
+  stepGuide?: StepGuide
+}) {
   const schematicUrl = projectSchematic(project)
   const svgText = projectSchematicSvg(project)
   const jacks = useWiringJacks()
@@ -465,6 +584,8 @@ export function SchematicViewer({ project, autoHighlight }: { project: Project; 
   const wires = useCircuit((s) => s.wires)
   const [localHover, setLocalHover] = useState<string | null>(null)
   const [selectedJack, setSelectedJack] = useState<string | null>(null)
+  const [referenceOpen, setReferenceOpen] = useState(false)
+  const [referenceSection, setReferenceSection] = useState<'wires' | 'measures' | 'terminals'>('wires')
 
   const wiredJacks = useMemo(() => {
     const set = new Set<string>()
@@ -474,6 +595,11 @@ export function SchematicViewer({ project, autoHighlight }: { project: Project; 
     }
     return set
   }, [wires])
+
+  const wiredPairs = useMemo<SchematicWiredPair[]>(
+    () => wires.map((wire) => ({ id: wire.id, a: wire.a, b: wire.b, color: wire.color })),
+    [wires],
+  )
 
   const effectiveGuideLink =
     highlightedLink && !(guideMode === 'free' && highlightedLink.source === 'step')
@@ -501,7 +627,23 @@ export function SchematicViewer({ project, autoHighlight }: { project: Project; 
     () => (svgText ? extractSchematicJackLinks(svgText, availableJackRefs) : []),
     [svgText, availableJackRefs],
   )
+  const terminalGroups = useMemo(() => buildTerminalGroups(links, jacks, wires), [links, jacks, wires])
+  const referenceGuide = useMemo(
+    () => (guideMode === 'guided' ? buildReferenceWiringGuide(stepGuide) : null),
+    [guideMode, stepGuide],
+  )
   const activeJack = hoveredJack ?? localHover ?? pendingJack ?? selectedJack
+
+  const locateTerminal = useCallback((jackRef: string) => {
+    setSelectedJack(jackRef)
+    useBenchView.getState().setHover({ hoveredJack: jackRef })
+    const [instanceId] = jackRef.split('.')
+    if (instanceId) useBenchView.getState().focus(instanceId)
+  }, [])
+
+  const previewHighlight = useCallback((highlight: HighlightSpec | null) => {
+    useBenchView.getState().setHighlightedLink(highlight)
+  }, [])
 
   const handleJackClick = useCallback((jackRef: string, options: { shiftKey: boolean; focusBench: boolean }) => {
     setSelectedJack(jackRef)
@@ -542,8 +684,10 @@ export function SchematicViewer({ project, autoHighlight }: { project: Project; 
         schematicUrl={schematicUrl}
         svgText={svgText}
         imageAlt={`${project.id} 原理图`}
+        hideReferenceWiring={guideMode === 'free'}
         availableJackRefs={availableJackRefs}
         wiredJacks={wiredJacks}
+        wiredPairs={wiredPairs}
         activeJack={activeJack}
         pendingJack={pendingJack}
         guideHighlightedJacks={guideHighlightedJacks}
@@ -588,7 +732,7 @@ export function SchematicViewer({ project, autoHighlight }: { project: Project; 
             ? `${pendingRewire ? '待改接固定端' : '待接线起点'}：${jackName(pendingJack)}（${pendingJack}）· 点击另一插孔直接连线`
             : activeJack
               ? `高亮插孔：${jackName(activeJack)}（${activeJack}）· 已连导线 ${activeWireCount} 根`
-              : '点击原理图上任意两个插孔可直接连线；绿环为已接插孔，悬停可与 3D 实训台双向高亮。'}
+              : '点击原理图上任意两个插孔可直接连线；图中同步叠加已接导线，悬停可与 3D 实训台双向高亮。'}
         </p>
       </div>
 
@@ -612,19 +756,21 @@ export function SchematicViewer({ project, autoHighlight }: { project: Project; 
             }}
           >
             <DialogHeader>
-              <DialogTitle>{project.title}：原理图</DialogTitle>
+              <DialogTitle>{project.title}：原理图与接线示意</DialogTitle>
               <DialogDescription>
                 {pendingJack
                   ? `当前起点：${jackName(pendingJack)} — 点击另一插孔直接完成真实接线，再次点击同孔或按 Esc 取消。`
-                  : '支持滚轮缩放与拖动平移；依次点击两个插孔可直接完成真实接线（走断电与重复线校验）。'}
+                  : '支持滚轮缩放与拖动平移；图中实时叠加已接导线，依次点击两个插孔可直接完成真实接线。'}
               </DialogDescription>
             </DialogHeader>
             <InteractiveSvgCanvas
               schematicUrl={schematicUrl}
               svgText={svgText}
               imageAlt={`${project.id} 放大原理图`}
+              hideReferenceWiring={guideMode === 'free'}
               availableJackRefs={availableJackRefs}
               wiredJacks={wiredJacks}
+              wiredPairs={wiredPairs}
               activeJack={activeJack}
               pendingJack={pendingJack}
               guideHighlightedJacks={guideHighlightedJacks}
@@ -651,6 +797,206 @@ export function SchematicViewer({ project, autoHighlight }: { project: Project; 
           弹出窗口
         </Button>
       </div>
+
+      <Collapsible
+        open={referenceOpen}
+        onOpenChange={setReferenceOpen}
+        className="rounded-md border bg-background"
+        data-schematic-wiring-guide
+      >
+        <CollapsibleTrigger asChild>
+          <button
+            type="button"
+            className="flex w-full items-center justify-between gap-2 px-2.5 py-2 text-left text-xs font-medium text-foreground hover:bg-muted/40"
+          >
+            <span className="flex items-center gap-1.5">
+              {referenceOpen ? <ChevronDown className="size-3.5" /> : <ChevronRight className="size-3.5" />}
+              {guideMode === 'guided' ? '接线示意图对照' : '面板端子丝印对照'}
+            </span>
+            {guideMode === 'guided' && referenceGuide ? (
+              referenceGuide.showWires ? (
+                <Badge
+                  variant={
+                    referenceGuide.totalCount > 0 && referenceGuide.connectedCount === referenceGuide.totalCount
+                      ? 'default'
+                      : 'secondary'
+                  }
+                >
+                  已接 {referenceGuide.connectedCount}/{referenceGuide.totalCount}
+                </Badge>
+              ) : (
+                <span className="font-mono text-muted-foreground">{links.length} 孔</span>
+              )
+            ) : (
+              <span className="font-mono text-muted-foreground">{links.length} 孔</span>
+            )}
+          </button>
+        </CollapsibleTrigger>
+        <CollapsibleContent className="border-t px-2.5 py-2 text-xs">
+          {guideMode === 'guided' && referenceGuide ? (
+            <div className="space-y-2">
+              <div className="flex flex-wrap gap-1">
+                <Button
+                  size="xs"
+                  variant={referenceSection === 'wires' ? 'secondary' : 'ghost'}
+                  onClick={() => setReferenceSection('wires')}
+                >
+                  主电路接线 ({referenceGuide.totalCount})
+                </Button>
+                {referenceGuide.measureRows.length > 0 && (
+                  <Button
+                    size="xs"
+                    variant={referenceSection === 'measures' ? 'secondary' : 'ghost'}
+                    onClick={() => setReferenceSection('measures')}
+                  >
+                    本步测点 ({referenceGuide.measureRows.length})
+                  </Button>
+                )}
+                <Button
+                  size="xs"
+                  variant={referenceSection === 'terminals' ? 'secondary' : 'ghost'}
+                  onClick={() => setReferenceSection('terminals')}
+                >
+                  面板端子
+                </Button>
+              </div>
+
+              {referenceSection === 'wires' &&
+                (referenceGuide.showWires && referenceGuide.wireRows.length > 0 ? (
+                  <ul className="space-y-1">
+                    {referenceGuide.wireRows.map((row) => (
+                      <li key={row.key}>
+                        <button
+                          type="button"
+                          className="flex w-full items-start gap-1.5 rounded-sm px-1.5 py-1 text-left hover:bg-muted/60"
+                          onMouseEnter={() => previewHighlight(row.highlight)}
+                          onMouseLeave={() => previewHighlight(null)}
+                          onClick={() => {
+                            previewHighlight(row.highlight)
+                            if (!row.missingInstrumentId) locateTerminal(row.a)
+                          }}
+                        >
+                          {row.connected ? (
+                            <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-success" />
+                          ) : (
+                            <Circle className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+                          )}
+                          <span className="leading-snug text-foreground">
+                            {row.aLabel} <span className="text-muted-foreground">↔</span> {row.bLabel}
+                            {row.missingInstrumentName && (
+                              <span className="ml-1 text-warning">（需先上台：{row.missingInstrumentName}）</span>
+                            )}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-muted-foreground">
+                    {referenceGuide.phase === 'prepare'
+                      ? '当前处于准备步骤，请先确认器材与初始设定，进入接线步骤后显示主电路连线清单。'
+                      : referenceGuide.phase === 'analyse' || referenceGuide.phase === 'completed'
+                        ? '当前处于数据分析或完成阶段，无需继续主电路连线；可切换「面板端子」查看丝印定位。'
+                        : '当前步骤所有主电路支路已由测量仪表串联闭合，请切换「本步测点」按表笔极性接入仪表。'}
+                  </p>
+                ))}
+
+              {referenceSection === 'measures' &&
+                (referenceGuide.measureRows.length > 0 ? (
+                  <ul className="space-y-1.5">
+                    {referenceGuide.measureRows.map((row) => (
+                      <li key={row.key}>
+                        <button
+                          type="button"
+                          className="w-full rounded-sm border bg-muted/20 px-2 py-1 text-left hover:bg-muted/50"
+                          onMouseEnter={() => previewHighlight(row.highlight)}
+                          onMouseLeave={() => previewHighlight(null)}
+                          onClick={() => {
+                            previewHighlight(row.highlight)
+                            if (row.endpoints[0]) locateTerminal(row.endpoints[0])
+                          }}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-medium text-foreground">{row.title}</span>
+                            <span className="shrink-0 font-mono text-muted-foreground">{row.statusText}</span>
+                          </div>
+                          <div className="text-muted-foreground">{row.connectionSummary}</div>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-muted-foreground">当前步骤暂无待接入的测量仪表测点。</p>
+                ))}
+
+              {referenceSection === 'terminals' && (
+                <div className="space-y-2">
+                  {terminalGroups.map((group) => (
+                    <div key={group.instanceId} className="space-y-1">
+                      <div className="font-medium text-muted-foreground">{group.deviceName}</div>
+                      <div className="flex flex-wrap gap-1">
+                        {group.terminals.map((term) => (
+                          <Button
+                            key={term.jackRef}
+                            size="xs"
+                            variant={term.wireCount > 0 ? 'secondary' : 'outline'}
+                            onMouseEnter={() => {
+                              setLocalHover(term.jackRef)
+                              useBenchView.getState().setHover({ hoveredJack: term.jackRef })
+                            }}
+                            onMouseLeave={() => {
+                              setLocalHover(null)
+                              useBenchView.getState().setHover({ hoveredJack: null })
+                            }}
+                            onClick={() => locateTerminal(term.jackRef)}
+                          >
+                            {term.label}
+                            {term.wireCount > 0 && (
+                              <span className="font-mono text-muted-foreground">({term.wireCount})</span>
+                            )}
+                          </Button>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="space-y-2">
+              <p className="text-muted-foreground">自主模式仅提供面板端子丝印定位，点击端子可与 3D 实训台双向聚焦。</p>
+              {terminalGroups.map((group) => (
+                <div key={group.instanceId} className="space-y-1">
+                  <div className="font-medium text-muted-foreground">{group.deviceName}</div>
+                  <div className="flex flex-wrap gap-1">
+                    {group.terminals.map((term) => (
+                      <Button
+                        key={term.jackRef}
+                        size="xs"
+                        variant={term.wireCount > 0 ? 'secondary' : 'outline'}
+                        onMouseEnter={() => {
+                          setLocalHover(term.jackRef)
+                          useBenchView.getState().setHover({ hoveredJack: term.jackRef })
+                        }}
+                        onMouseLeave={() => {
+                          setLocalHover(null)
+                          useBenchView.getState().setHover({ hoveredJack: null })
+                        }}
+                        onClick={() => locateTerminal(term.jackRef)}
+                      >
+                        {term.label}
+                        {term.wireCount > 0 && (
+                          <span className="font-mono text-muted-foreground">({term.wireCount})</span>
+                        )}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </CollapsibleContent>
+      </Collapsible>
     </section>
   )
 }

@@ -4,15 +4,18 @@
   <style>
     text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 14.5px; }
     .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5 4; stroke-linecap: round; }
     .box { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
     .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .ext-jack { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; cursor: pointer; }
     .hi { fill: none; stroke: #2563eb; stroke-width: 2; }
     .small { font-size: 12.5px; fill: #52525b; }
+    .ext-label { font-size: 12px; fill: #1d4ed8; font-weight: 600; }
     .center { text-anchor: middle; }
   </style>
   <rect width="820" height="490" fill="#ffffff"/>
   <text x="410" y="34" class="center" style="font-size: 20px; font-weight: 600">DG-08 叠加定理验证电路（K1/K2 置零 + K3 线性/非线性切换）</text>
-  <text x="410" y="58" class="center small">mod-dc-circuit 上半部 · K1/K2: 1=接入电源, 0=短路置零 · K3: 0=R5 (330 Ω), 1=VD1 (1N4007)</text>
+  <text x="410" y="58" class="center small">直流电路挂箱上半部 · K1/K2: 1=接入电源, 0=短路置零 · K3: 0=R5 (330 Ω), 1=VD1 (1N4007)</text>
 
   <g class="wire">
     <path d="M120 135 H180 M240 135 H285 M315 135 H410 H475 M505 135 H560 M625 135 H700"/>
@@ -44,15 +47,28 @@
   <text x="120" y="256" class="center">−</text>
   <text x="700" y="235" class="center">+</text>
   <text x="700" y="256" class="center">−</text>
-  <text x="64" y="236" class="center">U1 (6V)</text>
-  <text x="64" y="256" class="center small" style="fill: #2563eb">K1 切换</text>
-  <text x="756" y="236" class="center">U2 (12V)</text>
-  <text x="756" y="256" class="center small" style="fill: #2563eb">K2 切换</text>
+  <text x="48" y="236" class="center">U1 (6V)</text>
+  <text x="48" y="256" class="center small" style="fill: #2563eb">K1 切换</text>
+  <text x="772" y="236" class="center">U2 (12V)</text>
+  <text x="772" y="256" class="center small" style="fill: #2563eb">K2 切换</text>
+
+  <g class="ext">
+    <path d="M45 182 H115 M45 298 H115"/>
+    <path d="M705 182 H775 M705 298 H775"/>
+  </g>
+  <g data-jack="ins-dc-power.CH1P"><circle cx="40" cy="182" r="4.5" class="ext-jack"/><text x="40" y="168" class="center ext-label">CH1+</text></g>
+  <g data-jack="ins-dc-power.CH1N"><circle cx="40" cy="298" r="4.5" class="ext-jack"/><text x="40" y="318" class="center ext-label">CH1−</text></g>
+  <g data-jack="ins-dc-power.CH2P"><circle cx="780" cy="182" r="4.5" class="ext-jack"/><text x="780" y="168" class="center ext-label">CH2+</text></g>
+  <g data-jack="ins-dc-power.CH2N"><circle cx="780" cy="298" r="4.5" class="ext-jack"/><text x="780" y="318" class="center ext-label">CH2−</text></g>
 
   <circle id="JACK_KH_U1P" data-jack="dc1.KH_U1P" cx="120" cy="182" r="4.5" class="jack"/>
   <circle id="JACK_KH_U1N" data-jack="dc1.KH_U1N" cx="120" cy="298" r="4.5" class="jack"/>
   <circle id="JACK_KH_U2P" data-jack="dc1.KH_U2P" cx="700" cy="182" r="4.5" class="jack"/>
   <circle id="JACK_KH_U2N" data-jack="dc1.KH_U2N" cx="700" cy="298" r="4.5" class="jack"/>
+  <text x="134" y="186" class="small">U1+</text>
+  <text x="134" y="302" class="small">U1−</text>
+  <text x="686" y="186" class="small" text-anchor="end">U2+</text>
+  <text x="686" y="302" class="small" text-anchor="end">U2−</text>
   <circle id="JACK_KH_I1A" data-jack="dc1.KH_I1A" cx="285" cy="135" r="4.5" class="jack"/>
   <circle id="JACK_KH_I1B" data-jack="dc1.KH_I1B" cx="315" cy="135" r="4.5" class="jack"/>
   <circle id="JACK_KH_I2A" data-jack="dc1.KH_I2A" cx="475" cy="135" r="4.5" class="jack"/>

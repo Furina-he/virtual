@@ -11,7 +11,7 @@
   </style>
   <rect width="820" height="450" fill="#ffffff"/>
   <text x="410" y="32" class="center" style="font-size: 20px; font-weight: 600">DG-07 实际电压源与实际电流源外特性及等效变换</text>
-  <text x="410" y="56" class="center small">mod-dc-components · 阶段 1：E=10 V 串联 R0=100 Ω  ⟺  阶段 2：Is=100 mA 并联 R0=100 Ω</text>
+  <text x="410" y="56" class="center small">电路基础元件箱 · 阶段 1：E=10 V 串联 R0=100 Ω  ⟺  阶段 2：Is=100 mA 并联 R0=100 Ω</text>
 
   <!-- 左：实际电压源 -->
   <text x="200" y="90" class="center" style="font-weight: 600">阶段 1：实际直流电压源</text>

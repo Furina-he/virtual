@@ -1,18 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 0 990 560" role="img" aria-labelledby="title description">
   <title id="title">DG-12 交流电路功率因数提高原理图</title>
   <desc id="description">220 V 50 Hz 单相交流电源经总电流插座、功率表电流插座驱动镇流器与日光灯管感性支路，并在负载端外接并联三组可切换补偿电容（1 / 2.2 / 4.7 uF）。</desc>
   <metadata>Original code-native teaching schematic for DG-12 power factor improvement.</metadata>
   <style>
     text { font-family: "Noto Sans SC Variable", sans-serif; fill: black; font-size: 14px; }
     .wire { fill: none; stroke: black; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .ext { fill: none; stroke: steelblue; stroke-width: 2; stroke-dasharray: 7 5; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 7 5; stroke-linecap: round; }
     .component, .jack { fill: white; stroke: black; stroke-width: 2; }
+    .ext-jack { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; cursor: pointer; }
     .small { font-size: 12px; fill: dimgray; }
+    .ext-label { font-size: 12px; fill: #1d4ed8; font-weight: 600; }
     .center { text-anchor: middle; }
   </style>
-  <rect width="920" height="560" fill="white"/>
-  <text x="460" y="34" class="center" style="font-size: 22px; font-weight: 600">DG-12 交流电路功率及功率因数提高原理图</text>
-  <text x="460" y="58" class="center small">AC 220 V 50 Hz · 镇流器(60 Ω / 1.65 H) + 灯管(240 Ω) ∥ 补偿电容(1 / 2.2 / 4.7 µF)</text>
+  <rect x="-70" y="0" width="990" height="560" fill="white"/>
+  <text x="425" y="34" class="center" style="font-size: 22px; font-weight: 600">DG-12 交流电路功率及功率因数提高原理图</text>
+  <text x="425" y="58" class="center small">AC 220 V 50 Hz · 镇流器(60 Ω / 1.65 H) + 灯管(240 Ω) ∥ 补偿电容(1 / 2.2 / 4.7 µF)</text>
 
   <g class="wire">
     <path d="M90 150 H170 M220 150 H290 M340 150 H430 V200 M430 250 V310 M430 390 V450 M90 450 H800"/>
@@ -23,8 +25,18 @@
     <path d="M594 340 H626 M594 356 H626 M689 340 H721 M689 356 H721 M784 340 H816 M784 356 H816"/>
   </g>
   <g class="ext">
+    <path d="M-12 150 H84 M-12 450 H84"/>
     <path d="M430 150 H550"/>
   </g>
+  <g class="wire">
+    <path d="M-18 156 V274 M-18 326 V444"/>
+  </g>
+  <circle cx="-18" cy="300" r="26" class="component"/>
+  <path d="M-30 300 Q-24 288 -18 300 T-6 300" class="wire"/>
+  <text x="-18" y="348" class="center small">交流电源</text>
+  <text x="-18" y="366" class="center small">220 V</text>
+  <g data-jack="ins-ac-power.U"><circle cx="-18" cy="150" r="6" class="ext-jack"/><text x="-18" y="132" class="center ext-label">交流电源 U</text></g>
+  <g data-jack="ins-ac-power.N"><circle cx="-18" cy="450" r="6" class="ext-jack"/><text x="-18" y="476" class="center ext-label">交流电源 N</text></g>
   <g class="component">
     <rect x="414" y="200" width="32" height="50"/>
     <rect x="414" y="310" width="32" height="80"/>
@@ -52,8 +64,8 @@
     <circle id="JACK_CAP_IN" data-jack="ac1.CAP_IN" cx="550" cy="150" r="6"/>
     <circle id="JACK_CAP_N" data-jack="ac1.CAP_N" cx="550" cy="450" r="6"/>
   </g>
-  <text x="90" y="132" class="center small">AC_L (接电源U)</text>
-  <text x="90" y="476" class="center small">AC_N (接电源N)</text>
+  <text x="90" y="132" class="center small">挂箱 L</text>
+  <text x="90" y="476" class="center small">挂箱 N</text>
   <text x="195" y="132" class="center small">I总 (串交流电流表)</text>
   <text x="315" y="132" class="center small">Iw (串功率表 I/*I)</text>
   <text x="430" y="132" class="center small">U (接电压表/功率表U)</text>

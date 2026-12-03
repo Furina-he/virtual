@@ -1,53 +1,172 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 340" width="740" height="340" font-family="sans-serif" font-size="13">
-  <rect width="740" height="340" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="20" y="28" font-size="16" font-weight="bold" fill="#0f172a">MD-04 两级阻容耦合放大器与电压串联负反馈原理图</text>
-  <line x1="80" y1="62" x2="670" y2="62" stroke="#dc2626" stroke-width="2.5"/>
-  <text x="680" y="66" fill="#dc2626">+12V</text>
-  <circle cx="670" cy="62" r="5" fill="#dc2626" data-jack="fb1.FB_VCC"/>
-  <line x1="40" y1="295" x2="690" y2="295" stroke="#0f172a" stroke-width="2.5"/>
-  <circle cx="60" cy="295" r="5" fill="#0f172a" data-jack="fb1.FB_GND2"/>
-  <circle cx="670" cy="295" r="5" fill="#0f172a" data-jack="fb1.FB_GND1"/>
-  <text x="680" y="299" fill="#0f172a">GND</text>
-  <line x1="50" y1="165" x2="90" y2="165" stroke="#0f172a" stroke-width="2"/>
-  <rect x="90" y="155" width="48" height="20" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
-  <text x="95" y="169" font-size="11" fill="#9a3412">5.1kΩ</text>
-  <line x1="138" y1="165" x2="195" y2="165" stroke="#0f172a" stroke-width="2"/>
-  <circle cx="50" cy="165" r="5" fill="#d97706" data-jack="fb1.FB_US"/>
-  <text x="38" y="152" fill="#92400e">Us</text>
-  <circle cx="156" cy="165" r="5" fill="#d97706" data-jack="fb1.FB_UI"/>
-  <text x="150" y="152" fill="#92400e">Ui</text>
-
-  <rect x="195" y="95" width="145" height="120" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="215" y="145" font-weight="bold" fill="#1d4ed8">第一级 Q1</text>
-  <text x="212" y="168" fill="#475569">S9013 共射</text>
-  <text x="208" y="190" font-size="11" fill="#475569">Re1a=100Ω 反馈端</text>
-  <circle cx="340" cy="130" r="5" fill="#2563eb" data-jack="fb1.FB_C1"/>
-  <text x="348" y="122" fill="#1d4ed8">C1</text>
-  <circle cx="268" cy="215" r="5" fill="#16a34a" data-jack="fb1.FB_E1"/>
-  <text x="278" y="224" fill="#15803d">E1</text>
-
-  <line x1="340" y1="130" x2="405" y2="130" stroke="#0f172a" stroke-width="2"/>
-  <text x="358" y="147" font-size="11" fill="#475569">C12 10µF</text>
-  <rect x="405" y="95" width="145" height="120" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="425" y="145" font-weight="bold" fill="#1d4ed8">第二级 Q2</text>
-  <text x="422" y="168" fill="#475569">S9013 共射</text>
-  <text x="420" y="190" font-size="11" fill="#475569">同相输出级</text>
-  <circle cx="550" cy="130" r="5" fill="#2563eb" data-jack="fb1.FB_C2"/>
-  <text x="556" y="122" fill="#1d4ed8">C2</text>
-
-  <line x1="550" y1="130" x2="625" y2="130" stroke="#0f172a" stroke-width="2"/>
-  <circle cx="625" cy="130" r="5" fill="#dc2626" data-jack="fb1.FB_UO"/>
-  <text x="634" y="134" fill="#dc2626">Uo</text>
-  <line x1="625" y1="130" x2="625" y2="215" stroke="#0f172a" stroke-width="2"/>
-  <rect x="613" y="215" width="24" height="52" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
-  <text x="644" y="245" fill="#9a3412">RL 3.3kΩ</text>
-  <line x1="625" y1="267" x2="625" y2="295" stroke="#0f172a" stroke-width="2"/>
-  <circle cx="625" cy="195" r="5" fill="#d97706" data-jack="fb1.FB_RL"/>
-
-  <polyline points="625,130 600,130 600,255 470,255" fill="none" stroke="#16a34a" stroke-width="2"/>
-  <rect x="375" y="243" width="95" height="24" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <text x="383" y="259" font-size="11" fill="#15803d">Rf (SW_FB)</text>
-  <polyline points="375,255 268,255 268,215" fill="none" stroke="#16a34a" stroke-width="2"/>
-  <circle cx="510" cy="255" r="5" fill="#16a34a" data-jack="fb1.FB_VF"/>
-  <text x="502" y="275" fill="#15803d">Vf</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">MD-04 两级阻容耦合放大电路与电压串联负反馈原理图（+12 V）</title>
+  <desc id="desc">两级 S9013 共射放大 (C12=10 µF) · 电压串联负反馈网络 (Uo → Cf → Rf → E1，开环 / 2.2 kΩ / 6.8 kΩ) · 可切换负载 RL = 3.3 kΩ</desc>
+  <style>
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .pin-bold { font-family: "JetBrains Mono Variable", monospace; font-size: 13px; font-weight: 700; fill: #18181b; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
+    .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+  </style>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">MD-04 两级阻容耦合放大电路与电压串联负反馈原理图（+12 V）</text>
+  <text x="490" y="48" class="sub">两级 S9013 共射放大 (C12=10 µF) · 电压串联负反馈网络 (Uo → Cf → Rf → E1，开环 / 2.2 kΩ / 6.8 kΩ) · 可切换负载 RL = 3.3 kΩ</text>
+  <rect x="16" y="62" width="134" height="434" rx="6" class="zone-src"/><text x="26" y="79" class="sec">电源与信号源</text>
+  <rect x="164" y="62" width="800" height="434" rx="6" class="zone"/><text x="174" y="79" class="sec">两级放大与负反馈实验板</text>
+  <path class="wire" d="M68 230 V206 H122 M68 270 V420 H122"/>
+  <path class="ext" d="M84 102 H208 M122 206 H192 M122 420 V462 H208 M84 462 H208"/>
+  <path class="pwr" d="M208 102 H886"/>
+  <path class="gnd" d="M208 462 H934"/>
+  <path class="wire" d="M186 206 H212 M256 206 H306 M314 206 H392"/>
+  <path class="wire" d="M352 102 V134 M352 176 V206 M352 206 V246 M352 288 V462"/>
+  <path class="wire" d="M418 102 V128 M418 170 V182"/>
+  <path class="wire" d="M418 182 H502 M510 182 H616"/>
+  <path class="wire" d="M418 230 V284 M418 324 V358 M418 398 V462"/>
+  <path class="wire" d="M418 340 H468 V374 M468 382 V462"/>
+  <path class="wire" d="M576 102 V126 M576 164 V182 M576 182 V246 M576 288 V462"/>
+  <path class="wire" d="M642 102 V122 M642 158 V158"/>
+  <path class="wire" d="M642 206 V278 M642 318 V358 M642 398 V462"/>
+  <path class="wire" d="M642 338 H692 V374 M692 382 V462"/>
+  <path class="wire" d="M642 158 H746 M754 158 H830 M864 158 H906 V220 M906 264 V462"/>
+  <path class="probe" d="M798 158 V116 H900"/>
+  <path class="wire" d="M798 158 V424 H768 M760 424 H672 M628 424 H570 M536 424 H498 V262 H418"/>
+  <circle cx="68" cy="250" r="20" class="comp"/>
+  <path class="gnd" d="M934 462 V472 M924 472 H944 M927.5 477 H940.5 M931 482 H937"/>
+  <rect x="212" y="199" width="44" height="14" class="comp"/>
+  <path class="wire" d="M306 195 V217 M314 195 V217"/>
+  <circle cx="352" cy="102" r="3.2" class="node"/>
+  <circle cx="352" cy="206" r="3.2" class="node"/>
+  <rect x="345" y="134" width="14" height="42" class="comp"/>
+  <rect x="345" y="246" width="14" height="42" class="comp"/>
+  <circle cx="410" cy="206" r="18" class="comp"/>
+  <path class="wire" d="M392 206 H404 M404 195 V217 M404 201 L418 192 V182 M404 211 L418 220 V230"/>
+  <polygon points="418,220 411,218 414,213" class="node"/>
+  <circle cx="418" cy="102" r="3.2" class="node"/>
+  <rect x="411" y="128" width="14" height="42" class="comp"/>
+  <circle cx="418" cy="182" r="3.2" class="node"/>
+  <path class="wire" d="M502 171 V193 M510 171 V193"/>
+  <rect x="411" y="286" width="14" height="36" class="comp"/>
+  <rect x="411" y="360" width="14" height="36" class="comp"/>
+  <circle cx="418" cy="340" r="3.2" class="node"/>
+  <path class="wire" d="M459 374 H477 M459 382 H477"/>
+  <circle cx="576" cy="102" r="3.2" class="node"/>
+  <circle cx="576" cy="182" r="3.2" class="node"/>
+  <rect x="569" y="127" width="14" height="36" class="comp"/>
+  <rect x="569" y="246" width="14" height="42" class="comp"/>
+  <circle cx="634" cy="182" r="18" class="comp"/>
+  <path class="wire" d="M616 182 H628 M628 171 V193 M628 177 L642 168 V158 M628 187 L642 196 V206"/>
+  <polygon points="642,196 635,194 638,189" class="node"/>
+  <circle cx="642" cy="102" r="3.2" class="node"/>
+  <rect x="635" y="123" width="14" height="34" class="comp"/>
+  <rect x="635" y="280" width="14" height="36" class="comp"/>
+  <rect x="635" y="360" width="14" height="36" class="comp"/>
+  <circle cx="642" cy="338" r="3.2" class="node"/>
+  <path class="wire" d="M683 374 H701 M683 382 H701"/>
+  <circle cx="642" cy="158" r="3.2" class="node"/>
+  <path class="wire" d="M746 147 V169 M754 147 V169"/>
+  <circle cx="830" cy="158" r="2.8" class="comp"/><circle cx="864" cy="158" r="2.8" class="comp"/>
+  <path class="wire" d="M832 158 L862 158"/>
+  <rect x="899" y="221" width="14" height="42" class="comp"/>
+  <circle cx="916" cy="116" r="12" class="meter"/>
+  <circle cx="798" cy="158" r="3.2" class="node"/>
+  <path class="wire" d="M760 413 V435 M768 413 V435"/>
+  <rect x="628" y="417" width="44" height="14" class="comp"/>
+  <circle cx="536" cy="424" r="2.8" class="comp"/><circle cx="570" cy="424" r="2.8" class="comp"/>
+  <path class="wire" d="M538 424 L568 413"/>
+  <g id="JACK_ins_dc_power_CH1P" data-jack="ins-dc-power.CH1P"><circle cx="84" cy="102" r="5.2" class="jack-pwr"/><text x="84" y="91" text-anchor="middle" class="jlabel">电源 +12V</text></g>
+  <g id="JACK_generator1_CH1" data-jack="generator1.CH1"><circle cx="122" cy="206" r="5.2" class="jack"/><text x="122" y="195" text-anchor="middle" class="jlabel">信号 CH1</text></g>
+  <g id="JACK_generator1_GND" data-jack="generator1.GND"><circle cx="122" cy="420" r="5.2" class="jack-gnd"/><text x="114" y="410" text-anchor="end" class="jlabel">信号 GND</text></g>
+  <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="84" cy="462" r="5.2" class="jack-gnd"/><text x="84" y="480" text-anchor="middle" class="jlabel">电源 CH1−</text></g>
+  <g id="JACK_fb1_FB_VCC" data-jack="fb1.FB_VCC"><circle cx="208" cy="102" r="5.2" class="jack-pwr"/><text x="208" y="91" text-anchor="middle" class="jlabel">+12V 电源</text></g>
+  <g id="JACK_fb1_FB_GND1" data-jack="fb1.FB_GND1"><circle cx="260" cy="462" r="5.2" class="jack-gnd"/><text x="260" y="480" text-anchor="middle" class="jlabel">GND 1</text></g>
+  <g id="JACK_fb1_FB_GND2" data-jack="fb1.FB_GND2"><circle cx="660" cy="462" r="5.2" class="jack-gnd"/><text x="660" y="480" text-anchor="middle" class="jlabel">GND 2</text></g>
+  <g id="JACK_fb1_FB_US" data-jack="fb1.FB_US"><circle cx="186" cy="206" r="5.2" class="jack"/><text x="186" y="195" text-anchor="middle" class="jlabel">信号入 Us</text></g>
+  <g id="JACK_fb1_FB_UI" data-jack="fb1.FB_UI"><circle cx="274" cy="206" r="5.2" class="jack"/><text x="274" y="177" text-anchor="middle" class="jlabel">放大入 Ui</text></g>
+  <g id="JACK_fb1_FB_C1" data-jack="fb1.FB_C1"><circle cx="462" cy="182" r="5.2" class="jack"/><text x="462" y="171" text-anchor="middle" class="jlabel">一级 C1</text></g>
+  <g id="JACK_fb1_FB_E1" data-jack="fb1.FB_E1"><circle cx="418" cy="262" r="5.2" class="jack"/><text x="408" y="266" text-anchor="end" class="jlabel">反馈射极 E1</text></g>
+  <g id="JACK_fb1_FB_C2" data-jack="fb1.FB_C2"><circle cx="698" cy="158" r="5.2" class="jack"/><text x="698" y="176" text-anchor="middle" class="jlabel">二级 C2</text></g>
+  <g id="JACK_fb1_FB_UO" data-jack="fb1.FB_UO"><circle cx="798" cy="158" r="5.2" class="jack-pwr"/><text x="806" y="175" text-anchor="start" class="jlabel">输出 Uo</text></g>
+  <g id="JACK_fb1_FB_RL" data-jack="fb1.FB_RL"><circle cx="906" cy="188" r="5.2" class="jack"/><text x="916" y="192" text-anchor="start" class="jlabel">负载 RL</text></g>
+  <g id="JACK_fb1_FB_VF" data-jack="fb1.FB_VF"><circle cx="714" cy="424" r="5.2" class="jack"/><text x="714" y="442" text-anchor="middle" class="jlabel">反馈监测 Vf</text></g>
+  <text x="68" y="256" text-anchor="middle" class="comp-name">~</text>
+  <text x="68" y="285" text-anchor="middle" class="comp-name">信号源 1kHz</text>
+  <text x="68" y="299" text-anchor="middle" class="val">20 mVpp</text>
+  <text x="234" y="194" text-anchor="middle" class="comp-name">Rin</text>
+  <text x="234" y="226" text-anchor="middle" class="val">5.1 kΩ</text>
+  <text x="302" y="205" text-anchor="end" class="pin">+</text>
+  <text x="310" y="190" text-anchor="middle" class="comp-name">Cin</text>
+  <text x="310" y="230" text-anchor="middle" class="val">10 µF</text>
+  <text x="339" y="152" text-anchor="end" class="comp-name">Rb11</text>
+  <text x="339" y="166" text-anchor="end" class="val">47k</text>
+  <text x="339" y="264" text-anchor="end" class="comp-name">Rb12</text>
+  <text x="339" y="278" text-anchor="end" class="val">12k</text>
+  <text x="432" y="204" text-anchor="start" class="comp-name">Q1</text>
+  <text x="432" y="218" text-anchor="start" class="val">S9013</text>
+  <text x="431" y="146" text-anchor="start" class="comp-name">Rc1</text>
+  <text x="431" y="160" text-anchor="start" class="val">3.9k</text>
+  <text x="498" y="181" text-anchor="end" class="pin">+</text>
+  <text x="506" y="166" text-anchor="middle" class="comp-name">C12</text>
+  <text x="506" y="206" text-anchor="middle" class="val">10 µF</text>
+  <text x="405" y="301" text-anchor="end" class="comp-name">Re1a</text>
+  <text x="405" y="315" text-anchor="end" class="val">100Ω</text>
+  <text x="405" y="375" text-anchor="end" class="comp-name">Re1b</text>
+  <text x="405" y="389" text-anchor="end" class="val">1k</text>
+  <text x="456" y="372" text-anchor="end" class="pin">+</text>
+  <text x="482" y="376" text-anchor="start" class="comp-name">Ce1</text>
+  <text x="482" y="390" text-anchor="start" class="val">47µF</text>
+  <text x="563" y="142" text-anchor="end" class="comp-name">Rb21</text>
+  <text x="563" y="156" text-anchor="end" class="val">47k</text>
+  <text x="563" y="264" text-anchor="end" class="comp-name">Rb22</text>
+  <text x="563" y="278" text-anchor="end" class="val">12k</text>
+  <text x="656" y="180" text-anchor="start" class="comp-name">Q2</text>
+  <text x="656" y="194" text-anchor="start" class="val">S9013</text>
+  <text x="655" y="137" text-anchor="start" class="comp-name">Rc2</text>
+  <text x="655" y="151" text-anchor="start" class="val">3.3k</text>
+  <text x="629" y="295" text-anchor="end" class="comp-name">Re2a</text>
+  <text x="629" y="309" text-anchor="end" class="val">150Ω</text>
+  <text x="629" y="375" text-anchor="end" class="comp-name">Re2b</text>
+  <text x="629" y="389" text-anchor="end" class="val">1k</text>
+  <text x="680" y="372" text-anchor="end" class="pin">+</text>
+  <text x="706" y="376" text-anchor="start" class="comp-name">Ce2</text>
+  <text x="706" y="390" text-anchor="start" class="val">47µF</text>
+  <text x="742" y="157" text-anchor="end" class="pin">+</text>
+  <text x="750" y="142" text-anchor="middle" class="comp-name">Cout</text>
+  <text x="750" y="182" text-anchor="middle" class="val">10 µF</text>
+  <text x="847" y="143" text-anchor="middle" class="val">负载开关</text>
+  <text x="893" y="239" text-anchor="end" class="comp-name">RL</text>
+  <text x="893" y="253" text-anchor="end" class="val">3.3k</text>
+  <text x="916" y="120" text-anchor="middle" class="meter-txt">OSC</text>
+  <text x="916" y="140" text-anchor="middle" class="probe-txt">测 Uo</text>
+  <text x="756" y="423" text-anchor="end" class="pin">+</text>
+  <text x="764" y="408" text-anchor="middle" class="comp-name">Cf</text>
+  <text x="764" y="448" text-anchor="middle" class="val">10 µF</text>
+  <text x="650" y="412" text-anchor="middle" class="comp-name">Rf</text>
+  <text x="650" y="444" text-anchor="middle" class="val">2.2k / 6.8k</text>
+  <text x="553" y="409" text-anchor="middle" class="val">反馈档位</text>
+  <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

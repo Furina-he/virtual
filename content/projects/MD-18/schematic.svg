@@ -1,37 +1,108 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 310" width="740" height="310" font-family="sans-serif" font-size="13">
-  <rect width="740" height="310" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="20" y="28" font-size="16" font-weight="bold" fill="#0f172a">MD-18 三波形函数发生器竞赛电路原理图（方波 → 三角波 → 正弦整形）</text>
-  <circle cx="50" cy="60" r="5" fill="#dc2626" data-jack="oa1.OA_VP"/>
-  <text x="60" y="64" fill="#dc2626">+12V</text>
-  <circle cx="135" cy="60" r="5" fill="#dc2626" data-jack="oa1.FG_EN"/>
-  <text x="145" y="64" fill="#dc2626">FG_EN</text>
-  <line x1="55" y1="60" x2="130" y2="60" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
-  <circle cx="235" cy="60" r="5" fill="#2563eb" data-jack="oa1.OA_VM"/>
-  <text x="245" y="64" fill="#2563eb">−12V</text>
-  <rect x="40" y="108" width="145" height="96" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="58" y="146" font-weight="bold" fill="#1d4ed8">方波发生级</text>
-  <text x="60" y="170" font-size="11" fill="#475569">OA3 滞回比较</text>
-  <circle cx="185" cy="156" r="5" fill="#d97706" data-jack="oa1.FG_SQ"/>
-  <text x="192" y="144" font-size="11" fill="#92400e">SQ</text>
-  <line x1="185" y1="156" x2="255" y2="156" stroke="#0f172a" stroke-width="2"/>
-  <rect x="255" y="108" width="160" height="96" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <text x="276" y="144" font-weight="bold" fill="#15803d">积分三角波级</text>
-  <text x="272" y="168" font-size="11" fill="#166534">R_FG_FREQ 调频</text>
-  <text x="282" y="188" font-size="11" fill="#166534">目标 1500 Hz</text>
-  <circle cx="415" cy="156" r="5" fill="#d97706" data-jack="oa1.FG_TRI"/>
-  <text x="422" y="144" font-size="11" fill="#15803d">TRI</text>
-  <line x1="415" y1="156" x2="485" y2="156" stroke="#16a34a" stroke-width="2"/>
-  <rect x="485" y="108" width="175" height="96" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
-  <text x="504" y="144" font-weight="bold" fill="#854d0e">正弦整形与调幅</text>
-  <text x="504" y="168" font-size="11" fill="#713f12">R_FG_AMP 调幅</text>
-  <text x="512" y="188" font-size="11" fill="#713f12">目标 4.0 Vpp</text>
-  <circle cx="660" cy="156" r="5" fill="#dc2626" data-jack="oa1.FG_SIN"/>
-  <text x="670" y="160" fill="#dc2626">SIN</text>
-  <line x1="415" y1="156" x2="415" y2="232" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4 3"/>
-  <line x1="112" y1="232" x2="415" y2="232" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4 3"/>
-  <line x1="112" y1="204" x2="112" y2="232" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4 3"/>
-  <line x1="40" y1="274" x2="695" y2="274" stroke="#0f172a" stroke-width="2.5"/>
-  <circle cx="200" cy="274" r="5" fill="#0f172a" data-jack="oa1.OA_GND1"/>
-  <circle cx="440" cy="274" r="5" fill="#0f172a" data-jack="oa1.OA_GND2"/>
-  <text x="702" y="278">GND</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">MD-18 三波形函数发生器竞赛电路原理图（方波 → 三角波 → 正弦波，±12 V）</title>
+  <desc id="desc">OA3 滞回比较 + OA4 反相积分 (f = 1 / 4RfC·Rh2/Rh1) + 非线性正弦整形与幅值电位器 (目标 1500 Hz / 正弦 2~6 Vpp)</desc>
+  <style>
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .pin-bold { font-family: "JetBrains Mono Variable", monospace; font-size: 13px; font-weight: 700; fill: #18181b; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
+    .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+  </style>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">MD-18 三波形函数发生器竞赛电路原理图（方波 → 三角波 → 正弦波，±12 V）</text>
+  <text x="490" y="48" class="sub">OA3 滞回比较 + OA4 反相积分 (f = 1 / 4RfC·Rh2/Rh1) + 非线性正弦整形与幅值电位器 (目标 1500 Hz / 正弦 2~6 Vpp)</text>
+  <rect x="16" y="62" width="136" height="434" rx="6" class="zone-src"/><text x="26" y="79" class="sec">双路直流电源 (±12V)</text>
+  <rect x="166" y="62" width="798" height="434" rx="6" class="zone"/><text x="176" y="79" class="sec">集成运放与波形发生综合挂箱 · 三波形竞赛区 (OA3 / OA4 / 正弦整形)</text>
+  <path class="ext" d="M134 162 V200"/>
+  <path class="ext" d="M134 102 H234 M234 102 H334 M134 248 H158 V414 H334 M134 200 H152 V462 H250"/>
+  <path class="gnd" d="M250 462 H928"/>
+  <path class="pwr" d="M334 102 H592 M334 102 V198 M592 102 V198"/>
+  <path class="pwr-neg" d="M334 414 H592 M334 414 V254 M592 414 V254"/>
+  <path class="wire" d="M296 209 H266 V462 M282 346 H378 M422 346 H666 M282 346 V243 H296 M282 302 H326 M370 302 H406 V226"/>
+  <path class="wire" d="M368 226 H468 M512 226 H556 V209"/>
+  <path class="wire" d="M556 243 H532 V462 M538 209 V146 H586 M594 146 H666 V226"/>
+  <path class="wire" d="M628 226 H716 M666 226 V346"/>
+  <path class="wire" d="M792 226 H828 V246 M828 290 V462 M842 268 H896"/>
+  <path class="wire" d="M888 268 H920"/>
+  <path class="probe" d="M920 268 V204"/>
+  <path class="gnd" d="M928 462 V472 M918 472 H938 M921.5 477 H934.5 M925 482 H931"/>
+  <polygon points="296,189 296,263 368,226" class="ic"/>
+  <circle cx="282" cy="302" r="3.2" class="node"/>
+  <circle cx="406" cy="226" r="3.2" class="node"/>
+  <rect x="378" y="339" width="44" height="14" class="comp"/>
+  <rect x="326" y="295" width="44" height="14" class="comp"/>
+  <rect x="468" y="219" width="44" height="14" class="comp"/>
+  <path class="wire" d="M475 240 L505 212"/><polygon points="506,211 499,213 503,218" class="node"/>
+  <polygon points="556,189 556,263 628,226" class="ic"/>
+  <circle cx="538" cy="209" r="3.2" class="node"/>
+  <circle cx="666" cy="226" r="3.2" class="node"/>
+  <path class="wire" d="M586 135 V157 M594 135 V157"/>
+  <rect x="716" y="196" width="76" height="60" rx="4" class="ic"/>
+  <rect x="821" y="246" width="14" height="44" class="comp"/>
+  <path class="wire" d="M849 268 H835"/><polygon points="835,268 842,264 842,272" class="node"/>
+  <rect x="856" y="261" width="32" height="14" class="comp"/>
+  <circle cx="920" cy="190" r="12" class="meter"/>
+  <g id="JACK_ins_dc_power_CH1P" data-jack="ins-dc-power.CH1P"><circle cx="134" cy="102" r="5.2" class="jack-pwr"/><text x="124" y="106" text-anchor="end" class="jlabel">+12V (CH1+)</text></g>
+  <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="134" cy="162" r="5.2" class="jack-gnd"/><text x="124" y="166" text-anchor="end" class="jlabel">CH1 −</text></g>
+  <g id="JACK_ins_dc_power_CH2P" data-jack="ins-dc-power.CH2P"><circle cx="134" cy="200" r="5.2" class="jack-gnd"/><text x="124" y="204" text-anchor="end" class="jlabel">CH2 +</text></g>
+  <g id="JACK_ins_dc_power_CH2N" data-jack="ins-dc-power.CH2N"><circle cx="134" cy="248" r="5.2" class="jack-neg"/><text x="126" y="265" text-anchor="end" class="jlabel">−12V (CH2−)</text></g>
+  <g id="JACK_oa1_OA_VP" data-jack="oa1.OA_VP"><circle cx="234" cy="102" r="5.2" class="jack-pwr"/><text x="234" y="91" text-anchor="middle" class="jlabel">+12V 电源</text></g>
+  <g id="JACK_oa1_FG_EN" data-jack="oa1.FG_EN"><circle cx="334" cy="102" r="5.2" class="jack-pwr"/><text x="334" y="91" text-anchor="middle" class="jlabel">函数区供电入</text></g>
+  <g id="JACK_oa1_OA_VM" data-jack="oa1.OA_VM"><circle cx="334" cy="414" r="5.2" class="jack-neg"/><text x="334" y="432" text-anchor="middle" class="jlabel">−12V 电源</text></g>
+  <g id="JACK_oa1_OA_GND1" data-jack="oa1.OA_GND1"><circle cx="420" cy="462" r="5.2" class="jack-gnd"/><text x="420" y="480" text-anchor="middle" class="jlabel">公共地 1</text></g>
+  <g id="JACK_oa1_OA_GND2" data-jack="oa1.OA_GND2"><circle cx="740" cy="462" r="5.2" class="jack-gnd"/><text x="740" y="480" text-anchor="middle" class="jlabel">公共地 2</text></g>
+  <g id="JACK_oa1_FG_SQ" data-jack="oa1.FG_SQ"><circle cx="432" cy="226" r="5.2" class="jack"/><text x="432" y="215" text-anchor="middle" class="jlabel">方波 SQ</text></g>
+  <g id="JACK_oa1_FG_TRI" data-jack="oa1.FG_TRI"><circle cx="694" cy="226" r="5.2" class="jack"/><text x="694" y="215" text-anchor="middle" class="jlabel">三角波 TRI</text></g>
+  <g id="JACK_oa1_FG_SIN" data-jack="oa1.FG_SIN"><circle cx="920" cy="268" r="5.2" class="jack-pwr"/><text x="920" y="257" text-anchor="middle" class="jlabel">正弦 SIN</text></g>
+  <text x="26" y="126" text-anchor="start" class="val">CH1=CH2=12V</text>
+  <text x="28" y="184" text-anchor="start" class="probe-txt">串联共地</text>
+  <text x="306" y="214.72" text-anchor="middle" class="pin-bold">−</text>
+  <text x="306" y="247.28" text-anchor="middle" class="pin-bold">+</text>
+  <text x="327.68" y="224" text-anchor="middle" class="comp-name">OA3</text>
+  <text x="327.68" y="238" text-anchor="middle" class="val">方波</text>
+  <text x="400" y="334" text-anchor="middle" class="comp-name">Rh1</text>
+  <text x="400" y="366" text-anchor="middle" class="val">10k</text>
+  <text x="348" y="290" text-anchor="middle" class="comp-name">Rh2</text>
+  <text x="348" y="322" text-anchor="middle" class="val">20k</text>
+  <text x="490" y="211" text-anchor="middle" class="comp-name">调频 Rf</text>
+  <text x="490" y="247" text-anchor="middle" class="val">5~35kΩ</text>
+  <text x="566" y="214.72" text-anchor="middle" class="pin-bold">−</text>
+  <text x="566" y="247.28" text-anchor="middle" class="pin-bold">+</text>
+  <text x="587.68" y="224" text-anchor="middle" class="comp-name">OA4</text>
+  <text x="587.68" y="238" text-anchor="middle" class="val">积分</text>
+  <text x="590" y="130" text-anchor="middle" class="comp-name">C_fg</text>
+  <text x="590" y="170" text-anchor="middle" class="val">33 nF</text>
+  <text x="754" y="221" text-anchor="middle" class="comp-name">折线整形</text>
+  <text x="754" y="238" text-anchor="middle" class="val">△ → ∿</text>
+  <text x="813" y="264" text-anchor="end" class="comp-name">幅值电位器</text>
+  <text x="813" y="279" text-anchor="end" class="val">20~100%</text>
+  <text x="872" y="256" text-anchor="middle" class="comp-name">100Ω</text>
+  <text x="920" y="194" text-anchor="middle" class="meter-txt">OSC</text>
+  <text x="920" y="214" text-anchor="middle" class="probe-txt">竞赛验收</text>
+  <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

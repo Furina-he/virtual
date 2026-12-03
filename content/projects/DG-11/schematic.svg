@@ -12,7 +12,7 @@
   </style>
   <rect width="780" height="440" fill="#ffffff"/>
   <text x="390" y="34" class="center" style="font-size: 20px; font-weight: 600">DG-11 阻容移相双向晶闸管调光台灯电路</text>
-  <text x="390" y="58" class="center small">mod-phase-dimmer · AC 220 V 50 Hz · RP (5~350 kΩ) + 0.1 µF · DB3 (32 V) · BTA06</text>
+  <text x="390" y="58" class="center small">阻容移相调光挂箱 · AC 220 V 50 Hz · RP (5~350 kΩ) + 0.1 µF · DB3 (32 V) · BTA06</text>
 
   <g class="wire">
     <path d="M90 110 H200 M260 110 H560 V180 M560 250 V330 H90 V250 M90 185 V110"/>
@@ -66,6 +66,6 @@
   <text x="582" y="289" class="small">MT1</text>
   <text x="380" y="254" class="small">C点</text>
 
-  <text x="390" y="382" class="center small">示波器 CH1 测 MT2、CH2 测 RC_MID，参考地 GND 接 MT1；交流电压表跨接 LP1–LP2。</text>
+  <text x="390" y="382" class="center small">示波器 CH1 测 MT2、CH2 测 移相电容节点 C，参考地 GND 接 MT1；交流电压表跨接 LP1–LP2。</text>
   <text x="390" y="408" class="center small">本项目自绘离线原理图 · 悬停或点击插孔与 3D 台面双向联动</text>
 </svg>

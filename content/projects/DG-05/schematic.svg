@@ -5,10 +5,13 @@
   <style>
     text { font-family: "Noto Sans SC Variable", sans-serif; fill: black; font-size: 16px; }
     .wire { fill: none; stroke: black; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5 4; stroke-linecap: round; }
     .component { fill: white; stroke: black; stroke-width: 2; }
     .jack { fill: white; stroke: black; stroke-width: 2; }
+    .ext-jack { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; cursor: pointer; }
     .node { fill: black; }
     .small { font-size: 13px; fill: dimgray; }
+    .ext-label { font-size: 12px; fill: #1d4ed8; font-weight: 600; }
     .center { text-anchor: middle; }
     .direction { fill: none; stroke: black; stroke-width: 1.5; }
     .loop { fill: none; stroke: dimgray; stroke-width: 1.5; stroke-dasharray: 6 5; }
@@ -59,10 +62,10 @@
   <text x="120" y="299" class="center">−</text>
   <text x="660" y="275" class="center">+</text>
   <text x="660" y="299" class="center">−</text>
-  <text x="27" y="272">CH1</text>
-  <text x="27" y="295" class="small">设定 6 V</text>
-  <text x="703" y="272">CH2</text>
-  <text x="703" y="295" class="small">设定 12 V</text>
+  <text x="44" y="275" class="center">CH1</text>
+  <text x="44" y="295" class="center small">6 V 外接</text>
+  <text x="752" y="275" class="center">CH2</text>
+  <text x="752" y="295" class="center small">12 V 外接</text>
 
   <g class="direction">
     <path d="M216 116 H285 M279 111 L285 116 L279 121"/>
@@ -94,14 +97,23 @@
   <text x="444" y="195" class="center small">I2 常闭插座</text>
   <text x="409" y="234" class="small">I3 常闭插座</text>
 
+  <g class="ext">
+    <path d="M41 230 H116 M41 340 H116"/>
+    <path d="M664 230 H765 M664 340 H765"/>
+  </g>
+  <g data-jack="ins-dc-power.CH1P"><circle cx="36" cy="230" r="4.5" class="ext-jack"/><text x="36" y="216" class="center ext-label">CH1+</text></g>
+  <g data-jack="ins-dc-power.CH1N"><circle cx="36" cy="340" r="4.5" class="ext-jack"/><text x="36" y="362" class="center ext-label">CH1−</text></g>
+  <g data-jack="ins-dc-power.CH2P"><circle cx="770" cy="230" r="4.5" class="ext-jack"/><text x="770" y="216" class="center ext-label">CH2+</text></g>
+  <g data-jack="ins-dc-power.CH2N"><circle cx="770" cy="340" r="4.5" class="ext-jack"/><text x="770" y="362" class="center ext-label">CH2−</text></g>
+
   <circle id="JACK_KH_U1P" data-jack="dc1.KH_U1P" cx="120" cy="230" r="4" class="jack"/>
   <circle id="JACK_KH_U1N" data-jack="dc1.KH_U1N" cx="120" cy="340" r="4" class="jack"/>
   <circle id="JACK_KH_U2P" data-jack="dc1.KH_U2P" cx="660" cy="230" r="4" class="jack"/>
   <circle id="JACK_KH_U2N" data-jack="dc1.KH_U2N" cx="660" cy="340" r="4" class="jack"/>
-  <text x="69" y="237" class="small">U1+</text>
-  <text x="69" y="347" class="small">U1−</text>
-  <text x="680" y="237" class="small">U2+</text>
-  <text x="680" y="347" class="small">U2−</text>
+  <text x="86" y="222" class="center small">U1+</text>
+  <text x="86" y="332" class="center small">U1−</text>
+  <text x="706" y="222" class="center small">U2+</text>
+  <text x="706" y="332" class="center small">U2−</text>
 
   <circle id="JACK_KH_F" data-jack="dc1.KH_F" cx="120" cy="170" r="3.5" class="node"/>
   <circle id="JACK_KH_A" data-jack="dc1.KH_A" cx="390" cy="170" r="3.5" class="node"/>

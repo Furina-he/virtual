@@ -43,9 +43,9 @@
   <path class="ext" d="M215 215 H275"/>
   <rect x="75" y="345" width="160" height="125" rx="4" class="ic"/>
   <text x="155" y="375" text-anchor="middle" style="font-weight:600">1 s 标准闸门时基</text>
-  <text x="155" y="400" text-anchor="middle" class="small">GATE_OUT = 1.000 s</text>
+  <text x="155" y="400" text-anchor="middle" class="small">闸门脉宽 = 1.000 s</text>
   <text x="155" y="425" text-anchor="middle" class="small">前导 20 ms 清零脉冲</text>
-  <text x="155" y="450" text-anchor="middle" class="small">RST_AUTO</text>
+  <text x="155" y="450" text-anchor="middle" class="small">自动清零</text>
   <path class="ic" d="M375 295 H399 A20 20 0 0 1 399 335 H375 Z"/>
   <text x="394" y="320" text-anchor="middle" class="pin">74LS08</text>
   <path class="ext" d="M326 215 H355 V305 H375 M235 385 H355 V325 H375"/>
@@ -65,13 +65,13 @@
   <text x="952.5" y="246" text-anchor="middle" style="font-weight:600">U3 · CD4511 (个位)</text>
   <text x="952.5" y="263" text-anchor="middle" class="small">BCD 译码驱动</text>
   <rect x="575" y="385" width="195" height="135" rx="4" class="ic"/>
-  <text x="672.5" y="407" text-anchor="middle" style="font-weight:600">U2 · 74LS90 (十位)</text>
-  <text x="672.5" y="424" text-anchor="middle" class="small">Q0→CP1 · 进位入 CP0</text>
+  <text x="668" y="446" text-anchor="middle" style="font-weight:600">U2 · 74LS90 (十位)</text>
+  <text x="668" y="464" text-anchor="middle" class="small">Q0→CP1 · 进位入 CP0</text>
   <rect x="855" y="385" width="195" height="135" rx="4" class="ic"/>
-  <text x="952.5" y="407" text-anchor="middle" style="font-weight:600">U1 · 74LS90 (个位)</text>
-  <text x="952.5" y="424" text-anchor="middle" class="small">Q0→CP1 · 计数入 CP0</text>
+  <text x="958" y="446" text-anchor="middle" style="font-weight:600">U1 · 74LS90 (个位)</text>
+  <text x="958" y="464" text-anchor="middle" class="small">Q0→CP1 · 计数入 CP0</text>
   <path class="wire" d="M672 210 V224 M952 210 V224"/>
-  <path class="ext" d="M485 315 H530 V478 H855"/>
+  <path class="ext" d="M485 315 H530 V542 H830 V478 H855"/>
   <path class="ext" d="M235 445 H315 V565 H672 V520 M672 565 H952 V520"/>
   <path class="ext" d="M605 385 V300 M650 385 V300 M695 385 V300 M740 385 V300"/>
   <path class="ext" d="M885 385 V300 M930 385 V300 M975 385 V300 M1020 385 V300"/>
@@ -82,41 +82,41 @@
   <g id="JACK_spd1_VCC" data-jack="spd1.VCC"><circle cx="280" cy="76" r="5" class="jack-pwr"/><text x="280" y="65" text-anchor="middle" class="jlabel">测速 VCC</text></g>
   <g id="JACK_dig1_VCC" data-jack="dig1.VCC"><circle cx="810" cy="76" r="5" class="jack-pwr"/><text x="810" y="65" text-anchor="middle" class="jlabel">计数 VCC</text></g>
   <g id="JACK_ins_dc_power_CH1P" data-jack="ins-dc-power.CH1P"><circle cx="180" cy="148" r="5" class="jack-pwr"/><text x="192" y="152" text-anchor="start" class="jlabel">+12V (CH1P)</text></g>
-  <g id="JACK_spd1_VM_IN" data-jack="spd1.VM_IN"><circle cx="110" cy="148" r="5" class="jack-pwr"/><text x="98" y="152" text-anchor="end" class="jlabel">VM_IN</text></g>
-  <g id="JACK_spd1_VM_MON" data-jack="spd1.VM_MON"><circle cx="148" cy="175" r="5" class="jack"/><text x="160" y="179" text-anchor="start" class="jlabel">VM_MON</text></g>
+  <g id="JACK_spd1_VM_IN" data-jack="spd1.VM_IN"><circle cx="110" cy="148" r="5" class="jack-pwr"/><text x="98" y="152" text-anchor="end" class="jlabel">+12V 电机</text></g>
+  <g id="JACK_spd1_VM_MON" data-jack="spd1.VM_MON"><circle cx="148" cy="175" r="5" class="jack"/><text x="160" y="179" text-anchor="start" class="jlabel">电枢监测</text></g>
   <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="70" cy="624" r="5" class="jack-gnd"/><text x="70" y="642" text-anchor="middle" class="jlabel">GND (V5N)</text></g>
   <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="175" cy="624" r="5" class="jack-gnd"/><text x="175" y="642" text-anchor="middle" class="jlabel">GND (CH1N)</text></g>
   <g id="JACK_spd1_GND" data-jack="spd1.GND"><circle cx="280" cy="624" r="5" class="jack-gnd"/><text x="280" y="642" text-anchor="middle" class="jlabel">测速 GND</text></g>
   <g id="JACK_dig1_GND" data-jack="dig1.GND"><circle cx="810" cy="624" r="5" class="jack-gnd"/><text x="810" y="642" text-anchor="middle" class="jlabel">计数 GND</text></g>
-  <g id="JACK_spd1_ENC_RAW" data-jack="spd1.ENC_RAW"><circle cx="195" cy="215" r="5" class="jack"/><text x="195" y="205" text-anchor="middle" class="jlabel">ENC_RAW</text></g>
-  <g id="JACK_spd1_SCH_IN" data-jack="spd1.SCH_IN"><circle cx="258" cy="215" r="5" class="jack"/><text x="258" y="231" text-anchor="middle" class="jlabel">SCH_IN</text></g>
-  <g id="JACK_spd1_TACH_OUT" data-jack="spd1.TACH_OUT"><circle cx="340" cy="215" r="5" class="jack"/><text x="340" y="205" text-anchor="middle" class="jlabel">TACH_OUT</text></g>
-  <g id="JACK_spd1_AND_A" data-jack="spd1.AND_A"><circle cx="368" cy="305" r="5" class="jack"/><text x="358" y="297" text-anchor="end" class="jlabel">AND_A</text></g>
-  <g id="JACK_spd1_AND_B" data-jack="spd1.AND_B"><circle cx="368" cy="325" r="5" class="jack"/><text x="358" y="339" text-anchor="end" class="jlabel">AND_B</text></g>
-  <g id="JACK_spd1_GATE_OUT" data-jack="spd1.GATE_OUT"><circle cx="260" cy="385" r="5" class="jack"/><text x="260" y="375" text-anchor="middle" class="jlabel">GATE_OUT</text></g>
-  <g id="JACK_spd1_RST_AUTO" data-jack="spd1.RST_AUTO"><circle cx="260" cy="445" r="5" class="jack"/><text x="260" y="435" text-anchor="middle" class="jlabel">RST_AUTO</text></g>
-  <g id="JACK_spd1_COUNT_OUT" data-jack="spd1.COUNT_OUT"><circle cx="485" cy="315" r="5" class="jack"/><text x="485" y="305" text-anchor="middle" class="jlabel">COUNT_OUT</text></g>
-  <g id="JACK_dig1_D2_D" data-jack="dig1.D2_D"><circle cx="605" cy="300" r="5" class="jack"/><text x="605" y="290" text-anchor="middle" class="jlabel">D2_D</text></g>
-  <g id="JACK_dig1_D2_C" data-jack="dig1.D2_C"><circle cx="650" cy="300" r="5" class="jack"/><text x="650" y="290" text-anchor="middle" class="jlabel">D2_C</text></g>
-  <g id="JACK_dig1_D2_B" data-jack="dig1.D2_B"><circle cx="695" cy="300" r="5" class="jack"/><text x="695" y="290" text-anchor="middle" class="jlabel">D2_B</text></g>
-  <g id="JACK_dig1_D2_A" data-jack="dig1.D2_A"><circle cx="740" cy="300" r="5" class="jack"/><text x="740" y="290" text-anchor="middle" class="jlabel">D2_A</text></g>
-  <g id="JACK_dig1_D1_A" data-jack="dig1.D1_A"><circle cx="885" cy="300" r="5" class="jack"/><text x="885" y="290" text-anchor="middle" class="jlabel">D1_A</text></g>
-  <g id="JACK_dig1_D1_B" data-jack="dig1.D1_B"><circle cx="930" cy="300" r="5" class="jack"/><text x="930" y="290" text-anchor="middle" class="jlabel">D1_B</text></g>
-  <g id="JACK_dig1_D1_C" data-jack="dig1.D1_C"><circle cx="975" cy="300" r="5" class="jack"/><text x="975" y="290" text-anchor="middle" class="jlabel">D1_C</text></g>
-  <g id="JACK_dig1_D1_D" data-jack="dig1.D1_D"><circle cx="1020" cy="300" r="5" class="jack"/><text x="1020" y="290" text-anchor="middle" class="jlabel">D1_D</text></g>
-  <g id="JACK_dig1_U2_Q3" data-jack="dig1.U2_Q3"><circle cx="605" cy="385" r="5" class="jack"/><text x="605" y="401" text-anchor="middle" class="jlabel">U2_Q3</text></g>
-  <g id="JACK_dig1_U2_Q2" data-jack="dig1.U2_Q2"><circle cx="650" cy="385" r="5" class="jack"/><text x="650" y="401" text-anchor="middle" class="jlabel">U2_Q2</text></g>
-  <g id="JACK_dig1_U2_Q1" data-jack="dig1.U2_Q1"><circle cx="695" cy="385" r="5" class="jack"/><text x="695" y="401" text-anchor="middle" class="jlabel">U2_Q1</text></g>
-  <g id="JACK_dig1_U2_Q0" data-jack="dig1.U2_Q0"><circle cx="740" cy="385" r="5" class="jack"/><text x="740" y="401" text-anchor="middle" class="jlabel">U2_Q0</text></g>
-  <g id="JACK_dig1_U2_CP1" data-jack="dig1.U2_CP1"><circle cx="770" cy="425" r="5" class="jack"/><text x="760" y="429" text-anchor="end" class="jlabel">U2_CP1</text></g>
-  <g id="JACK_dig1_U2_CP0" data-jack="dig1.U2_CP0"><circle cx="770" cy="478" r="5" class="jack"/><text x="760" y="482" text-anchor="end" class="jlabel">U2_CP0</text></g>
-  <g id="JACK_dig1_U2_R0" data-jack="dig1.U2_R0"><circle cx="672" cy="520" r="5" class="jack"/><text x="672" y="510" text-anchor="middle" class="jlabel">U2_R0</text></g>
-  <g id="JACK_dig1_U1_Q0" data-jack="dig1.U1_Q0"><circle cx="885" cy="385" r="5" class="jack"/><text x="885" y="401" text-anchor="middle" class="jlabel">U1_Q0</text></g>
-  <g id="JACK_dig1_U1_Q1" data-jack="dig1.U1_Q1"><circle cx="930" cy="385" r="5" class="jack"/><text x="930" y="401" text-anchor="middle" class="jlabel">U1_Q1</text></g>
-  <g id="JACK_dig1_U1_Q2" data-jack="dig1.U1_Q2"><circle cx="975" cy="385" r="5" class="jack"/><text x="975" y="401" text-anchor="middle" class="jlabel">U1_Q2</text></g>
-  <g id="JACK_dig1_U1_Q3" data-jack="dig1.U1_Q3"><circle cx="1020" cy="385" r="5" class="jack"/><text x="1020" y="401" text-anchor="middle" class="jlabel">U1_Q3</text></g>
-  <g id="JACK_dig1_U1_CP1" data-jack="dig1.U1_CP1"><circle cx="855" cy="425" r="5" class="jack"/><text x="865" y="429" text-anchor="start" class="jlabel">U1_CP1</text></g>
-  <g id="JACK_dig1_U1_CP0" data-jack="dig1.U1_CP0"><circle cx="855" cy="478" r="5" class="jack"/><text x="865" y="482" text-anchor="start" class="jlabel">U1_CP0</text></g>
-  <g id="JACK_dig1_U1_R0" data-jack="dig1.U1_R0"><circle cx="952" cy="520" r="5" class="jack"/><text x="952" y="510" text-anchor="middle" class="jlabel">U1_R0</text></g>
+  <g id="JACK_spd1_ENC_RAW" data-jack="spd1.ENC_RAW"><circle cx="195" cy="215" r="5" class="jack"/><text x="195" y="205" text-anchor="middle" class="jlabel">码盘原始</text></g>
+  <g id="JACK_spd1_SCH_IN" data-jack="spd1.SCH_IN"><circle cx="258" cy="215" r="5" class="jack"/><text x="258" y="231" text-anchor="middle" class="jlabel">整形输入</text></g>
+  <g id="JACK_spd1_TACH_OUT" data-jack="spd1.TACH_OUT"><circle cx="340" cy="215" r="5" class="jack"/><text x="340" y="205" text-anchor="middle" class="jlabel">整形脉冲</text></g>
+  <g id="JACK_spd1_AND_A" data-jack="spd1.AND_A"><circle cx="368" cy="305" r="5" class="jack"/><text x="358" y="297" text-anchor="end" class="jlabel">与门 A</text></g>
+  <g id="JACK_spd1_AND_B" data-jack="spd1.AND_B"><circle cx="368" cy="325" r="5" class="jack"/><text x="358" y="339" text-anchor="end" class="jlabel">与门 B</text></g>
+  <g id="JACK_spd1_GATE_OUT" data-jack="spd1.GATE_OUT"><circle cx="260" cy="385" r="5" class="jack"/><text x="260" y="375" text-anchor="middle" class="jlabel">1 s 闸门</text></g>
+  <g id="JACK_spd1_RST_AUTO" data-jack="spd1.RST_AUTO"><circle cx="260" cy="445" r="5" class="jack"/><text x="260" y="435" text-anchor="middle" class="jlabel">自动清零</text></g>
+  <g id="JACK_spd1_COUNT_OUT" data-jack="spd1.COUNT_OUT"><circle cx="485" cy="315" r="5" class="jack"/><text x="485" y="305" text-anchor="middle" class="jlabel">计数输出</text></g>
+  <g id="JACK_dig1_D2_D" data-jack="dig1.D2_D"><circle cx="605" cy="300" r="5" class="jack"/><text x="605" y="290" text-anchor="middle" class="jlabel">十位 D</text></g>
+  <g id="JACK_dig1_D2_C" data-jack="dig1.D2_C"><circle cx="650" cy="300" r="5" class="jack"/><text x="650" y="290" text-anchor="middle" class="jlabel">十位 C</text></g>
+  <g id="JACK_dig1_D2_B" data-jack="dig1.D2_B"><circle cx="695" cy="300" r="5" class="jack"/><text x="695" y="290" text-anchor="middle" class="jlabel">十位 B</text></g>
+  <g id="JACK_dig1_D2_A" data-jack="dig1.D2_A"><circle cx="740" cy="300" r="5" class="jack"/><text x="740" y="290" text-anchor="middle" class="jlabel">十位 A</text></g>
+  <g id="JACK_dig1_D1_A" data-jack="dig1.D1_A"><circle cx="885" cy="300" r="5" class="jack"/><text x="885" y="290" text-anchor="middle" class="jlabel">个位 A</text></g>
+  <g id="JACK_dig1_D1_B" data-jack="dig1.D1_B"><circle cx="930" cy="300" r="5" class="jack"/><text x="930" y="290" text-anchor="middle" class="jlabel">个位 B</text></g>
+  <g id="JACK_dig1_D1_C" data-jack="dig1.D1_C"><circle cx="975" cy="300" r="5" class="jack"/><text x="975" y="290" text-anchor="middle" class="jlabel">个位 C</text></g>
+  <g id="JACK_dig1_D1_D" data-jack="dig1.D1_D"><circle cx="1020" cy="300" r="5" class="jack"/><text x="1020" y="290" text-anchor="middle" class="jlabel">个位 D</text></g>
+  <g id="JACK_dig1_U2_Q3" data-jack="dig1.U2_Q3"><circle cx="605" cy="385" r="5" class="jack"/><text x="605" y="401" text-anchor="middle" class="jlabel">U2 Q3</text></g>
+  <g id="JACK_dig1_U2_Q2" data-jack="dig1.U2_Q2"><circle cx="650" cy="385" r="5" class="jack"/><text x="650" y="401" text-anchor="middle" class="jlabel">U2 Q2</text></g>
+  <g id="JACK_dig1_U2_Q1" data-jack="dig1.U2_Q1"><circle cx="695" cy="385" r="5" class="jack"/><text x="695" y="401" text-anchor="middle" class="jlabel">U2 Q1</text></g>
+  <g id="JACK_dig1_U2_Q0" data-jack="dig1.U2_Q0"><circle cx="740" cy="385" r="5" class="jack"/><text x="740" y="401" text-anchor="middle" class="jlabel">U2 Q0</text></g>
+  <g id="JACK_dig1_U2_CP1" data-jack="dig1.U2_CP1"><circle cx="770" cy="425" r="5" class="jack"/><text x="760" y="429" text-anchor="end" class="jlabel">U2 CP1</text></g>
+  <g id="JACK_dig1_U2_CP0" data-jack="dig1.U2_CP0"><circle cx="770" cy="478" r="5" class="jack"/><text x="760" y="482" text-anchor="end" class="jlabel">U2 CP0</text></g>
+  <g id="JACK_dig1_U2_R0" data-jack="dig1.U2_R0"><circle cx="672" cy="520" r="5" class="jack"/><text x="672" y="510" text-anchor="middle" class="jlabel">U2 R0</text></g>
+  <g id="JACK_dig1_U1_Q0" data-jack="dig1.U1_Q0"><circle cx="885" cy="385" r="5" class="jack"/><text x="885" y="401" text-anchor="middle" class="jlabel">U1 Q0</text></g>
+  <g id="JACK_dig1_U1_Q1" data-jack="dig1.U1_Q1"><circle cx="930" cy="385" r="5" class="jack"/><text x="930" y="401" text-anchor="middle" class="jlabel">U1 Q1</text></g>
+  <g id="JACK_dig1_U1_Q2" data-jack="dig1.U1_Q2"><circle cx="975" cy="385" r="5" class="jack"/><text x="975" y="401" text-anchor="middle" class="jlabel">U1 Q2</text></g>
+  <g id="JACK_dig1_U1_Q3" data-jack="dig1.U1_Q3"><circle cx="1020" cy="385" r="5" class="jack"/><text x="1020" y="401" text-anchor="middle" class="jlabel">U1 Q3</text></g>
+  <g id="JACK_dig1_U1_CP1" data-jack="dig1.U1_CP1"><circle cx="855" cy="425" r="5" class="jack"/><text x="865" y="429" text-anchor="start" class="jlabel">U1 CP1</text></g>
+  <g id="JACK_dig1_U1_CP0" data-jack="dig1.U1_CP0"><circle cx="855" cy="478" r="5" class="jack"/><text x="865" y="482" text-anchor="start" class="jlabel">U1 CP0</text></g>
+  <g id="JACK_dig1_U1_R0" data-jack="dig1.U1_R0"><circle cx="952" cy="520" r="5" class="jack"/><text x="952" y="510" text-anchor="middle" class="jlabel">U1 R0</text></g>
   <text x="560" y="666" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>
 </svg>

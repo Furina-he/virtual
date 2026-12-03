@@ -1,39 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 310" width="740" height="310" font-family="sans-serif" font-size="13">
-  <rect width="740" height="310" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="20" y="28" font-size="16" font-weight="bold" fill="#0f172a">MD-19 RC 文氏桥式正弦波振荡器原理图（f = 1 / 2πRC，二极管稳幅）</text>
-  <circle cx="50" cy="60" r="5" fill="#dc2626" data-jack="oa1.OA_VP"/>
-  <text x="60" y="64" fill="#dc2626">+12V</text>
-  <circle cx="135" cy="60" r="5" fill="#dc2626" data-jack="oa1.WIEN_EN"/>
-  <text x="145" y="64" fill="#dc2626">WIEN_EN</text>
-  <line x1="55" y1="60" x2="130" y2="60" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
-  <circle cx="245" cy="60" r="5" fill="#2563eb" data-jack="oa1.OA_VM"/>
-  <text x="255" y="64" fill="#2563eb">−12V</text>
-  <rect x="60" y="96" width="165" height="90" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="80" y="130" font-weight="bold" fill="#1d4ed8">文氏桥选频网络</text>
-  <text x="76" y="152" font-size="11" fill="#475569">R=10k, C=15.9/7.96nF</text>
-  <text x="86" y="172" font-size="11" fill="#475569">f0 = 1.0 / 2.0 kHz</text>
-  <circle cx="225" cy="140" r="5" fill="#d97706" data-jack="oa1.WIEN_P"/>
-  <line x1="225" y1="140" x2="310" y2="140" stroke="#0f172a" stroke-width="2"/>
-  <polygon points="310,112 310,224 455,168" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <text x="324" y="144" font-weight="bold">+</text>
-  <text x="324" y="204" font-weight="bold">−</text>
-  <text x="352" y="172" font-weight="bold" fill="#15803d">OA5</text>
-  <circle cx="260" cy="198" r="5" fill="#d97706" data-jack="oa1.WIEN_N"/>
-  <line x1="260" y1="198" x2="310" y2="198" stroke="#0f172a" stroke-width="2"/>
-  <line x1="455" y1="168" x2="635" y2="168" stroke="#dc2626" stroke-width="2"/>
-  <circle cx="635" cy="168" r="5" fill="#dc2626" data-jack="oa1.WIEN_OUT"/>
-  <text x="645" y="172" fill="#dc2626">Uo</text>
-  <line x1="560" y1="74" x2="560" y2="168" stroke="#2563eb" stroke-width="1.8"/>
-  <line x1="142" y1="74" x2="560" y2="74" stroke="#2563eb" stroke-width="1.8"/>
-  <line x1="142" y1="74" x2="142" y2="96" stroke="#2563eb" stroke-width="1.8"/>
-  <rect x="330" y="230" width="215" height="30" rx="4" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
-  <text x="342" y="250" font-size="11" fill="#854d0e">Rf(10~24k) + 8.2k // 1N4148×2</text>
-  <line x1="260" y1="198" x2="260" y2="245" stroke="#ca8a04" stroke-width="2"/>
-  <line x1="260" y1="245" x2="330" y2="245" stroke="#ca8a04" stroke-width="2"/>
-  <line x1="545" y1="245" x2="585" y2="245" stroke="#ca8a04" stroke-width="2"/>
-  <line x1="585" y1="168" x2="585" y2="245" stroke="#ca8a04" stroke-width="2"/>
-  <line x1="45" y1="282" x2="695" y2="282" stroke="#0f172a" stroke-width="2.5"/>
-  <circle cx="200" cy="282" r="5" fill="#0f172a" data-jack="oa1.OA_GND1"/>
-  <circle cx="440" cy="282" r="5" fill="#0f172a" data-jack="oa1.OA_GND2"/>
-  <text x="702" y="286">GND</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">MD-19 RC 文氏桥式正弦波振荡器电路原理图（±12 V，1.0 / 2.0 kHz）</title>
+  <desc id="desc">RC 串并联正反馈选频网络 (R = 10 kΩ, C = 15.9 / 7.96 nF) · 负反馈起振调幅 (R1=10 kΩ, Rf=10~24 kΩ + 反并联 1N4148 稳幅)</desc>
+  <style>
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .pin-bold { font-family: "JetBrains Mono Variable", monospace; font-size: 13px; font-weight: 700; fill: #18181b; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
+    .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+  </style>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">MD-19 RC 文氏桥式正弦波振荡器电路原理图（±12 V，1.0 / 2.0 kHz）</text>
+  <text x="490" y="48" class="sub">RC 串并联正反馈选频网络 (R = 10 kΩ, C = 15.9 / 7.96 nF) · 负反馈起振调幅 (R1=10 kΩ, Rf=10~24 kΩ + 反并联 1N4148 稳幅)</text>
+  <rect x="16" y="62" width="136" height="434" rx="6" class="zone-src"/><text x="26" y="79" class="sec">双路直流电源 (±12V)</text>
+  <rect x="166" y="62" width="798" height="434" rx="6" class="zone"/><text x="176" y="79" class="sec">集成运放与波形发生综合挂箱 · 文氏桥振荡区 (OA5)</text>
+  <path class="ext" d="M134 162 V200"/>
+  <path class="ext" d="M134 102 H260 M260 102 H380 M134 248 H158 V414 H380 M134 200 H152 V462 H250"/>
+  <path class="gnd" d="M250 462 H928"/>
+  <path class="pwr" d="M380 102 H572 V226"/>
+  <path class="pwr-neg" d="M380 414 H572 V282"/>
+  <path class="wire" d="M786 254 V134 H660 M616 134 H562 M554 134 H466 V234 H538"/>
+  <path class="wire" d="M466 234 V280 M416 280 H494 M416 280 V320 M416 364 V462 M494 280 V338 M494 346 V462"/>
+  <path class="wire" d="M538 274 H520 V366 H584 V404 M584 446 V462"/>
+  <path class="wire" d="M584 366 H618 M662 366 H694 M694 366 V324 H774 V366 M694 366 V408 H774 V366 M760 366 H786 V254"/>
+  <path class="wire" d="M624 254 H862"/>
+  <path class="probe" d="M862 254 H916 V206"/>
+  <path class="gnd" d="M928 462 V472 M918 472 H938 M921.5 477 H934.5 M925 482 H931"/>
+  <polygon points="538,211 538,297 624,254" class="ic"/>
+  <circle cx="786" cy="254" r="3.2" class="node"/>
+  <rect x="616" y="127" width="44" height="14" class="comp"/>
+  <path class="wire" d="M554 123 V145 M562 123 V145"/>
+  <circle cx="466" cy="234" r="3.2" class="node"/>
+  <circle cx="466" cy="280" r="3.2" class="node"/>
+  <rect x="409" y="321" width="14" height="42" class="comp"/>
+  <path class="wire" d="M485 338 H503 M485 346 H503"/>
+  <circle cx="584" cy="366" r="3.2" class="node"/>
+  <rect x="577" y="407" width="14" height="36" class="comp"/>
+  <rect x="618" y="359" width="44" height="14" class="comp"/>
+  <path class="wire" d="M625 380 L655 352"/><polygon points="656,351 649,353 653,358" class="node"/>
+  <circle cx="694" cy="366" r="3.2" class="node"/>
+  <circle cx="774" cy="366" r="3.2" class="node"/>
+  <rect x="715" y="359" width="38" height="14" class="comp"/>
+  <polygon points="725,315 725,333 743,324" class="comp"/><path class="wire" d="M743 315 V333"/>
+  <polygon points="743,399 743,417 725,408" class="comp"/><path class="wire" d="M725 399 V417"/>
+  <circle cx="916" cy="192" r="12" class="meter"/>
+  <g id="JACK_ins_dc_power_CH1P" data-jack="ins-dc-power.CH1P"><circle cx="134" cy="102" r="5.2" class="jack-pwr"/><text x="124" y="106" text-anchor="end" class="jlabel">+12V (CH1+)</text></g>
+  <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="134" cy="162" r="5.2" class="jack-gnd"/><text x="124" y="166" text-anchor="end" class="jlabel">CH1 −</text></g>
+  <g id="JACK_ins_dc_power_CH2P" data-jack="ins-dc-power.CH2P"><circle cx="134" cy="200" r="5.2" class="jack-gnd"/><text x="124" y="204" text-anchor="end" class="jlabel">CH2 +</text></g>
+  <g id="JACK_ins_dc_power_CH2N" data-jack="ins-dc-power.CH2N"><circle cx="134" cy="248" r="5.2" class="jack-neg"/><text x="126" y="265" text-anchor="end" class="jlabel">−12V (CH2−)</text></g>
+  <g id="JACK_oa1_OA_VP" data-jack="oa1.OA_VP"><circle cx="260" cy="102" r="5.2" class="jack-pwr"/><text x="260" y="91" text-anchor="middle" class="jlabel">+12V 电源</text></g>
+  <g id="JACK_oa1_WIEN_EN" data-jack="oa1.WIEN_EN"><circle cx="380" cy="102" r="5.2" class="jack-pwr"/><text x="380" y="91" text-anchor="middle" class="jlabel">文氏桥供电入</text></g>
+  <g id="JACK_oa1_OA_VM" data-jack="oa1.OA_VM"><circle cx="380" cy="414" r="5.2" class="jack-neg"/><text x="380" y="432" text-anchor="middle" class="jlabel">−12V 电源</text></g>
+  <g id="JACK_oa1_OA_GND1" data-jack="oa1.OA_GND1"><circle cx="420" cy="462" r="5.2" class="jack-gnd"/><text x="420" y="480" text-anchor="middle" class="jlabel">公共地 1</text></g>
+  <g id="JACK_oa1_OA_GND2" data-jack="oa1.OA_GND2"><circle cx="740" cy="462" r="5.2" class="jack-gnd"/><text x="740" y="480" text-anchor="middle" class="jlabel">公共地 2</text></g>
+  <g id="JACK_oa1_WIEN_P" data-jack="oa1.WIEN_P"><circle cx="466" cy="234" r="5.2" class="jack"/><text x="456" y="238" text-anchor="end" class="jlabel">选频点 P</text></g>
+  <g id="JACK_oa1_WIEN_N" data-jack="oa1.WIEN_N"><circle cx="520" cy="294" r="5.2" class="jack"/><text x="530" y="298" text-anchor="start" class="jlabel">反馈点 N</text></g>
+  <g id="JACK_oa1_WIEN_OUT" data-jack="oa1.WIEN_OUT"><circle cx="862" cy="254" r="5.2" class="jack-pwr"/><text x="862" y="243" text-anchor="middle" class="jlabel">文氏桥输出 Uo</text></g>
+  <text x="26" y="126" text-anchor="start" class="val">CH1=CH2=12V</text>
+  <text x="28" y="184" text-anchor="start" class="probe-txt">串联共地</text>
+  <text x="320" y="92" text-anchor="middle" class="sec">供电使能线</text>
+  <text x="548" y="240.07999999999998" text-anchor="middle" class="pin-bold">+</text>
+  <text x="548" y="277.92" text-anchor="middle" class="pin-bold">−</text>
+  <text x="575.84" y="252" text-anchor="middle" class="comp-name">OA5</text>
+  <text x="575.84" y="266" text-anchor="middle" class="val">LM324</text>
+  <text x="638" y="122" text-anchor="middle" class="comp-name">R_s</text>
+  <text x="638" y="154" text-anchor="middle" class="val">10 kΩ</text>
+  <text x="558" y="118" text-anchor="middle" class="comp-name">C_s (两档切换)</text>
+  <text x="558" y="158" text-anchor="middle" class="val">15.9 / 7.96 nF</text>
+  <text x="403" y="339" text-anchor="end" class="comp-name">R_p</text>
+  <text x="403" y="353" text-anchor="end" class="val">10 kΩ</text>
+  <text x="508" y="340" text-anchor="start" class="comp-name">C_p</text>
+  <text x="508" y="354" text-anchor="start" class="val">15.9/7.96n</text>
+  <text x="286" y="304" text-anchor="middle" class="comp-name">f0 = 1 / (2πRC)</text>
+  <text x="286" y="322" text-anchor="middle" class="val">1.0 kHz / 2.0 kHz</text>
+  <text x="597" y="422" text-anchor="start" class="comp-name">R1</text>
+  <text x="597" y="436" text-anchor="start" class="val">10 kΩ</text>
+  <text x="640" y="351" text-anchor="middle" class="comp-name">起振电阻 Rf</text>
+  <text x="640" y="387" text-anchor="middle" class="val">10~24 kΩ</text>
+  <text x="734" y="354" text-anchor="middle" class="comp-name">8.2k</text>
+  <text x="734" y="310" text-anchor="middle" class="comp-name">D1/D2 稳幅</text>
+  <text x="734" y="394" text-anchor="middle" class="val">1N4148 ×2</text>
+  <text x="916" y="196" text-anchor="middle" class="meter-txt">OSC</text>
+  <text x="916" y="216" text-anchor="middle" class="probe-txt">低失真正弦</text>
+  <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

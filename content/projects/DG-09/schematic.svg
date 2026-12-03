@@ -1,21 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-35 0 895 470" role="img" aria-labelledby="title desc">
   <title id="title">DG-09 戴维南有源二端网络与 Cu50 测温电桥原理图</title>
   <desc id="desc">左侧为 dc1 下半部戴维南有源二端网络（Us 12 V, Is 10 mA, R6~R9）接 comp1 电阻箱负载；右侧为 comp1 的 1:1 比例上臂与 Cu50 铜热电阻非平衡测温电桥。</desc>
   <style>
     text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 13.5px; }
     .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5 4; stroke-linecap: round; }
     .box { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
     .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .ext-jack { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; cursor: pointer; }
     .meter { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5 4; }
     .small { font-size: 12px; fill: #52525b; }
+    .ext-label { font-size: 11.5px; fill: #1d4ed8; font-weight: 600; }
     .center { text-anchor: middle; }
   </style>
-  <rect width="860" height="470" fill="#ffffff"/>
-  <text x="430" y="32" class="center" style="font-size: 19px; font-weight: 600">DG-09 戴维南定理（左）与 Cu50 铜电阻温度计电桥（右）</text>
-  <text x="430" y="56" class="center small">双挂箱协同：dc1 (mod-dc-circuit) + comp1 (mod-dc-components)</text>
+  <rect x="-35" y="0" width="895" height="470" fill="#ffffff"/>
+  <text x="415" y="32" class="center" style="font-size: 19px; font-weight: 600">DG-09 戴维南定理（左）与 Cu50 铜电阻温度计电桥（右）</text>
+  <text x="415" y="56" class="center small">双挂箱协同：直流电路综合挂箱（一）+ 直流元件与电桥挂箱（二）</text>
 
-  <!-- 左半：dc1 戴维南有源二端网络 + comp1.RBOX -->
-  <text x="225" y="88" class="center" style="font-weight: 600">阶段 1：有源二端网络戴维南等效（dc1 + Rbox）</text>
+  <!-- 左半：直流电路综合挂箱戴维南有源二端网络 + 电阻箱 -->
+  <text x="225" y="88" class="center" style="font-weight: 600">阶段 1：有源二端网络戴维南等效（网络 + 电阻箱）</text>
   <g class="wire">
     <path d="M55 135 H100 M150 135 H190 H210 M245 135 H275 M325 135 H355 M380 135 H415 V190 M415 260 V330 H55 V255 M55 195 V135"/>
     <path d="M170 135 V195 M170 260 V330"/>
@@ -25,7 +28,16 @@
   <circle cx="55" cy="225" r="22" class="box"/>
   <text x="55" y="220" class="center">+</text>
   <text x="55" y="238" class="center">−</text>
-  <text x="24" y="225" class="center small">12V</text>
+  <text x="12" y="229" class="center small">12V</text>
+
+  <g class="ext">
+    <path d="M-2 162 H50 M-2 292 H50"/>
+    <path d="M262 168 H312 M262 292 H312"/>
+  </g>
+  <g data-jack="ins-dc-power.CH1P"><circle cx="-7" cy="162" r="4.5" class="ext-jack"/><text x="-7" y="148" class="center ext-label">CH1+</text></g>
+  <g data-jack="ins-dc-power.CH1N"><circle cx="-7" cy="292" r="4.5" class="ext-jack"/><text x="-7" y="312" class="center ext-label">CH1−</text></g>
+  <g data-jack="ins-dc-power.ISP"><circle cx="317" cy="168" r="4.5" class="ext-jack"/><text x="342" y="172" class="center ext-label">恒流 Is+</text></g>
+  <g data-jack="ins-dc-power.ISN"><circle cx="317" cy="292" r="4.5" class="ext-jack"/><text x="342" y="296" class="center ext-label">恒流 Is−</text></g>
 
   <rect x="100" y="126" width="50" height="18" class="box"/>
   <text x="125" y="116" class="center small">R6 330Ω</text>
@@ -56,8 +68,8 @@
 
   <line x1="460" y1="84" x2="460" y2="365" stroke="#d4d4d8" stroke-width="1.5" stroke-dasharray="4 4"/>
 
-  <!-- 右半：comp1 Cu50 测温电桥 -->
-  <text x="660" y="88" class="center" style="font-weight: 600">阶段 2：Cu50 非平衡测温电桥（comp1）</text>
+  <!-- 右半：直流元件挂箱 Cu50 测温电桥 -->
+  <text x="660" y="88" class="center" style="font-weight: 600">阶段 2：Cu50 非平衡测温电桥（电桥区）</text>
   <g class="wire">
     <path d="M510 130 H665 L565 230 L665 330 L765 230 L665 130"/>
     <path d="M510 130 V200 M510 260 V330 H665"/>

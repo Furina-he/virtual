@@ -12,7 +12,7 @@
   </style>
   <rect width="760" height="440" fill="#ffffff"/>
   <text x="380" y="34" class="center" style="font-size: 20px; font-weight: 600">DG-06 含内阻电源外特性与最大功率传输研究</text>
-  <text x="380" y="58" class="center small">mod-dc-components · E = 10 V · R0 = 100 Ω · RL = Rbox (20 ~ 400 Ω)</text>
+  <text x="380" y="58" class="center small">电路基础元件箱 · E = 10 V · R0 = 100 Ω · RL = Rbox (20 ~ 400 Ω)</text>
 
   <g class="wire">
     <path d="M110 120 H205 M275 120 H355 M395 120 H495 V170 M495 250 V320 H110 V260 M110 180 V120"/>

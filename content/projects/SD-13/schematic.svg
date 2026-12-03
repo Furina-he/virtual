@@ -62,28 +62,28 @@
   <text x="704" y="152" class="small">1. 多谐：RA2→DIS→RB2→TH/TR/C2</text>
   <text x="704" y="174" class="small">2. 单稳：FG→TR，RA2→DIS/TH/C2</text>
   <text x="704" y="196" class="small">3. 施密特：FG→TR+TH (VT+=3.33V)</text>
-  <text x="704" y="218" class="small">示波器 CH1 测 T2_OUT，CH2 测 T2_CT_P</text>
+  <text x="704" y="218" class="small">示波器 CH1 测 IC2 OUT，CH2 测 C2 +</text>
   <g id="JACK_ins_dc_power_CH1P" data-jack="ins-dc-power.CH1P"><circle cx="95" cy="86" r="5" class="jack-pwr"/><text x="95" y="75" text-anchor="middle" class="jlabel">+5V (CH1P)</text></g>
   <g id="JACK_timer1_VCC1" data-jack="timer1.VCC1"><circle cx="595" cy="86" r="5" class="jack-pwr"/><text x="595" y="75" text-anchor="middle" class="jlabel">VCC1</text></g>
   <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="95" cy="546" r="5" class="jack-gnd"/><text x="95" y="564" text-anchor="middle" class="jlabel">GND (CH1N)</text></g>
   <g id="JACK_timer1_GND1" data-jack="timer1.GND1"><circle cx="535" cy="546" r="5" class="jack-gnd"/><text x="535" y="564" text-anchor="middle" class="jlabel">GND1</text></g>
-  <g id="JACK_timer1_T2_RST" data-jack="timer1.T2_RST"><circle cx="485" cy="145" r="5" class="jack"/><text x="473" y="149" text-anchor="end" class="jlabel">T2_RST</text></g>
-  <g id="JACK_timer1_T2_RA_1" data-jack="timer1.T2_RA_1"><circle cx="235" cy="120" r="5" class="jack"/><text x="247" y="124" text-anchor="start" class="jlabel">T2_RA_1</text></g>
-  <g id="JACK_timer1_T2_RA_2" data-jack="timer1.T2_RA_2"><circle cx="235" cy="224" r="5" class="jack"/><text x="247" y="228" text-anchor="start" class="jlabel">T2_RA_2</text></g>
-  <g id="JACK_timer1_T2_RB_1" data-jack="timer1.T2_RB_1"><circle cx="235" cy="260" r="5" class="jack"/><text x="247" y="264" text-anchor="start" class="jlabel">T2_RB_1</text></g>
-  <g id="JACK_timer1_T2_RB_2" data-jack="timer1.T2_RB_2"><circle cx="235" cy="344" r="5" class="jack"/><text x="247" y="348" text-anchor="start" class="jlabel">T2_RB_2</text></g>
-  <g id="JACK_timer1_T2_CT_P" data-jack="timer1.T2_CT_P"><circle cx="235" cy="396" r="5" class="jack"/><text x="247" y="400" text-anchor="start" class="jlabel">T2_CT_P</text></g>
-  <g id="JACK_timer1_T2_CT_N" data-jack="timer1.T2_CT_N"><circle cx="235" cy="510" r="5" class="jack"/><text x="247" y="514" text-anchor="start" class="jlabel">T2_CT_N</text></g>
-  <g id="JACK_timer1_T2_DIS" data-jack="timer1.T2_DIS"><circle cx="405" cy="245" r="5" class="jack"/><text x="405" y="235" text-anchor="middle" class="jlabel">T2_DIS</text></g>
-  <g id="JACK_timer1_T2_TH" data-jack="timer1.T2_TH"><circle cx="405" cy="295" r="5" class="jack"/><text x="405" y="285" text-anchor="middle" class="jlabel">T2_TH</text></g>
-  <g id="JACK_timer1_T2_TR" data-jack="timer1.T2_TR"><circle cx="405" cy="345" r="5" class="jack"/><text x="405" y="361" text-anchor="middle" class="jlabel">T2_TR</text></g>
-  <g id="JACK_timer1_T2_OUT" data-jack="timer1.T2_OUT"><circle cx="800" cy="295" r="5" class="jack"/><text x="812" y="299" text-anchor="start" class="jlabel">T2_OUT (CH1)</text></g>
-  <g id="JACK_timer1_T2_CV" data-jack="timer1.T2_CV"><circle cx="680" cy="370" r="5" class="jack"/><text x="680" y="360" text-anchor="middle" class="jlabel">T2_CV</text></g>
-  <g id="JACK_timer1_T2_CC_1" data-jack="timer1.T2_CC_1"><circle cx="720" cy="424" r="5" class="jack"/><text x="732" y="428" text-anchor="start" class="jlabel">T2_CC_1</text></g>
-  <g id="JACK_timer1_T2_CC_2" data-jack="timer1.T2_CC_2"><circle cx="720" cy="510" r="5" class="jack"/><text x="732" y="514" text-anchor="start" class="jlabel">T2_CC_2</text></g>
-  <g id="JACK_timer1_T1_CT_N" data-jack="timer1.T1_CT_N"><circle cx="805" cy="495" r="5" class="jack"/><text x="805" y="485" text-anchor="middle" class="jlabel">T1_CT_N</text></g>
-  <g id="JACK_timer1_T1_CC_2" data-jack="timer1.T1_CC_2"><circle cx="855" cy="495" r="5" class="jack"/><text x="855" y="485" text-anchor="middle" class="jlabel">T1_CC_2</text></g>
-  <g id="JACK_timer1_C5_N" data-jack="timer1.C5_N"><circle cx="905" cy="495" r="5" class="jack"/><text x="905" y="485" text-anchor="middle" class="jlabel">C5_N</text></g>
+  <g id="JACK_timer1_T2_RST" data-jack="timer1.T2_RST"><circle cx="485" cy="145" r="5" class="jack"/><text x="473" y="149" text-anchor="end" class="jlabel">IC2 4 R</text></g>
+  <g id="JACK_timer1_T2_RA_1" data-jack="timer1.T2_RA_1"><circle cx="235" cy="120" r="5" class="jack"/><text x="247" y="124" text-anchor="start" class="jlabel">RA2 1</text></g>
+  <g id="JACK_timer1_T2_RA_2" data-jack="timer1.T2_RA_2"><circle cx="235" cy="224" r="5" class="jack"/><text x="247" y="228" text-anchor="start" class="jlabel">RA2 2</text></g>
+  <g id="JACK_timer1_T2_RB_1" data-jack="timer1.T2_RB_1"><circle cx="235" cy="260" r="5" class="jack"/><text x="247" y="264" text-anchor="start" class="jlabel">RB2 1</text></g>
+  <g id="JACK_timer1_T2_RB_2" data-jack="timer1.T2_RB_2"><circle cx="235" cy="344" r="5" class="jack"/><text x="247" y="348" text-anchor="start" class="jlabel">RB2 2</text></g>
+  <g id="JACK_timer1_T2_CT_P" data-jack="timer1.T2_CT_P"><circle cx="235" cy="396" r="5" class="jack"/><text x="247" y="400" text-anchor="start" class="jlabel">C2 +</text></g>
+  <g id="JACK_timer1_T2_CT_N" data-jack="timer1.T2_CT_N"><circle cx="235" cy="510" r="5" class="jack"/><text x="247" y="514" text-anchor="start" class="jlabel">C2 −</text></g>
+  <g id="JACK_timer1_T2_DIS" data-jack="timer1.T2_DIS"><circle cx="405" cy="245" r="5" class="jack"/><text x="405" y="235" text-anchor="middle" class="jlabel">IC2 7 DIS</text></g>
+  <g id="JACK_timer1_T2_TH" data-jack="timer1.T2_TH"><circle cx="405" cy="295" r="5" class="jack"/><text x="405" y="285" text-anchor="middle" class="jlabel">IC2 6 TH</text></g>
+  <g id="JACK_timer1_T2_TR" data-jack="timer1.T2_TR"><circle cx="405" cy="345" r="5" class="jack"/><text x="405" y="361" text-anchor="middle" class="jlabel">IC2 2 TR</text></g>
+  <g id="JACK_timer1_T2_OUT" data-jack="timer1.T2_OUT"><circle cx="800" cy="295" r="5" class="jack"/><text x="812" y="299" text-anchor="start" class="jlabel">IC2 OUT (CH1)</text></g>
+  <g id="JACK_timer1_T2_CV" data-jack="timer1.T2_CV"><circle cx="680" cy="370" r="5" class="jack"/><text x="680" y="360" text-anchor="middle" class="jlabel">IC2 5 CV</text></g>
+  <g id="JACK_timer1_T2_CC_1" data-jack="timer1.T2_CC_1"><circle cx="720" cy="424" r="5" class="jack"/><text x="732" y="428" text-anchor="start" class="jlabel">C4 1</text></g>
+  <g id="JACK_timer1_T2_CC_2" data-jack="timer1.T2_CC_2"><circle cx="720" cy="510" r="5" class="jack"/><text x="732" y="514" text-anchor="start" class="jlabel">C4 2</text></g>
+  <g id="JACK_timer1_T1_CT_N" data-jack="timer1.T1_CT_N"><circle cx="805" cy="495" r="5" class="jack"/><text x="805" y="485" text-anchor="middle" class="jlabel">C1 −</text></g>
+  <g id="JACK_timer1_T1_CC_2" data-jack="timer1.T1_CC_2"><circle cx="855" cy="495" r="5" class="jack"/><text x="855" y="485" text-anchor="middle" class="jlabel">C3 2</text></g>
+  <g id="JACK_timer1_C5_N" data-jack="timer1.C5_N"><circle cx="905" cy="495" r="5" class="jack"/><text x="905" y="485" text-anchor="middle" class="jlabel">C5 −</text></g>
   <g id="JACK_generator1_CH1" data-jack="generator1.CH1"><circle cx="148" cy="345" r="5" class="jack"/><text x="148" y="334" text-anchor="middle" class="jlabel">FG CH1</text></g>
   <g id="JACK_generator1_GND" data-jack="generator1.GND"><circle cx="95" cy="445" r="5" class="jack-gnd"/><text x="107" y="449" text-anchor="start" class="jlabel">FG GND</text></g>
   <text x="490" y="606" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>

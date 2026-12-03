@@ -1,5 +1,5 @@
-import { cordPoints, type Point3 } from '@domain/wiring/cord'
-import { type AvoidZone, routePatchCord } from '@domain/wiring/routing'
+import type { Point3 } from '@domain/wiring/cord'
+import { type AvoidZone, type ObstacleBox, routeDraftCord, routePatchCord } from '@domain/wiring/routing'
 import type { Wire } from '@shared/schema/circuit'
 import {
   type BufferGeometry,
@@ -14,7 +14,7 @@ import {
 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
-export type { AvoidZone }
+export type { AvoidZone, ObstacleBox }
 
 export interface JackPosition {
   ref: string
@@ -30,6 +30,7 @@ export interface WorkSurface {
 export interface CordGeometryOptions {
   radialSegments?: number
   avoidZones?: readonly AvoidZone[]
+  obstacles?: readonly ObstacleBox[]
   bendOffsetOverride?: Point3
 }
 
@@ -194,6 +195,7 @@ export function patchCordGeometry(
     wireIndex,
     interveningMaxZ,
     avoidZones: options?.avoidZones,
+    obstacles: options?.obstacles,
     workSurface: surface,
   })
 
@@ -223,8 +225,14 @@ export function patchCordGeometry(
   }
 }
 
-export function draftCordGeometry(start: Point3, end: Point3, surface?: WorkSurface) {
-  return tube(clampCordPoints(cordPoints(start, end, 0.08, 24), surface), CORD_RADIUS, 8)
+export function draftCordGeometry(
+  start: Point3,
+  end: Point3,
+  surface?: WorkSurface,
+  obstacles?: readonly ObstacleBox[],
+) {
+  const points = routeDraftCord(start, end, surface, obstacles)
+  return tube(points, CORD_RADIUS, 8)
 }
 
 export { joinedGeometry }

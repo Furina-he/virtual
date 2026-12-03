@@ -11,7 +11,7 @@
   </style>
   <rect width="800" height="440" fill="#ffffff"/>
   <text x="400" y="32" class="center" style="font-size: 20px; font-weight: 600">DG-20 无源 RC 微分电路与积分电路波形变换</text>
-  <text x="400" y="56" class="center small">mod-rlc-transient · 左：微分电路 (τ ≪ tp，电阻输出) · 右：积分电路 (τ ≫ tp，电容输出)</text>
+  <text x="400" y="56" class="center small">动态电路与 RLC 综合挂箱 · 左：微分电路 (τ ≪ tp，电阻输出) · 右：积分电路 (τ ≫ tp，电容输出)</text>
 
   <!-- 左：微分电路 -->
   <text x="200" y="90" class="center" style="font-weight: 600">阶段 1：RC 微分电路（方波 → 尖脉冲）</text>

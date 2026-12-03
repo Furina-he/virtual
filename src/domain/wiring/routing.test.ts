@@ -1,5 +1,67 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { type AvoidZone, routePatchCord } from './routing.ts'
+import {
+  type AvoidZone,
+  type Box3D,
+  type ObstacleBox,
+  pointInsideBox,
+  projectPointOutsideObstacles,
+  routeDraftCord,
+  routePatchCord,
+  segmentIntersectsBox,
+} from './routing.ts'
+
+interface CatalogAsset {
+  id: string
+  kind: string
+  mounting?: 'fixed' | 'desktop'
+  dimensionsMm: [number, number, number]
+  slots?: { id: string; kind: string; position: [number, number, number] }[]
+  jacks: { id: string; x: number; y: number; kind?: string }[]
+}
+
+function buildObstacle(instanceId: string, asset: CatalogAsset, pos: [number, number, number]): ObstacleBox {
+  const [w, h, d] = asset.dimensionsMm.map((v) => v / 1000) as [number, number, number]
+  const kind: ObstacleBox['kind'] =
+    asset.kind === 'module' ? 'module' : asset.mounting === 'desktop' ? 'desktop-instrument' : 'fixed-instrument'
+  return {
+    instanceId,
+    kind,
+    minX: pos[0] - w / 2,
+    maxX: pos[0] + w / 2,
+    minY: pos[1],
+    maxY: pos[1] + h,
+    minZ: pos[2] - d / 2,
+    maxZ: pos[2] + d / 2,
+    margin: kind === 'desktop-instrument' ? 0.012 : 0.008,
+    frontMargin: kind === 'desktop-instrument' ? 0.014 : 0.01,
+  }
+}
+
+function jackWorldPos(
+  asset: CatalogAsset,
+  pos: [number, number, number],
+  jack: CatalogAsset['jacks'][number],
+): [number, number, number] {
+  const [w, h, d] = asset.dimensionsMm
+  return [
+    pos[0] + (jack.x - w / 2) / 1000,
+    pos[1] + (h - jack.y) / 1000,
+    pos[2] + d / 2000 + (jack.kind === 'bnc' ? 0.007 : 0.004),
+  ]
+}
+
+function physicalShell(obs: ObstacleBox): Box3D {
+  return {
+    minX: obs.minX - 0.002,
+    maxX: obs.maxX + 0.002,
+    minY: obs.minY - 0.001,
+    maxY: obs.maxY + 0.002,
+    minZ: obs.minZ - 0.002,
+    maxZ: obs.maxZ + 0.002,
+  }
+}
 
 describe('T3.5-UX WIR-04 3D 导线智能避让与平滑连续走线', () => {
   it('短距板内跳线自动走紧凑前拱，不产生 12 cm 长垂尾遮挡丝印', () => {
@@ -113,5 +175,355 @@ describe('T3.5-UX WIR-04 3D 导线智能避让与平滑连续走线', () => {
     expect(Math.abs(micro.midpoint[0] - auto.midpoint[0] - 0.001)).toBeLessThan(0.002)
     expect(Math.abs(micro.midpoint[1] - auto.midpoint[1])).toBeLessThan(0.003)
     expect(Math.abs(micro.midpoint[2] - auto.midpoint[2])).toBeLessThan(0.003)
+  })
+
+  it('直流稳压电源连至台面函数信号发生器全部 32 组插孔组合与极端手动理线均零穿模', () => {
+    const root = process.cwd()
+    const catalog = JSON.parse(fs.readFileSync(path.join(root, 'assets/layouts/catalog.json'), 'utf8')) as {
+      assets: CatalogAsset[]
+    }
+    const scene = JSON.parse(fs.readFileSync(path.join(root, 'content/bench/scene.json'), 'utf8')) as {
+      workSurface: { min: [number, number, number]; max: [number, number, number] }
+      placements: { assetId: string; instanceId: string; position: [number, number, number] }[]
+    }
+    const assetMap = new Map(catalog.assets.map((asset) => [asset.id, asset]))
+    const obstacles: ObstacleBox[] = scene.placements.flatMap((p) => {
+      if (p.assetId === 'bench') return []
+      const asset = assetMap.get(p.assetId)
+      return asset ? [buildObstacle(p.instanceId, asset, p.position)] : []
+    })
+    const avoidZones: AvoidZone[] = obstacles
+      .filter((obs) => obs.kind === 'module')
+      .map((obs) => ({
+        instanceId: obs.instanceId,
+        minX: obs.minX,
+        maxX: obs.maxX,
+        minY: obs.minY,
+        maxY: obs.maxY,
+        frontZ: obs.maxZ,
+      }))
+
+    const dcAsset = assetMap.get('ins-dc-power')
+    const genAsset = assetMap.get('ins-func-gen')
+    const dcPos = scene.placements.find((p) => p.instanceId === 'ins-dc-power')?.position
+    const genPos = scene.placements.find((p) => p.instanceId === 'generator1')?.position
+    if (!dcAsset || !genAsset || !dcPos || !genPos) throw new Error('Missing bench assets for DC/generator test')
+
+    let wireIndex = 0
+    for (const pJack of dcAsset.jacks) {
+      for (const gJack of genAsset.jacks) {
+        const a = jackWorldPos(dcAsset, dcPos, pJack)
+        const b = jackWorldPos(genAsset, genPos, gJack)
+        const routed = routePatchCord({
+          startPoint: [a[0], a[1], a[2] + 0.003],
+          startExit: [a[0] + 0.012, a[1], a[2] + 0.009],
+          startNormal: [0, 0, 1],
+          endPoint: [b[0], b[1], b[2] + 0.003],
+          endExit: [b[0] + 0.012, b[1], b[2] + 0.009],
+          endNormal: [0, 0, 1],
+          sameDevice: false,
+          wireIndex: wireIndex++,
+          avoidZones,
+          obstacles,
+          workSurface: scene.workSurface,
+        })
+        for (const obs of obstacles) {
+          const shell = physicalShell(obs)
+          for (let i = 0; i < routed.points.length - 1; i++) {
+            const p0 = routed.points[i]
+            const p1 = routed.points[i + 1]
+            if (!p0 || !p1) continue
+            expect(
+              segmentIntersectsBox(p0, p1, shell),
+              `ins-dc-power.${pJack.id} -> generator1.${gJack.id} 不得穿透 ${obs.instanceId}`,
+            ).toBe(false)
+          }
+        }
+      }
+    }
+
+    // 故意把 bendOffset 朝信号发生器机身中心拖拽，仍必须被硬包络挡在机身外部
+    const ch1n = dcAsset.jacks.find((j) => j.id === 'CH1N')
+    const gndJack = genAsset.jacks.find((j) => j.id === 'GND')
+    if (!ch1n || !gndJack) throw new Error('Missing CH1N or GND jack')
+    const a = jackWorldPos(dcAsset, dcPos, ch1n)
+    const b = jackWorldPos(genAsset, genPos, gndJack)
+    const dragged = routePatchCord({
+      startPoint: [a[0], a[1], a[2] + 0.003],
+      startExit: [a[0] + 0.012, a[1], a[2] + 0.009],
+      startNormal: [0, 0, 1],
+      endPoint: [b[0], b[1], b[2] + 0.003],
+      endExit: [b[0] + 0.012, b[1], b[2] + 0.009],
+      endNormal: [0, 0, 1],
+      sameDevice: false,
+      bendOffset: [-0.15, -0.1, -0.15],
+      avoidZones,
+      obstacles,
+      workSurface: scene.workSurface,
+    })
+    for (const obs of obstacles) {
+      const shell = physicalShell(obs)
+      for (let i = 0; i < dragged.points.length - 1; i++) {
+        const p0 = dragged.points[i]
+        const p1 = dragged.points[i + 1]
+        if (!p0 || !p1) continue
+        expect(segmentIntersectsBox(p0, p1, shell)).toBe(false)
+      }
+    }
+  })
+
+  it('全库 61 项目参考网表同网连线及示波器/万用表探头在默认台面布局下均零穿模', () => {
+    const root = process.cwd()
+    const catalog = JSON.parse(fs.readFileSync(path.join(root, 'assets/layouts/catalog.json'), 'utf8')) as {
+      assets: CatalogAsset[]
+    }
+    const scene = JSON.parse(fs.readFileSync(path.join(root, 'content/bench/scene.json'), 'utf8')) as {
+      workSurface: { min: [number, number, number]; max: [number, number, number] }
+      placements: { assetId: string; instanceId: string; position: [number, number, number] }[]
+    }
+    const assetMap = new Map(catalog.assets.map((asset) => [asset.id, asset]))
+    const slots = new Map((assetMap.get('bench')?.slots ?? []).map((slot) => [slot.id, slot]))
+    const fixedPlacements = scene.placements.filter((p) => {
+      const asset = assetMap.get(p.assetId)
+      return asset && (asset.kind === 'bench' || asset.mounting === 'fixed')
+    })
+
+    const projectsDir = path.join(root, 'content/projects')
+    const projectIds = fs.readdirSync(projectsDir).sort()
+    const deskSlots = ['SLOT_DESK_1', 'SLOT_DESK_2', 'SLOT_DESK_3', 'SLOT_DESK_4', 'SLOT_SCOPE']
+    const failures: string[] = []
+
+    for (const id of projectIds) {
+      const proj = JSON.parse(fs.readFileSync(path.join(projectsDir, id, 'project.json'), 'utf8')) as {
+        modules: { instanceId: string; moduleId: string; slot: string }[]
+        allowedInstruments?: string[]
+        reference?: { nets?: string[][]; measurePoints?: { between?: [string, string] }[] }
+        steps?: { referenceNets?: string[][] }[]
+      }
+      const placements = [...fixedPlacements]
+      for (const mod of proj.modules) {
+        const slot = slots.get(mod.slot)
+        if (slot) placements.push({ instanceId: mod.instanceId, assetId: mod.moduleId, position: slot.position })
+      }
+      const usedDesk = new Set<string>()
+      const instMap = new Map<string, string>()
+      for (const insId of proj.allowedInstruments ?? []) {
+        const order = insId === 'ins-oscilloscope' ? ['SLOT_SCOPE', ...deskSlots] : deskSlots
+        const free = order.find((slotId) => !usedDesk.has(slotId))
+        const slot = free ? slots.get(free) : undefined
+        if (!free || !slot) continue
+        usedDesk.add(free)
+        const instanceId =
+          insId === 'ins-func-gen'
+            ? 'generator1'
+            : insId === 'ins-oscilloscope'
+              ? 'scope1'
+              : insId === 'ins-multimeter'
+                ? 'meter1'
+                : `${insId}1`
+        instMap.set(insId, instanceId)
+        placements.push({ instanceId, assetId: insId, position: slot.position })
+      }
+
+      const obstacles = placements.flatMap((p) => {
+        if (p.assetId === 'bench') return []
+        const asset = assetMap.get(p.assetId)
+        return asset ? [buildObstacle(p.instanceId, asset, p.position)] : []
+      })
+      const avoidZones: AvoidZone[] = obstacles
+        .filter((obs) => obs.kind === 'module')
+        .map((obs) => ({
+          instanceId: obs.instanceId,
+          minX: obs.minX,
+          maxX: obs.maxX,
+          minY: obs.minY,
+          maxY: obs.maxY,
+          frontZ: obs.maxZ,
+        }))
+      const jackMap = new Map<string, { pos: [number, number, number]; instanceId: string }>()
+      for (const p of placements) {
+        const asset = assetMap.get(p.assetId)
+        if (!asset) continue
+        for (const jack of asset.jacks) {
+          jackMap.set(`${p.instanceId}.${jack.id}`, {
+            pos: jackWorldPos(asset, p.position, jack),
+            instanceId: p.instanceId,
+          })
+        }
+      }
+      const resolveRef = (ref: string) => {
+        if (jackMap.has(ref)) return ref
+        const [inst = '', j = ''] = ref.split('.')
+        return instMap.has(inst) ? `${instMap.get(inst)}.${j}` : ref
+      }
+
+      const pairs: [string, string][] = []
+      const seen = new Set<string>()
+      const pushPair = (a: string, b: string) => {
+        const key = [a, b].sort().join('--')
+        if (seen.has(key)) return
+        seen.add(key)
+        pairs.push([a, b])
+      }
+      const allNets = [...(proj.reference?.nets ?? []), ...(proj.steps ?? []).flatMap((s) => s.referenceNets ?? [])]
+      for (const net of allNets) {
+        for (let i = 0; i < net.length; i++) {
+          const left = net[i]
+          if (!left) continue
+          for (let j = i + 1; j < net.length; j++) {
+            const right = net[j]
+            if (!right) continue
+            pushPair(resolveRef(left), resolveRef(right))
+          }
+        }
+      }
+      const firstBetween = proj.reference?.measurePoints?.[0]?.between
+      if (firstBetween) {
+        if (instMap.has('ins-oscilloscope')) {
+          pushPair(`${instMap.get('ins-oscilloscope')}.CH1`, resolveRef(firstBetween[0]))
+          pushPair(`${instMap.get('ins-oscilloscope')}.GND`, resolveRef(firstBetween[1]))
+        }
+        if (instMap.has('ins-multimeter')) {
+          pushPair(`${instMap.get('ins-multimeter')}.VOHM`, resolveRef(firstBetween[0]))
+          pushPair(`${instMap.get('ins-multimeter')}.COM`, resolveRef(firstBetween[1]))
+        }
+      }
+
+      pairs.forEach(([ra, rb], idx) => {
+        const j1 = jackMap.get(ra)
+        const j2 = jackMap.get(rb)
+        if (!j1 || !j2) return
+        const routed = routePatchCord({
+          startPoint: [j1.pos[0], j1.pos[1], j1.pos[2] + 0.003],
+          startExit: [j1.pos[0] + 0.012, j1.pos[1], j1.pos[2] + 0.009],
+          startNormal: [0, 0, 1],
+          endPoint: [j2.pos[0], j2.pos[1], j2.pos[2] + 0.003],
+          endExit: [j2.pos[0] + 0.012, j2.pos[1], j2.pos[2] + 0.009],
+          endNormal: [0, 0, 1],
+          sameDevice: j1.instanceId === j2.instanceId,
+          wireIndex: idx,
+          avoidZones,
+          obstacles,
+          workSurface: scene.workSurface,
+        })
+        for (const obs of obstacles) {
+          const shell = physicalShell(obs)
+          for (let i = 0; i < routed.points.length - 1; i++) {
+            const p0 = routed.points[i]
+            const p1 = routed.points[i + 1]
+            if (!p0 || !p1) continue
+            if (segmentIntersectsBox(p0, p1, shell)) {
+              failures.push(`${id}: ${ra} -> ${rb} 穿透 ${obs.instanceId}`)
+              break
+            }
+          }
+        }
+      })
+    }
+    expect(failures).toEqual([])
+  })
+
+  it('审查 #5：手动理线 bendOffset 逐毫米拖动（含 113→114 mm）单调连续无跨仪表跳变且零穿模', () => {
+    const root = process.cwd()
+    const catalog = JSON.parse(fs.readFileSync(path.join(root, 'assets/layouts/catalog.json'), 'utf8')) as {
+      assets: CatalogAsset[]
+    }
+    const scene = JSON.parse(fs.readFileSync(path.join(root, 'content/bench/scene.json'), 'utf8')) as {
+      workSurface: { min: [number, number, number]; max: [number, number, number] }
+      placements: { assetId: string; instanceId: string; position: [number, number, number] }[]
+    }
+    const assetMap = new Map(catalog.assets.map((asset) => [asset.id, asset]))
+    const obstacles: ObstacleBox[] = scene.placements.flatMap((p) => {
+      if (p.assetId === 'bench') return []
+      const asset = assetMap.get(p.assetId)
+      return asset ? [buildObstacle(p.instanceId, asset, p.position)] : []
+    })
+    const dcAsset = assetMap.get('ins-dc-power')
+    const genAsset = assetMap.get('ins-func-gen')
+    const dcPos = scene.placements.find((p) => p.instanceId === 'ins-dc-power')?.position
+    const genPos = scene.placements.find((p) => p.instanceId === 'generator1')?.position
+    if (!dcAsset || !genAsset || !dcPos || !genPos) throw new Error('Missing DC/generator assets')
+
+    const ch1n = dcAsset.jacks.find((j) => j.id === 'CH1N')
+    const gnd = genAsset.jacks.find((j) => j.id === 'GND')
+    if (!ch1n || !gnd) throw new Error('Missing CH1N/GND jacks')
+    const a = jackWorldPos(dcAsset, dcPos, ch1n)
+    const b = jackWorldPos(genAsset, genPos, gnd)
+
+    for (const axis of [0, 1, 2] as const) {
+      let prevMid: [number, number, number] | null = null
+      let maxStepJump = 0
+      for (let mm = 0; mm <= 200; mm += 1) {
+        const offset = mm / 1000
+        const bend: [number, number, number] = [0, 0, 0]
+        bend[axis] = offset
+        const routed = routePatchCord({
+          startPoint: [a[0], a[1], a[2] + 0.003],
+          startExit: [a[0] + 0.012, a[1], a[2] + 0.009],
+          startNormal: [0, 0, 1],
+          endPoint: [b[0], b[1], b[2] + 0.003],
+          endExit: [b[0] + 0.012, b[1], b[2] + 0.009],
+          endNormal: [0, 0, 1],
+          sameDevice: false,
+          bendOffset: bend,
+          obstacles,
+          workSurface: scene.workSurface,
+        })
+        for (const obs of obstacles) {
+          const shell = physicalShell(obs)
+          for (let i = 0; i < routed.points.length - 1; i++) {
+            const p0 = routed.points[i]
+            const p1 = routed.points[i + 1]
+            if (!p0 || !p1) continue
+            expect(segmentIntersectsBox(p0, p1, shell)).toBe(false)
+          }
+        }
+        if (prevMid) {
+          const jump = Math.hypot(
+            routed.midpoint[0] - prevMid[0],
+            routed.midpoint[1] - prevMid[1],
+            routed.midpoint[2] - prevMid[2],
+          )
+          if (jump > maxStepJump) maxStepJump = jump
+        }
+        prevMid = routed.midpoint
+      }
+      // 1 mm 偏移步进的中点变化必须保持连续，彻底消除 387 mm 走廊翻转跳动
+      expect(maxStepJump, `axis=${axis} 最大单步跳动不得超限`).toBeLessThan(0.015)
+    }
+  })
+
+  it('审查 #6：拉线预览落点落入左后侧仪表机身内部时自动投影出机箱且全段零穿模', () => {
+    const surface = {
+      min: [-0.9, 0.8, -0.375] as [number, number, number],
+      max: [0.9, 0.8, 0.375] as [number, number, number],
+    }
+    const rearLeftGen: ObstacleBox = {
+      instanceId: 'generator1',
+      kind: 'desktop-instrument',
+      minX: -0.63,
+      maxX: -0.37,
+      minY: 0.8,
+      maxY: 0.9,
+      minZ: -0.22,
+      maxZ: 0.08,
+      margin: 0.012,
+      frontMargin: 0.014,
+    }
+    const rawInside: [number, number, number] = [-0.5, 0.85, -0.07]
+    const projected = projectPointOutsideObstacles(rawInside, [rearLeftGen], surface, { useHardEnvelope: true })
+    expect(pointInsideBox(projected, rearLeftGen)).toBe(false)
+
+    const points = routeDraftCord([-0.708, 1.035, -0.195], rawInside, surface, [rearLeftGen])
+    const shell = physicalShell(rearLeftGen)
+    for (const pt of points) {
+      expect(pointInsideBox(pt, shell)).toBe(false)
+    }
+    for (let i = 0; i < points.length - 1; i++) {
+      const p0 = points[i]
+      const p1 = points[i + 1]
+      if (!p0 || !p1) continue
+      expect(segmentIntersectsBox(p0, p1, shell)).toBe(false)
+    }
   })
 })

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-85 0 1035 600" role="img" aria-labelledby="title description">
   <title id="title">MD-03 共射极单管放大器原理图</title>
   <desc id="description">Us经5.1千欧和10微法耦合到B。20千欧与0至100千欧偏置支路接12伏，B下方20千欧接地。NPN_3DG6_EST是beta约60的自建估计NPN模型。C经2.4千欧接VCC，E经1千欧接地，47微法经KCE旁路E电阻。C经10微法输出到Uo，独立RL插孔经2.4千欧接地，Uo与RL只通过学员外接短线相连。GND1和GND2内部共地。</desc>
   <metadata>Original code-native teaching schematic. Prototype section5.3 electrical values and jackIDs; no vendor art, trademark or relabeled S9013 model. M0 carrier/parameters require formal review.</metadata>
@@ -6,15 +6,17 @@
     text { font-family: "Noto Sans SC Variable", sans-serif; fill: black; font-size: 14px; }
     .wire { fill: none; stroke: black; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .component,.jack { fill: white; stroke: black; stroke-width: 2; }
+    .ext-jack { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; cursor: pointer; }
     .node { fill: black; }
     .small { font-size: 12px; fill: dimgray; }
+    .ext-label { font-size: 12px; fill: #1d4ed8; font-weight: 600; }
     .center { text-anchor: middle; }
     .end { text-anchor: end; }
-    .external { fill: none; stroke: steelblue; stroke-width: 2; stroke-dasharray: 7 5; }
+    .external { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 7 5; }
   </style>
-  <rect width="900" height="600" fill="white"/>
-  <text x="450" y="34" class="center" style="font-size: 24px; font-weight: 600">共射极单管放大器：偏置、增益与失真</text>
-  <text x="450" y="61" class="center small">MD-03 · 12 V · RW默认22 kΩ · 3DG6自建估计模型β≈60 · 非厂家拟合</text>
+  <rect x="-85" y="0" width="1035" height="600" fill="white"/>
+  <text x="432" y="34" class="center" style="font-size: 24px; font-weight: 600">共射极单管放大器：偏置、增益与失真</text>
+  <text x="432" y="61" class="center small">MD-03 · 12 V · RW默认22 kΩ · 3DG6自建估计模型β≈60 · 非厂家拟合</text>
   <g class="wire">
     <path d="M80 310 H119 M161 310 H200 H260 M270 310 H430"/>
     <path d="M340 110 H730 M340 110 V145 M340 197 V224 M340 266 V310"/>
@@ -60,31 +62,56 @@
     <circle id="JACK_AMP_GND2" data-jack="amp1.AMP_GND2" cx="80" cy="520" r="6"/>
     <circle id="JACK_AMP_GND1" data-jack="amp1.AMP_GND1" cx="730" cy="520" r="6"/>
   </g>
-  <text x="80" y="282" class="center">Us</text><text x="80" y="341" class="center small">AMP_US</text>
+  <text x="80" y="294" class="center">Us</text>
   <text x="140" y="282" class="center">R1 5.1 kΩ</text>
-  <text x="200" y="282" class="center">Ui</text><text x="200" y="341" class="center small">AMP_UI</text>
+  <text x="200" y="294" class="center">Ui</text>
   <text x="265" y="350" class="center">C1 10 μF</text><text x="279" y="297">+</text>
-  <text x="340" y="292" class="center">B / AMP_UB</text>
+  <text x="340" y="292" class="center">基极 B</text>
   <text x="310" y="173" class="end">RW 0～100 kΩ</text>
   <text x="310" y="248" class="end">RB1 20 kΩ</text>
   <text x="310" y="401" class="end">RB2 20 kΩ</text>
   <text x="496" y="174">RC 2.4 kΩ</text>
-  <text x="485" y="207">C / AMP_UC</text>
+  <text x="485" y="207">集电极 C</text>
   <text x="605" y="254" class="center">C2 10 μF</text><text x="587" y="211">+</text>
-  <text x="730" y="196" class="center">Uo / AMP_UO</text>
-  <text x="525" y="288">VT1 3DG6</text><text x="525" y="309" class="small">NPN_3DG6_EST · β≈60</text>
-  <text x="482" y="366">E / AMP_UE</text>
+  <text x="730" y="196" class="center">输出 Uo</text>
+  <text x="525" y="288">VT1 3DG6</text><text x="525" y="309" class="small">估计模型 · β≈60</text>
+  <text x="482" y="366">发射极 E</text>
   <text x="447" y="446" class="end">RE 1 kΩ</text>
   <text x="584" y="397">KCE</text><text x="584" y="417" class="small">CE接入/断开</text>
   <text x="584" y="452">CE 47 μF</text><text x="574" y="437">+</text>
-  <text x="730" y="323" class="center">RL / AMP_RL</text>
+  <text x="730" y="323" class="center">负载端 RL</text>
   <text x="756" y="415">RL 2.4 kΩ</text>
-  <text x="722" y="91" class="end">+12 V / AMP_VCC</text>
-  <text x="80" y="548" class="center small">AMP_GND2</text>
-  <text x="730" y="548" class="center small">AMP_GND1</text>
-  <text x="450" y="544" class="center small">两GND孔内部共地</text>
+  <text x="722" y="91" class="end">+12 V</text>
+  <text x="80" y="548" class="center small">GND (输入侧)</text>
+  <text x="730" y="548" class="center small">GND (电源侧)</text>
+  <text x="405" y="544" class="center small">两 GND 孔内部共地</text>
   <path class="external" d="M736 220 H826 V340 H736"/>
-  <text x="815" y="278" class="center small">外接短线</text>
-  <text x="815" y="297" class="center small">接通才带载</text>
-  <text x="450" y="579" class="center small">同地CH1接C、CH2接E，真实VCE=CH1−CH2；GND仍接板GND，禁止地夹接E。参数/加载须说明。</text>
+  <text x="802" y="278" class="center small">外接短线</text>
+  <text x="802" y="297" class="center small">接通才带载</text>
+
+  <!-- 外接信号源（左侧）与直流电源（右侧） -->
+  <g class="external">
+    <path d="M-24 310 H74 M-24 520 H74"/>
+    <path d="M736 110 H884 M736 520 H884"/>
+  </g>
+  <g class="wire">
+    <path d="M-30 316 V391 M-30 439 V514"/>
+    <path d="M890 116 V291 M890 339 V514"/>
+  </g>
+  <circle cx="-30" cy="415" r="24" class="component"/>
+  <path d="M-41 415 Q-35.5 404 -30 415 T-19 415" class="wire"/>
+  <text x="-30" y="376" class="center small">函数信号源</text>
+  <text x="-30" y="460" class="center small">1 kHz 正弦</text>
+  <g data-jack="generator1.CH1"><circle cx="-30" cy="310" r="6" class="ext-jack"/><text x="-30" y="292" class="center ext-label">信号源 CH1</text></g>
+  <g data-jack="generator1.GND"><circle cx="-30" cy="520" r="6" class="ext-jack"/><text x="-30" y="548" class="center ext-label">信号源 GND</text></g>
+
+  <circle cx="890" cy="315" r="24" class="component"/>
+  <text x="890" y="311" class="center">+</text>
+  <text x="890" y="331" class="center">−</text>
+  <text x="890" y="360" class="center small">直流电源</text>
+  <text x="890" y="378" class="center small">12 V</text>
+  <g data-jack="ins-dc-power.CH1P"><circle cx="890" cy="110" r="6" class="ext-jack"/><text x="890" y="92" class="center ext-label">直流 CH1+</text></g>
+  <g data-jack="ins-dc-power.CH1N"><circle cx="890" cy="520" r="6" class="ext-jack"/><text x="890" y="548" class="center ext-label">直流 CH1−</text></g>
+
+  <text x="432" y="579" class="center small">同地CH1接C、CH2接E，真实VCE=CH1−CH2；GND仍接板GND，禁止地夹接E。参数/加载须说明。</text>
 </svg>

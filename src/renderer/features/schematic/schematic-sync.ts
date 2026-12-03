@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { SchematicWiredPair } from './wiring-reference'
 
 export const SCHEMATIC_STATE_SYNC_KEY = 'schematic:state'
 export const SCHEMATIC_ACTION_SYNC_KEY = 'schematic:action'
@@ -6,10 +7,13 @@ export const SCHEMATIC_ACTION_SYNC_KEY = 'schematic:action'
 export type SchematicSyncPayload = {
   projectId: string | null
   projectTitle: string
+  hideReferenceWiring?: boolean
   availableJackRefs: string[]
   wiredJacks: string[]
+  wiredPairs?: SchematicWiredPair[]
   activeJack: string | null
   pendingJack: string | null
+  pendingJackLabel?: string | null
   pendingRewire: boolean
   guideHighlightedJacks: string[]
   guidePair: [string, string] | null

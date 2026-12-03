@@ -5,24 +5,36 @@
   <style>
     text { font-family: "Noto Sans SC Variable", sans-serif; fill: black; font-size: 14px; }
     .wire { fill: none; stroke: black; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; }
     .component, .jack { fill: white; stroke: black; stroke-width: 2; }
+    .ext-jack { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; cursor: pointer; }
     .small { font-size: 12px; fill: dimgray; }
+    .ext-label { font-size: 12px; fill: #1d4ed8; font-weight: 600; }
     .center { text-anchor: middle; }
   </style>
   <rect width="800" height="480" fill="white"/>
   <text x="400" y="36" class="center" style="font-size: 20px; font-weight: 600">DG-00 实训项目标准原理图模板</text>
-  <text x="400" y="60" class="center small">按实际电路替换元器件与插孔 data-jack 映射</text>
+  <text x="400" y="60" class="center small">按实际电路替换元器件与插孔映射（蓝色虚线表示外接电源/信号源导线）</text>
 
+  <g class="ext">
+    <path d="M56 160 H133 M56 360 H133"/>
+  </g>
   <g class="wire">
+    <path d="M50 166 V236 M50 284 V354"/>
     <path d="M140 160 H260 M340 160 H520 M520 160 V220 M520 300 V360 M140 360 H640 M520 160 H640"/>
   </g>
   <g class="component">
+    <circle cx="50" cy="260" r="24"/>
     <rect x="260" y="148" width="80" height="24"/>
     <rect x="508" y="220" width="24" height="80"/>
   </g>
+  <text x="50" y="256" class="center">+</text>
+  <text x="50" y="276" class="center">−</text>
   <text x="300" y="138" class="center">R6 (330 Ω)</text>
   <text x="480" y="264" class="center">R7 (510 Ω)</text>
 
+  <g data-jack="ins-dc-power.CH1P"><circle cx="50" cy="160" r="6" class="ext-jack"/><text x="50" y="142" class="center ext-label">CH1+</text></g>
+  <g data-jack="ins-dc-power.CH1N"><circle cx="50" cy="360" r="6" class="ext-jack"/><text x="50" y="388" class="center ext-label">CH1−</text></g>
   <g class="jack">
     <circle id="JACK_TH_USP" data-jack="dc1.TH_USP" cx="140" cy="160" r="7"/>
     <circle id="JACK_TH_USN" data-jack="dc1.TH_USN" cx="140" cy="360" r="7"/>

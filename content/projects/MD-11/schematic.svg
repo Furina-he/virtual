@@ -25,7 +25,7 @@
   </style>
   <rect width="960" height="540" fill="#ffffff"/>
   <text x="480" y="30" class="title">MD-11 复合互补 OTL 功率放大电路原理图（+12 V，故障诊断对照）</text>
-  <text x="480" y="52" class="sub">复合互补 OTL 功放实验板 · 推动级 T1 + 交越偏置网络（SW_XOVER）+ 上/下互补复合输出级（中点 K ≈ 6.0 V）+ 自举 100 µF 与 8 Ω 扬声器</text>
+  <text x="480" y="52" class="sub">复合互补 OTL 功放实验板 · 推动级 T1 + 交越偏置网络（交越偏置开关）+ 上/下互补复合输出级（中点 K ≈ 6.0 V）+ 自举 100 µF 与 8 Ω 扬声器</text>
   <path class="pwr" d="M70 80 H880"/>
   <path class="gnd" d="M70 475 H880"/>
   <path class="gnd" d="M880 475 V485 M870 485 H890 M874 490 H886 M877.5 495 H882.5"/>
@@ -60,18 +60,18 @@
   <g class="comp"><rect x="794" y="325" width="12" height="20"/><polygon points="806,325 822,313 822,357 806,345"/></g>
   <text x="830" y="339" class="small">8 Ω 扬声器</text>
   <g id="JACK_ins_dc_power_CH1P" data-jack="ins-dc-power.CH1P"><circle cx="90" cy="80" r="5" class="jack-pwr"/><text x="90" y="69" text-anchor="middle" class="jlabel">+12V (CH1P)</text></g>
-  <g id="JACK_otl1_OTL_VCC" data-jack="otl1.OTL_VCC"><circle cx="548" cy="80" r="5" class="jack-pwr"/><text x="548" y="69" text-anchor="middle" class="jlabel">OTL_VCC</text></g>
+  <g id="JACK_otl1_OTL_VCC" data-jack="otl1.OTL_VCC"><circle cx="548" cy="80" r="5" class="jack-pwr"/><text x="548" y="69" text-anchor="middle" class="jlabel">+12V 电源</text></g>
   <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="90" cy="475" r="5" class="jack-gnd"/><text x="90" y="493" text-anchor="middle" class="jlabel">GND (CH1N)</text></g>
-  <g id="JACK_otl1_OTL_GND1" data-jack="otl1.OTL_GND1"><circle cx="288" cy="475" r="5" class="jack-gnd"/><text x="288" y="493" text-anchor="middle" class="jlabel">OTL_GND1</text></g>
-  <g id="JACK_otl1_OTL_GND2" data-jack="otl1.OTL_GND2"><circle cx="548" cy="475" r="5" class="jack-gnd"/><text x="548" y="493" text-anchor="middle" class="jlabel">OTL_GND2</text></g>
-  <g id="JACK_otl1_OTL_IN" data-jack="otl1.OTL_IN"><circle cx="165" cy="295" r="5" class="jack"/><text x="165" y="283" text-anchor="middle" class="jlabel">OTL_IN</text></g>
-  <g id="JACK_otl1_OTL_BDRV" data-jack="otl1.OTL_BDRV"><circle cx="240" cy="295" r="5" class="jack"/><text x="240" y="313" text-anchor="middle" class="jlabel">OTL_BDRV</text></g>
-  <g id="JACK_otl1_OTL_BOOT" data-jack="otl1.OTL_BOOT"><circle cx="425" cy="163" r="5" class="jack"/><text x="413" y="167" text-anchor="end" class="jlabel">OTL_BOOT</text></g>
-  <g id="JACK_otl1_OTL_BUP" data-jack="otl1.OTL_BUP"><circle cx="485" cy="190" r="5" class="jack"/><text x="485" y="179" text-anchor="middle" class="jlabel">OTL_BUP</text></g>
-  <g id="JACK_otl1_OTL_BDN" data-jack="otl1.OTL_BDN"><circle cx="485" cy="345" r="5" class="jack"/><text x="485" y="363" text-anchor="middle" class="jlabel">OTL_BDN</text></g>
-  <g id="JACK_otl1_OTL_MID" data-jack="otl1.OTL_MID"><circle cx="655" cy="268" r="5" class="jack"/><text x="655" y="286" text-anchor="middle" class="jlabel">OTL_MID (K≈6V)</text></g>
-  <g id="JACK_otl1_OTL_SPK_P" data-jack="otl1.OTL_SPK_P"><circle cx="785" cy="268" r="5" class="jack"/><text x="785" y="256" text-anchor="middle" class="jlabel">OTL_SPK_P</text></g>
-  <g id="JACK_otl1_OTL_SPK_N" data-jack="otl1.OTL_SPK_N"><circle cx="810" cy="420" r="5" class="jack"/><text x="798" y="424" text-anchor="end" class="jlabel">OTL_SPK_N</text></g>
+  <g id="JACK_otl1_OTL_GND1" data-jack="otl1.OTL_GND1"><circle cx="288" cy="475" r="5" class="jack-gnd"/><text x="288" y="493" text-anchor="middle" class="jlabel">GND 1</text></g>
+  <g id="JACK_otl1_OTL_GND2" data-jack="otl1.OTL_GND2"><circle cx="548" cy="475" r="5" class="jack-gnd"/><text x="548" y="493" text-anchor="middle" class="jlabel">GND 2</text></g>
+  <g id="JACK_otl1_OTL_IN" data-jack="otl1.OTL_IN"><circle cx="165" cy="295" r="5" class="jack"/><text x="165" y="313" text-anchor="middle" class="jlabel">音频 IN</text></g>
+  <g id="JACK_otl1_OTL_BDRV" data-jack="otl1.OTL_BDRV"><circle cx="240" cy="295" r="5" class="jack"/><text x="240" y="313" text-anchor="middle" class="jlabel">推动基极 B</text></g>
+  <g id="JACK_otl1_OTL_BOOT" data-jack="otl1.OTL_BOOT"><circle cx="425" cy="163" r="5" class="jack"/><text x="413" y="167" text-anchor="end" class="jlabel">自举节点</text></g>
+  <g id="JACK_otl1_OTL_BUP" data-jack="otl1.OTL_BUP"><circle cx="485" cy="190" r="5" class="jack"/><text x="485" y="179" text-anchor="middle" class="jlabel">上管基极</text></g>
+  <g id="JACK_otl1_OTL_BDN" data-jack="otl1.OTL_BDN"><circle cx="485" cy="345" r="5" class="jack"/><text x="485" y="363" text-anchor="middle" class="jlabel">下管基极</text></g>
+  <g id="JACK_otl1_OTL_MID" data-jack="otl1.OTL_MID"><circle cx="655" cy="268" r="5" class="jack"/><text x="655" y="286" text-anchor="middle" class="jlabel">中点 K (≈6V)</text></g>
+  <g id="JACK_otl1_OTL_SPK_P" data-jack="otl1.OTL_SPK_P"><circle cx="785" cy="268" r="5" class="jack"/><text x="785" y="256" text-anchor="middle" class="jlabel">扬声器 +</text></g>
+  <g id="JACK_otl1_OTL_SPK_N" data-jack="otl1.OTL_SPK_N"><circle cx="810" cy="420" r="5" class="jack"/><text x="798" y="424" text-anchor="end" class="jlabel">扬声器 −</text></g>
   <g id="JACK_generator1_CH1" data-jack="generator1.CH1"><circle cx="125" cy="295" r="5" class="jack"/><text x="125" y="283" text-anchor="middle" class="jlabel">FG CH1</text></g>
   <g id="JACK_generator1_GND" data-jack="generator1.GND"><circle cx="85" cy="395" r="5" class="jack-gnd"/><text x="97" y="399" text-anchor="start" class="jlabel">FG GND</text></g>
   <text x="480" y="526" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>

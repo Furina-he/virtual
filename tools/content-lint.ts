@@ -214,6 +214,23 @@ function countCircuitWireSegments(svgText: string): number {
   return count
 }
 
+const RAW_INTERNAL_TEXT_RE =
+  /\b(?:mod-[a-z0-9-]+|ins-[a-z0-9-]+|SLOT_[A-Z0-9_]+|[a-z][a-z0-9]*\d+\.[A-Z][A-Z0-9_]+|[A-Z][A-Z0-9]+_[A-Z0-9_]+)\b/g
+const DOUBLE_ESCAPED_XML_RE = /&amp;(?:amp|lt|gt|quot);/
+
+function findExposedInternalTextTokens(svgText: string): string[] {
+  const tokens = new Set<string>()
+  for (const match of svgText.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/gi)) {
+    const raw = (match[1] ?? '').replace(/<[^>]+>/g, '').trim()
+    if (!raw) continue
+    if (DOUBLE_ESCAPED_XML_RE.test(raw)) tokens.add('&amp;amp;')
+    for (const hit of raw.matchAll(RAW_INTERNAL_TEXT_RE)) {
+      if (hit[0]) tokens.add(hit[0])
+    }
+  }
+  return [...tokens]
+}
+
 export function lintProjectSchematic(file: string, svgText: string, options?: SchematicLintOptions): LintIssue[] {
   const issues: LintIssue[] = []
   if (!/<svg\b[\s\S]*<\/svg>/i.test(svgText)) {
@@ -233,6 +250,21 @@ export function lintProjectSchematic(file: string, svgText: string, options?: Sc
         message: '原理图缺少有效电路连线图元（不得以无连线文字卡片代替正式原理图）',
       })
     }
+    if (!/<(?:path|polygon|polyline)\b/i.test(svgText)) {
+      issues.push({
+        file,
+        path: 'schematic.svg',
+        message: '原理图缺少标准电路符号路径图元（不得以纯矩形方框图代替标准电路原理图）',
+      })
+    }
+    const exposedTokens = findExposedInternalTextTokens(svgText)
+    if (exposedTokens.length > 0) {
+      issues.push({
+        file,
+        path: 'schematic.svg',
+        message: `原理图可见文本裸露内部标识或转义错误（${exposedTokens.length} 处）：${exposedTokens.slice(0, 6).join('、')}`,
+      })
+    }
     const available = options.availableJackRefs ?? [...required, ...(options.requiredExternalJacks ?? [])]
     const linked = new Set(extractSchematicJackLinks(svgText, available).map((link) => link.jackRef))
     const missing = required.filter((ref) => !linked.has(ref))
@@ -245,17 +277,13 @@ export function lintProjectSchematic(file: string, svgText: string, options?: Sc
     }
     const requiredExternal = options.requiredExternalJacks ?? []
     if (requiredExternal.length > 0) {
-      const moduleInstances = new Set(required.map((ref) => ref.split('.')[0]))
-      const hasAnyExternalBinding = [...linked].some((ref) => !moduleInstances.has(ref.split('.')[0]))
-      if (hasAnyExternalBinding) {
-        const missingExt = requiredExternal.filter((ref) => !linked.has(ref))
-        if (missingExt.length > 0) {
-          issues.push({
-            file,
-            path: 'schematic.svg',
-            message: `原理图缺少参考接线所需外接电源/信号源插孔绑定（${missingExt.length} 处）：${missingExt.slice(0, 6).join('、')}`,
-          })
-        }
+      const missingExt = requiredExternal.filter((ref) => !linked.has(ref))
+      if (missingExt.length > 0) {
+        issues.push({
+          file,
+          path: 'schematic.svg',
+          message: `原理图缺少参考接线所需外接电源/信号源插孔绑定（${missingExt.length} 处）：${missingExt.slice(0, 6).join('、')}`,
+        })
       }
     }
   }

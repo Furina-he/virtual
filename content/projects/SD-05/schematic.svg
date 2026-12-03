@@ -25,7 +25,7 @@
   </style>
   <rect width="880" height="480" fill="#ffffff"/>
   <text x="440" y="30" class="title">SD-05 4 位数值比较器（74LS85）功能与级联测试原理图</text>
-  <text x="440" y="52" class="sub">全加器与数值比较器实验箱 · OP_A / OP_B 旋钮可调（默认 A=5, B=3），配低位级联输入 I(A&gt;B)/I(A=B)/I(A&lt;B) 验证三态输出</text>
+  <text x="440" y="52" class="sub">全加器与数值比较器实验箱 · 操作数 A / B 旋钮可调（默认 A=5, B=3），配低位级联输入 I(A&gt;B)/I(A=B)/I(A&lt;B) 验证三态输出</text>
   <path class="pwr" d="M70 84 H810"/>
   <path class="gnd" d="M70 416 H810"/>
   <path class="gnd" d="M810 416 V426 M800 426 H820 M804 431 H816 M807.5 436 H812.5"/>
@@ -33,7 +33,7 @@
   <text x="137" y="168" text-anchor="middle" style="font-weight:600">级联电平开关</text>
   <rect x="340" y="135" width="235" height="230" rx="4" class="ic"/>
   <text x="457.5" y="157" text-anchor="middle" style="font-weight:600">74LS85</text>
-  <text x="457.5" y="174" text-anchor="middle" class="small">4 位数值比较器 (OP_A / OP_B 旋钮)</text>
+  <text x="457.5" y="174" text-anchor="middle" class="small">4 位数值比较器 (操作数 A / B 旋钮)</text>
   <text x="348" y="209" class="pin">I(A&gt;B) 脚 4</text>
   <text x="348" y="264" class="pin">I(A=B) 脚 3</text>
   <text x="348" y="319" class="pin">I(A&lt;B) 脚 2</text>
@@ -51,11 +51,11 @@
   <g id="JACK_ar1_K0" data-jack="ar1.K0"><circle cx="205" cy="205" r="5" class="jack"/><text x="191" y="209" text-anchor="end" class="jlabel">K0</text></g>
   <g id="JACK_ar1_K3" data-jack="ar1.K3"><circle cx="205" cy="260" r="5" class="jack"/><text x="191" y="264" text-anchor="end" class="jlabel">K3</text></g>
   <g id="JACK_ar1_K1" data-jack="ar1.K1"><circle cx="205" cy="315" r="5" class="jack"/><text x="191" y="319" text-anchor="end" class="jlabel">K1</text></g>
-  <g id="JACK_ar1_CMP_IGT" data-jack="ar1.CMP_IGT"><circle cx="305" cy="205" r="5" class="jack"/><text x="305" y="194" text-anchor="middle" class="jlabel">CMP_IGT</text></g>
-  <g id="JACK_ar1_CMP_IEQ" data-jack="ar1.CMP_IEQ"><circle cx="305" cy="260" r="5" class="jack"/><text x="305" y="249" text-anchor="middle" class="jlabel">CMP_IEQ</text></g>
-  <g id="JACK_ar1_CMP_ILT" data-jack="ar1.CMP_ILT"><circle cx="305" cy="315" r="5" class="jack"/><text x="305" y="304" text-anchor="middle" class="jlabel">CMP_ILT</text></g>
-  <g id="JACK_ar1_CMP_OGT" data-jack="ar1.CMP_OGT"><circle cx="715" cy="205" r="5" class="jack"/><text x="727" y="209" text-anchor="start" class="jlabel">CMP_OGT (A&gt;B)</text></g>
-  <g id="JACK_ar1_CMP_OEQ" data-jack="ar1.CMP_OEQ"><circle cx="715" cy="260" r="5" class="jack"/><text x="727" y="264" text-anchor="start" class="jlabel">CMP_OEQ (A=B)</text></g>
-  <g id="JACK_ar1_CMP_OLT" data-jack="ar1.CMP_OLT"><circle cx="715" cy="315" r="5" class="jack"/><text x="727" y="319" text-anchor="start" class="jlabel">CMP_OLT (A&lt;B)</text></g>
+  <g id="JACK_ar1_CMP_IGT" data-jack="ar1.CMP_IGT"><circle cx="305" cy="205" r="5" class="jack"/><text x="305" y="194" text-anchor="middle" class="jlabel">I(A&gt;B)</text></g>
+  <g id="JACK_ar1_CMP_IEQ" data-jack="ar1.CMP_IEQ"><circle cx="305" cy="260" r="5" class="jack"/><text x="305" y="249" text-anchor="middle" class="jlabel">I(A=B)</text></g>
+  <g id="JACK_ar1_CMP_ILT" data-jack="ar1.CMP_ILT"><circle cx="305" cy="315" r="5" class="jack"/><text x="305" y="304" text-anchor="middle" class="jlabel">I(A&lt;B)</text></g>
+  <g id="JACK_ar1_CMP_OGT" data-jack="ar1.CMP_OGT"><circle cx="715" cy="205" r="5" class="jack"/><text x="727" y="209" text-anchor="start" class="jlabel">O(A&gt;B)</text></g>
+  <g id="JACK_ar1_CMP_OEQ" data-jack="ar1.CMP_OEQ"><circle cx="715" cy="260" r="5" class="jack"/><text x="727" y="264" text-anchor="start" class="jlabel">O(A=B)</text></g>
+  <g id="JACK_ar1_CMP_OLT" data-jack="ar1.CMP_OLT"><circle cx="715" cy="315" r="5" class="jack"/><text x="727" y="319" text-anchor="start" class="jlabel">O(A&lt;B)</text></g>
   <text x="440" y="466" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>
 </svg>

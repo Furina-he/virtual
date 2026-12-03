@@ -1,53 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" font-family="sans-serif" font-size="13">
-  <rect width="720" height="330" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="20" y="28" font-size="16" font-weight="bold" fill="#0f172a">MD-06 场效应管（2N7000）+ 三极管闭环恒流充电器原理图</text>
-  <line x1="60" y1="68" x2="640" y2="68" stroke="#dc2626" stroke-width="2.5"/>
-  <circle cx="60" cy="68" r="5" fill="#dc2626" data-jack="chg1.CHG_VIN"/>
-  <text x="24" y="64" fill="#dc2626">+12V</text>
-  <line x1="40" y1="286" x2="660" y2="286" stroke="#0f172a" stroke-width="2.5"/>
-  <circle cx="60" cy="286" r="5" fill="#0f172a" data-jack="chg1.CHG_GND1"/>
-  <circle cx="640" cy="286" r="5" fill="#0f172a" data-jack="chg1.CHG_GND2"/>
-  <text x="652" y="290" fill="#0f172a">GND</text>
-
-  <circle cx="135" cy="68" r="5" fill="#16a34a" data-jack="chg1.ICHG_A"/>
-  <circle cx="175" cy="68" r="5" fill="#16a34a" data-jack="chg1.ICHG_B"/>
-  <text x="128" y="54" font-size="11" fill="#15803d">电流插座 I+/I−</text>
-  <line x1="210" y1="68" x2="210" y2="108" stroke="#dc2626" stroke-width="2"/>
-  <rect x="165" y="108" width="90" height="58" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
-  <text x="176" y="135" font-weight="bold" fill="#854d0e">3.7V 锂电</text>
-  <text x="175" y="154" font-size="11" fill="#713f12">LI_CELL</text>
-  <circle cx="210" cy="108" r="5" fill="#dc2626" data-jack="chg1.BAT_P"/>
-  <text x="220" y="104" fill="#dc2626">B+</text>
-  <circle cx="210" cy="166" r="5" fill="#0f172a" data-jack="chg1.BAT_N"/>
-  <text x="220" y="182" fill="#0f172a">B−</text>
-
-  <polyline points="210,166 210,192 340,192 340,145" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4"/>
-  <text x="242" y="186" font-size="11" fill="#1d4ed8">外接闭合线</text>
-
-  <rect x="305" y="110" width="115" height="72" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="318" y="142" font-weight="bold" fill="#1d4ed8">M_pass</text>
-  <text x="318" y="164" font-size="11" fill="#475569">NMOS 2N7000</text>
-  <circle cx="340" cy="110" r="5" fill="#2563eb" data-jack="chg1.MOS_D"/>
-  <text x="348" y="104" fill="#1d4ed8">D</text>
-  <circle cx="420" cy="145" r="5" fill="#d97706" data-jack="chg1.MOS_G"/>
-  <text x="428" y="141" fill="#92400e">G</text>
-  <circle cx="340" cy="182" r="5" fill="#2563eb" data-jack="chg1.MOS_S"/>
-  <text x="348" y="198" fill="#1d4ed8">S</text>
-
-  <line x1="340" y1="182" x2="340" y2="215" stroke="#0f172a" stroke-width="2"/>
-  <rect x="322" y="215" width="36" height="46" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
-  <text x="364" y="242" fill="#9a3412">Rs (I_SET)</text>
-  <line x1="340" y1="261" x2="340" y2="286" stroke="#0f172a" stroke-width="2"/>
-
-  <rect x="470" y="175" width="105" height="62" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <text x="485" y="204" font-weight="bold" fill="#15803d">限流管 Q1</text>
-  <text x="485" y="224" font-size="11" fill="#166534">S9013 闭环</text>
-  <polyline points="340,204 470,204" fill="none" stroke="#16a34a" stroke-width="2"/>
-  <polyline points="420,145 522,145 522,175" fill="none" stroke="#16a34a" stroke-width="2"/>
-  <line x1="522" y1="68" x2="522" y2="145" stroke="#ea580c" stroke-width="2"/>
-  <text x="530" y="112" font-size="11" fill="#9a3412">Rg 10kΩ</text>
-
-  <circle cx="620" cy="145" r="5" fill="#dc2626" data-jack="chg1.LED_K"/>
-  <text x="592" y="132" font-size="11" fill="#b91c1c">充电指示 LED</text>
-  <line x1="620" y1="68" x2="620" y2="286" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">MD-06 场效应管（2N7000）闭环恒流锂电池充电器原理图（+12 V）</title>
+  <desc id="desc">3.7 V 锂电池串联至 NMOS 调整管 · 源极取样电阻 Rs (13.6 / 6.8 / 3.4 Ω) + Q_lim 闭环稳流 (I_chg ≈ 0.68 V / Rs) · LED 充电指示</desc>
+  <style>
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .pin-bold { font-family: "JetBrains Mono Variable", monospace; font-size: 13px; font-weight: 700; fill: #18181b; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
+    .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+  </style>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">MD-06 场效应管（2N7000）闭环恒流锂电池充电器原理图（+12 V）</text>
+  <text x="490" y="48" class="sub">3.7 V 锂电池串联至 NMOS 调整管 · 源极取样电阻 Rs (13.6 / 6.8 / 3.4 Ω) + Q_lim 闭环稳流 (I_chg ≈ 0.68 V / Rs) · LED 充电指示</text>
+  <rect x="16" y="62" width="128" height="434" rx="6" class="zone-src"/><text x="26" y="79" class="sec">直流稳压电源</text>
+  <rect x="158" y="62" width="806" height="434" rx="6" class="zone"/><text x="168" y="79" class="sec">场效应管恒流充电器实验板</text>
+  <path class="wire" d="M70 255 V108 H120 M70 295 V462 H120"/>
+  <path class="ext" d="M120 108 H194 M120 462 H194"/>
+  <path class="pwr" d="M194 108 H780"/>
+  <path class="gnd" d="M194 462 H928"/>
+  <path class="wire" d="M194 108 H254 M308 108 H350 V168 M350 226 V266"/>
+  <path class="probe" d="M254 108 V142 H308 V108"/>
+  <path class="ext" d="M350 266 H586 V242"/>
+  <path class="wire" d="M504 108 V148 M504 192 V298"/>
+  <path class="wire" d="M504 298 H560 M504 298 V344"/>
+  <path class="wire" d="M586 242 V269 M586 317 V372 M586 416 V462"/>
+  <path class="wire" d="M504 344 V358 M504 406 V462 M478 382 H458 V348 H586"/>
+  <path class="wire" d="M780 108 V142 M780 184 V216 M780 234 V288 M780 336 V462"/>
+  <path class="wire" d="M586 348 H668 M712 348 H738 V312 H754"/>
+  <circle cx="70" cy="275" r="20" class="comp"/>
+  <path class="gnd" d="M928 462 V472 M918 472 H938 M921.5 477 H934.5 M925 482 H931"/>
+  <circle cx="281" cy="142" r="12" class="meter"/>
+  <path class="wire" d="M335 188 H365 M342 196 H358 M335 204 H365 M342 212 H358"/>
+  <circle cx="504" cy="108" r="3.2" class="node"/>
+  <rect x="497" y="149" width="14" height="42" class="comp"/>
+  <circle cx="504" cy="298" r="3.2" class="node"/>
+  <circle cx="578" cy="293" r="18" class="comp"/>
+  <path class="wire" d="M560 298 H570 V283 M574 282 V288 M574 290 V296 M574 298 V304 M574 285 H586 V269 M574 293 H586 V317 M574 301 H586"/><polygon points="574,293 580,289.5 580,296.5" class="node"/>
+  <rect x="579" y="372" width="14" height="44" class="comp"/>
+  <path class="wire" d="M572 408 L600 380"/><polygon points="601,379 594,381 599,386" class="node"/>
+  <circle cx="496" cy="382" r="18" class="comp"/>
+  <path class="wire" d="M478 382 H490 M490 371 V393 M490 377 L504 368 V358 M490 387 L504 396 V406"/>
+  <polygon points="504,396 497,394 500,389" class="node"/>
+  <circle cx="586" cy="348" r="3.2" class="node"/>
+  <circle cx="780" cy="108" r="3.2" class="node"/>
+  <rect x="773" y="142" width="14" height="42" class="comp"/>
+  <polygon points="771,216 789,216 780,234" class="comp"/><path class="wire" d="M771 234 H789"/>
+  <path class="wire" d="M792 222 L801 216 M792 229 L801 223"/>
+  <circle cx="772" cy="312" r="18" class="comp"/>
+  <path class="wire" d="M754 312 H766 M766 301 V323 M766 307 L780 298 V288 M766 317 L780 326 V336"/>
+  <polygon points="780,326 773,324 776,319" class="node"/>
+  <rect x="668" y="341" width="44" height="14" class="comp"/>
+  <g id="JACK_ins_dc_power_CH1P" data-jack="ins-dc-power.CH1P"><circle cx="120" cy="108" r="5.2" class="jack-pwr"/><text x="120" y="97" text-anchor="middle" class="jlabel">CH1 +</text></g>
+  <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="120" cy="462" r="5.2" class="jack-gnd"/><text x="120" y="480" text-anchor="middle" class="jlabel">CH1 −</text></g>
+  <g id="JACK_chg1_CHG_VIN" data-jack="chg1.CHG_VIN"><circle cx="194" cy="108" r="5.2" class="jack-pwr"/><text x="194" y="97" text-anchor="middle" class="jlabel">+12V 输入</text></g>
+  <g id="JACK_chg1_CHG_GND1" data-jack="chg1.CHG_GND1"><circle cx="420" cy="462" r="5.2" class="jack-gnd"/><text x="420" y="480" text-anchor="middle" class="jlabel">GND 1</text></g>
+  <g id="JACK_chg1_CHG_GND2" data-jack="chg1.CHG_GND2"><circle cx="780" cy="462" r="5.2" class="jack-gnd"/><text x="780" y="480" text-anchor="middle" class="jlabel">GND 2</text></g>
+  <g id="JACK_chg1_ICHG_A" data-jack="chg1.ICHG_A"><circle cx="254" cy="108" r="5.2" class="jack"/><text x="254" y="97" text-anchor="middle" class="jlabel">电流 +</text></g>
+  <g id="JACK_chg1_ICHG_B" data-jack="chg1.ICHG_B"><circle cx="308" cy="108" r="5.2" class="jack"/><text x="308" y="97" text-anchor="middle" class="jlabel">电流 −</text></g>
+  <g id="JACK_chg1_BAT_P" data-jack="chg1.BAT_P"><circle cx="350" cy="148" r="5.2" class="jack-pwr"/><text x="360" y="152" text-anchor="start" class="jlabel">电池正极 B+</text></g>
+  <g id="JACK_chg1_BAT_N" data-jack="chg1.BAT_N"><circle cx="350" cy="266" r="5.2" class="jack"/><text x="340" y="270" text-anchor="end" class="jlabel">电池负极 B−</text></g>
+  <g id="JACK_chg1_MOS_G" data-jack="chg1.MOS_G"><circle cx="534" cy="298" r="5.2" class="jack"/><text x="534" y="287" text-anchor="middle" class="jlabel">栅极 G</text></g>
+  <g id="JACK_chg1_MOS_D" data-jack="chg1.MOS_D"><circle cx="586" cy="242" r="5.2" class="jack"/><text x="596" y="246" text-anchor="start" class="jlabel">漏极 D</text></g>
+  <g id="JACK_chg1_MOS_S" data-jack="chg1.MOS_S"><circle cx="586" cy="348" r="5.2" class="jack"/><text x="596" y="352" text-anchor="start" class="jlabel">取样端 S</text></g>
+  <g id="JACK_chg1_LED_K" data-jack="chg1.LED_K"><circle cx="780" cy="266" r="5.2" class="jack"/><text x="790" y="270" text-anchor="start" class="jlabel">指示灯阴极</text></g>
+  <text x="70" y="281" text-anchor="middle" class="comp-name">DC</text>
+  <text x="70" y="310" text-anchor="middle" class="comp-name">CH1 +12 V</text>
+  <text x="70" y="324" text-anchor="middle" class="val">直流稳压</text>
+  <text x="281" y="146" text-anchor="middle" class="meter-txt">mA</text>
+  <text x="281" y="166" text-anchor="middle" class="probe-txt">测充电流</text>
+  <text x="331" y="190" text-anchor="end" class="pin">+</text>
+  <text x="331" y="214" text-anchor="end" class="pin">−</text>
+  <text x="370" y="198" text-anchor="start" class="comp-name">3.7 V 锂电</text>
+  <text x="370" y="212" text-anchor="start" class="val">可调初始电压</text>
+  <text x="468" y="256" text-anchor="middle" class="sec">外接闭合充电回路</text>
+  <text x="491" y="167" text-anchor="end" class="comp-name">R_gate</text>
+  <text x="491" y="181" text-anchor="end" class="val">10 kΩ</text>
+  <text x="600" y="291" text-anchor="start" class="comp-name">M_pass</text>
+  <text x="600" y="305" text-anchor="start" class="val">2N7000</text>
+  <text x="601" y="390" text-anchor="start" class="comp-name">取样电阻 Rs</text>
+  <text x="601" y="405" text-anchor="start" class="val">13.6 / 6.8 / 3.4 Ω</text>
+  <text x="474" y="380" text-anchor="end" class="comp-name">Q_lim</text>
+  <text x="474" y="394" text-anchor="end" class="val">S9013</text>
+  <text x="496" y="434" text-anchor="middle" class="val">I_chg ≈ Vbe / Rs (50/100/200mA)</text>
+  <text x="793" y="160" text-anchor="start" class="comp-name">R_led</text>
+  <text x="793" y="174" text-anchor="start" class="val">680 Ω</text>
+  <text x="794" y="223" text-anchor="start" class="comp-name">充电灯</text>
+  <text x="794" y="237" text-anchor="start" class="val">红 LED</text>
+  <text x="794" y="310" text-anchor="start" class="comp-name">Q_led</text>
+  <text x="794" y="324" text-anchor="start" class="val">S9013</text>
+  <text x="690" y="336" text-anchor="middle" class="comp-name">R_lb</text>
+  <text x="690" y="368" text-anchor="middle" class="val">2.2 kΩ</text>
+  <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

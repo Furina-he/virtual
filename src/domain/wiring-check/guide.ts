@@ -16,12 +16,21 @@ export type BlockedReferenceLink = {
   toRef: string
 }
 
+export type PlannedReferenceLink = {
+  a: string
+  b: string
+  connected: boolean
+  missingInstrumentId?: string
+}
+
 export type ReferenceNetAnalysis = {
   /** 两端均已上台且尚未连通的参考导线列表。 */
   missingLinks: [string, string][]
   /** 因引用了尚未上台的台式仪表而暂时无法连线的参考连接。 */
   blockedByInstrument: BlockedReferenceLink[]
-  /** 完成全部参考网络共需的外部连线总数（已扣除模块板内公共网络）。 */
+  /** 完成当前步骤参考网络所需的全部外接连线清单（已扣除板内共地与电流表串联支路），长度恒等于 totalLinks。 */
+  plannedLinks: PlannedReferenceLink[]
+  /** 完成全部参考网络共需的外部连线总数（已扣除模块板内公共网络与串联测流支路）。 */
   totalLinks: number
   /** 当前已连通的参考连线数。 */
   connectedLinks: number
@@ -57,6 +66,7 @@ export function analyzeReferenceNets(
 
   const missingLinks: [string, string][] = []
   const blockedByInstrument: BlockedReferenceLink[] = []
+  const plannedLinks: PlannedReferenceLink[] = []
   let totalLinks = 0
   let remainingTotal = 0
 
@@ -68,13 +78,33 @@ export function analyzeReferenceNets(
     let firstAvailable: string | undefined
     const missingFromThisNet: { ref: string; instrumentId: string }[] = []
 
+    // 每个板内等价类（含 commonNets 与 seriesBranches）保留一个代表端点，优先选已上台插孔，保证 plannedLinks 数量恒等于 baseRoots.size - 1
+    type NetRep = { ref: string; mapped: string; placed: boolean; missingInstrumentId?: string }
+    const repByBaseRoot = new Map<string, NetRep>()
+
     for (const rawRef of net) {
       const resolved = resolveReferenceJack(rawRef, input)
       const mapped = resolved.placed ? resolved.ref : map(rawRef)
-      baseRoots.add(baseUf.find(mapped))
+      const baseRoot = baseUf.find(mapped)
+      const isPlaced = resolved.placed && placed.has(resolved.ref)
+      baseRoots.add(baseRoot)
       currentRoots.add(currentUf.find(mapped))
 
-      if (resolved.placed && placed.has(resolved.ref)) {
+      const existingRep = repByBaseRoot.get(baseRoot)
+      if (!existingRep || (!existingRep.placed && isPlaced)) {
+        repByBaseRoot.set(baseRoot, {
+          ref: isPlaced ? resolved.ref : rawRef,
+          mapped,
+          placed: isPlaced,
+          ...(isPlaced
+            ? {}
+            : resolved.missingInstrumentId
+              ? { missingInstrumentId: resolved.missingInstrumentId }
+              : {}),
+        })
+      }
+
+      if (isPlaced) {
         if (!firstAvailable) firstAvailable = resolved.ref
         const root = currentUf.find(resolved.ref)
         if (!seenPlacedRoots.has(root)) {
@@ -84,6 +114,43 @@ export function analyzeReferenceNets(
         }
       } else if (resolved.missingInstrumentId) {
         missingFromThisNet.push({ ref: rawRef, instrumentId: resolved.missingInstrumentId })
+      }
+    }
+
+    const reps = [...repByBaseRoot.values()]
+    if (reps.length >= 2) {
+      const groupsByCurrent = new Map<string, NetRep[]>()
+      for (const rep of reps) {
+        const curRoot = currentUf.find(rep.mapped)
+        const list = groupsByCurrent.get(curRoot) ?? []
+        list.push(rep)
+        groupsByCurrent.set(curRoot, list)
+      }
+      const groupHeads: NetRep[] = []
+      for (const group of groupsByCurrent.values()) {
+        const head = group.find((r) => r.placed) ?? group[0]
+        if (head) groupHeads.push(head)
+        for (let i = 1; i < group.length; i++) {
+          const prev = group[i - 1]
+          const cur = group[i]
+          if (prev && cur) plannedLinks.push({ a: prev.ref, b: cur.ref, connected: true })
+        }
+      }
+      const placedHeads = groupHeads.filter((r) => r.placed)
+      for (let i = 1; i < placedHeads.length; i++) {
+        const prev = placedHeads[i - 1]
+        const cur = placedHeads[i]
+        if (prev && cur) plannedLinks.push({ a: prev.ref, b: cur.ref, connected: false })
+      }
+      const anchor = placedHeads[0] ?? groupHeads[0]
+      for (const unplaced of groupHeads.filter((r) => !r.placed)) {
+        if (!anchor || anchor.ref === unplaced.ref) continue
+        plannedLinks.push({
+          a: unplaced.ref,
+          b: anchor.ref,
+          connected: false,
+          ...(unplaced.missingInstrumentId ? { missingInstrumentId: unplaced.missingInstrumentId } : {}),
+        })
       }
     }
 
@@ -103,6 +170,7 @@ export function analyzeReferenceNets(
   return {
     missingLinks,
     blockedByInstrument,
+    plannedLinks,
     totalLinks,
     connectedLinks: Math.max(0, totalLinks - remainingTotal),
   }

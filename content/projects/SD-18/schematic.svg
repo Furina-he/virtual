@@ -62,27 +62,27 @@
   <path class="ext" d="M410 245 H495 M458 245 V398 H738 V245 H765"/>
   <path class="ext" d="M410 295 H495 M470 295 V422 H750 V295 H765"/>
   <path class="ext" d="M675 245 H705 V325 H765"/>
-  <text x="705" y="130" text-anchor="middle" class="sec">单根串行数据线 TX_Y → RX_DIN</text>
+  <text x="705" y="130" text-anchor="middle" class="sec">单根串行数据线 串行 Y → 接收 DIN</text>
   <path class="pwr" d="M322 78 V140 M585 78 V140 M857 78 V140"/>
   <path class="gnd" d="M322 340 V480 M585 340 V480 M857 340 V480"/>
   <g id="JACK_ins_dc_power_V5P" data-jack="ins-dc-power.V5P"><circle cx="85" cy="78" r="5" class="jack-pwr"/><text x="85" y="67" text-anchor="middle" class="jlabel">+5V (V5P)</text></g>
   <g id="JACK_mux1_VCC" data-jack="mux1.VCC"><circle cx="322" cy="78" r="5" class="jack-pwr"/><text x="322" y="67" text-anchor="middle" class="jlabel">VCC</text></g>
   <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="85" cy="480" r="5" class="jack-gnd"/><text x="85" y="498" text-anchor="middle" class="jlabel">GND (V5N)</text></g>
   <g id="JACK_mux1_GND" data-jack="mux1.GND"><circle cx="322" cy="480" r="5" class="jack-gnd"/><text x="322" y="498" text-anchor="middle" class="jlabel">GND</text></g>
-  <g id="JACK_mux1_CP_MAN" data-jack="mux1.CP_MAN"><circle cx="165" cy="205" r="5" class="jack"/><text x="153" y="209" text-anchor="end" class="jlabel">CP_MAN</text></g>
-  <g id="JACK_mux1_CLK_OUT" data-jack="mux1.CLK_OUT"><circle cx="165" cy="255" r="5" class="jack"/><text x="153" y="259" text-anchor="end" class="jlabel">CLK_OUT</text></g>
-  <g id="JACK_mux1_CNT_CP" data-jack="mux1.CNT_CP"><circle cx="225" cy="205" r="5" class="jack"/><text x="225" y="195" text-anchor="middle" class="jlabel">CNT_CP</text></g>
-  <g id="JACK_mux1_CNT_CLR" data-jack="mux1.CNT_CLR"><circle cx="225" cy="270" r="5" class="jack"/><text x="225" y="260" text-anchor="middle" class="jlabel">CNT_CLR</text></g>
-  <g id="JACK_mux1_CNT_A0" data-jack="mux1.CNT_A0"><circle cx="428" cy="195" r="5" class="jack"/><text x="428" y="185" text-anchor="middle" class="jlabel">CNT_A0</text></g>
-  <g id="JACK_mux1_CNT_A1" data-jack="mux1.CNT_A1"><circle cx="428" cy="245" r="5" class="jack"/><text x="428" y="235" text-anchor="middle" class="jlabel">CNT_A1</text></g>
-  <g id="JACK_mux1_CNT_A2" data-jack="mux1.CNT_A2"><circle cx="428" cy="295" r="5" class="jack"/><text x="428" y="285" text-anchor="middle" class="jlabel">CNT_A2</text></g>
-  <g id="JACK_mux1_TX_A0" data-jack="mux1.TX_A0"><circle cx="485" cy="195" r="5" class="jack"/><text x="485" y="185" text-anchor="middle" class="jlabel">TX_A0</text></g>
-  <g id="JACK_mux1_TX_A1" data-jack="mux1.TX_A1"><circle cx="485" cy="245" r="5" class="jack"/><text x="485" y="235" text-anchor="middle" class="jlabel">TX_A1</text></g>
-  <g id="JACK_mux1_TX_A2" data-jack="mux1.TX_A2"><circle cx="485" cy="295" r="5" class="jack"/><text x="485" y="285" text-anchor="middle" class="jlabel">TX_A2</text></g>
-  <g id="JACK_mux1_TX_Y" data-jack="mux1.TX_Y"><circle cx="690" cy="245" r="5" class="jack"/><text x="690" y="235" text-anchor="middle" class="jlabel">TX_Y</text></g>
-  <g id="JACK_mux1_RX_A0" data-jack="mux1.RX_A0"><circle cx="755" cy="195" r="5" class="jack"/><text x="755" y="185" text-anchor="middle" class="jlabel">RX_A0</text></g>
-  <g id="JACK_mux1_RX_A1" data-jack="mux1.RX_A1"><circle cx="755" cy="245" r="5" class="jack"/><text x="755" y="235" text-anchor="middle" class="jlabel">RX_A1</text></g>
-  <g id="JACK_mux1_RX_A2" data-jack="mux1.RX_A2"><circle cx="755" cy="295" r="5" class="jack"/><text x="755" y="285" text-anchor="middle" class="jlabel">RX_A2</text></g>
-  <g id="JACK_mux1_RX_DIN" data-jack="mux1.RX_DIN"><circle cx="755" cy="325" r="5" class="jack"/><text x="755" y="341" text-anchor="middle" class="jlabel">RX_DIN</text></g>
+  <g id="JACK_mux1_CP_MAN" data-jack="mux1.CP_MAN"><circle cx="165" cy="205" r="5" class="jack"/><text x="153" y="209" text-anchor="end" class="jlabel">单次 CP</text></g>
+  <g id="JACK_mux1_CLK_OUT" data-jack="mux1.CLK_OUT"><circle cx="165" cy="255" r="5" class="jack"/><text x="153" y="259" text-anchor="end" class="jlabel">连续 CLK</text></g>
+  <g id="JACK_mux1_CNT_CP" data-jack="mux1.CNT_CP"><circle cx="225" cy="205" r="5" class="jack"/><text x="225" y="195" text-anchor="middle" class="jlabel">地址 CP</text></g>
+  <g id="JACK_mux1_CNT_CLR" data-jack="mux1.CNT_CLR"><circle cx="225" cy="270" r="5" class="jack"/><text x="225" y="260" text-anchor="middle" class="jlabel">清零 /CLR</text></g>
+  <g id="JACK_mux1_CNT_A0" data-jack="mux1.CNT_A0"><circle cx="428" cy="195" r="5" class="jack"/><text x="428" y="185" text-anchor="middle" class="jlabel">地址 A0</text></g>
+  <g id="JACK_mux1_CNT_A1" data-jack="mux1.CNT_A1"><circle cx="428" cy="245" r="5" class="jack"/><text x="428" y="235" text-anchor="middle" class="jlabel">地址 A1</text></g>
+  <g id="JACK_mux1_CNT_A2" data-jack="mux1.CNT_A2"><circle cx="428" cy="295" r="5" class="jack"/><text x="428" y="285" text-anchor="middle" class="jlabel">地址 A2</text></g>
+  <g id="JACK_mux1_TX_A0" data-jack="mux1.TX_A0"><circle cx="485" cy="195" r="5" class="jack"/><text x="485" y="185" text-anchor="middle" class="jlabel">发 A0</text></g>
+  <g id="JACK_mux1_TX_A1" data-jack="mux1.TX_A1"><circle cx="485" cy="245" r="5" class="jack"/><text x="485" y="235" text-anchor="middle" class="jlabel">发 A1</text></g>
+  <g id="JACK_mux1_TX_A2" data-jack="mux1.TX_A2"><circle cx="485" cy="295" r="5" class="jack"/><text x="485" y="285" text-anchor="middle" class="jlabel">发 A2</text></g>
+  <g id="JACK_mux1_TX_Y" data-jack="mux1.TX_Y"><circle cx="690" cy="245" r="5" class="jack"/><text x="690" y="235" text-anchor="middle" class="jlabel">串行 Y</text></g>
+  <g id="JACK_mux1_RX_A0" data-jack="mux1.RX_A0"><circle cx="755" cy="195" r="5" class="jack"/><text x="755" y="185" text-anchor="middle" class="jlabel">收 A0</text></g>
+  <g id="JACK_mux1_RX_A1" data-jack="mux1.RX_A1"><circle cx="755" cy="245" r="5" class="jack"/><text x="755" y="235" text-anchor="middle" class="jlabel">收 A1</text></g>
+  <g id="JACK_mux1_RX_A2" data-jack="mux1.RX_A2"><circle cx="755" cy="295" r="5" class="jack"/><text x="755" y="285" text-anchor="middle" class="jlabel">收 A2</text></g>
+  <g id="JACK_mux1_RX_DIN" data-jack="mux1.RX_DIN"><circle cx="755" cy="325" r="5" class="jack"/><text x="755" y="341" text-anchor="middle" class="jlabel">接收 DIN</text></g>
   <text x="510" y="526" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>
 </svg>

@@ -12,7 +12,7 @@
   </style>
   <rect width="780" height="420" fill="#ffffff"/>
   <text x="390" y="34" class="center" style="font-size: 20px; font-weight: 600">DG-14 R、L、C 串联谐振电路</text>
-  <text x="390" y="58" class="center small">mod-rlc-transient · Rs = 51 Ω / 150 Ω · L = 10 mH · C = 0.1 µF · f0 = 5032.9 Hz</text>
+  <text x="390" y="58" class="center small">动态电路与 RLC 综合挂箱 · Rs = 51 Ω / 150 Ω · L = 10 mH · C = 0.1 µF · f0 = 5032.9 Hz</text>
 
   <g class="wire">
     <path d="M100 120 H200 M270 120 H365 M445 120 H540 V195 M540 215 V300 H100 V245 M100 185 V120"/>

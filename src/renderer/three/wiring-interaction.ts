@@ -1,5 +1,5 @@
 import type { Point3 } from '@domain/wiring/cord'
-import type { AvoidZone } from '@domain/wiring/routing'
+import { type AvoidZone, type ObstacleBox, projectPointOutsideObstacles } from '@domain/wiring/routing'
 import { useThree } from '@react-three/fiber'
 import { type RefObject, useCallback, useEffect, useMemo, useRef } from 'react'
 import { type Object3D, Plane, Raycaster, Vector2, Vector3 } from 'three'
@@ -69,6 +69,7 @@ export function useWiringInteraction(
   region: RefObject<HTMLElement | null>,
   enabled: boolean,
   avoidZones?: readonly AvoidZone[],
+  obstacles?: readonly ObstacleBox[],
 ) {
   const { gl, camera, invalidate } = useThree()
   const pending = useCircuit((state) => state.pendingJack)
@@ -186,7 +187,7 @@ export function useWiringInteraction(
       if (state.powered || state.pendingJack || !state.selectedWireId) return null
       const wire = state.wires.find((entry) => entry.id === state.selectedWireId)
       if (!wire) return null
-      const positions = wireEndpointPositions(wire, jacks, state.wires, avoidZones)
+      const positions = wireEndpointPositions(wire, jacks, state.wires, avoidZones, undefined, obstacles)
       if (!positions) return null
       const bounds = size()
       let best: { wireId: string; end: 'a' | 'b'; jackRef: string; distance: number } | null = null
@@ -207,7 +208,7 @@ export function useWiringInteraction(
       if (state.powered || state.pendingJack || !state.selectedWireId) return null
       const wire = state.wires.find((entry) => entry.id === state.selectedWireId)
       if (!wire) return null
-      const positions = wireEndpointPositions(wire, jacks, state.wires, avoidZones)
+      const positions = wireEndpointPositions(wire, jacks, state.wires, avoidZones, undefined, obstacles)
       if (!positions) return null
       const projected = projectToCanvas(positions.midpoint, camera, size())
       if (!projected) return null
@@ -299,7 +300,15 @@ export function useWiringInteraction(
         if (target) draft.current.target.set(...target.position)
       } else if (at) {
         raycaster.current.setFromCamera(toNdc(at, size()), camera)
-        raycaster.current.ray.intersectPlane(plane.current, draft.current.target)
+        if (raycaster.current.ray.intersectPlane(plane.current, draft.current.target) && obstacles?.length) {
+          const safe = projectPointOutsideObstacles(
+            [draft.current.target.x, draft.current.target.y, draft.current.target.z],
+            obstacles,
+            undefined,
+            { useHardEnvelope: true },
+          )
+          draft.current.target.set(safe[0], safe[1], safe[2])
+        }
       }
       draft.current.revision++
       if (region.current) region.current.dataset.draftTarget = jack && jack !== source ? jack : ''
@@ -554,7 +563,7 @@ export function useWiringInteraction(
       canvas.style.cursor = ''
       release()
     }
-  }, [gl, camera, jacks, world, cords, solids, region, invalidate, release, cancel, avoidZones])
+  }, [gl, camera, jacks, world, cords, solids, region, invalidate, release, cancel, avoidZones, obstacles])
 
   return { draft, cancel }
 }

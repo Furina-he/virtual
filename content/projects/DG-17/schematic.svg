@@ -12,7 +12,7 @@
   </style>
   <rect width="820" height="450" fill="#ffffff"/>
   <text x="410" y="32" class="center" style="font-size: 20px; font-weight: 600">DG-17 自感系数测定与断电反电势尖峰抑制电路</text>
-  <text x="410" y="56" class="center small">mod-rlc-transient · L = 0.5 H / Rw = 50 Ω · 通断开关 SW_IND · 续流 1N4007 / RC 吸收</text>
+  <text x="410" y="56" class="center small">动态电路与 RLC 综合挂箱 · L = 0.5 H / Rw = 50 Ω · 电感通断开关 · 续流 1N4007 / RC 吸收</text>
 
   <!-- 左：交流测自感 -->
   <text x="195" y="90" class="center" style="font-weight: 600">阶段 1：50 Hz 交流伏安法测自感</text>
@@ -47,7 +47,7 @@
   <text x="475" y="220" class="center">+</text>
   <text x="475" y="240" class="center">−</text>
   <text x="438" y="225" class="center small">12 V</text>
-  <text x="545" y="152" class="center small">SW_IND</text>
+  <text x="545" y="152" class="center small">通断开关</text>
   <rect x="616" y="185" width="28" height="80" class="box"/>
   <text x="580" y="228" class="center small">0.5H</text>
   <rect x="706" y="192" width="58" height="66" rx="4" class="box" style="stroke: #2563eb"/>
@@ -63,6 +63,6 @@
   <text x="612" y="150" class="small" text-anchor="end">L+</text>
   <text x="612" y="302" class="small" text-anchor="end">L−</text>
 
-  <text x="410" y="392" class="center small">示波器 CH1 接 L+、GND 接 L−，下降沿单次触发捕捉 SW_IND 断开瞬间的反向尖峰。</text>
+  <text x="410" y="392" class="center small">示波器 CH1 接 L+、GND 接 L−，下降沿单次触发捕捉电感通断开关断开瞬间的反向尖峰。</text>
   <text x="410" y="420" class="center small">本项目自绘离线原理图 · 悬停或点击插孔与 3D 台面双向联动</text>
 </svg>

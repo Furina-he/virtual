@@ -1,49 +1,113 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" font-family="sans-serif" font-size="13">
-  <rect width="720" height="340" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="20" y="28" font-size="16" font-weight="bold" fill="#0f172a">MD-02 双极晶体管（S9013）与场效应管（3DJ6 / 2N7000）特性测试图</text>
-  <rect x="20" y="48" width="330" height="270" rx="6" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="34" y="70" font-weight="bold" fill="#1e293b">1. S9013 共射极输出特性测试回路</text>
-  <line x1="60" y1="175" x2="105" y2="175" stroke="#dc2626" stroke-width="2"/>
-  <rect x="105" y="164" width="60" height="22" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
-  <text x="112" y="179" fill="#9a3412">100kΩ</text>
-  <line x1="165" y1="175" x2="215" y2="175" stroke="#0f172a" stroke-width="2"/>
-  <line x1="215" y1="150" x2="215" y2="200" stroke="#0f172a" stroke-width="3"/>
-  <line x1="215" y1="162" x2="255" y2="132" stroke="#0f172a" stroke-width="2"/>
-  <line x1="215" y1="188" x2="255" y2="218" stroke="#0f172a" stroke-width="2"/>
-  <line x1="255" y1="100" x2="255" y2="132" stroke="#dc2626" stroke-width="2"/>
-  <line x1="255" y1="218" x2="255" y2="265" stroke="#0f172a" stroke-width="2"/>
-  <line x1="60" y1="265" x2="295" y2="265" stroke="#0f172a" stroke-width="2"/>
-  <text x="266" y="178" fill="#1d4ed8">S9013</text>
-  <circle cx="60" cy="175" r="5" fill="#dc2626" data-jack="ins-dc-power.CH1P"/>
-  <text x="30" y="163" fill="#dc2626">CH1+</text>
-  <circle cx="100" cy="175" r="4" fill="#d97706" data-jack="ab1.RB_1"/>
-  <circle cx="172" cy="175" r="4" fill="#d97706" data-jack="ab1.RB_2"/>
-  <circle cx="204" cy="175" r="5" fill="#2563eb" data-jack="ab1.BJT_B"/>
-  <circle cx="255" cy="118" r="5" fill="#dc2626" data-jack="ab1.BJT_C"/>
-  <text x="266" y="122" fill="#dc2626">C (接毫安表)</text>
-  <circle cx="255" cy="240" r="5" fill="#0f172a" data-jack="ab1.BJT_E"/>
-  <circle cx="295" cy="100" r="5" fill="#dc2626" data-jack="ins-dc-power.CH2P"/>
-  <text x="275" y="90" fill="#dc2626">CH2+</text>
-  <circle cx="60" cy="265" r="5" fill="#0f172a" data-jack="ins-dc-power.CH1N"/>
-  <circle cx="295" cy="265" r="5" fill="#0f172a" data-jack="ins-dc-power.CH2N"/>
-
-  <rect x="370" y="48" width="330" height="270" rx="6" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="384" y="70" font-weight="bold" fill="#1e293b">2. 3DJ6（负栅压）与 2N7000（正栅压）测试区</text>
-  <rect x="395" y="100" width="125" height="175" rx="4" fill="#f0fdf4" stroke="#16a34a"/>
-  <text x="415" y="122" font-weight="bold" fill="#15803d">JFET 3DJ6</text>
-  <circle cx="420" cy="175" r="5" fill="#d97706" data-jack="ab1.JFET_G"/>
-  <text x="432" y="179" fill="#1e293b">G（接 CH1−）</text>
-  <circle cx="420" cy="145" r="5" fill="#dc2626" data-jack="ab1.JFET_D"/>
-  <text x="432" y="149" fill="#1e293b">D（经 mA→CH2+）</text>
-  <circle cx="420" cy="215" r="5" fill="#0f172a" data-jack="ab1.JFET_S"/>
-  <text x="432" y="219" fill="#1e293b">S（CH1+/CH2−）</text>
-
-  <rect x="545" y="100" width="135" height="175" rx="4" fill="#eff6ff" stroke="#2563eb"/>
-  <text x="560" y="122" font-weight="bold" fill="#1d4ed8">MOS 2N7000</text>
-  <circle cx="570" cy="175" r="5" fill="#d97706" data-jack="ab1.MOS_G"/>
-  <text x="582" y="179" fill="#1e293b">G（接 CH1+）</text>
-  <circle cx="570" cy="145" r="5" fill="#dc2626" data-jack="ab1.MOS_D"/>
-  <text x="582" y="149" fill="#1e293b">D（经 mA→CH2+）</text>
-  <circle cx="570" cy="215" r="5" fill="#0f172a" data-jack="ab1.MOS_S"/>
-  <text x="582" y="219" fill="#1e293b">S（CH1−/CH2−）</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">MD-02 双极晶体管（S9013）与场效应管（3DJ6 / 2N7000）输出特性测试原理图</title>
+  <desc id="desc">双路直流稳压电源 CH1 (偏置) / CH2 (扫描) · 串入直流电流表测 Ic/Id · 并接电压表测 Uce/Uds</desc>
+  <style>
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .pin-bold { font-family: "JetBrains Mono Variable", monospace; font-size: 13px; font-weight: 700; fill: #18181b; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
+    .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+  </style>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">MD-02 双极晶体管（S9013）与场效应管（3DJ6 / 2N7000）输出特性测试原理图</text>
+  <text x="490" y="48" class="sub">双路直流稳压电源 CH1 (偏置) / CH2 (扫描) · 串入直流电流表测 Ic/Id · 并接电压表测 Uce/Uds</text>
+  <rect x="16" y="62" width="160" height="434" rx="6" class="zone-src"/><text x="26" y="79" class="sec">直流稳压电源 (双路)</text>
+  <rect x="190" y="62" width="376" height="434" rx="6" class="zone"/><text x="200" y="79" class="sec">1. S9013 共射极特性测试区 (模拟挂箱)</text>
+  <rect x="580" y="62" width="384" height="210" rx="6" class="zone"/><text x="590" y="79" class="sec">2. N-JFET 3DJ6 负栅压测试区</text>
+  <rect x="580" y="286" width="384" height="210" rx="6" class="zone"/><text x="590" y="303" class="sec">3. N-MOSFET 2N7000 正栅压测试区</text>
+  <path class="wire" d="M72 158 V126 H146 M72 198 V238 H146"/>
+  <path class="wire" d="M72 348 V316 H146 M72 388 V452 H146"/>
+  <path class="ext" d="M146 126 H214 V252 M146 238 H172 V452 H442 V366 M146 452 H172"/>
+  <path class="wire" d="M214 252 H250 M294 252 H326 M382 252 H416 M442 228 V192 M442 276 V366"/>
+  <path class="ext" d="M326 252 H382"/>
+  <path class="probe" d="M146 316 H166 A6 6 0 0 1 178 316 H184 V132 A6 6 0 0 1 184 120 V98 H442 V140 M442 164 V192"/>
+  <path class="probe" d="M442 192 H524 V262 M442 366 H524 V290"/>
+  <path class="wire" d="M710 168 H738 M764 144 V118 M764 192 V226"/>
+  <path class="alt" d="M618 168 H710 M764 118 H848 M764 226 H848"/>
+  <path class="wire" d="M710 397 H738 M764 368 V342 M764 416 V450"/>
+  <path class="alt" d="M618 397 H710 M764 342 H848 M764 450 H848"/>
+  <circle cx="72" cy="178" r="20" class="comp"/>
+  <circle cx="72" cy="368" r="20" class="comp"/>
+  <circle cx="172" cy="452" r="3.2" class="node"/>
+  <rect x="250" y="245" width="44" height="14" class="comp"/>
+  <circle cx="434" cy="252" r="18" class="comp"/>
+  <path class="wire" d="M416 252 H428 M428 241 V263 M428 247 L442 238 V228 M428 257 L442 266 V276"/>
+  <polygon points="442,266 435,264 438,259" class="node"/>
+  <circle cx="442" cy="152" r="12" class="meter"/>
+  <circle cx="524" cy="276" r="12" class="meter"/>
+  <circle cx="756" cy="168" r="18" class="comp"/>
+  <path class="wire" d="M738 168 H751 M752 157 V179 M752 161 H764 V144 M752 175 H764 V192"/><polygon points="752,168 745,164.5 745,171.5" class="node"/>
+  <circle cx="866" cy="118" r="12" class="meter"/>
+  <circle cx="756" cy="392" r="18" class="comp"/>
+  <path class="wire" d="M738 397 H748 V382 M752 381 V387 M752 389 V395 M752 397 V403 M752 384 H764 V368 M752 392 H764 V416 M752 400 H764"/><polygon points="752,392 758,388.5 758,395.5" class="node"/>
+  <circle cx="866" cy="342" r="12" class="meter"/>
+  <g id="JACK_ins_dc_power_CH1P" data-jack="ins-dc-power.CH1P"><circle cx="146" cy="126" r="5.2" class="jack-pwr"/><text x="146" y="115" text-anchor="middle" class="jlabel">CH1 +</text></g>
+  <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="146" cy="238" r="5.2" class="jack-gnd"/><text x="146" y="256" text-anchor="middle" class="jlabel">CH1 −</text></g>
+  <g id="JACK_ins_dc_power_CH2P" data-jack="ins-dc-power.CH2P"><circle cx="146" cy="316" r="5.2" class="jack-pwr"/><text x="146" y="305" text-anchor="middle" class="jlabel">CH2 +</text></g>
+  <g id="JACK_ins_dc_power_CH2N" data-jack="ins-dc-power.CH2N"><circle cx="146" cy="452" r="5.2" class="jack-gnd"/><text x="146" y="470" text-anchor="middle" class="jlabel">CH2 −</text></g>
+  <g id="JACK_ab1_RB_1" data-jack="ab1.RB_1"><circle cx="214" cy="252" r="5.2" class="jack"/><text x="214" y="241" text-anchor="middle" class="jlabel">100kΩ 左</text></g>
+  <g id="JACK_ab1_RB_2" data-jack="ab1.RB_2"><circle cx="326" cy="252" r="5.2" class="jack"/><text x="326" y="241" text-anchor="middle" class="jlabel">100kΩ 右</text></g>
+  <g id="JACK_ab1_BJT_B" data-jack="ab1.BJT_B"><circle cx="382" cy="252" r="5.2" class="jack"/><text x="382" y="270" text-anchor="middle" class="jlabel">基极 B</text></g>
+  <g id="JACK_ab1_BJT_C" data-jack="ab1.BJT_C"><circle cx="442" cy="192" r="5.2" class="jack-pwr"/><text x="432" y="196" text-anchor="end" class="jlabel">集电极 C</text></g>
+  <g id="JACK_ab1_BJT_E" data-jack="ab1.BJT_E"><circle cx="442" cy="366" r="5.2" class="jack-gnd"/><text x="432" y="370" text-anchor="end" class="jlabel">发射极 E</text></g>
+  <g id="JACK_ab1_JFET_G" data-jack="ab1.JFET_G"><circle cx="710" cy="168" r="5.2" class="jack"/><text x="710" y="157" text-anchor="middle" class="jlabel">栅极 G</text></g>
+  <g id="JACK_ab1_JFET_D" data-jack="ab1.JFET_D"><circle cx="764" cy="118" r="5.2" class="jack-pwr"/><text x="754" y="122" text-anchor="end" class="jlabel">漏极 D</text></g>
+  <g id="JACK_ab1_JFET_S" data-jack="ab1.JFET_S"><circle cx="764" cy="226" r="5.2" class="jack-gnd"/><text x="754" y="230" text-anchor="end" class="jlabel">源极 S</text></g>
+  <g id="JACK_ab1_MOS_G" data-jack="ab1.MOS_G"><circle cx="710" cy="397" r="5.2" class="jack"/><text x="710" y="386" text-anchor="middle" class="jlabel">栅极 G</text></g>
+  <g id="JACK_ab1_MOS_D" data-jack="ab1.MOS_D"><circle cx="764" cy="342" r="5.2" class="jack-pwr"/><text x="754" y="346" text-anchor="end" class="jlabel">漏极 D</text></g>
+  <g id="JACK_ab1_MOS_S" data-jack="ab1.MOS_S"><circle cx="764" cy="450" r="5.2" class="jack-gnd"/><text x="754" y="454" text-anchor="end" class="jlabel">源极 S</text></g>
+  <text x="72" y="184" text-anchor="middle" class="comp-name">CH1</text>
+  <text x="72" y="213" text-anchor="middle" class="comp-name">偏置源 CH1</text>
+  <text x="72" y="227" text-anchor="middle" class="val">控制 Ib / Ugs</text>
+  <text x="72" y="374" text-anchor="middle" class="comp-name">CH2</text>
+  <text x="72" y="403" text-anchor="middle" class="comp-name">扫描源 CH2</text>
+  <text x="72" y="417" text-anchor="middle" class="val">0 ~ 10 V</text>
+  <text x="272" y="240" text-anchor="middle" class="comp-name">Rb</text>
+  <text x="272" y="272" text-anchor="middle" class="val">100 kΩ</text>
+  <text x="456" y="250" text-anchor="start" class="comp-name">S9013</text>
+  <text x="456" y="264" text-anchor="start" class="val">NPN</text>
+  <text x="442" y="156" text-anchor="middle" class="meter-txt">mA</text>
+  <text x="442" y="176" text-anchor="middle" class="probe-txt">串测 Ic</text>
+  <text x="524" y="280" text-anchor="middle" class="meter-txt">V</text>
+  <text x="524" y="300" text-anchor="middle" class="probe-txt">测 Uce</text>
+  <text x="778" y="166" text-anchor="start" class="comp-name">3DJ6</text>
+  <text x="778" y="180" text-anchor="start" class="val">N-JFET</text>
+  <text x="608" y="164" text-anchor="start" class="val">接 CH1 −</text>
+  <text x="608" y="179" text-anchor="start" class="val">(负栅压 Ugs ≤ 0)</text>
+  <text x="866" y="122" text-anchor="middle" class="meter-txt">mA</text>
+  <text x="866" y="142" text-anchor="middle" class="probe-txt">CH2+→D</text>
+  <text x="858" y="230" text-anchor="start" class="val">接 CH1+ 与 CH2−</text>
+  <text x="778" y="390" text-anchor="start" class="comp-name">2N7000</text>
+  <text x="778" y="404" text-anchor="start" class="val">N-MOS</text>
+  <text x="608" y="393" text-anchor="start" class="val">接 CH1 +</text>
+  <text x="608" y="408" text-anchor="start" class="val">(正栅压 Ugs ≥ 0)</text>
+  <text x="866" y="346" text-anchor="middle" class="meter-txt">mA</text>
+  <text x="866" y="366" text-anchor="middle" class="probe-txt">CH2+→D</text>
+  <text x="858" y="454" text-anchor="start" class="val">接 CH1− 与 CH2−</text>
+  <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>
