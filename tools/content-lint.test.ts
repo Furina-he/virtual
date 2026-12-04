@@ -1,4 +1,15 @@
-import { cpSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs'
+import {
+  cpSync,
+  lstatSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  unlinkSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -13,11 +24,60 @@ import {
 import { scaffoldLearnResource, scaffoldModule, scaffoldProject } from './content-scaffold.ts'
 
 const tempRoots: string[] = []
+const SYMLINK_DIR_TYPE = process.platform === 'win32' ? 'junction' : 'dir'
 
-function copyContentFixture(prefix = 'virtual-content-lint-'): string {
+function linkDirEntries(srcDir: string, destDir: string, copyTargets: ReadonlySet<string>): void {
+  mkdirSync(destDir, { recursive: true })
+  for (const entry of readdirSync(srcDir, { withFileTypes: true })) {
+    const srcPath = join(srcDir, entry.name)
+    const destPath = join(destDir, entry.name)
+    if (!entry.isDirectory()) continue
+    if (copyTargets.has(entry.name)) {
+      cpSync(srcPath, destPath, { recursive: true })
+    } else {
+      symlinkSync(srcPath, destPath, SYMLINK_DIR_TYPE)
+    }
+  }
+}
+
+function removeTempTreeSafely(dir: string): void {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name)
+    const stat = lstatSync(full)
+    if (stat.isSymbolicLink()) {
+      rmSync(full, { force: true })
+    } else if (stat.isDirectory()) {
+      removeTempTreeSafely(full)
+    }
+  }
+  rmSync(dir, { recursive: true, force: true })
+}
+
+/**
+ * 构建临时 content 夹具：仅深拷贝测试要改写的具体条目子目录，其余只读目录通过目录联接复用，
+ * 避免每个用例在 Windows 上反复拷贝 600+ 静态文件触发 I/O 超时。
+ */
+function copyContentFixture(
+  prefix = 'virtual-content-lint-',
+  mutable: { projects?: string[]; learn?: string[]; modules?: string[] } = {},
+): string {
+  const srcRoot = resolve('content')
   const root = resolve(mkdtempSync(join(tmpdir(), prefix)))
   tempRoots.push(root)
-  cpSync('content', root, { recursive: true })
+  for (const entry of readdirSync(srcRoot, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue
+    const srcPath = join(srcRoot, entry.name)
+    const destPath = join(root, entry.name)
+    if (entry.name === 'projects' && mutable.projects !== undefined) {
+      linkDirEntries(srcPath, destPath, new Set(mutable.projects))
+    } else if (entry.name === 'learn' && mutable.learn !== undefined) {
+      linkDirEntries(srcPath, destPath, new Set(mutable.learn))
+    } else if (entry.name === 'modules' && mutable.modules !== undefined) {
+      linkDirEntries(srcPath, destPath, new Set(mutable.modules))
+    } else {
+      symlinkSync(srcPath, destPath, SYMLINK_DIR_TYPE)
+    }
+  }
   return root
 }
 
@@ -26,7 +86,7 @@ afterEach(() => {
     if (dirname(root) !== resolve(tmpdir()) || !basename(root).startsWith('virtual-')) {
       throw new Error(`Refusing to remove unexpected temp dir: ${root}`)
     }
-    rmSync(root, { recursive: true, force: true })
+    removeTempTreeSafely(root)
   }
 })
 
@@ -49,7 +109,7 @@ describe('content:lint', () => {
   })
 
   it('checks actual jack membership in step topology replacements', () => {
-    const root = copyContentFixture('virtual-step-reference-')
+    const root = copyContentFixture('virtual-step-reference-', { projects: ['DG-05'] })
     const file = join(root, 'projects', 'DG-05', 'project.json')
     const data = JSON.parse(readFileSync(file, 'utf8'))
     data.steps[0].referenceNets = [['dc1.KH_F', 'dc1.UNKNOWN']]
@@ -60,7 +120,7 @@ describe('content:lint', () => {
   })
 
   it('validates step.settings for signal wave names, dc power ranges and rejects invalid values', () => {
-    const root = copyContentFixture('virtual-step-settings-')
+    const root = copyContentFixture('virtual-step-settings-', { projects: ['MD-14'] })
     const file = join(root, 'projects', 'MD-14', 'project.json')
     const data = JSON.parse(readFileSync(file, 'utf8'))
     data.steps[1].settings = {
@@ -88,7 +148,7 @@ describe('content:lint', () => {
 
 describe('T1.10 NFR-07 项目 guide.md 六项结构、原理图与学习资源 Markdown 章节门禁', () => {
   it('NFR-07 T1.10 缺少 guide.md 或缺少六项必备二级标题时精准报错', () => {
-    const root = copyContentFixture()
+    const root = copyContentFixture('virtual-content-lint-', { projects: ['DG-05'] })
     const guideFile = join(root, 'projects', 'DG-05', 'guide.md')
 
     // 1. 删除 guide.md
@@ -162,7 +222,7 @@ describe('T1.10 NFR-07 项目 guide.md 六项结构、原理图与学习资源 M
   })
 
   it('NFR-07 T1.10 校验正式项目 schematic.svg 存在性及离线 SVG 合法性', () => {
-    const root = copyContentFixture()
+    const root = copyContentFixture('virtual-content-lint-', { projects: ['MD-07'] })
     const schematicFile = join(root, 'projects', 'MD-07', 'schematic.svg')
 
     // 正式项目缺少 schematic.svg 报错
@@ -268,7 +328,7 @@ describe('T1.10 NFR-07 项目 guide.md 六项结构、原理图与学习资源 M
   })
 
   it('NFR-07 T1.10 校验学习资源四项 Markdown 章节、本地 3D 模型与跨文件引用', () => {
-    const root = copyContentFixture()
+    const root = copyContentFixture('virtual-content-lint-', { learn: ['cmp-bjt-npn', 'ic-74ls90'] })
     const file = join(root, 'learn', 'cmp-bjt-npn', 'resource.json')
     const data = JSON.parse(readFileSync(file, 'utf8'))
 
@@ -309,7 +369,7 @@ describe('T1.10 NFR-07 项目 guide.md 六项结构、原理图与学习资源 M
   })
 
   it('NFR-07 T1.10 标准脚手架模板可直接生成项目、五类学习资源与模块并通过 content:lint', () => {
-    const root = copyContentFixture('virtual-scaffold-')
+    const root = copyContentFixture('virtual-scaffold-', { projects: [], learn: [], modules: [] })
 
     // 1. 生成新项目（使用不与 61 个正式项目冲突的合成编号 DG-99）
     const projectFiles = scaffoldProject({
