@@ -14,7 +14,10 @@
     "慢熔",
     "INS-04"
   ],
+  "photo": "learn/cmp-fuse/photo.webp",
+  "photoCaption": "熔断器（玻璃管保险丝）典型实物外观与封装形态",
   "model": "models/components/cmp-diode.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-power-reg",
     "mod-transformer"

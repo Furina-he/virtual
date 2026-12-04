@@ -13,7 +13,10 @@
     "2.4kHz",
     "MD-16"
   ],
+  "photo": "learn/cmp-active-buzzer/photo.webp",
+  "photoCaption": "有源蜂鸣器典型实物外观与封装形态",
   "model": "models/components/cmp-speaker.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-app-smoke"
   ],

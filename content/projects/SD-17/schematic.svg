@@ -22,6 +22,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="1000" height="520" fill="#ffffff"/>
   <text x="500" y="30" class="title">SD-17 声光控制节能路灯电路原理图</text>
@@ -54,7 +55,7 @@
   <rect x="705" y="215" width="14" height="48" class="comp"/><text x="700" y="243" text-anchor="end" class="small">线圈</text>
   <path class="wire" d="M712 263 V456 M765 80 V215 M765 215 L784 252 M765 258 V290 H830"/>
   <circle cx="885" cy="315" r="22" class="comp"/><path class="wire" d="M870 300 L900 330 M900 300 L870 330"/>
-  <text x="885" y="356" text-anchor="middle" class="small">12 V 路灯负载</text>
+  <text x="885" y="356" text-anchor="start" class="small">12 V 路灯负载</text>
   <path class="wire" d="M885 337 V425"/>
   <path class="ext" d="M620 235 H712 M800 290 H885 V293 M885 425 V456"/>
   <g id="JACK_ins_dc_power_V5P" data-jack="ins-dc-power.V5P"><circle cx="85" cy="80" r="5" class="jack-pwr"/><text x="85" y="69" text-anchor="middle" class="jlabel">+5V (V5P)</text></g>

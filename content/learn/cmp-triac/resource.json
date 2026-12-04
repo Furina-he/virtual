@@ -14,6 +14,8 @@
     "移相调光",
     "DG-11"
   ],
+  "photo": "learn/cmp-triac/photo.webp",
+  "photoCaption": "双向晶闸管（TRIAC / BT136）典型实物外观与封装形态",
   "model": "models/components/cmp-to220.glb",
   "relatedModules": [
     "mod-phase-dimmer"

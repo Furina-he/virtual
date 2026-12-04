@@ -13,7 +13,10 @@
     "电机测速",
     "SD-21"
   ],
+  "photo": "learn/cmp-optical-interrupter/photo.webp",
+  "photoCaption": "槽型光电开关（光遮断器）典型实物外观与封装形态",
   "model": "models/components/cmp-switch.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-motor-speed"
   ],

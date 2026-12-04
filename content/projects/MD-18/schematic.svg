@@ -32,6 +32,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="560" fill="#ffffff"/>
   <text x="490" y="28" class="title">MD-18 三波形函数发生器竞赛电路原理图（方波 → 三角波 → 正弦波，±12 V）</text>
@@ -78,7 +79,7 @@
   <g id="JACK_oa1_OA_GND2" data-jack="oa1.OA_GND2"><circle cx="740" cy="462" r="5.2" class="jack-gnd"/><text x="740" y="480" text-anchor="middle" class="jlabel">公共地 2</text></g>
   <g id="JACK_oa1_FG_SQ" data-jack="oa1.FG_SQ"><circle cx="432" cy="226" r="5.2" class="jack"/><text x="432" y="215" text-anchor="middle" class="jlabel">方波 SQ</text></g>
   <g id="JACK_oa1_FG_TRI" data-jack="oa1.FG_TRI"><circle cx="694" cy="226" r="5.2" class="jack"/><text x="694" y="215" text-anchor="middle" class="jlabel">三角波 TRI</text></g>
-  <g id="JACK_oa1_FG_SIN" data-jack="oa1.FG_SIN"><circle cx="920" cy="268" r="5.2" class="jack-pwr"/><text x="920" y="257" text-anchor="middle" class="jlabel">正弦 SIN</text></g>
+  <g id="JACK_oa1_FG_SIN" data-jack="oa1.FG_SIN"><circle cx="920" cy="268" r="5.2" class="jack-pwr"/><text x="920" y="257" text-anchor="start" class="jlabel">正弦 SIN</text></g>
   <text x="26" y="126" text-anchor="start" class="val">CH1=CH2=12V</text>
   <text x="28" y="184" text-anchor="start" class="probe-txt">串联共地</text>
   <text x="306" y="214.72" text-anchor="middle" class="pin-bold">−</text>
@@ -95,14 +96,14 @@
   <text x="566" y="247.28" text-anchor="middle" class="pin-bold">+</text>
   <text x="587.68" y="224" text-anchor="middle" class="comp-name">OA4</text>
   <text x="587.68" y="238" text-anchor="middle" class="val">积分</text>
-  <text x="590" y="130" text-anchor="middle" class="comp-name">C_fg</text>
-  <text x="590" y="170" text-anchor="middle" class="val">33 nF</text>
+  <text x="590" y="130" text-anchor="start" class="comp-name">C_fg</text>
+  <text x="590" y="170" text-anchor="start" class="val">33 nF</text>
   <text x="754" y="221" text-anchor="middle" class="comp-name">折线整形</text>
   <text x="754" y="238" text-anchor="middle" class="val">△ → ∿</text>
   <text x="813" y="264" text-anchor="end" class="comp-name">幅值电位器</text>
   <text x="813" y="279" text-anchor="end" class="val">20~100%</text>
   <text x="872" y="256" text-anchor="middle" class="comp-name">100Ω</text>
   <text x="920" y="194" text-anchor="middle" class="meter-txt">OSC</text>
-  <text x="920" y="214" text-anchor="middle" class="probe-txt">竞赛验收</text>
+  <text x="920" y="214" text-anchor="start" class="probe-txt">竞赛验收</text>
   <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

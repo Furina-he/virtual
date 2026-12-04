@@ -13,6 +13,8 @@
     "DG-15",
     "DG-19"
   ],
+  "photo": "learn/cmp-drum-inductor/photo.webp",
+  "photoCaption": "工字电感典型实物外观与封装形态",
   "model": "models/components/cmp-inductor.glb",
   "relatedModules": [
     "mod-rlc-transient",

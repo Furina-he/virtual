@@ -12,7 +12,10 @@
     "六脚自锁",
     "DPDT"
   ],
+  "photo": "learn/cmp-latching-switch/photo.webp",
+  "photoCaption": "自锁按钮开关实物外观（常见六脚双刀双掷（DPDT））",
   "model": "models/components/cmp-switch.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-dig-gates",
     "mod-dig-msi"

@@ -1,62 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 430" role="img" aria-labelledby="title desc">
-  <title id="title">DG-10 日光灯 RL 串联电路原理图</title>
-  <desc id="desc">单相 220 V 50 Hz 交流电源经总电流插座、功率表电流插座驱动铁芯镇流器与 30 W 日光灯管串联支路，测量总压 U、镇流器压降 UL 与灯管压降 UA。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">DG-10 日光灯 RL 串联交流电路分析原理图</title>
+  <desc id="desc">单相 220 V 50 Hz 交流电源经总电流插座、功率表电流插座驱动铁芯镇流器（60 Ω / 1.65 H）与 30 W 日光灯管（240 Ω）串联支路，测量 U、U_L、U_A 及功率因数。</desc>
   <style>
-    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 14px; }
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
     .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .meter { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5 4; }
-    .box { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
     .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
-    .small { font-size: 12.5px; fill: #52525b; }
-    .center { text-anchor: middle; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
   </style>
-  <rect width="780" height="430" fill="#ffffff"/>
-  <text x="390" y="34" class="center" style="font-size: 20px; font-weight: 600">DG-10 日光灯（RL 串联）启辉与电压相量测量电路</text>
-  <text x="390" y="58" class="center small">日光灯与功率因数挂箱 · 50 Hz 调压交流源 · 镇流器 (60 Ω + 1.65 H) · 灯管 (240 Ω 稳态)</text>
-
-  <g class="wire">
-    <path d="M90 120 H180 M220 120 H290 M330 120 H410 M495 120 H560 M635 120 H690 V300 H90 V240 M90 180 V120"/>
-    <path d="M180 120 H220 M290 120 H330" stroke-dasharray="3 3"/>
-  </g>
-  <g class="meter">
-    <path d="M380 120 V220 H430 M474 220 H530 V120"/>
-    <path d="M530 220 H580 M624 220 H690"/>
-  </g>
-
-  <circle cx="90" cy="210" r="28" class="box"/>
-  <text x="90" y="216" class="center">~</text>
-  <text x="44" y="206" class="center small">AC U/N</text>
-  <text x="44" y="224" class="center small">220V</text>
-
-  <rect x="410" y="108" width="85" height="24" class="box"/>
-  <text x="452" y="96" class="center small">镇流器 L=1.65H</text>
-
-  <rect x="560" y="108" width="75" height="24" class="box"/>
-  <text x="598" y="96" class="center small">灯管 30W</text>
-
-  <circle cx="452" cy="220" r="20" class="box" style="stroke: #2563eb"/>
-  <text x="452" y="225" class="center" style="fill: #2563eb; font-weight: 600">U_L</text>
-  <circle cx="602" cy="220" r="20" class="box" style="stroke: #2563eb"/>
-  <text x="602" y="225" class="center" style="fill: #2563eb; font-weight: 600">U_A</text>
-
-  <circle id="JACK_U" data-jack="ins-ac-power.U" cx="90" cy="152" r="4.5" class="jack"/>
-  <circle id="JACK_N" data-jack="ins-ac-power.N" cx="90" cy="268" r="4.5" class="jack"/>
-  <circle id="JACK_AC_L" data-jack="ac1.AC_L" cx="140" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_I_LINE_A" data-jack="ac1.I_LINE_A" cx="180" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_I_LINE_B" data-jack="ac1.I_LINE_B" cx="220" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_I_TOT_A" data-jack="ac1.I_TOT_A" cx="290" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_I_TOT_B" data-jack="ac1.I_TOT_B" cx="330" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_LOAD_IN" data-jack="ac1.LOAD_IN" cx="380" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_BALLAST_OUT" data-jack="ac1.BALLAST_OUT" cx="530" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_LAMP_N" data-jack="ac1.LAMP_N" cx="690" cy="250" r="4.5" class="jack"/>
-  <circle id="JACK_AC_N" data-jack="ac1.AC_N" cx="140" cy="300" r="4.5" class="jack"/>
-
-  <text x="200" y="144" class="center small">I总 (A)</text>
-  <text x="310" y="144" class="center small">Iw (W)</text>
-  <text x="380" y="104" class="center small">U</text>
-  <text x="530" y="104" class="center small">M</text>
-  <text x="710" y="254" class="small">N1</text>
-
-  <text x="390" y="366" class="center small">220 V 稳态：U_L ≈ 191.7 V、U_A ≈ 88.2 V，代数和 ≈ 280 V &gt; 220 V（相量合成 = 220 V）。</text>
-  <text x="390" y="394" class="center small">本项目自绘离线原理图 · 悬停或点击插孔与 3D 台面双向联动</text>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">DG-10 日光灯 RL 串联交流电路分析原理图</text>
+  <text x="490" y="48" class="sub">交流电源 AC 220 V / 50 Hz · 铁芯镇流器 (R=60 Ω, L=1.65 H) · 30 W 日光灯管 + 启辉器 · 电压三角形与相量验证</text>
+  <rect x="24" y="66" width="168" height="424" rx="6" class="zone-src"/><text x="34" y="84" class="sec">三相调压电源</text>
+  <rect x="210" y="66" width="746" height="424" rx="6" class="zone"/><text x="220" y="84" class="sec">日光灯与功率因数实验挂箱</text>
+  <path class="pwr" d="M86 250 V156 H158"/>
+  <path class="gnd" d="M86 290 V426 H158"/>
+  <path class="ext" d="M158 156 H256 M158 426 H256"/>
+  <path class="wire" d="M256 156 H328 M394 156 H468 M534 156 H640 V192"/>
+  <path class="wire" d="M640 264 V308 M640 388 V426 H256"/>
+  <path class="probe" d="M328 156 V112 H348 M374 112 H394 V156"/>
+  <path class="probe" d="M468 156 V112 H488 M514 112 H534 V156"/>
+  <path class="probe" d="M640 156 H852 V216 M852 242 V286 H640"/>
+  <path class="probe" d="M640 286 H852 V344 M852 370 V426 H640"/>
+  <circle cx="86" cy="270" r="20" class="comp"/><path class="wire" d="M76 270 Q81 262 86 270 T96 270"/>
+  <path class="wire" stroke-dasharray="3 3" d="M328 156 H394"/>
+  <path class="wire" stroke-dasharray="3 3" d="M468 156 H534"/>
+  <path class="wire" d="M640 192 A10.4 9 0 0 1 640 210 A10.4 9 0 0 1 640 228 A10.4 9 0 0 1 640 246 A10.4 9 0 0 1 640 264"/>
+  <path class="wire" d="M634 195 V261 M630 195 V261"/>
+  <rect x="626" y="308" width="28" height="80" rx="12" class="comp"/><path class="wire" d="M640 308 V320 M634 320 Q640 328 646 320 M640 388 V376 M634 376 Q640 368 646 376"/>
+  <path class="wire" d="M646 320 H682 V336 M646 376 H682 V360"/><circle cx="682" cy="348" r="12" class="comp"/><path class="wire" d="M678 344 V352 M686 344 L683 352"/>
+  <circle cx="361" cy="112" r="13" class="meter"/>
+  <circle cx="501" cy="112" r="13" class="meter"/>
+  <circle cx="852" cy="229" r="13" class="meter"/>
+  <circle cx="852" cy="357" r="13" class="meter"/>
+  <circle cx="640" cy="156" r="3.2" class="node"/>
+  <circle cx="640" cy="286" r="3.2" class="node"/>
+  <circle cx="640" cy="426" r="3.2" class="node"/>
+  <g id="JACK_ins_ac_power_U" data-jack="ins-ac-power.U"><circle cx="158" cy="156" r="5.2" class="jack-pwr"/><text x="158" y="145" text-anchor="middle" class="jlabel">电源 U</text></g>
+  <g id="JACK_ins_ac_power_N" data-jack="ins-ac-power.N"><circle cx="158" cy="426" r="5.2" class="jack-gnd"/><text x="158" y="445" text-anchor="middle" class="jlabel">电源 N</text></g>
+  <g id="JACK_ac1_AC_L" data-jack="ac1.AC_L"><circle cx="256" cy="156" r="5.2" class="jack-pwr"/><text x="256" y="145" text-anchor="middle" class="jlabel">挂箱 L</text></g>
+  <g id="JACK_ac1_AC_N" data-jack="ac1.AC_N"><circle cx="256" cy="426" r="5.2" class="jack-gnd"/><text x="256" y="445" text-anchor="middle" class="jlabel">挂箱 N</text></g>
+  <g id="JACK_ac1_I_LINE_A" data-jack="ac1.I_LINE_A"><circle cx="328" cy="156" r="5.2" class="jack"/><text x="328" y="175" text-anchor="middle" class="jlabel">I总+</text></g>
+  <g id="JACK_ac1_I_LINE_B" data-jack="ac1.I_LINE_B"><circle cx="394" cy="156" r="5.2" class="jack"/><text x="394" y="175" text-anchor="middle" class="jlabel">I总−</text></g>
+  <g id="JACK_ac1_I_TOT_A" data-jack="ac1.I_TOT_A"><circle cx="468" cy="156" r="5.2" class="jack"/><text x="468" y="175" text-anchor="middle" class="jlabel">Iw+</text></g>
+  <g id="JACK_ac1_I_TOT_B" data-jack="ac1.I_TOT_B"><circle cx="534" cy="156" r="5.2" class="jack"/><text x="534" y="175" text-anchor="middle" class="jlabel">Iw−</text></g>
+  <g id="JACK_ac1_LOAD_IN" data-jack="ac1.LOAD_IN"><circle cx="640" cy="156" r="5.2" class="jack"/><text x="640" y="145" text-anchor="middle" class="jlabel">负载端 U</text></g>
+  <g id="JACK_ac1_BALLAST_OUT" data-jack="ac1.BALLAST_OUT"><circle cx="640" cy="286" r="5.2" class="jack"/><text x="630" y="290" text-anchor="end" class="jlabel">中点 M</text></g>
+  <g id="JACK_ac1_LAMP_N" data-jack="ac1.LAMP_N"><circle cx="640" cy="426" r="5.2" class="jack"/><text x="640" y="445" text-anchor="middle" class="jlabel">灯管零线 N1</text></g>
+  <text x="114" y="266" text-anchor="start" class="comp-name">AC 220 V</text>
+  <text x="114" y="282" text-anchor="start" class="val">50 Hz</text>
+  <text x="606" y="224" text-anchor="end" class="comp-name">铁芯镇流器</text>
+  <text x="606" y="240" text-anchor="end" class="val">60 Ω / 1.65 H</text>
+  <text x="606" y="344" text-anchor="end" class="comp-name">日光灯管</text>
+  <text x="606" y="360" text-anchor="end" class="val">30 W / 240 Ω</text>
+  <text x="702" y="352" text-anchor="start" class="val">启辉器</text>
+  <text x="361" y="116" text-anchor="middle" class="meter-txt">A</text>
+  <text x="361" y="94" text-anchor="middle" class="probe-txt">测总电流 I</text>
+  <text x="501" y="116" text-anchor="middle" class="meter-txt">W</text>
+  <text x="501" y="94" text-anchor="middle" class="probe-txt">串功率表电流端</text>
+  <text x="852" y="233" text-anchor="middle" class="meter-txt">V</text>
+  <text x="870" y="233" text-anchor="start" class="probe-txt">测 U_L (镇流器)</text>
+  <text x="852" y="361" text-anchor="middle" class="meter-txt">V</text>
+  <text x="870" y="361" text-anchor="start" class="probe-txt">测 U_A (灯管)</text>
+  <text x="490" y="546" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

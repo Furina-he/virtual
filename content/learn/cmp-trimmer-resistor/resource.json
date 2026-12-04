@@ -13,6 +13,8 @@
     "预调电阻",
     "MD-16"
   ],
+  "photo": "learn/cmp-trimmer-resistor/photo.webp",
+  "photoCaption": "微调电阻（半可变电阻）实物外观（RM065（蓝白卧式） / 3362（密封式））",
   "model": "models/components/cmp-potentiometer.glb",
   "relatedModules": [
     "mod-app-smoke",

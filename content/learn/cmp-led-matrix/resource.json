@@ -12,7 +12,10 @@
     "动态显示",
     "多路复用"
   ],
+  "photo": "learn/cmp-led-matrix/photo.webp",
+  "photoCaption": "LED 点阵模块（8×8）实物外观（8×8（64 点，16 引脚））",
   "model": "models/components/cmp-segment7.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-dig-mux-bus",
     "mod-dig-ring"

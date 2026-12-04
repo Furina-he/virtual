@@ -14,7 +14,10 @@
     "电压控制",
     "MD-02"
   ],
+  "photo": "learn/cmp-jfet/photo.webp",
+  "photoCaption": "结型场效应管（JFET / 3DJ6）典型实物外观与封装形态",
   "model": "models/components/cmp-transistor-to92.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-analog-base"
   ],

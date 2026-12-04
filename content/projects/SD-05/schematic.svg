@@ -22,10 +22,12 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="880" height="480" fill="#ffffff"/>
   <text x="440" y="30" class="title">SD-05 4 位数值比较器（74LS85）功能与级联测试原理图</text>
   <text x="440" y="52" class="sub">全加器与数值比较器实验箱 · 操作数 A / B 旋钮可调（默认 A=5, B=3），配低位级联输入 I(A&gt;B)/I(A=B)/I(A&lt;B) 验证三态输出</text>
+  <rect x="16" y="62" width="848" height="384" rx="6" class="zone"/><text x="26" y="79" class="sec">全加器与数值比较器实验箱</text>
   <path class="pwr" d="M70 84 H810"/>
   <path class="gnd" d="M70 416 H810"/>
   <path class="gnd" d="M810 416 V426 M800 426 H820 M804 431 H816 M807.5 436 H812.5"/>

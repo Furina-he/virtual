@@ -232,13 +232,12 @@ function sampleCentripetalSpline(
   return { points, midIndex, perSpan }
 }
 
-function floorAt(pt: Point3, surface?: CordWorkSurface, clearance = 0.007): number {
-  const onTable =
-    surface && pt[0] >= surface.min[0] && pt[0] <= surface.max[0] && pt[2] >= surface.min[2] && pt[2] <= surface.max[2]
-  return onTable ? surface.max[1] + clearance : 0.008
+function floorAt(_pt: Point3, surface?: CordWorkSurface, clearance = 0.007): number {
+  return surface ? surface.max[1] + clearance : 0.008
 }
 
 function clampToWorkSurface(points: Point3[], surface?: CordWorkSurface): void {
+  if (!surface) return
   for (let i = 1; i < points.length - 1; i++) {
     const point = points[i]
     if (!point) continue
@@ -531,8 +530,8 @@ function scoreCandidatePath(
   for (let i = bodyStart; i <= bodyEnd; i++) {
     const pt = points[i] as Point3
     if (surface) {
-      if (pt[0] < surface.min[0] - 0.06 || pt[0] > surface.max[0] + 0.06) boundsPenalty += 0.3
-      if (pt[2] > surface.max[2] + 0.08) boundsPenalty += 0.25
+      if (pt[0] < surface.min[0] - 0.04 || pt[0] > surface.max[0] + 0.04) boundsPenalty += 0.35
+      if (pt[2] > surface.max[2] + 0.025) boundsPenalty += 0.45
     }
     if (pt[2] < -0.225) boundsPenalty += 0.6
   }
@@ -799,12 +798,18 @@ export function routePatchCord(input: RouteCordInput): RoutedCordPath {
   const endStub = add(input.endPoint, scale(nB, stubLen))
 
   // Layering depth in front of panel plane (+Z) prevents wires from fighting on one flat sheet.
+  // Near the desktop front edge, blend lift down C1-continuously (smoothstep) so dragging a desktop
+  // instrument 1 mm forward never snaps or jumps the cord midpoint backwards.
   const baseZ = Math.max(input.startExit[2], input.endExit[2], input.interveningMaxZ ?? Number.NEGATIVE_INFINITY)
+  const frontEdgeU = input.workSurface ? clamp((baseZ - (input.workSurface.max[2] - 0.15)) / 0.1, 0, 1) : 0
+  const frontEdgeBlend = frontEdgeU * frontEdgeU * (3 - 2 * frontEdgeU)
+  const farLift = 0.036 + (wireIndex % 5) * 0.006
+  const edgeLift = 0.016 + (wireIndex % 4) * 0.004
   const zLift = isShortJumper
     ? 0.018 + (wireIndex % 3) * 0.004
     : input.sameDevice
       ? 0.028 + (wireIndex % 4) * 0.005
-      : 0.036 + (wireIndex % 5) * 0.006
+      : farLift + (edgeLift - farLift) * frontEdgeBlend
   const clearZ = frontFacing ? baseZ + zLift : Math.max(input.startExit[2], input.endExit[2]) + 0.018
 
   // Adaptive vertical sag: short jumpers bow slightly forward instead of drooping 12 cm over labels.
@@ -904,6 +909,7 @@ export function routePatchCord(input: RouteCordInput): RoutedCordPath {
       sampled.points.length - 1 - sampled.perSpan,
     )
   }
+  clampToWorkSurface(sampled.points, input.workSurface)
 
   const midSample = sampled.points[sampled.midIndex] ?? baseMidControl
   return {
@@ -967,5 +973,10 @@ export function routeDraftCord(
   }
 
   enforceObstacleClearance(points, obstacles, surface, 1, points.length - 2)
+  clampToWorkSurface(points, surface)
+  if (surface) {
+    const last = points[points.length - 1]
+    if (last) last[1] = Math.max(floorAt(last, surface, 0.007), last[1])
+  }
   return points
 }

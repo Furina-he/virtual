@@ -32,6 +32,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="560" fill="#ffffff"/>
   <text x="490" y="28" class="title">MD-19 RC 文氏桥式正弦波振荡器电路原理图（±12 V，1.0 / 2.0 kHz）</text>
@@ -78,7 +79,7 @@
   <g id="JACK_oa1_OA_GND1" data-jack="oa1.OA_GND1"><circle cx="420" cy="462" r="5.2" class="jack-gnd"/><text x="420" y="480" text-anchor="middle" class="jlabel">公共地 1</text></g>
   <g id="JACK_oa1_OA_GND2" data-jack="oa1.OA_GND2"><circle cx="740" cy="462" r="5.2" class="jack-gnd"/><text x="740" y="480" text-anchor="middle" class="jlabel">公共地 2</text></g>
   <g id="JACK_oa1_WIEN_P" data-jack="oa1.WIEN_P"><circle cx="466" cy="234" r="5.2" class="jack"/><text x="456" y="238" text-anchor="end" class="jlabel">选频点 P</text></g>
-  <g id="JACK_oa1_WIEN_N" data-jack="oa1.WIEN_N"><circle cx="520" cy="294" r="5.2" class="jack"/><text x="530" y="298" text-anchor="start" class="jlabel">反馈点 N</text></g>
+  <g id="JACK_oa1_WIEN_N" data-jack="oa1.WIEN_N"><circle cx="520" cy="294" r="5.2" class="jack"/><text x="522" y="298" text-anchor="start" class="jlabel">反馈点 N</text></g>
   <g id="JACK_oa1_WIEN_OUT" data-jack="oa1.WIEN_OUT"><circle cx="862" cy="254" r="5.2" class="jack-pwr"/><text x="862" y="243" text-anchor="middle" class="jlabel">文氏桥输出 Uo</text></g>
   <text x="26" y="126" text-anchor="start" class="val">CH1=CH2=12V</text>
   <text x="28" y="184" text-anchor="start" class="probe-txt">串联共地</text>
@@ -89,12 +90,12 @@
   <text x="575.84" y="266" text-anchor="middle" class="val">LM324</text>
   <text x="638" y="122" text-anchor="middle" class="comp-name">R_s</text>
   <text x="638" y="154" text-anchor="middle" class="val">10 kΩ</text>
-  <text x="558" y="118" text-anchor="middle" class="comp-name">C_s (两档切换)</text>
-  <text x="558" y="158" text-anchor="middle" class="val">15.9 / 7.96 nF</text>
+  <text x="558" y="118" text-anchor="end" class="comp-name">C_s (两档切换)</text>
+  <text x="558" y="158" text-anchor="end" class="val">15.9 / 7.96 nF</text>
   <text x="403" y="339" text-anchor="end" class="comp-name">R_p</text>
   <text x="403" y="353" text-anchor="end" class="val">10 kΩ</text>
-  <text x="508" y="340" text-anchor="start" class="comp-name">C_p</text>
-  <text x="508" y="354" text-anchor="start" class="val">15.9/7.96n</text>
+  <text x="500" y="340" text-anchor="start" class="comp-name">C_p</text>
+  <text x="496" y="354" text-anchor="end" class="val">15.9/7.96n</text>
   <text x="286" y="304" text-anchor="middle" class="comp-name">f0 = 1 / (2πRC)</text>
   <text x="286" y="322" text-anchor="middle" class="val">1.0 kHz / 2.0 kHz</text>
   <text x="597" y="422" text-anchor="start" class="comp-name">R1</text>
@@ -105,6 +106,6 @@
   <text x="734" y="310" text-anchor="middle" class="comp-name">D1/D2 稳幅</text>
   <text x="734" y="394" text-anchor="middle" class="val">1N4148 ×2</text>
   <text x="916" y="196" text-anchor="middle" class="meter-txt">OSC</text>
-  <text x="916" y="216" text-anchor="middle" class="probe-txt">低失真正弦</text>
+  <text x="916" y="216" text-anchor="end" class="probe-txt">低失真正弦</text>
   <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

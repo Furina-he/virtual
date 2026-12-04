@@ -12,7 +12,10 @@
     "对比度调节",
     "字符显示"
   ],
+  "photo": "learn/cmp-lcd-display/photo.webp",
+  "photoCaption": "液晶显示屏（LCD1602）典型实物外观与封装形态",
   "model": "models/components/cmp-segment7.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-digital-logic"
   ],

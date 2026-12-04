@@ -12,7 +12,10 @@
     "贴片钽电容",
     "有极性电容"
   ],
+  "photo": "learn/cmp-tantalum-cap/photo.webp",
+  "photoCaption": "钽电解电容典型实物外观与封装形态",
   "model": "models/components/cmp-capacitor-electrolytic.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-power-reg",
     "mod-app-hearing-aid"

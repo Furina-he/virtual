@@ -1,65 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
   <title id="title">DG-06 最大功率传输条件研究原理图</title>
-  <desc id="desc">CH1 10 V 直流电源串联可选内阻 R0（100 Ω）与电流插座 IM，驱动可变负载电阻箱 Rbox；电压表测负载端电压 U_L，毫安表测负载电流 I_L。</desc>
+  <desc id="desc">CH1 10 V 直流电源串联可选内阻 R0（100 Ω）与电流插座 IM 驱动可变负载电阻箱 Rbox；当 RL = R0 时负载获得最大功率 Pmax = Us²/(4R0)。</desc>
   <style>
-    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 15px; }
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
     .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .meter { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5 4; }
-    .box { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
     .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
-    .small { font-size: 13px; fill: #52525b; }
-    .center { text-anchor: middle; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
   </style>
-  <rect width="760" height="440" fill="#ffffff"/>
-  <text x="380" y="34" class="center" style="font-size: 20px; font-weight: 600">DG-06 含内阻电源外特性与最大功率传输研究</text>
-  <text x="380" y="58" class="center small">电路基础元件箱 · E = 10 V · R0 = 100 Ω · RL = Rbox (20 ~ 400 Ω)</text>
-
-  <g class="wire">
-    <path d="M110 120 H205 M275 120 H355 M395 120 H495 V170 M495 250 V320 H110 V260 M110 180 V120"/>
-    <path d="M355 120 H395" stroke-dasharray="3 3"/>
-    <path d="M476 238 L516 182"/>
-    <path d="M510 184 L516 182 L515 189"/>
-  </g>
-  <g class="meter">
-    <path d="M495 150 H630 V190 M630 230 V270 H495"/>
-  </g>
-
-  <circle cx="110" cy="220" r="28" class="box"/>
-  <text x="110" y="214" class="center">+</text>
-  <text x="110" y="238" class="center">−</text>
-  <text x="56" y="216" class="center">CH1</text>
-  <text x="56" y="236" class="center small">10 V</text>
-
-  <rect x="205" y="110" width="70" height="20" class="box"/>
-  <text x="240" y="98" class="center">R0 · 100 Ω</text>
-
-  <rect x="485" y="170" width="20" height="80" class="box"/>
-  <text x="444" y="212" class="center">Rbox</text>
-  <text x="444" y="232" class="center small">可变负载</text>
-
-  <circle cx="630" cy="210" r="22" class="box" style="stroke: #2563eb"/>
-  <text x="630" y="216" class="center" style="fill: #2563eb; font-weight: 600">V</text>
-  <text x="630" y="254" class="center small">测负载电压 U_L</text>
-
-  <circle id="JACK_CH1P" data-jack="ins-dc-power.CH1P" cx="110" cy="155" r="4.5" class="jack"/>
-  <circle id="JACK_CH1N" data-jack="ins-dc-power.CH1N" cx="110" cy="285" r="4.5" class="jack"/>
-  <circle id="JACK_R0_1" data-jack="comp1.R0_1" cx="185" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_R0_2" data-jack="comp1.R0_2" cx="295" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_IM_IN" data-jack="comp1.IM_IN" cx="333" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_IM_A" data-jack="comp1.IM_A" cx="355" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_IM_B" data-jack="comp1.IM_B" cx="395" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_IM_OUT" data-jack="comp1.IM_OUT" cx="417" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_RBOX_1" data-jack="comp1.RBOX_1" cx="495" cy="150" r="4.5" class="jack"/>
-  <circle id="JACK_RBOX_2" data-jack="comp1.RBOX_2" cx="495" cy="270" r="4.5" class="jack"/>
-
-  <text x="138" y="159" class="small">CH1+</text>
-  <text x="138" y="289" class="small">CH1−</text>
-  <text x="185" y="144" class="center small">R01</text>
-  <text x="295" y="144" class="center small">R02</text>
-  <text x="375" y="144" class="center small">I+ / I−</text>
-  <text x="524" y="146" class="small">Rbox1</text>
-  <text x="524" y="284" class="small">Rbox2</text>
-
-  <text x="380" y="376" class="center small">最大功率匹配点：RL = R0 = 100 Ω 时，U_L ≈ 4.98 V、I_L ≈ 49.8 mA、P_max ≈ 0.248 W。</text>
-  <text x="380" y="402" class="center small">本项目自绘离线原理图 · 悬停或点击插孔与 3D 台面双向联动</text>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">DG-06 最大功率传输条件研究原理图</text>
+  <text x="490" y="48" class="sub">直流稳压电源 CH1 (10 V) · 电源内阻 R0 (100 Ω) · 电流插座 IM · 十进制负载电阻箱 Rbox（调节 RL 测最大功率）</text>
+  <rect x="24" y="66" width="174" height="424" rx="6" class="zone-src"/><text x="34" y="84" class="sec">直流稳压电源</text>
+  <rect x="216" y="66" width="740" height="424" rx="6" class="zone"/><text x="226" y="84" class="sec">电路基础元件箱</text>
+  <path class="pwr" d="M90 250 V160 H164"/>
+  <path class="gnd" d="M90 290 V420 H164"/>
+  <path class="ext" d="M164 160 H256"/>
+  <path class="ext" d="M392 160 H448"/>
+  <path class="ext" d="M638 160 H736 V200"/>
+  <path class="ext" d="M164 420 H736 V374"/>
+  <path class="wire" d="M256 160 H300 M348 160 H392"/>
+  <path class="wire" d="M448 160 H508 M578 160 H638"/>
+  <path class="probe" d="M508 160 V114 H530 M556 114 H578 V160"/>
+  <path class="wire" d="M736 200 V260 M736 314 V374"/>
+  <path class="probe" d="M736 200 H834 V274 M834 300 V374 H736"/>
+  <circle cx="90" cy="270" r="20" class="comp"/><text x="90" y="266" text-anchor="middle" class="comp-name">+</text><text x="90" y="283" text-anchor="middle" class="comp-name">−</text>
+  <rect x="300" y="152" width="48" height="16" class="comp"/>
+  <path class="wire" stroke-dasharray="3 3" d="M508 160 H578"/>
+  <circle cx="543" cy="114" r="13" class="meter"/>
+  <rect x="728" y="260" width="16" height="54" class="comp"/>
+  <path class="wire" d="M721 303 L751 271"/><polygon points="751,271 743,273 748,279" class="node"/>
+  <circle cx="834" cy="287" r="13" class="meter"/>
+  <circle cx="736" cy="200" r="3.2" class="node"/>
+  <circle cx="736" cy="374" r="3.2" class="node"/>
+  <g id="JACK_ins_dc_power_CH1P" data-jack="ins-dc-power.CH1P"><circle cx="164" cy="160" r="5.2" class="jack-pwr"/><text x="164" y="149" text-anchor="middle" class="jlabel">CH1+</text></g>
+  <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="164" cy="420" r="5.2" class="jack-gnd"/><text x="164" y="439" text-anchor="middle" class="jlabel">CH1−</text></g>
+  <g id="JACK_comp1_R0_1" data-jack="comp1.R0_1"><circle cx="256" cy="160" r="5.2" class="jack"/><text x="256" y="179" text-anchor="middle" class="jlabel">R0 左</text></g>
+  <g id="JACK_comp1_R0_2" data-jack="comp1.R0_2"><circle cx="392" cy="160" r="5.2" class="jack"/><text x="392" y="179" text-anchor="middle" class="jlabel">R0 右</text></g>
+  <g id="JACK_comp1_IM_IN" data-jack="comp1.IM_IN"><circle cx="448" cy="160" r="5.2" class="jack"/><text x="448" y="149" text-anchor="middle" class="jlabel">IM 入口</text></g>
+  <g id="JACK_comp1_IM_A" data-jack="comp1.IM_A"><circle cx="508" cy="160" r="5.2" class="jack"/><text x="508" y="179" text-anchor="middle" class="jlabel">I+</text></g>
+  <g id="JACK_comp1_IM_B" data-jack="comp1.IM_B"><circle cx="578" cy="160" r="5.2" class="jack"/><text x="578" y="179" text-anchor="middle" class="jlabel">I−</text></g>
+  <g id="JACK_comp1_IM_OUT" data-jack="comp1.IM_OUT"><circle cx="638" cy="160" r="5.2" class="jack"/><text x="638" y="149" text-anchor="middle" class="jlabel">IM 出口</text></g>
+  <g id="JACK_comp1_RBOX_1" data-jack="comp1.RBOX_1"><circle cx="736" cy="200" r="5.2" class="jack"/><text x="728" y="191" text-anchor="end" class="jlabel">Rbox 左</text></g>
+  <g id="JACK_comp1_RBOX_2" data-jack="comp1.RBOX_2"><circle cx="736" cy="374" r="5.2" class="jack"/><text x="728" y="391" text-anchor="end" class="jlabel">Rbox 右</text></g>
+  <text x="120" y="266" text-anchor="start" class="comp-name">CH1</text>
+  <text x="120" y="282" text-anchor="start" class="val">10.0 V</text>
+  <text x="324" y="140" text-anchor="middle" class="comp-name">内阻 R0</text>
+  <text x="324" y="186" text-anchor="middle" class="val">100 Ω (可切档)</text>
+  <text x="543" y="118" text-anchor="middle" class="meter-txt">mA</text>
+  <text x="543" y="96" text-anchor="middle" class="probe-txt">测负载电流 I_L</text>
+  <text x="704" y="282" text-anchor="end" class="comp-name">电阻箱 RL</text>
+  <text x="704" y="298" text-anchor="end" class="val">20~500 Ω</text>
+  <text x="834" y="291" text-anchor="middle" class="meter-txt">V</text>
+  <text x="852" y="291" text-anchor="start" class="probe-txt">测负载电压 U_L</text>
+  <text x="490" y="466" text-anchor="middle" class="val">最大功率条件：RL = R0 = 100 Ω 时，Pmax = U_L · I_L = 0.25 W</text>
+  <text x="490" y="546" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

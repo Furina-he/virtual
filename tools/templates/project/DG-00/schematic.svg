@@ -10,11 +10,16 @@
     .ext-jack { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; cursor: pointer; }
     .small { font-size: 12px; fill: dimgray; }
     .ext-label { font-size: 12px; fill: #1d4ed8; font-weight: 600; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
     .center { text-anchor: middle; }
   </style>
   <rect width="800" height="480" fill="white"/>
   <text x="400" y="36" class="center" style="font-size: 20px; font-weight: 600">DG-00 实训项目标准原理图模板</text>
   <text x="400" y="60" class="center small">按实际电路替换元器件与插孔映射（蓝色虚线表示外接电源/信号源导线）</text>
+  <rect x="12" y="76" width="84" height="360" rx="6" class="zone-src"/><text x="20" y="94" class="sec">电源区</text>
+  <rect x="112" y="76" width="668" height="360" rx="6" class="zone"/><text x="122" y="94" class="sec">实验挂箱区</text>
 
   <g class="ext">
     <path d="M56 160 H133 M56 360 H133"/>

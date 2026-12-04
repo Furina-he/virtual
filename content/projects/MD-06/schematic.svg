@@ -32,6 +32,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="560" fill="#ffffff"/>
   <text x="490" y="28" class="title">MD-06 场效应管（2N7000）闭环恒流锂电池充电器原理图（+12 V）</text>
@@ -85,11 +86,11 @@
   <g id="JACK_chg1_BAT_N" data-jack="chg1.BAT_N"><circle cx="350" cy="266" r="5.2" class="jack"/><text x="340" y="270" text-anchor="end" class="jlabel">电池负极 B−</text></g>
   <g id="JACK_chg1_MOS_G" data-jack="chg1.MOS_G"><circle cx="534" cy="298" r="5.2" class="jack"/><text x="534" y="287" text-anchor="middle" class="jlabel">栅极 G</text></g>
   <g id="JACK_chg1_MOS_D" data-jack="chg1.MOS_D"><circle cx="586" cy="242" r="5.2" class="jack"/><text x="596" y="246" text-anchor="start" class="jlabel">漏极 D</text></g>
-  <g id="JACK_chg1_MOS_S" data-jack="chg1.MOS_S"><circle cx="586" cy="348" r="5.2" class="jack"/><text x="596" y="352" text-anchor="start" class="jlabel">取样端 S</text></g>
+  <g id="JACK_chg1_MOS_S" data-jack="chg1.MOS_S"><circle cx="586" cy="348" r="5.2" class="jack"/><text x="596" y="338" text-anchor="start" class="jlabel">取样端 S</text></g>
   <g id="JACK_chg1_LED_K" data-jack="chg1.LED_K"><circle cx="780" cy="266" r="5.2" class="jack"/><text x="790" y="270" text-anchor="start" class="jlabel">指示灯阴极</text></g>
   <text x="70" y="281" text-anchor="middle" class="comp-name">DC</text>
-  <text x="70" y="310" text-anchor="middle" class="comp-name">CH1 +12 V</text>
-  <text x="70" y="324" text-anchor="middle" class="val">直流稳压</text>
+  <text x="70" y="310" text-anchor="start" class="comp-name">CH1 +12 V</text>
+  <text x="70" y="324" text-anchor="start" class="val">直流稳压</text>
   <text x="281" y="146" text-anchor="middle" class="meter-txt">mA</text>
   <text x="281" y="166" text-anchor="middle" class="probe-txt">测充电流</text>
   <text x="331" y="190" text-anchor="end" class="pin">+</text>
@@ -103,9 +104,9 @@
   <text x="600" y="305" text-anchor="start" class="val">2N7000</text>
   <text x="601" y="390" text-anchor="start" class="comp-name">取样电阻 Rs</text>
   <text x="601" y="405" text-anchor="start" class="val">13.6 / 6.8 / 3.4 Ω</text>
-  <text x="474" y="380" text-anchor="end" class="comp-name">Q_lim</text>
+  <text x="474" y="380" text-anchor="middle" class="comp-name">Q_lim</text>
   <text x="474" y="394" text-anchor="end" class="val">S9013</text>
-  <text x="496" y="434" text-anchor="middle" class="val">I_chg ≈ Vbe / Rs (50/100/200mA)</text>
+  <text x="496" y="434" text-anchor="end" class="val">I_chg ≈ Vbe / Rs (50/100/200mA)</text>
   <text x="793" y="160" text-anchor="start" class="comp-name">R_led</text>
   <text x="793" y="174" text-anchor="start" class="val">680 Ω</text>
   <text x="794" y="223" text-anchor="start" class="comp-name">充电灯</text>

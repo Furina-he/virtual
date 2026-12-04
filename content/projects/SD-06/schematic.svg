@@ -32,6 +32,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="560" fill="#ffffff"/>
   <text x="490" y="28" class="title">SD-06 CD4511 七段码锁存 / 译码 / 驱动器与共阴极数码管原理图（+5 V）</text>
@@ -123,10 +124,10 @@
   <g id="JACK_dg1_K5" data-jack="dg1.K5"><circle cx="248" cy="378" r="5.2" class="jack"/><text x="248" y="367" text-anchor="middle" class="jlabel"></text></g>
   <g id="JACK_dg1_CD_BI" data-jack="dg1.CD_BI"><circle cx="364" cy="378" r="5.2" class="jack"/><text x="364" y="367" text-anchor="middle" class="jlabel">消隐 /BI</text></g>
   <g id="JACK_dg1_CD_LE" data-jack="dg1.CD_LE"><circle cx="364" cy="422" r="5.2" class="jack"/><text x="356" y="412" text-anchor="end" class="jlabel">锁存 LE (接 GND 直通)</text></g>
-  <g id="JACK_dg1_CD_SEGA" data-jack="dg1.CD_SEGA"><circle cx="716" cy="162" r="5.2" class="jack-pwr"/><text x="716" y="151" text-anchor="middle" class="jlabel">a 段测点</text></g>
+  <g id="JACK_dg1_CD_SEGA" data-jack="dg1.CD_SEGA"><circle cx="716" cy="162" r="5.2" class="jack-pwr"/><text x="716" y="137" text-anchor="end" class="jlabel">a 段测点</text></g>
   <text x="64" y="281" text-anchor="middle" class="comp-name">+5V</text>
-  <text x="64" y="310" text-anchor="middle" class="comp-name">固定 +5 V</text>
-  <text x="64" y="324" text-anchor="middle" class="val">CMOS 供电</text>
+  <text x="64" y="310" text-anchor="start" class="comp-name">固定 +5 V</text>
+  <text x="64" y="324" text-anchor="start" class="val">CMOS 供电</text>
   <text x="192" y="162" text-anchor="middle" class="comp-name">K0 (1)</text>
   <text x="426" y="154" text-anchor="end" class="pin">7</text>
   <text x="192" y="206" text-anchor="middle" class="comp-name">K1 (2)</text>

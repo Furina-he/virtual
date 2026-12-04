@@ -15,6 +15,8 @@
     "MD-12",
     "SD-22"
   ],
+  "photo": "learn/cmp-speaker/photo.webp",
+  "photoCaption": "电动式扬声器（喇叭）典型实物外观与封装形态",
   "model": "models/components/cmp-speaker.glb",
   "relatedModules": [
     "mod-analog-otl",

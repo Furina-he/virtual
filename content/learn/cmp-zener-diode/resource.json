@@ -14,6 +14,8 @@
     "DG-02",
     "MD-01"
   ],
+  "photo": "learn/cmp-zener-diode/photo.webp",
+  "photoCaption": "稳压二极管（齐纳二极管）典型实物外观与封装形态",
   "model": "models/components/cmp-diode.glb",
   "relatedModules": [
     "mod-dc-components",

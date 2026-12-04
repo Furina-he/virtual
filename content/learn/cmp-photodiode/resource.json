@@ -12,7 +12,10 @@
     "光电流",
     "光电检测"
   ],
+  "photo": "learn/cmp-photodiode/photo.webp",
+  "photoCaption": "光电二极管典型实物外观与封装形态",
   "model": "models/components/cmp-led.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-motor-speed",
     "mod-app-street-light"

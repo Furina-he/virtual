@@ -12,7 +12,10 @@
     "WXD3",
     "微调校准"
   ],
+  "photo": "learn/cmp-multiturn-potentiometer/photo.webp",
+  "photoCaption": "多圈精密电位器典型实物外观与封装形态",
   "model": "models/components/cmp-potentiometer.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-dc-components",
     "mod-opamp",

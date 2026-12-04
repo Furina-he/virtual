@@ -12,6 +12,8 @@
     "VCO",
     "电子调谐"
   ],
+  "photo": "learn/cmp-varactor-diode/photo.webp",
+  "photoCaption": "变容二极管典型实物外观与封装形态",
   "model": "models/components/cmp-diode.glb",
   "relatedModules": [
     "mod-rlc-transient"

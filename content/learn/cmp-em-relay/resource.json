@@ -13,6 +13,8 @@
     "续流二极管",
     "SD-17"
   ],
+  "photo": "learn/cmp-em-relay/photo.webp",
+  "photoCaption": "电磁继电器（5 V SPST/SPDT）实物外观（5 V 线圈（约 70~125 Ω / 40~70 mA））",
   "model": "models/components/cmp-relay.glb",
   "relatedModules": [
     "mod-app-street-light"

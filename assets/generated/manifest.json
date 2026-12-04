@@ -1575,10 +1575,10 @@
     {
       "id": "cmp-resistor",
       "model": "content/models/components/cmp-resistor.glb",
-      "bytes": 42972,
-      "sha256": "fb0cae433260f7e9aaa731b1175593a1c73169e444deacab7321eaa828ce2e91",
-      "triangles": 304,
-      "drawCalls": 2,
+      "bytes": 74380,
+      "sha256": "35862700d7d50e29a2f877a3b8832de04e70311edbf487f9d3a2e2667007b7df",
+      "triangles": 520,
+      "drawCalls": 4,
       "bounds": {
         "min": [
           -0.012000000104308128,
@@ -1597,10 +1597,10 @@
     {
       "id": "cmp-diode",
       "model": "content/models/components/cmp-diode.glb",
-      "bytes": 23968,
-      "sha256": "63f96bd68acf0883c5cea7d327e71777db7ac81225b57ad4cde8150f64e81294",
-      "triangles": 160,
-      "drawCalls": 2,
+      "bytes": 33376,
+      "sha256": "bdaffa4855254f831f656e545716d9085dfd6ff0d307e16ed0c74aca92175eaa",
+      "triangles": 200,
+      "drawCalls": 5,
       "bounds": {
         "min": [
           -0.012000000104308128,
@@ -1619,10 +1619,10 @@
     {
       "id": "cmp-capacitor-ceramic",
       "model": "content/models/components/cmp-capacitor-ceramic.glb",
-      "bytes": 33484,
-      "sha256": "6b7cffe65980a44a504bdeb70b573688b8a7628700ae60b799d089c51edc0661",
-      "triangles": 232,
-      "drawCalls": 2,
+      "bytes": 55328,
+      "sha256": "e06013527d98cbd04efd373857ef99c706e18a9040af333afc0bb6afaf32f8f4",
+      "triangles": 376,
+      "drawCalls": 4,
       "bounds": {
         "min": [
           -0.0035000001080334187,
@@ -1631,7 +1631,7 @@
         ],
         "max": [
           0.0035000001080334187,
-          0.013000000268220901,
+          0.012999999336898327,
           0.001500000013038516
         ]
       },
@@ -1641,10 +1641,10 @@
     {
       "id": "cmp-capacitor-electrolytic",
       "model": "content/models/components/cmp-capacitor-electrolytic.glb",
-      "bytes": 35084,
-      "sha256": "7706f0f5d78c899c29e7979dce6b4466c42cd44d5b16825c94603acebea24fb0",
-      "triangles": 244,
-      "drawCalls": 2,
+      "bytes": 57752,
+      "sha256": "0b377ddcd536b1ca48150dd381be991d503bf20cef832b9c36b493de230abbf9",
+      "triangles": 364,
+      "drawCalls": 7,
       "bounds": {
         "min": [
           -0.004000000189989805,
@@ -1653,7 +1653,7 @@
         ],
         "max": [
           0.004000000189989805,
-          0.016999999061226845,
+          0.017000000923871994,
           0.004000000189989805
         ]
       },
@@ -1663,10 +1663,10 @@
     {
       "id": "cmp-led",
       "model": "content/models/components/cmp-led.glb",
-      "bytes": 41392,
-      "sha256": "1b4546f1342f2ad634c8646efbfebef0aab5e8d2aed9278e81f1699eb93415d3",
-      "triangles": 292,
-      "drawCalls": 2,
+      "bytes": 47388,
+      "sha256": "c5a9975ff299add7460bf1a09e37de5ad417e73dd2945b627ca0153c28d6d26f",
+      "triangles": 316,
+      "drawCalls": 4,
       "bounds": {
         "min": [
           -0.002899999963119626,
@@ -1685,10 +1685,10 @@
     {
       "id": "cmp-transistor-to92",
       "model": "content/models/components/cmp-transistor-to92.glb",
-      "bytes": 20892,
-      "sha256": "b345c7b1d6f22d941be3c5ddcdc964fc18205dd54f6e0b2e80f60e3e70528794",
-      "triangles": 136,
-      "drawCalls": 2,
+      "bytes": 26144,
+      "sha256": "813cd1c93028adadd3a2f907ad356f84fd102dbf9233792e18923cf51ce07d4d",
+      "triangles": 164,
+      "drawCalls": 3,
       "bounds": {
         "min": [
           -0.0024999999441206455,
@@ -1707,10 +1707,10 @@
     {
       "id": "cmp-potentiometer",
       "model": "content/models/components/cmp-potentiometer.glb",
-      "bytes": 37704,
-      "sha256": "301188b5c406d206bfaac6851f715368e74babfd52937421451be6dcdefe72de",
-      "triangles": 264,
-      "drawCalls": 2,
+      "bytes": 45048,
+      "sha256": "0f425ba85a07f749376084acd96177d048bc26590244acf602701411e5b8ec61",
+      "triangles": 268,
+      "drawCalls": 7,
       "bounds": {
         "min": [
           -0.008500000461935997,
@@ -1729,10 +1729,10 @@
     {
       "id": "cmp-switch",
       "model": "content/models/components/cmp-switch.glb",
-      "bytes": 44108,
-      "sha256": "efa7289bc23ed4aa0633041a58a8539ccda8bab3f03e11a86fa70dac889f7cf6",
-      "triangles": 312,
-      "drawCalls": 2,
+      "bytes": 48920,
+      "sha256": "a1b0114a95530ac5df2b28544aa67a97bd5c0a1b6ebda930c320f3678a8717ea",
+      "triangles": 316,
+      "drawCalls": 5,
       "bounds": {
         "min": [
           -0.006500000134110451,
@@ -1751,10 +1751,10 @@
     {
       "id": "cmp-dip8",
       "model": "content/models/components/cmp-dip8.glb",
-      "bytes": 85272,
-      "sha256": "68280bb599331259cfba6a3ce0e9720b4064eb43a1f1236b32f4dfda004e2363",
-      "triangles": 624,
-      "drawCalls": 2,
+      "bytes": 46172,
+      "sha256": "ae9f4e326df6d8d6019c4375f8b10a4d71516a65cb3989903afc390035b6f82f",
+      "triangles": 316,
+      "drawCalls": 3,
       "bounds": {
         "min": [
           -0.005499999970197678,
@@ -1773,9 +1773,9 @@
     {
       "id": "cmp-banana-jack",
       "model": "content/models/components/cmp-banana-jack.glb",
-      "bytes": 68344,
-      "sha256": "6f70186655d35a287b3887b01a80ff5b433a382eef74b9d231adf1803800715c",
-      "triangles": 496,
+      "bytes": 59924,
+      "sha256": "8220d376e2a115612f819ce746e96d55b9d53c3f7eab907ab3cefe7a9c50b7a7",
+      "triangles": 430,
       "drawCalls": 2,
       "bounds": {
         "min": [
@@ -12539,10 +12539,10 @@
     {
       "id": "cmp-dip14",
       "model": "content/models/components/cmp-dip14.glb",
-      "bytes": 135976,
-      "sha256": "5ba2a88697a30e87d6b032accabf4cca8aa14c3d3959a4519dc3bb42ac5ef053",
-      "triangles": 1008,
-      "drawCalls": 2,
+      "bytes": 65200,
+      "sha256": "11871b307c41e4daa089b34023eaa05ad2e700530ceb7d5129d410a6bfdb1dc4",
+      "triangles": 460,
+      "drawCalls": 3,
       "bounds": {
         "min": [
           -0.009600000455975533,
@@ -12561,10 +12561,10 @@
     {
       "id": "cmp-dip16",
       "model": "content/models/components/cmp-dip16.glb",
-      "bytes": 152868,
-      "sha256": "0524fdf974b499a7b0dbf2b18b7da386e0e8aff7d11b7f405e3a120cd6ba8fb7",
-      "triangles": 1136,
-      "drawCalls": 2,
+      "bytes": 71536,
+      "sha256": "20edcf2dc2188c1f810c57120cddb7a88c07e1c9f88ccf2a1aa9e563fb67e7e5",
+      "triangles": 508,
+      "drawCalls": 3,
       "bounds": {
         "min": [
           -0.01080000028014183,
@@ -12583,20 +12583,20 @@
     {
       "id": "cmp-to220",
       "model": "content/models/components/cmp-to220.glb",
-      "bytes": 17108,
-      "sha256": "16af54ee1fd253435068793057d975b4d3bec8bb17ef52e47d2746c8a694bdf0",
-      "triangles": 108,
-      "drawCalls": 2,
+      "bytes": 21812,
+      "sha256": "08b8a1aa49d3e28672445575b274646cbaf10989f370cfaf7cc7f5f48be2caff",
+      "triangles": 112,
+      "drawCalls": 5,
       "bounds": {
         "min": [
           -0.005100000184029341,
           0,
-          -0.002300000051036477
+          -0.0022999998182058334
         ],
         "max": [
           0.005100000184029341,
           0.02850000001490116,
-          0.002300000051036477
+          0.0022999998182058334
         ]
       },
       "anchors": [],
@@ -12605,10 +12605,10 @@
     {
       "id": "cmp-inductor",
       "model": "content/models/components/cmp-inductor.glb",
-      "bytes": 56704,
-      "sha256": "b93a81825311872fcb75ba59bd4e1acb931a987d72769e44ef8275e7b1b3bf31",
-      "triangles": 408,
-      "drawCalls": 2,
+      "bytes": 65908,
+      "sha256": "7d25fc8a3eaad76f1655530531e49ff4a23dac1362056194de3953d61fb139ea",
+      "triangles": 456,
+      "drawCalls": 4,
       "bounds": {
         "min": [
           -0.006000000052154064,
@@ -12627,10 +12627,10 @@
     {
       "id": "cmp-transformer",
       "model": "content/models/components/cmp-transformer.glb",
-      "bytes": 17096,
-      "sha256": "5e13fef43066e8643e3fed40f8036322d8fd7c130957e2df470271d437fa9d02",
-      "triangles": 108,
-      "drawCalls": 2,
+      "bytes": 44268,
+      "sha256": "6f4aa2eff12ceaae36d6ca8abee9bb8ddd55c561430713597bc38d06efad60b3",
+      "triangles": 252,
+      "drawCalls": 8,
       "bounds": {
         "min": [
           -0.023000000044703484,
@@ -12649,10 +12649,10 @@
     {
       "id": "cmp-relay",
       "model": "content/models/components/cmp-relay.glb",
-      "bytes": 24544,
-      "sha256": "8d58014bb0f8370bfdb741072fa0f2f07510b98ff9eec1ee7182f910a72f337f",
-      "triangles": 164,
-      "drawCalls": 2,
+      "bytes": 46716,
+      "sha256": "c49387a109107e18199883a83ca38a8c51e8f29c41b668bc116d2c05fcd40949",
+      "triangles": 300,
+      "drawCalls": 5,
       "bounds": {
         "min": [
           -0.009499999694526196,
@@ -12671,10 +12671,10 @@
     {
       "id": "cmp-segment7",
       "model": "content/models/components/cmp-segment7.glb",
-      "bytes": 65696,
-      "sha256": "a31cd44439ef7ef4c7fc24d7786bcb33a04775e96e9203b2047e61f39c0c36dd",
-      "triangles": 476,
-      "drawCalls": 2,
+      "bytes": 66420,
+      "sha256": "ee9fef99ea228d8d6bbc011caeed2c5d8581ff9ab61f56633309bdf2852f167d",
+      "triangles": 460,
+      "drawCalls": 4,
       "bounds": {
         "min": [
           -0.006300000008195639,
@@ -12693,10 +12693,10 @@
     {
       "id": "cmp-speaker",
       "model": "content/models/components/cmp-speaker.glb",
-      "bytes": 37700,
-      "sha256": "eb2bb8aa2c7cd101a5fcd1b890f86683a117de7d7cf98cf66509bbbaf36e1567",
-      "triangles": 264,
-      "drawCalls": 2,
+      "bytes": 52544,
+      "sha256": "09cd9bfbeaaa30ec508d6a311688f551f8d74bea06ef376c30b3bc0041d441cb",
+      "triangles": 344,
+      "drawCalls": 5,
       "bounds": {
         "min": [
           -0.01899999938905239,
@@ -12715,10 +12715,10 @@
     {
       "id": "cmp-motor",
       "model": "content/models/components/cmp-motor.glb",
-      "bytes": 34520,
-      "sha256": "28c626a2d9f892166210e20b09436042eebc9744e0be5522119e0ae33e6815bf",
-      "triangles": 240,
-      "drawCalls": 2,
+      "bytes": 43028,
+      "sha256": "7f2ad3f4d729dd632d559737920f3970eddf91d75d24bb59af726fbae323c7bd",
+      "triangles": 272,
+      "drawCalls": 5,
       "bounds": {
         "min": [
           -0.017999999225139618,
@@ -12737,10 +12737,10 @@
     {
       "id": "cmp-crystal",
       "model": "content/models/components/cmp-crystal.glb",
-      "bytes": 23912,
-      "sha256": "83a0a24d1e0345d716238ecad0e06e8b671d86739b90e7f4a2b30f750d37e979",
-      "triangles": 168,
-      "drawCalls": 1,
+      "bytes": 39636,
+      "sha256": "ed51c456bf126ea6f03e021bebbab18992feed566dde753339a15864e28edb29",
+      "triangles": 256,
+      "drawCalls": 4,
       "bounds": {
         "min": [
           -0.005900000222027302,
@@ -12759,8 +12759,8 @@
     {
       "id": "tool-screwdriver",
       "model": "content/models/tools/tool-screwdriver.glb",
-      "bytes": 22384,
-      "sha256": "fc83f3cffbaeb69252793ed8a8bb511365de3b920a3dc1376dd42df859a817af",
+      "bytes": 22596,
+      "sha256": "28d4b80e9158da848ce9eab1f9d88b89766ccacb81fab8b6206a443e0f6ab055",
       "triangles": 148,
       "drawCalls": 2,
       "bounds": {
@@ -12781,10 +12781,10 @@
     {
       "id": "tool-soldering-iron",
       "model": "content/models/tools/tool-soldering-iron.glb",
-      "bytes": 26080,
-      "sha256": "661ff7462c81fd53b14d85fc841829024e272a914c724e0ecfd12f07f122d868",
+      "bytes": 27636,
+      "sha256": "9a650cc578ef583a4d313d5da0c0e625bf29fa241be6a475d3d07d75ce2a8e17",
       "triangles": 176,
-      "drawCalls": 2,
+      "drawCalls": 3,
       "bounds": {
         "min": [
           -0.010999999940395355,
@@ -12803,10 +12803,10 @@
     {
       "id": "tool-wire-stripper",
       "model": "content/models/tools/tool-wire-stripper.glb",
-      "bytes": 36788,
-      "sha256": "a0eee9df5d78bce180ad21ac76abe17162cbb16e3718a170f8ef97b40cf5d551",
+      "bytes": 38332,
+      "sha256": "e8b938efb604ec9e3d2c62e1f0ef2e6f1535822a3b89761f32f07542638007a6",
       "triangles": 256,
-      "drawCalls": 2,
+      "drawCalls": 3,
       "bounds": {
         "min": [
           -0.027000000700354576,
@@ -12825,10 +12825,10 @@
     {
       "id": "tool-test-pencil",
       "model": "content/models/tools/tool-test-pencil.glb",
-      "bytes": 23968,
-      "sha256": "052d34cddd5e653ea8a1da4eac468874528b11dbf4b8f89176459d67820b2fff",
+      "bytes": 26868,
+      "sha256": "a20bccfc77b2f94e3c047d4a46b170076443cef2bd2e06d80dd8c02cc3c05f39",
       "triangles": 160,
-      "drawCalls": 2,
+      "drawCalls": 4,
       "bounds": {
         "min": [
           -0.00800000037997961,

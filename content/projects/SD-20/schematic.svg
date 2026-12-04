@@ -22,6 +22,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="480" fill="#ffffff"/>
   <text x="490" y="30" class="title">SD-20 石英晶体秒脉冲信号发生器（32.768 kHz + CD4060 + 74LS74）原理图</text>
@@ -70,7 +71,7 @@
   <g id="JACK_sec1_C4060_Q12" data-jack="sec1.C4060_Q12"><circle cx="585" cy="240" r="5" class="jack"/><text x="585" y="229" text-anchor="middle" class="jlabel">Q12 (8 Hz)</text></g>
   <g id="JACK_sec1_C4060_Q14" data-jack="sec1.C4060_Q14"><circle cx="585" cy="330" r="5" class="jack"/><text x="585" y="319" text-anchor="middle" class="jlabel">Q14 (2 Hz)</text></g>
   <g id="JACK_sec1_FF_D" data-jack="sec1.FF_D"><circle cx="648" cy="235" r="5" class="jack"/><text x="648" y="224" text-anchor="middle" class="jlabel">74 数据 D</text></g>
-  <g id="JACK_sec1_FF_CP" data-jack="sec1.FF_CP"><circle cx="648" cy="315" r="5" class="jack"/><text x="648" y="331" text-anchor="middle" class="jlabel">74 时钟 CP</text></g>
+  <g id="JACK_sec1_FF_CP" data-jack="sec1.FF_CP"><circle cx="648" cy="315" r="5" class="jack"/><text x="664" y="345" text-anchor="middle" class="jlabel">74 时钟 CP</text></g>
   <g id="JACK_sec1_FF_Q" data-jack="sec1.FF_Q"><circle cx="915" cy="225" r="5" class="jack"/><text x="915" y="214" text-anchor="middle" class="jlabel">1 Hz 秒脉冲 Q</text></g>
   <g id="JACK_sec1_FF_NQ" data-jack="sec1.FF_NQ"><circle cx="895" cy="305" r="5" class="jack"/><text x="895" y="294" text-anchor="middle" class="jlabel">74 反相 /Q</text></g>
   <text x="490" y="466" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>

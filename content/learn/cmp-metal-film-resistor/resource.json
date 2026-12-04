@@ -14,6 +14,8 @@
     "DG-03",
     "MD-13"
   ],
+  "photo": "learn/cmp-metal-film-resistor/photo.webp",
+  "photoCaption": "金属膜电阻器典型实物外观与封装形态",
   "model": "models/components/cmp-resistor.glb",
   "relatedModules": [
     "mod-dc-circuit",

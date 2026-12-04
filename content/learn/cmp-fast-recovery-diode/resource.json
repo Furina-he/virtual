@@ -12,6 +12,8 @@
     "反向恢复时间",
     "高频整流"
   ],
+  "photo": "learn/cmp-fast-recovery-diode/photo.webp",
+  "photoCaption": "超快恢复二极管实物外观（AUK SF10A600H，TO-220F 塑封，高频整流与续流用）",
   "model": "models/components/cmp-diode.glb",
   "relatedModules": [
     "mod-analog-base",

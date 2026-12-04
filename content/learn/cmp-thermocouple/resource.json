@@ -12,7 +12,10 @@
     "冷端补偿",
     "高温测温"
   ],
+  "photo": "learn/cmp-thermocouple/photo.webp",
+  "photoCaption": "热电偶（K 型）典型实物外观与封装形态",
   "model": "models/components/cmp-crystal.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-opamp"
   ],

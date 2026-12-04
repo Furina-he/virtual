@@ -13,7 +13,10 @@
     "DG-12",
     "MD-08"
   ],
+  "photo": "learn/cmp-rotary-switch/photo.webp",
+  "photoCaption": "波段开关（多档旋转选择开关）实物外观（1P6T / 1P12T / 2P6T（多刀多掷））",
   "model": "models/components/cmp-potentiometer.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-ac-fluorescent",
     "mod-power-reg",

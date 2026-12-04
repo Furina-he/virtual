@@ -14,7 +14,10 @@
     "SD-04",
     "SD-05"
   ],
+  "photo": "learn/cmp-dip-switch/photo.webp",
+  "photoCaption": "拨码开关（DIP Switch）典型实物外观与封装形态",
   "model": "models/components/cmp-dip8.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-dig-msi",
     "mod-dig-arith",

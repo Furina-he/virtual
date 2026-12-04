@@ -32,6 +32,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="560" fill="#ffffff"/>
   <text x="490" y="28" class="title">MD-09 中心抽头正负对称整流与 LM7812 / LM7912 稳压电路原理图</text>
@@ -99,16 +100,16 @@
   <g id="JACK_reg1_AC_2" data-jack="reg1.AC_2"><circle cx="360" cy="335" r="5.2" class="jack"/><text x="360" y="353" text-anchor="middle" class="jlabel">交流 ~2</text></g>
   <g id="JACK_reg1_RECT_P" data-jack="reg1.RECT_P"><circle cx="630" cy="148" r="5.2" class="jack-pwr"/><text x="622" y="138" text-anchor="end" class="jlabel">桥式 +Ui (+20V)</text></g>
   <g id="JACK_reg1_RECT_N" data-jack="reg1.RECT_N"><circle cx="630" cy="420" r="5.2" class="jack-neg"/><text x="622" y="437" text-anchor="end" class="jlabel">桥式 −Ui (−20V)</text></g>
-  <g id="JACK_reg1_REG_GND" data-jack="reg1.REG_GND"><circle cx="520" cy="292" r="5.2" class="jack-gnd"/><text x="512" y="309" text-anchor="end" class="jlabel">公共地 GND</text></g>
+  <g id="JACK_reg1_REG_GND" data-jack="reg1.REG_GND"><circle cx="520" cy="292" r="5.2" class="jack-gnd"/><text x="512" y="309" text-anchor="middle" class="jlabel">公共地 GND</text></g>
   <g id="JACK_reg1_REG_GND2" data-jack="reg1.REG_GND2"><circle cx="666" cy="292" r="5.2" class="jack-gnd"/><text x="666" y="310" text-anchor="middle" class="jlabel">地端 GND2</text></g>
   <g id="JACK_reg1_REG78_IN" data-jack="reg1.REG78_IN"><circle cx="706" cy="148" r="5.2" class="jack-pwr"/><text x="698" y="165" text-anchor="end" class="jlabel">7812 输入</text></g>
-  <g id="JACK_reg1_REG78_OUT" data-jack="reg1.REG78_OUT"><circle cx="862" cy="148" r="5.2" class="jack-pwr"/><text x="862" y="137" text-anchor="middle" class="jlabel">+12V 稳压输出</text></g>
+  <g id="JACK_reg1_REG78_OUT" data-jack="reg1.REG78_OUT"><circle cx="862" cy="148" r="5.2" class="jack-pwr"/><text x="862" y="137" text-anchor="start" class="jlabel">+12V 稳压输出</text></g>
   <g id="JACK_reg1_LOAD_IN" data-jack="reg1.LOAD_IN"><circle cx="916" cy="195" r="5.2" class="jack"/><text x="906" y="199" text-anchor="end" class="jlabel">负载 RL</text></g>
   <g id="JACK_reg1_REG79_IN" data-jack="reg1.REG79_IN"><circle cx="706" cy="420" r="5.2" class="jack-neg"/><text x="698" y="410" text-anchor="end" class="jlabel">7912 输入</text></g>
   <g id="JACK_reg1_REG79_OUT" data-jack="reg1.REG79_OUT"><circle cx="862" cy="420" r="5.2" class="jack-neg"/><text x="862" y="438" text-anchor="middle" class="jlabel">−12V 稳压输出</text></g>
   <text x="62" y="281" text-anchor="middle" class="comp-name">~</text>
-  <text x="62" y="310" text-anchor="middle" class="comp-name">AC 220 V</text>
-  <text x="62" y="324" text-anchor="middle" class="val">50 Hz</text>
+  <text x="62" y="310" text-anchor="start" class="comp-name">AC 220 V</text>
+  <text x="62" y="324" text-anchor="start" class="val">50 Hz</text>
   <text x="233" y="187" text-anchor="middle" class="comp-name">双 15 V 变压器 T</text>
   <text x="233" y="369" text-anchor="middle" class="val">15 V — 0 — 15 V</text>
   <text x="422" y="279" text-anchor="middle" class="val">1N4007 ×4</text>
@@ -131,6 +132,6 @@
   <text x="808" y="424" text-anchor="end" class="pin">OUT</text>
   <text x="768" y="440" text-anchor="middle" class="pin">GND (1)</text>
   <text x="912" y="370" text-anchor="middle" class="meter-txt">V−</text>
-  <text x="912" y="390" text-anchor="middle" class="probe-txt">−12.0 V</text>
+  <text x="912" y="390" text-anchor="start" class="probe-txt">−12.0 V</text>
   <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

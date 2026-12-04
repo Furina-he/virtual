@@ -48,6 +48,7 @@ export interface AssetLicenseSummary {
   totalRows: number
   glbCount: number
   panelCount: number
+  photoCount: number
   hdriCount: number
   projectOwnedCount: number
   thirdPartyRows: AssetLicenseRow[]
@@ -163,6 +164,7 @@ export function summarizeAssetLicenses(rows: readonly AssetLicenseRow[]): AssetL
   const thirdPartyRows: AssetLicenseRow[] = []
   let glbCount = 0
   let panelCount = 0
+  let photoCount = 0
   let hdriCount = 0
   let projectOwnedCount = 0
 
@@ -170,6 +172,7 @@ export function summarizeAssetLicenses(rows: readonly AssetLicenseRow[]): AssetL
     licenseCounts[row.license] = (licenseCounts[row.license] ?? 0) + 1
     if (row.path.endsWith('.glb')) glbCount++
     else if (row.path.endsWith('.hdr')) hdriCount++
+    else if (row.path.startsWith('content/learn/') && /\.(?:webp|png|jpe?g)$/i.test(row.path)) photoCount++
     else if (row.path.endsWith('.svg') || row.path.endsWith('.webp')) panelCount++
 
     if (row.license === 'LicenseRef-Project-Owned') projectOwnedCount++
@@ -180,6 +183,7 @@ export function summarizeAssetLicenses(rows: readonly AssetLicenseRow[]): AssetL
     totalRows: rows.length,
     glbCount,
     panelCount,
+    photoCount,
     hdriCount,
     projectOwnedCount,
     thirdPartyRows,

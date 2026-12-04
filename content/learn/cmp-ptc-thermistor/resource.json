@@ -12,7 +12,10 @@
     "居里温度",
     "过流限流"
   ],
+  "photo": "learn/cmp-ptc-thermistor/photo.webp",
+  "photoCaption": "PTC 热敏电阻典型实物外观与封装形态",
   "model": "models/components/cmp-capacitor-ceramic.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-dc-components",
     "mod-power-reg"

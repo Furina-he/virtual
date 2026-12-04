@@ -13,7 +13,10 @@
     "14D471K",
     "防雷"
   ],
+  "photo": "learn/cmp-varistor/photo.webp",
+  "photoCaption": "压敏电阻（MOV）典型实物外观与封装形态",
   "model": "models/components/cmp-capacitor-ceramic.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-power-reg",
     "mod-transformer"

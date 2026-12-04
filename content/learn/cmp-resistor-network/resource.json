@@ -13,7 +13,10 @@
     "限流排阻",
     "SD-06"
   ],
+  "photo": "learn/cmp-resistor-network/photo.webp",
+  "photoCaption": "排阻（电阻网络）实物外观（A型公共端型（8阻9脚） / B型独立型）",
   "model": "models/components/cmp-dip8.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-digital-logic",
     "mod-dig-gates",

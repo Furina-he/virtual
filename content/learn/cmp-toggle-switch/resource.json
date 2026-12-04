@@ -14,6 +14,8 @@
     "SD-01",
     "SD-22"
   ],
+  "photo": "learn/cmp-toggle-switch/photo.webp",
+  "photoCaption": "钮子开关（拨动/摇头开关）实物外观（MTS-102（3 脚 SPDT） / MTS-202（6 脚 DPDT））",
   "model": "models/components/cmp-switch.glb",
   "relatedModules": [
     "mod-555-app",

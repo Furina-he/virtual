@@ -13,7 +13,10 @@
     "耦合电容",
     "MD-04"
   ],
+  "photo": "learn/cmp-polyester-cap/photo.webp",
+  "photoCaption": "涤纶电容（聚酯薄膜电容）典型实物外观与封装形态",
   "model": "models/components/cmp-capacitor-ceramic.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-analog-fb",
     "mod-555-app",

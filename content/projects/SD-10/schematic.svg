@@ -22,10 +22,12 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="1000" height="620" fill="#ffffff"/>
   <text x="500" y="30" class="title">SD-10 二位十进制计数 / 译码 / 驱动 / 显示电路原理图</text>
   <text x="500" y="52" class="sub">数字电路综合实验挂箱 · 74LS90×2（8421 BCD 级联，个位 Q3 进位→十位 CP0）+ CD4511×2 + 双七段共阴数码管</text>
+  <rect x="16" y="62" width="968" height="524" rx="6" class="zone"/><text x="26" y="79" class="sec">数字电路综合实验挂箱</text>
   <path class="pwr" d="M55 78 H945"/>
   <path class="gnd" d="M55 568 H945"/>
   <path class="gnd" d="M945 568 V578 M935 578 H955 M939 583 H951 M942.5 588 H947.5"/>
@@ -68,9 +70,9 @@
   <path class="pwr" d="M100 78 V532"/>
   <path class="gnd" d="M210 532 V568"/>
   <g id="JACK_ins_dc_power_V5P" data-jack="ins-dc-power.V5P"><circle cx="100" cy="78" r="5" class="jack-pwr"/><text x="100" y="67" text-anchor="middle" class="jlabel">+5V (V5P)</text></g>
-  <g id="JACK_dig1_VCC" data-jack="dig1.VCC"><circle cx="100" cy="532" r="5" class="jack-pwr"/><text x="100" y="520" text-anchor="middle" class="jlabel">VCC</text></g>
+  <g id="JACK_dig1_VCC" data-jack="dig1.VCC"><circle cx="100" cy="532" r="5" class="jack-pwr"/><text x="100" y="520" text-anchor="start" class="jlabel">VCC</text></g>
   <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="210" cy="568" r="5" class="jack-gnd"/><text x="210" y="586" text-anchor="middle" class="jlabel">GND (V5N)</text></g>
-  <g id="JACK_dig1_GND" data-jack="dig1.GND"><circle cx="210" cy="532" r="5" class="jack-gnd"/><text x="210" y="520" text-anchor="middle" class="jlabel">GND</text></g>
+  <g id="JACK_dig1_GND" data-jack="dig1.GND"><circle cx="210" cy="532" r="5" class="jack-gnd"/><text x="210" y="520" text-anchor="start" class="jlabel">GND</text></g>
   <g id="JACK_dig1_RST_OUT" data-jack="dig1.RST_OUT"><circle cx="395" cy="532" r="5" class="jack"/><text x="395" y="550" text-anchor="middle" class="jlabel">清零 RST</text></g>
   <g id="JACK_dig1_CLK_OUT" data-jack="dig1.CLK_OUT"><circle cx="510" cy="532" r="5" class="jack"/><text x="510" y="550" text-anchor="middle" class="jlabel">脉冲 CLK</text></g>
   <g id="JACK_dig1_D2_D" data-jack="dig1.D2_D"><circle cx="125" cy="274" r="5" class="jack"/><text x="125" y="264" text-anchor="middle" class="jlabel">十位 D</text></g>
@@ -85,15 +87,15 @@
   <g id="JACK_dig1_U2_Q2" data-jack="dig1.U2_Q2"><circle cx="175" cy="362" r="5" class="jack"/><text x="175" y="378" text-anchor="middle" class="jlabel">U2 Q2</text></g>
   <g id="JACK_dig1_U2_Q1" data-jack="dig1.U2_Q1"><circle cx="225" cy="362" r="5" class="jack"/><text x="225" y="378" text-anchor="middle" class="jlabel">U2 Q1</text></g>
   <g id="JACK_dig1_U2_Q0" data-jack="dig1.U2_Q0"><circle cx="275" cy="362" r="5" class="jack"/><text x="275" y="378" text-anchor="middle" class="jlabel">U2 Q0</text></g>
-  <g id="JACK_dig1_U2_CP1" data-jack="dig1.U2_CP1"><circle cx="340" cy="410" r="5" class="jack"/><text x="352" y="414" text-anchor="start" class="jlabel">U2 CP1</text></g>
-  <g id="JACK_dig1_U2_CP0" data-jack="dig1.U2_CP0"><circle cx="340" cy="458" r="5" class="jack"/><text x="352" y="462" text-anchor="start" class="jlabel">U2 CP0</text></g>
+  <g id="JACK_dig1_U2_CP1" data-jack="dig1.U2_CP1"><circle cx="340" cy="410" r="5" class="jack"/><text x="364" y="414" text-anchor="start" class="jlabel">U2 CP1</text></g>
+  <g id="JACK_dig1_U2_CP0" data-jack="dig1.U2_CP0"><circle cx="340" cy="458" r="5" class="jack"/><text x="352" y="448" text-anchor="start" class="jlabel">U2 CP0</text></g>
   <g id="JACK_dig1_U2_R0" data-jack="dig1.U2_R0"><circle cx="210" cy="508" r="5" class="jack"/><text x="210" y="498" text-anchor="middle" class="jlabel">U2 R0</text></g>
   <g id="JACK_dig1_U1_Q0" data-jack="dig1.U1_Q0"><circle cx="675" cy="362" r="5" class="jack"/><text x="675" y="378" text-anchor="middle" class="jlabel">U1 Q0</text></g>
   <g id="JACK_dig1_U1_Q1" data-jack="dig1.U1_Q1"><circle cx="725" cy="362" r="5" class="jack"/><text x="725" y="378" text-anchor="middle" class="jlabel">U1 Q1</text></g>
   <g id="JACK_dig1_U1_Q2" data-jack="dig1.U1_Q2"><circle cx="775" cy="362" r="5" class="jack"/><text x="775" y="378" text-anchor="middle" class="jlabel">U1 Q2</text></g>
   <g id="JACK_dig1_U1_Q3" data-jack="dig1.U1_Q3"><circle cx="825" cy="362" r="5" class="jack"/><text x="825" y="378" text-anchor="middle" class="jlabel">U1 Q3</text></g>
-  <g id="JACK_dig1_U1_CP1" data-jack="dig1.U1_CP1"><circle cx="630" cy="410" r="5" class="jack"/><text x="618" y="414" text-anchor="end" class="jlabel">U1 CP1</text></g>
-  <g id="JACK_dig1_U1_CP0" data-jack="dig1.U1_CP0"><circle cx="630" cy="458" r="5" class="jack"/><text x="618" y="462" text-anchor="end" class="jlabel">U1 CP0</text></g>
+  <g id="JACK_dig1_U1_CP1" data-jack="dig1.U1_CP1"><circle cx="630" cy="410" r="5" class="jack"/><text x="606" y="414" text-anchor="end" class="jlabel">U1 CP1</text></g>
+  <g id="JACK_dig1_U1_CP0" data-jack="dig1.U1_CP0"><circle cx="630" cy="458" r="5" class="jack"/><text x="618" y="448" text-anchor="end" class="jlabel">U1 CP0</text></g>
   <g id="JACK_dig1_U1_R0" data-jack="dig1.U1_R0"><circle cx="755" cy="508" r="5" class="jack"/><text x="755" y="498" text-anchor="middle" class="jlabel">U1 R0</text></g>
   <text x="500" y="606" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>
 </svg>

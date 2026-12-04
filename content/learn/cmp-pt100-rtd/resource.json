@@ -12,7 +12,10 @@
     "三线制",
     "RTD"
   ],
+  "photo": "learn/cmp-pt100-rtd/photo.webp",
+  "photoCaption": "铂热电阻（Pt100）典型实物外观与封装形态",
   "model": "models/components/cmp-resistor.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-dc-components"
   ],

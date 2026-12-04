@@ -12,7 +12,10 @@
     "铁粉芯",
     "低漏磁"
   ],
+  "photo": "learn/cmp-toroid-inductor/photo.webp",
+  "photoCaption": "磁环电感（环形电感）典型实物外观与封装形态",
   "model": "models/components/cmp-inductor.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-power-reg",
     "mod-transformer"

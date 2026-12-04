@@ -22,15 +22,17 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="960" height="500" fill="#ffffff"/>
   <text x="480" y="30" class="title">SD-15 集成单稳态触发器（74LS121 不可重触发 / 74LS123 可重触发）原理图</text>
   <text x="480" y="52" class="sub">脉冲整形与单稳态实验箱 · 对比 74LS121（tw≈0.7·R·C）与 74LS123（tw≈0.32·R·C，可重触发、带 /CLR 清零）</text>
+  <rect x="16" y="62" width="928" height="404" rx="6" class="zone"/><text x="26" y="79" class="sec">脉冲整形与单稳态实验箱</text>
   <path class="pwr" d="M60 80 H900"/>
   <path class="gnd" d="M60 440 H900"/>
   <path class="gnd" d="M900 440 V450 M890 450 H910 M894 455 H906 M897.5 460 H902.5"/>
   <circle cx="95" cy="245" r="22" class="comp"/><text x="95" y="250" text-anchor="middle">~</text>
-  <text x="95" y="284" text-anchor="middle" class="small">FG 脉冲源</text>
+  <text x="95" y="284" text-anchor="start" class="small">FG 脉冲源</text>
   <rect x="55" y="325" width="95" height="60" rx="4" class="ic"/>
   <text x="102" y="358" text-anchor="middle" style="font-weight:600">清零 K0</text>
   <rect x="270" y="135" width="210" height="215" rx="4" class="ic"/>
@@ -68,7 +70,7 @@
   <g id="JACK_pls1_M121_B" data-jack="pls1.M121_B"><circle cx="245" cy="205" r="5" class="jack"/><text x="245" y="194" text-anchor="middle" class="jlabel">121 B</text></g>
   <g id="JACK_pls1_M121_Q" data-jack="pls1.M121_Q"><circle cx="525" cy="225" r="5" class="jack"/><text x="525" y="214" text-anchor="middle" class="jlabel">121 Q</text></g>
   <g id="JACK_pls1_M123_B" data-jack="pls1.M123_B"><circle cx="580" cy="205" r="5" class="jack"/><text x="580" y="194" text-anchor="middle" class="jlabel">123 1B</text></g>
-  <g id="JACK_pls1_M123_CLR" data-jack="pls1.M123_CLR"><circle cx="580" cy="265" r="5" class="jack"/><text x="580" y="281" text-anchor="middle" class="jlabel">123 /CLR</text></g>
+  <g id="JACK_pls1_M123_CLR" data-jack="pls1.M123_CLR"><circle cx="580" cy="265" r="5" class="jack"/><text x="596" y="295" text-anchor="middle" class="jlabel">123 /CLR</text></g>
   <g id="JACK_pls1_M123_Q" data-jack="pls1.M123_Q"><circle cx="885" cy="225" r="5" class="jack"/><text x="885" y="214" text-anchor="middle" class="jlabel">123 1Q</text></g>
   <g id="JACK_generator1_CH1" data-jack="generator1.CH1"><circle cx="160" cy="245" r="5" class="jack"/><text x="160" y="234" text-anchor="middle" class="jlabel">FG CH1</text></g>
   <g id="JACK_generator1_GND" data-jack="generator1.GND"><circle cx="185" cy="405" r="5" class="jack-gnd"/><text x="195" y="409" text-anchor="start" class="jlabel">FG GND</text></g>

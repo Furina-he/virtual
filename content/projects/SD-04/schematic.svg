@@ -22,10 +22,12 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="940" height="520" fill="#ffffff"/>
   <text x="470" y="30" class="title">SD-04 一位全加器与四位超前进位加法器（74LS283）原理图</text>
   <text x="470" y="52" class="sub">全加器与数值比较器实验箱 · 左：1 位全加器（A + B + Ci → S, Co）；右：74LS283 4 位加法器（操作数 A / B 旋钮可调，默认 5+3）</text>
+  <rect x="16" y="62" width="908" height="424" rx="6" class="zone"/><text x="26" y="79" class="sec">全加器与数值比较器实验箱</text>
   <path class="pwr" d="M60 82 H880"/>
   <path class="gnd" d="M60 456 H880"/>
   <path class="gnd" d="M880 456 V466 M870 466 H890 M874 471 H886 M877.5 476 H882.5"/>

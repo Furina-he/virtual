@@ -13,7 +13,10 @@
     "功率因数",
     "DG-12"
   ],
+  "photo": "learn/cmp-fluorescent-ballast/photo.webp",
+  "photoCaption": "日光灯镇流器典型实物外观与封装形态",
   "model": "models/components/cmp-transformer.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-ac-fluorescent"
   ],

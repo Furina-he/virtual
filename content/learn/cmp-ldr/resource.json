@@ -13,7 +13,10 @@
     "光控开关",
     "SD-17"
   ],
+  "photo": "learn/cmp-ldr/photo.webp",
+  "photoCaption": "光敏电阻（LDR）典型实物外观与封装形态",
   "model": "models/components/cmp-capacitor-ceramic.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-app-street-light"
   ],

@@ -251,6 +251,20 @@ describe('T1.10 NFR-07 项目 guide.md 六项结构、原理图与学习资源 M
       { requiredModuleJacks: ['mod1.A', 'mod1.B'], availableJackRefs: ['mod1.A', 'mod1.B'] },
     )
     expect(validMathSubscriptIssues).toEqual([])
+
+    // 全量原理图门禁：拦截文字压线、缺少分区框及未受自主模式隐藏保护的 .opt 类
+    const overlapAndZoneIssues = lintProjectSchematic(
+      'schematic.svg',
+      '<svg xmlns="http://www.w3.org/2000/svg"><path class="wire" d="M64 100 V200 M10 10 H20 M10 20 H20"/><path class="opt" d="M10 30 H50"/><circle data-jack="mod1.A" cx="64" cy="100" r="4"/><circle data-jack="mod1.B" cx="64" cy="200" r="4"/><text x="64" y="150" text-anchor="middle">AC 220 V</text></svg>',
+      { requiredModuleJacks: ['mod1.A', 'mod1.B'], availableJackRefs: ['mod1.A', 'mod1.B'], requireZones: true },
+    )
+    expect(overlapAndZoneIssues).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ message: expect.stringContaining('设备分区虚线框') }),
+        expect.objectContaining({ message: expect.stringContaining('.opt') }),
+        expect.objectContaining({ message: expect.stringContaining('文字与导线重叠') }),
+      ]),
+    )
   })
 
   it('NFR-07 T1.10 校验学习资源四项 Markdown 章节、本地 3D 模型与跨文件引用', () => {
@@ -258,10 +272,11 @@ describe('T1.10 NFR-07 项目 guide.md 六项结构、原理图与学习资源 M
     const file = join(root, 'learn', 'cmp-bjt-npn', 'resource.json')
     const data = JSON.parse(readFileSync(file, 'utf8'))
 
-    // 破坏四项章节与模型/关联引用
+    // 破坏四项章节与模型/实物图/关联引用
     data.sections.structure = '缺少二级标题的纯段落文本'
     data.sections.symbol = '## 只有标题没有正文\n   '
     data.sections.parameters = '## 参数\n![外网图片](https://example.invalid/chart.png)'
+    data.photo = 'learn/cmp-bjt-npn/missing.webp'
     data.model = 'models/components/nonexistent.glb'
     data.relatedModules = ['mod-does-not-exist']
     data.relatedInstruments = ['ins-does-not-exist']
@@ -273,6 +288,7 @@ describe('T1.10 NFR-07 项目 guide.md 六项结构、原理图与学习资源 M
         expect.objectContaining({ path: 'sections.structure', message: expect.stringContaining('缺少二级标题') }),
         expect.objectContaining({ path: 'sections.symbol', message: expect.stringContaining('正文不能为空') }),
         expect.objectContaining({ path: 'sections.parameters', message: expect.stringContaining('外部网络媒体资源') }),
+        expect.objectContaining({ path: 'photo', message: '实物图文件不存在：learn/cmp-bjt-npn/missing.webp' }),
         expect.objectContaining({ path: 'model', message: '3D 模型文件不存在：models/components/nonexistent.glb' }),
         expect.objectContaining({ path: 'relatedModules[0]', message: '关联模块 mod-does-not-exist 不存在' }),
         expect.objectContaining({ path: 'relatedInstruments[0]', message: '关联仪表 ins-does-not-exist 不存在' }),

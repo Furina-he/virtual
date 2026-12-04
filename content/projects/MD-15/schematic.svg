@@ -32,6 +32,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="560" fill="#ffffff"/>
   <text x="490" y="28" class="title">MD-15 过零 / 单限 / 滞回电压比较器与 X-Y 传输特性原理图（±12 V）</text>
@@ -73,15 +74,15 @@
   <g id="JACK_oa1_OA_VM" data-jack="oa1.OA_VM"><circle cx="540" cy="414" r="5.2" class="jack-neg"/><text x="540" y="432" text-anchor="middle" class="jlabel">−12V 电源</text></g>
   <g id="JACK_oa1_OA_GND1" data-jack="oa1.OA_GND1"><circle cx="360" cy="462" r="5.2" class="jack-gnd"/><text x="360" y="480" text-anchor="middle" class="jlabel">公共地 1</text></g>
   <g id="JACK_oa1_OA_GND2" data-jack="oa1.OA_GND2"><circle cx="740" cy="462" r="5.2" class="jack-gnd"/><text x="740" y="480" text-anchor="middle" class="jlabel">公共地 2</text></g>
-  <g id="JACK_oa1_CMP_IN" data-jack="oa1.CMP_IN"><circle cx="280" cy="220" r="5.2" class="jack"/><text x="280" y="209" text-anchor="middle" class="jlabel">比较器输入 Ui</text></g>
+  <g id="JACK_oa1_CMP_IN" data-jack="oa1.CMP_IN"><circle cx="280" cy="220" r="5.2" class="jack"/><text x="280" y="209" text-anchor="start" class="jlabel">比较器输入 Ui</text></g>
   <g id="JACK_oa1_CMP_VREF" data-jack="oa1.CMP_VREF"><circle cx="280" cy="296" r="5.2" class="jack"/><text x="272" y="313" text-anchor="end" class="jlabel">参考端 Vr</text></g>
-  <g id="JACK_oa1_CMP_P" data-jack="oa1.CMP_P"><circle cx="472" cy="296" r="5.2" class="jack"/><text x="472" y="314" text-anchor="middle" class="jlabel">比较器同相端</text></g>
+  <g id="JACK_oa1_CMP_P" data-jack="oa1.CMP_P"><circle cx="472" cy="296" r="5.2" class="jack"/><text x="472" y="314" text-anchor="start" class="jlabel">比较器同相端</text></g>
   <g id="JACK_oa1_CMP_OUT" data-jack="oa1.CMP_OUT"><circle cx="838" cy="240" r="5.2" class="jack-pwr"/><text x="838" y="229" text-anchor="middle" class="jlabel">比较器输出 Uo</text></g>
   <text x="26" y="126" text-anchor="start" class="val">CH1=CH2=12V</text>
   <text x="28" y="184" text-anchor="start" class="probe-txt">串联共地</text>
   <text x="64" y="352" text-anchor="middle" class="comp-name">~</text>
-  <text x="64" y="379" text-anchor="middle" class="comp-name">信号源</text>
-  <text x="64" y="393" text-anchor="middle" class="val">CH1</text>
+  <text x="64" y="379" text-anchor="start" class="comp-name">信号源</text>
+  <text x="64" y="393" text-anchor="start" class="val">CH1</text>
   <text x="548" y="226.07999999999998" text-anchor="middle" class="pin-bold">−</text>
   <text x="548" y="263.92" text-anchor="middle" class="pin-bold">+</text>
   <text x="575.84" y="238" text-anchor="middle" class="comp-name">OA2</text>
@@ -93,8 +94,8 @@
   <text x="286" y="392" text-anchor="start" class="val">过零比较接 GND</text>
   <text x="662" y="344" text-anchor="middle" class="comp-name">R2 (滞回正反馈)</text>
   <text x="662" y="376" text-anchor="middle" class="val">40 kΩ</text>
-  <text x="557" y="341" text-anchor="middle" class="val">滞回模式开关</text>
+  <text x="557" y="341" text-anchor="end" class="val">滞回模式开关</text>
   <text x="902" y="178" text-anchor="middle" class="meter-txt">CH2</text>
-  <text x="902" y="198" text-anchor="middle" class="probe-txt">Y 轴输出</text>
+  <text x="902" y="198" text-anchor="start" class="probe-txt">Y 轴输出</text>
   <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

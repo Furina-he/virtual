@@ -176,8 +176,10 @@ html[data-font-scale="1.25"] {
 
 /* 自主模式严禁泄露 SVG 底图中的参考接线与测点接表虚线（PRD WIR-08） */
 .schematic-viewer[data-hide-reference-wiring="true"] .ext,
+.schematic-viewer[data-hide-reference-wiring="true"] .ext-txt,
 .schematic-viewer[data-hide-reference-wiring="true"] .external,
 .schematic-viewer[data-hide-reference-wiring="true"] .alt,
+.schematic-viewer[data-hide-reference-wiring="true"] .alt-txt,
 .schematic-viewer[data-hide-reference-wiring="true"] .choice,
 .schematic-viewer[data-hide-reference-wiring="true"] .probe,
 .schematic-viewer[data-hide-reference-wiring="true"] .probe-txt,
@@ -307,12 +309,15 @@ html[data-font-scale="1.25"] {
   max-height: 88dvh;
 }
 
-/* 关于与第三方许可证浮层（T3.4） */
-.about-license-dialog {
-  width: min(92vw, 56rem);
-  max-width: min(92vw, 56rem);
-  height: min(86dvh, 46rem);
-  max-height: 86dvh;
+/* 学习模式实物照片放大浮层 */
+.learn-photo-lightbox {
+  width: min(90vw, 56rem);
+  max-width: min(90vw, 56rem);
+  max-height: 88dvh;
+}
+
+.learn-photo-lightbox-img {
+  max-height: min(68dvh, 36rem);
 }
 
 @page {

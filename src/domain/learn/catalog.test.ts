@@ -1,4 +1,5 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { LearnResource } from '../../shared/schema/learn.ts'
@@ -82,8 +83,36 @@ describe('T1.9 LRN-01~LRN-08 五类学习资源分类树、全文检索与四项
     const instrumentsAndTools = resources.filter((item) => item.category === 'instrument-tool')
     const principles = resources.filter((item) => item.category === 'concept' || item.category === 'theory')
 
-    // PRD 5.2.1(2)1) ★ ≥80 元器件 & §8.1 精确 90 个十类齐全
+    // PRD 5.2.1(2)1) ★ ≥80 元器件 & §8.1 精确 90 个十类齐全，且全部配齐离线高清实物图与 PRD §16.2 许可哈希登记
     expect(components.length).toBe(90)
+    const photoCsv = readFileSync(resolve('content/learn/PHOTO-LICENSES.csv'), 'utf8')
+      .trim()
+      .split(/\r?\n/)
+      .slice(1)
+      .map((line) => [...line.matchAll(/"((?:[^"]|"")*)"/g)].map((m) => (m[1] ?? '').replaceAll('""', '"')))
+    const photoLicenseById = new Map(photoCsv.map((cells) => [cells[0] ?? '', cells]))
+    expect(photoCsv.length).toBe(90)
+    for (const c of components) {
+      expect(c.photo, `${c.id} 须配置本地实物图`).toBe(`learn/${c.id}/photo.webp`)
+      const fullPath = resolve('content', c.photo ?? '')
+      expect(existsSync(fullPath), `${c.id} 实物图文件存在`).toBe(true)
+      const row = photoLicenseById.get(`photo-${c.id}`)
+      expect(row, `${c.id} 须登记于 PHOTO-LICENSES.csv`).toBeDefined()
+      expect(row?.[3] ?? '', `${c.id} 作者署名须有效`).not.toMatch(
+        /^(?:|me|Wikimedia Commons contributor)$|No machine-readable/i,
+      )
+      expect(row?.[4] ?? '', `${c.id} 不得使用 NC/ND 限制许可`).not.toMatch(/nc|nd|non-commercial/i)
+      expect(row?.[6], `${c.id} modified 字段须声明`).toBe('yes')
+      expect((row?.[7] ?? '').length, `${c.id} changes 修改说明须非空`).toBeGreaterThan(10)
+      const sha = createHash('sha256').update(readFileSync(fullPath)).digest('hex')
+      expect(row?.[8], `${c.id} 实物图 SHA-256 与登记一致`).toBe(sha)
+    }
+    // 审查 #6：共用代理 3D 模型须关闭器件专属拆解标注，专属结构模型保留标注
+    expect(components.find((c) => c.id === 'cmp-air-core-coil')?.modelStructure).toBe('package-proxy')
+    expect(components.find((c) => c.id === 'cmp-electret-mic')?.modelStructure).toBe('package-proxy')
+    expect(components.find((c) => c.id === 'cmp-power-transformer')?.modelStructure).toBeUndefined()
+    expect(components.find((c) => c.id === 'cmp-carbon-resistor')?.modelStructure).toBeUndefined()
+    expect(components.find((c) => c.id === 'cmp-em-relay')?.modelStructure).toBeUndefined()
     const compSubs = new Map<string, number>()
     for (const c of components) compSubs.set(c.subcategory, (compSubs.get(c.subcategory) ?? 0) + 1)
     expect(Object.fromEntries(compSubs)).toEqual({

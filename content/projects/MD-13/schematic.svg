@@ -32,6 +32,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="560" fill="#ffffff"/>
   <text x="490" y="28" class="title">MD-13 集成运算放大器基本运算电路原理图（反相 / 同相 / 加法，±12 V）</text>
@@ -81,7 +82,7 @@
   <g id="JACK_oa1_OA_GND1" data-jack="oa1.OA_GND1"><circle cx="350" cy="462" r="5.2" class="jack-gnd"/><text x="350" y="480" text-anchor="middle" class="jlabel">公共地 1</text></g>
   <g id="JACK_oa1_OA_GND2" data-jack="oa1.OA_GND2"><circle cx="740" cy="462" r="5.2" class="jack-gnd"/><text x="740" y="480" text-anchor="middle" class="jlabel">公共地 2</text></g>
   <g id="JACK_oa1_OA1_IN1" data-jack="oa1.OA1_IN1"><circle cx="240" cy="230" r="5.2" class="jack"/><text x="240" y="219" text-anchor="middle" class="jlabel">输入 1 (10k)</text></g>
-  <g id="JACK_oa1_OA1_IN2" data-jack="oa1.OA1_IN2"><circle cx="240" cy="288" r="5.2" class="jack"/><text x="240" y="306" text-anchor="middle" class="jlabel">输入 2 (10k)</text></g>
+  <g id="JACK_oa1_OA1_IN2" data-jack="oa1.OA1_IN2"><circle cx="240" cy="288" r="5.2" class="jack"/><text x="248" y="284" text-anchor="middle" class="jlabel">输入 2 (10k)</text></g>
   <g id="JACK_oa1_OA1_SUM" data-jack="oa1.OA1_SUM"><circle cx="456" cy="230" r="5.2" class="jack"/><text x="456" y="248" text-anchor="middle" class="jlabel">反相端 (−)</text></g>
   <g id="JACK_oa1_OA1_FB" data-jack="oa1.OA1_FB"><circle cx="668" cy="148" r="5.2" class="jack"/><text x="668" y="137" text-anchor="middle" class="jlabel">反馈端 (20k)</text></g>
   <g id="JACK_oa1_OA1_OUT" data-jack="oa1.OA1_OUT"><circle cx="836" cy="250" r="5.2" class="jack-pwr"/><text x="836" y="239" text-anchor="middle" class="jlabel">运放输出 Uo1</text></g>
@@ -90,8 +91,8 @@
   <text x="26" y="126" text-anchor="start" class="val">CH1=CH2=12V</text>
   <text x="28" y="184" text-anchor="start" class="probe-txt">串联共地</text>
   <text x="64" y="352" text-anchor="middle" class="comp-name">~</text>
-  <text x="64" y="379" text-anchor="middle" class="comp-name">信号源</text>
-  <text x="64" y="393" text-anchor="middle" class="val">CH1 / CH2</text>
+  <text x="64" y="379" text-anchor="start" class="comp-name">信号源</text>
+  <text x="64" y="393" text-anchor="start" class="val">CH1 / CH2</text>
   <text x="548" y="236.07999999999998" text-anchor="middle" class="pin-bold">−</text>
   <text x="548" y="273.92" text-anchor="middle" class="pin-bold">+</text>
   <text x="575.84" y="248" text-anchor="middle" class="comp-name">OA1</text>
@@ -101,13 +102,13 @@
   <text x="304" y="276" text-anchor="middle" class="comp-name">R2</text>
   <text x="304" y="308" text-anchor="middle" class="val">10 kΩ</text>
   <text x="558" y="136" text-anchor="middle" class="comp-name">Rf</text>
-  <text x="558" y="168" text-anchor="middle" class="val">20 kΩ</text>
+  <text x="558" y="168" text-anchor="end" class="val">20 kΩ</text>
   <text x="896" y="210" text-anchor="middle" class="meter-txt">OSC</text>
-  <text x="896" y="230" text-anchor="middle" class="probe-txt">测 Uo1</text>
+  <text x="896" y="230" text-anchor="start" class="probe-txt">测 Uo1</text>
   <text x="352" y="344" text-anchor="middle" class="comp-name">Rp1</text>
   <text x="352" y="376" text-anchor="middle" class="val">10 kΩ</text>
   <text x="459" y="402" text-anchor="end" class="comp-name">Rp2</text>
-  <text x="459" y="416" text-anchor="end" class="val">20 kΩ</text>
+  <text x="459" y="430" text-anchor="end" class="val">20 kΩ</text>
   <text x="780" y="358" text-anchor="middle" class="val">步骤 1 反相：CH1→输入1，同相入接地</text>
   <text x="780" y="376" text-anchor="middle" class="val">步骤 2 同相：CH1→同相端+，输入1接地</text>
   <text x="780" y="394" text-anchor="middle" class="val">步骤 3 加法：CH1→输入1，CH2→输入2</text>

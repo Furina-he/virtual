@@ -1,6 +1,7 @@
 import { ipcRenderer } from 'electron'
 import type {
   LoadSaveResult,
+  OpenDataDirResult,
   RecoveryCheckResult,
   SaveSummary,
   SettingsReadResult,
@@ -20,4 +21,5 @@ export const storage = {
   listSaves: (): Promise<SaveSummary[]> => ipcRenderer.invoke('storage:listSaves'),
   readSettings: (): Promise<SettingsReadResult> => ipcRenderer.invoke('storage:readSettings'),
   writeSettings: (patch: Partial<Settings>): Promise<Settings> => ipcRenderer.invoke('storage:writeSettings', patch),
+  openUserDataDir: (): Promise<OpenDataDirResult> => ipcRenderer.invoke('storage:openUserDataDir'),
 }

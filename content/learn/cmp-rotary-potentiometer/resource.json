@@ -14,6 +14,8 @@
     "MD-03",
     "MD-05"
   ],
+  "photo": "learn/cmp-rotary-potentiometer/photo.webp",
+  "photoCaption": "旋转电位器典型实物外观与封装形态",
   "model": "models/components/cmp-potentiometer.glb",
   "relatedModules": [
     "mod-analog-amp",

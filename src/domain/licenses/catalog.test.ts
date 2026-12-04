@@ -37,10 +37,24 @@ describe('T3.4 第三方许可证与随包清单一致性校验', () => {
     const rows = parseAssetLicensesCsv(bundledCsv)
     const summary = summarizeAssetLicenses(rows)
 
-    expect(rows.length).toBeGreaterThanOrEqual(160)
+    expect(rows.length).toBeGreaterThanOrEqual(250)
     expect(summary.glbCount).toBe(71)
     expect(summary.hdriCount).toBe(1)
-    expect(summary.thirdPartyRows.map((row) => row.assetId).sort()).toEqual(['studio-small-09', 'tool-pliers'])
+    expect(summary.photoCount).toBe(90)
+    const thirdParty3dAndHdri = summary.thirdPartyRows.filter((row) => !row.assetId.startsWith('photo-'))
+    const thirdPartyPhotos = summary.thirdPartyRows.filter((row) => row.assetId.startsWith('photo-'))
+    expect(thirdParty3dAndHdri.map((row) => row.assetId).sort()).toEqual(['studio-small-09', 'tool-pliers'])
+    expect(thirdPartyPhotos).toHaveLength(90)
+    for (const row of thirdPartyPhotos) {
+      expect(row.author.trim().length, `${row.assetId} author`).toBeGreaterThan(1)
+      expect(row.author, `${row.assetId} real author`).not.toMatch(
+        /^(?:me|Wikimedia Commons contributor)$|No machine-readable/i,
+      )
+      expect(row.license, `${row.assetId} free license`).not.toMatch(/nc|nd|non-commercial/i)
+      expect(row.licenseUrl, `${row.assetId} licenseUrl`).toMatch(/^https?:\/\//)
+      expect(row.modified, `${row.assetId} modified`).toBe('yes')
+      expect(row.changes.trim().length, `${row.assetId} changes`).toBeGreaterThan(10)
+    }
     for (const row of rows) {
       expect(row.sha256).toMatch(/^[0-9a-f]{64}$/)
       expect(row.path.toLowerCase()).not.toContain('kicad')
@@ -48,6 +62,7 @@ describe('T3.4 第三方许可证与随包清单一致性校验', () => {
     }
     expect(assetNotices).toContain('Studio Small 09')
     expect(assetNotices).toContain('Pliers')
+    expect(assetNotices).toContain('90 Offline WebP Assets')
     expect(assetNotices).toContain('archived KiCad files are development-only and are not included')
     expect(cc0Text).toContain('CC0 1.0 Universal')
     expect(oflText).toContain('SIL OPEN FONT LICENSE Version 1.1')

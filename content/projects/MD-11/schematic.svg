@@ -22,15 +22,17 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="960" height="540" fill="#ffffff"/>
   <text x="480" y="30" class="title">MD-11 复合互补 OTL 功率放大电路原理图（+12 V，故障诊断对照）</text>
   <text x="480" y="52" class="sub">复合互补 OTL 功放实验板 · 推动级 T1 + 交越偏置网络（交越偏置开关）+ 上/下互补复合输出级（中点 K ≈ 6.0 V）+ 自举 100 µF 与 8 Ω 扬声器</text>
+  <rect x="16" y="62" width="928" height="444" rx="6" class="zone"/><text x="26" y="79" class="sec">复合互补 OTL 功放实验板</text>
   <path class="pwr" d="M70 80 H880"/>
   <path class="gnd" d="M70 475 H880"/>
   <path class="gnd" d="M880 475 V485 M870 485 H890 M874 490 H886 M877.5 495 H882.5"/>
   <circle cx="85" cy="295" r="20" class="comp"/><text x="85" y="300" text-anchor="middle">~</text>
-  <text x="85" y="330" text-anchor="middle" class="small">FG 1 kHz</text>
+  <text x="85" y="330" text-anchor="start" class="small">FG 1 kHz</text>
   <path class="ext" d="M105 295 H175 M85 315 V475"/>
   <path class="wire" d="M195 284 V306 M204 284 V306"/><text x="189" y="287" text-anchor="end" class="pin">+</text><text x="199.5" y="279" text-anchor="middle" class="small">Ci 10µF</text>
   <path class="wire" d="M175 295 H195 M204 295 H262"/>
@@ -47,7 +49,7 @@
   <text x="425" y="226" text-anchor="middle" class="pin">SW</text>
   <circle cx="540" cy="190" r="18" class="comp"/>
   <path class="wire" d="M522 190 H534 M534 179 V201 M534 185 L548 176 V166 M534 195 L548 204 V214"/>
-  <polygon points="548,204 541,202 545,197" class="node"/><text x="562" y="194" class="small">T2/T3 上复合</text>
+  <polygon points="548,204 541,202 545,197" class="node"/><text x="570" y="194" class="small" text-anchor="middle">T2/T3 上复合</text>
   <circle cx="540" cy="345" r="18" class="comp"/>
   <path class="wire" d="M522 345 H534 M534 334 V356 M534 340 L548 331 V321 M534 350 L548 359 V369"/>
   <polygon points="535,340 542,338 539,333" class="node"/><text x="562" y="349" class="small">T4/T5 下复合</text>
@@ -69,7 +71,7 @@
   <g id="JACK_otl1_OTL_BOOT" data-jack="otl1.OTL_BOOT"><circle cx="425" cy="163" r="5" class="jack"/><text x="413" y="167" text-anchor="end" class="jlabel">自举节点</text></g>
   <g id="JACK_otl1_OTL_BUP" data-jack="otl1.OTL_BUP"><circle cx="485" cy="190" r="5" class="jack"/><text x="485" y="179" text-anchor="middle" class="jlabel">上管基极</text></g>
   <g id="JACK_otl1_OTL_BDN" data-jack="otl1.OTL_BDN"><circle cx="485" cy="345" r="5" class="jack"/><text x="485" y="363" text-anchor="middle" class="jlabel">下管基极</text></g>
-  <g id="JACK_otl1_OTL_MID" data-jack="otl1.OTL_MID"><circle cx="655" cy="268" r="5" class="jack"/><text x="655" y="286" text-anchor="middle" class="jlabel">中点 K (≈6V)</text></g>
+  <g id="JACK_otl1_OTL_MID" data-jack="otl1.OTL_MID"><circle cx="655" cy="268" r="5" class="jack"/><text x="663" y="286" text-anchor="middle" class="jlabel">中点 K (≈6V)</text></g>
   <g id="JACK_otl1_OTL_SPK_P" data-jack="otl1.OTL_SPK_P"><circle cx="785" cy="268" r="5" class="jack"/><text x="785" y="256" text-anchor="middle" class="jlabel">扬声器 +</text></g>
   <g id="JACK_otl1_OTL_SPK_N" data-jack="otl1.OTL_SPK_N"><circle cx="810" cy="420" r="5" class="jack"/><text x="798" y="424" text-anchor="end" class="jlabel">扬声器 −</text></g>
   <g id="JACK_generator1_CH1" data-jack="generator1.CH1"><circle cx="125" cy="295" r="5" class="jack"/><text x="125" y="283" text-anchor="middle" class="jlabel">FG CH1</text></g>

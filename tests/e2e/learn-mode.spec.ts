@@ -75,6 +75,22 @@ test('T1.9 LRN-01~LRN-08 学习模式分类树检索、3D 查看器拆解/剖切
     await expect(page.locator('[data-learn-item="cmp-carbon-resistor"]')).toBeVisible()
     await expect(page.locator('[data-learn-item="cmp-bjt-npn"]')).toBeVisible()
 
+    // 验证元器件默认展示高清实物照片，并可切换至 3D 结构拆解与部件标注视图
+    await page.locator('[data-learn-item="cmp-carbon-resistor"]').click()
+    const photoView = page.getByRole('region', { name: '器件实物照片', exact: true })
+    await expect(photoView).toBeVisible()
+    await expect(photoView).toHaveAttribute('data-viewer-mode', 'photo')
+    await expect
+      .poll(async () => photoView.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0)
+    await photoView.locator('[data-viewer-mode-btn="3d"]').click()
+    await expect(viewer3d(page)).toHaveAttribute('data-viewer-state', 'ready', { timeout: 30_000 })
+    await expect
+      .poll(async () => Number(await viewer3d(page).getAttribute('data-named-parts')))
+      .toBeGreaterThanOrEqual(3)
+    await viewer3d(page).locator('[data-part-chip]').first().click()
+    await expect.poll(async () => Number(await viewer3d(page).getAttribute('data-explode'))).toBeGreaterThan(0)
+
     // 切回全部并按关键字检索 NE555、CD4511 (DIP-16)、LM317 (TO-220) 与电工工具（组合钳/电烙铁）
     await tree.locator('[data-category-filter="all"]').click()
     const searchInput = page.getByRole('searchbox', { name: '检索学习资源', exact: true })

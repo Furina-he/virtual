@@ -12,7 +12,10 @@
     "径向独石",
     "退耦"
   ],
+  "photo": "learn/cmp-mlcc-cap/photo.webp",
+  "photoCaption": "独石电容（多层片式瓷介电容）典型实物外观与封装形态",
   "model": "models/components/cmp-capacitor-ceramic.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-dig-pulse",
     "mod-app-second-pulse",

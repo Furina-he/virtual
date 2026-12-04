@@ -1,60 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" role="img" aria-labelledby="title desc">
-  <title id="title">DG-14 RLC 串联谐振电路原理图</title>
-  <desc id="desc">函数信号发生器驱动可切换电阻 Rs、10 mH 空心电感与 0.1 µF 电容串联谐振回路，用交流毫伏表测量电容端谐振电压 UC。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">DG-14 RLC 串联谐振电路研究原理图</title>
+  <desc id="desc">函数信号发生器驱动可切换阻值电阻 Rs（51/100/200 Ω）、10 mH 空心电感与 0.1 µF 电容串联谐振回路，谐振频率 f0 ≈ 5.03 kHz，交流毫伏表测量 UR/UL/UC 与幅频特性曲线。</desc>
   <style>
-    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 14px; }
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
     .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .meter { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5 4; }
-    .box { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
     .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
-    .small { font-size: 12.5px; fill: #52525b; }
-    .center { text-anchor: middle; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
   </style>
-  <rect width="780" height="420" fill="#ffffff"/>
-  <text x="390" y="34" class="center" style="font-size: 20px; font-weight: 600">DG-14 R、L、C 串联谐振电路</text>
-  <text x="390" y="58" class="center small">动态电路与 RLC 综合挂箱 · Rs = 51 Ω / 150 Ω · L = 10 mH · C = 0.1 µF · f0 = 5032.9 Hz</text>
-
-  <g class="wire">
-    <path d="M100 120 H200 M270 120 H365 M445 120 H540 V195 M540 215 V300 H100 V245 M100 185 V120"/>
-    <path d="M518 195 H562 M518 215 H562"/>
-  </g>
-  <g class="meter">
-    <path d="M540 155 H655 V185 M655 225 V265 H540"/>
-  </g>
-
-  <circle cx="100" cy="215" r="28" class="box"/>
-  <text x="100" y="221" class="center">~</text>
-  <text x="52" y="212" class="center small">FG</text>
-  <text x="52" y="230" class="center small">2 Vpp</text>
-
-  <rect x="200" y="110" width="70" height="20" class="box"/>
-  <text x="235" y="96" class="center small">Rs 51 / 150 Ω</text>
-
-  <rect x="365" y="110" width="80" height="20" class="box"/>
-  <text x="405" y="96" class="center small">L 10 mH</text>
-
-  <text x="488" y="210" class="center small">C 0.1µF</text>
-
-  <circle cx="655" cy="205" r="20" class="box" style="stroke: #2563eb"/>
-  <text x="655" y="210" class="center" style="fill: #2563eb; font-weight: 600">mV</text>
-  <text x="655" y="246" class="center small">测 U_C</text>
-
-  <circle id="JACK_CH1" data-jack="generator1.CH1" cx="100" cy="155" r="4.5" class="jack"/>
-  <circle id="JACK_GND" data-jack="generator1.GND" cx="100" cy="275" r="4.5" class="jack"/>
-  <circle id="JACK_RS_1" data-jack="rlc1.RS_1" cx="175" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_RS_2" data-jack="rlc1.RS_2" cx="295" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_LS_1" data-jack="rlc1.LS_1" cx="345" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_LS_2" data-jack="rlc1.LS_2" cx="465" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_CS_1" data-jack="rlc1.CS_1" cx="540" cy="155" r="4.5" class="jack"/>
-  <circle id="JACK_CS_2" data-jack="rlc1.CS_2" cx="540" cy="265" r="4.5" class="jack"/>
-
-  <text x="175" y="144" class="center small">Rs1</text>
-  <text x="295" y="144" class="center small">Rs2</text>
-  <text x="345" y="144" class="center small">L1</text>
-  <text x="465" y="144" class="center small">L2</text>
-  <text x="562" y="152" class="small">C1</text>
-  <text x="562" y="278" class="small">C2</text>
-
-  <text x="390" y="356" class="center small">扫频 2.5 ~ 8.5 kHz 观察 f0 ≈ 5033 Hz 处 U_C 单峰放大；切换 Rs 51 Ω → 150 Ω 对比 Q 值。</text>
-  <text x="390" y="384" class="center small">本项目自绘离线原理图 · 悬停或点击插孔与 3D 台面双向联动</text>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">DG-14 RLC 串联谐振电路研究原理图</text>
+  <text x="490" y="48" class="sub">函数信号发生器 (正弦扫频 1~10 kHz) · Rs (51/100/200 Ω) · L1 (10 mH) · C1 (0.1 µF) · f0 ≈ 5.03 kHz</text>
+  <rect x="24" y="66" width="174" height="424" rx="6" class="zone-src"/><text x="34" y="84" class="sec">函数信号发生器</text>
+  <rect x="216" y="66" width="740" height="424" rx="6" class="zone"/><text x="226" y="84" class="sec">动态电路与 RLC 综合实验挂箱</text>
+  <path class="pwr" d="M88 250 V166 H162"/>
+  <path class="gnd" d="M88 290 V420 H162"/>
+  <path class="ext" d="M162 166 H262"/>
+  <path class="ext" d="M426 166 H488"/>
+  <path class="ext" d="M672 166 H754 V216"/>
+  <path class="ext" d="M162 420 H754 V366"/>
+  <path class="wire" d="M262 166 H316 M372 166 H426"/>
+  <path class="wire" d="M488 166 H532 M628 166 H672"/>
+  <path class="wire" d="M754 216 V285 M754 297 V366"/>
+  <path class="probe" d="M754 216 H842 V278 M842 304 V366 H754"/>
+  <path class="probe" d="M262 166 V110 H330 M358 110 H426 V166"/>
+  <circle cx="88" cy="270" r="20" class="comp"/><path class="wire" d="M78 270 Q83 262 88 270 T98 270"/>
+  <rect x="316" y="158" width="56" height="16" class="comp"/>
+  <path class="wire" d="M318.8 184.4 L369.2 147.6"/><polygon points="369.2,147.6 361.2,149.6 366.2,155.6" class="node"/>
+  <path class="wire" d="M532 166 A12 11 0 0 1 556 166 A12 11 0 0 1 580 166 A12 11 0 0 1 604 166 A12 11 0 0 1 628 166"/>
+  <path class="wire" d="M740 285 H768 M740 297 H768"/>
+  <circle cx="842" cy="291" r="13" class="meter"/>
+  <circle cx="344" cy="110" r="13" class="meter"/>
+  <circle cx="754" cy="216" r="3.2" class="node"/>
+  <circle cx="754" cy="366" r="3.2" class="node"/>
+  <g id="JACK_generator1_CH1" data-jack="generator1.CH1"><circle cx="162" cy="166" r="5.2" class="jack-pwr"/><text x="162" y="155" text-anchor="middle" class="jlabel">FG CH1</text></g>
+  <g id="JACK_generator1_GND" data-jack="generator1.GND"><circle cx="162" cy="420" r="5.2" class="jack-gnd"/><text x="162" y="439" text-anchor="middle" class="jlabel">FG GND</text></g>
+  <g id="JACK_rlc1_RS_1" data-jack="rlc1.RS_1"><circle cx="262" cy="166" r="5.2" class="jack"/><text x="262" y="185" text-anchor="middle" class="jlabel">Rs1</text></g>
+  <g id="JACK_rlc1_RS_2" data-jack="rlc1.RS_2"><circle cx="426" cy="166" r="5.2" class="jack"/><text x="426" y="185" text-anchor="middle" class="jlabel">Rs2</text></g>
+  <g id="JACK_rlc1_LS_1" data-jack="rlc1.LS_1"><circle cx="488" cy="166" r="5.2" class="jack"/><text x="488" y="155" text-anchor="middle" class="jlabel">L1 左</text></g>
+  <g id="JACK_rlc1_LS_2" data-jack="rlc1.LS_2"><circle cx="672" cy="166" r="5.2" class="jack"/><text x="672" y="155" text-anchor="middle" class="jlabel">L2 右</text></g>
+  <g id="JACK_rlc1_CS_1" data-jack="rlc1.CS_1"><circle cx="754" cy="216" r="5.2" class="jack"/><text x="746" y="207" text-anchor="end" class="jlabel">C1 左</text></g>
+  <g id="JACK_rlc1_CS_2" data-jack="rlc1.CS_2"><circle cx="754" cy="366" r="5.2" class="jack"/><text x="746" y="383" text-anchor="end" class="jlabel">C2 右</text></g>
+  <text x="116" y="266" text-anchor="start" class="comp-name">FG CH1</text>
+  <text x="116" y="282" text-anchor="start" class="val">1~10 kHz</text>
+  <text x="344" y="144" text-anchor="middle" class="comp-name">谐振电阻 Rs</text>
+  <text x="344" y="194" text-anchor="middle" class="val">51 / 100 / 200 Ω</text>
+  <text x="580" y="142" text-anchor="middle" class="comp-name">空心电感 L1</text>
+  <text x="580" y="194" text-anchor="middle" class="val">10 mH (rL ≈ 12 Ω)</text>
+  <text x="722" y="288" text-anchor="end" class="comp-name">电容 C1</text>
+  <text x="722" y="304" text-anchor="end" class="val">0.1 µF</text>
+  <text x="842" y="295" text-anchor="middle" class="meter-txt">mV</text>
+  <text x="860" y="295" text-anchor="start" class="probe-txt">测谐振压 U_C</text>
+  <text x="344" y="114" text-anchor="middle" class="meter-txt">CH1</text>
+  <text x="344" y="92" text-anchor="middle" class="probe-txt">测 U_R (同相判据)</text>
+  <text x="490" y="466" text-anchor="middle" class="val">串联谐振公式：f0 = 1 / (2π√LC) ≈ 5.03 kHz · 品质因数 Q = (1/R)√(L/C)</text>
+  <text x="490" y="546" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

@@ -4,7 +4,6 @@ import {
   ExternalLink,
   FolderKanban,
   Home,
-  Info,
   LayoutGrid,
   Monitor,
   Moon,
@@ -26,7 +25,6 @@ import {
   CommandShortcut,
 } from '@/components/ui/command'
 import { projectCatalog } from '@/features/practice/practice-content'
-import { AboutDialog } from '@/features/settings/about-dialog'
 import { SettingsDialog } from '@/features/settings/settings-dialog'
 import { settingsStore, useSettings } from '@/stores/settings'
 import { taskStore } from '@/stores/task'
@@ -37,7 +35,6 @@ export function GlobalCommandAndSettings() {
   const open = useSettings((s) => s.commandOpen)
   const setOpen = useSettings((s) => s.setCommandOpen)
   const setSettingsOpen = useSettings((s) => s.setSettingsOpen)
-  const setAboutOpen = useSettings((s) => s.setAboutOpen)
   const settings = useSettings((s) => s.settings)
   const presentationMode = useSettings((s) => s.presentationMode)
   const togglePresentationMode = useSettings((s) => s.togglePresentationMode)
@@ -74,11 +71,16 @@ export function GlobalCommandAndSettings() {
 
   return (
     <>
-      <CommandDialog open={open} onOpenChange={setOpen} title="命令面板" description="搜索实训项目、学习模式或快捷操作">
+      <CommandDialog
+        open={open}
+        onOpenChange={setOpen}
+        title="快速搜索与跳转"
+        description="搜索实训项目、学习模式或快捷操作"
+      >
         <Command>
-          <CommandInput placeholder="搜索项目编号、名称或命令…" aria-label="搜索命令或项目" />
+          <CommandInput placeholder="搜索实训项目编号、名称或快捷操作…" aria-label="搜索命令或项目" />
           <CommandList>
-            <CommandEmpty>未找到匹配的项目或命令。</CommandEmpty>
+            <CommandEmpty>未找到匹配的项目或操作。</CommandEmpty>
             <CommandGroup heading="页面导航">
               <CommandItem value="返回首页 项目目录 home" onSelect={() => run(() => navigate('/home'))}>
                 <Home />
@@ -91,13 +93,6 @@ export function GlobalCommandAndSettings() {
               <CommandItem value="打开系统设置 settings 画质 主题" onSelect={() => run(() => setSettingsOpen(true))}>
                 <SettingsIcon />
                 <span>系统设置</span>
-              </CommandItem>
-              <CommandItem
-                value="关于与第三方许可证 about licenses ngspice 字体 资产"
-                onSelect={() => run(() => setAboutOpen(true))}
-              >
-                <Info />
-                <span>关于与第三方许可证</span>
               </CommandItem>
             </CommandGroup>
             <CommandSeparator />
@@ -163,7 +158,6 @@ export function GlobalCommandAndSettings() {
         </Command>
       </CommandDialog>
       <SettingsDialog />
-      <AboutDialog />
     </>
   )
 }

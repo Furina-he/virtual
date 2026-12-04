@@ -78,6 +78,13 @@ function isRelativeGlbPath(modelPath: string): boolean {
   return normalized.toLowerCase().endsWith('.glb')
 }
 
+function isRelativePhotoPath(photoPath: string): boolean {
+  const normalized = photoPath.replaceAll('\\', '/')
+  if (!normalized || normalized.startsWith('/') || /^[a-z][a-z\d+.-]*:/i.test(normalized)) return false
+  if (normalized.split('/').some((segment) => segment === '' || segment === '.' || segment === '..')) return false
+  return /\.(?:webp|png|jpe?g)$/i.test(normalized)
+}
+
 function hasSubstantiveBody(body: string): boolean {
   const cleaned = body
     .replace(/<!--[\s\S]*?-->/g, '')
@@ -201,6 +208,8 @@ export type SchematicLintOptions = {
   requiredExternalJacks?: readonly string[]
   /** 当前项目运行时全部可用插孔列表，用于复用运行时唯一短名解析规则（防多模块同名短 ID 歧义）。 */
   availableJackRefs?: readonly string[]
+  /** 是否校验设备分区虚线框（正式项目目录校验默认启用）。 */
+  requireZones?: boolean
 }
 
 function countCircuitWireSegments(svgText: string): number {
@@ -229,6 +238,104 @@ function findExposedInternalTextTokens(svgText: string): string[] {
     }
   }
   return [...tokens]
+}
+
+function findTextWireOverlaps(svgText: string): string[] {
+  const segs: { x1: number; y1: number; x2: number; y2: number }[] = []
+  const parseOrtho = (d: string) => {
+    const tokens = d.match(/[MmLlHhVvZz]|-?\d*\.?\d+/g) ?? []
+    let i = 0
+    let cx = 0
+    let cy = 0
+    let sx = 0
+    let sy = 0
+    let cmd = ''
+    while (i < tokens.length) {
+      const tok = tokens[i]
+      if (!tok) break
+      if (/^[A-Za-z]$/.test(tok)) {
+        cmd = tok
+        i++
+        if (cmd === 'Z' || cmd === 'z') {
+          segs.push({ x1: cx, y1: cy, x2: sx, y2: sy })
+          cx = sx
+          cy = sy
+        }
+        continue
+      }
+      if (cmd === 'M' || cmd === 'L') {
+        const nx = Number(tokens[i++])
+        const ny = Number(tokens[i++])
+        if (cmd === 'L') segs.push({ x1: cx, y1: cy, x2: nx, y2: ny })
+        else {
+          sx = nx
+          sy = ny
+        }
+        cx = nx
+        cy = ny
+        if (cmd === 'M') cmd = 'L'
+      } else if (cmd === 'H') {
+        const nx = Number(tokens[i++])
+        segs.push({ x1: cx, y1: cy, x2: nx, y2: cy })
+        cx = nx
+      } else if (cmd === 'V') {
+        const ny = Number(tokens[i++])
+        segs.push({ x1: cx, y1: cy, x2: cx, y2: ny })
+        cy = ny
+      } else {
+        i++
+      }
+    }
+  }
+  for (const m of svgText.matchAll(
+    /<path[^>]*class="(?:wire|pwr|pwr-neg|gnd|ext|alt|probe|external)"[^>]*d="([^"]+)"/g,
+  )) {
+    if (m[1]) parseOrtho(m[1])
+  }
+  for (const m of svgText.matchAll(
+    /<path[^>]*d="([^"]+)"[^>]*class="(?:wire|pwr|pwr-neg|gnd|ext|alt|probe|external)"/g,
+  )) {
+    if (m[1]) parseOrtho(m[1])
+  }
+  const hits: string[] = []
+  for (const m of svgText.matchAll(/<text([^>]*)>([^<]+)<\/text>/g)) {
+    const attrs = m[1] ?? ''
+    const content = (m[2] ?? '').trim()
+    if (!content || content.length <= 2) continue
+    if (/class="(?:title|sub|sec|meter-txt)"/.test(attrs)) continue
+    const xm = attrs.match(/\bx="(-?\d*\.?\d+)"/)
+    const ym = attrs.match(/\by="(-?\d*\.?\d+)"/)
+    if (!xm || !ym) continue
+    const x = Number(xm[1])
+    const y = Number(ym[1])
+    const anchor = attrs.match(/text-anchor="([^"]+)"/)?.[1] ?? 'start'
+    let estW = 0
+    for (const ch of content) estW += ch.charCodeAt(0) > 127 ? 11.5 : 6.5
+    const x0 = anchor === 'middle' ? x - estW / 2 : anchor === 'end' ? x - estW : x
+    const x1 = x0 + estW
+    const y0 = y - 10
+    const y1 = y + 2
+    for (const s of segs) {
+      if (Math.abs(s.x1 - s.x2) < 1) {
+        const sx = s.x1
+        const syMin = Math.min(s.y1, s.y2)
+        const syMax = Math.max(s.y1, s.y2)
+        if (sx > x0 + 3 && sx < x1 - 3 && syMin < y1 - 2 && syMax > y0 + 2) {
+          hits.push(`${content}(${x},${y})`)
+          break
+        }
+      } else if (Math.abs(s.y1 - s.y2) < 1) {
+        const sy = s.y1
+        const sxMin = Math.min(s.x1, s.x2)
+        const sxMax = Math.max(s.x1, s.x2)
+        if (sy > y0 + 2 && sy < y1 - 2 && sxMin < x1 - 3 && sxMax > x0 + 3) {
+          hits.push(`${content}(${x},${y})`)
+          break
+        }
+      }
+    }
+  }
+  return hits
 }
 
 export function lintProjectSchematic(file: string, svgText: string, options?: SchematicLintOptions): LintIssue[] {
@@ -263,6 +370,29 @@ export function lintProjectSchematic(file: string, svgText: string, options?: Sc
         file,
         path: 'schematic.svg',
         message: `原理图可见文本裸露内部标识或转义错误（${exposedTokens.length} 处）：${exposedTokens.slice(0, 6).join('、')}`,
+      })
+    }
+    if (/\bclass="opt"|<g\b[^>]*\bclass="meter"/.test(svgText)) {
+      issues.push({
+        file,
+        path: 'schematic.svg',
+        message:
+          '原理图不得使用未受自主模式隐藏保护的 .opt 或 <g class="meter"> 虚线类（请统一使用 .ext / .alt / .probe）',
+      })
+    }
+    if (options.requireZones && !/\bclass="zone(?:-src)?"/.test(svgText)) {
+      issues.push({
+        file,
+        path: 'schematic.svg',
+        message: '正式项目原理图须包含设备分区虚线框（.zone / .zone-src）',
+      })
+    }
+    const textOverlaps = findTextWireOverlaps(svgText)
+    if (textOverlaps.length > 0) {
+      issues.push({
+        file,
+        path: 'schematic.svg',
+        message: `原理图存在文字与导线重叠（${textOverlaps.length} 处）：${textOverlaps.slice(0, 4).join('、')}`,
       })
     }
     const available = options.availableJackRefs ?? [...required, ...(options.requiredExternalJacks ?? [])]
@@ -537,6 +667,7 @@ export function lintContent(root: string): LintIssue[] {
                 requiredModuleJacks: [...requiredModuleJacks].sort(),
                 requiredExternalJacks: [...requiredExternalJacks].sort(),
                 availableJackRefs,
+                requireZones: true,
               },
         ),
       )
@@ -558,6 +689,16 @@ export function lintContent(root: string): LintIssue[] {
         issues.push({ file, path: 'model', message: '3D 模型路径必须是内容目录内的相对 .glb 路径' })
       } else if (!existsSync(join(contentBase, resource.model))) {
         issues.push({ file, path: 'model', message: `3D 模型文件不存在：${resource.model}` })
+      }
+    }
+
+    if (resource.category === 'component' && !resource.photo) {
+      issues.push({ file, path: 'photo', message: '元器件学习资源必须声明本地高清实物图路径' })
+    } else if (resource.photo) {
+      if (!isRelativePhotoPath(resource.photo)) {
+        issues.push({ file, path: 'photo', message: '实物图路径必须是内容目录内的相对 .webp/.png/.jpg 路径' })
+      } else if (!existsSync(join(contentBase, resource.photo))) {
+        issues.push({ file, path: 'photo', message: `实物图文件不存在：${resource.photo}` })
       }
     }
 

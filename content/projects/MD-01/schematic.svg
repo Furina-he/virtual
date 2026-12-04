@@ -32,6 +32,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="560" fill="#ffffff"/>
   <text x="490" y="28" class="title">MD-01 常用二极管稳压（2CW51）与双向限幅（1N4148）电路原理图</text>
@@ -67,24 +68,24 @@
   <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="126" cy="390" r="5.2" class="jack-gnd"/><text x="126" y="408" text-anchor="middle" class="jlabel">CH1 −</text></g>
   <g id="JACK_ab1_R470_1" data-jack="ab1.R470_1"><circle cx="186" cy="180" r="5.2" class="jack"/><text x="186" y="198" text-anchor="middle" class="jlabel">470Ω 左</text></g>
   <g id="JACK_ab1_R470_2" data-jack="ab1.R470_2"><circle cx="294" cy="180" r="5.2" class="jack"/><text x="294" y="198" text-anchor="middle" class="jlabel">470Ω 右</text></g>
-  <g id="JACK_ab1_DZ_K" data-jack="ab1.DZ_K"><circle cx="352" cy="225" r="5.2" class="jack-pwr"/><text x="362" y="229" text-anchor="start" class="jlabel">2CW51 阴极 −</text></g>
-  <g id="JACK_ab1_DZ_A" data-jack="ab1.DZ_A"><circle cx="352" cy="345" r="5.2" class="jack-gnd"/><text x="362" y="349" text-anchor="start" class="jlabel">2CW51 阳极 +</text></g>
+  <g id="JACK_ab1_DZ_K" data-jack="ab1.DZ_K"><circle cx="352" cy="225" r="5.2" class="jack-pwr"/><text x="362" y="215" text-anchor="start" class="jlabel">2CW51 阴极 −</text></g>
+  <g id="JACK_ab1_DZ_A" data-jack="ab1.DZ_A"><circle cx="352" cy="345" r="5.2" class="jack-gnd"/><text x="362" y="363" text-anchor="start" class="jlabel">2CW51 阳极 +</text></g>
   <g id="JACK_generator1_CH1" data-jack="generator1.CH1"><circle cx="610" cy="180" r="5.2" class="jack-pwr"/><text x="610" y="169" text-anchor="middle" class="jlabel">信号源 CH1</text></g>
   <g id="JACK_generator1_GND" data-jack="generator1.GND"><circle cx="610" cy="390" r="5.2" class="jack-gnd"/><text x="610" y="408" text-anchor="middle" class="jlabel">信号源 GND</text></g>
-  <g id="JACK_ab1_CLIP_A" data-jack="ab1.CLIP_A"><circle cx="814" cy="225" r="5.2" class="jack"/><text x="814" y="214" text-anchor="middle" class="jlabel">限幅端 1</text></g>
+  <g id="JACK_ab1_CLIP_A" data-jack="ab1.CLIP_A"><circle cx="814" cy="225" r="5.2" class="jack"/><text x="814" y="214" text-anchor="start" class="jlabel">限幅端 1</text></g>
   <g id="JACK_ab1_CLIP_B" data-jack="ab1.CLIP_B"><circle cx="814" cy="345" r="5.2" class="jack-gnd"/><text x="806" y="362" text-anchor="end" class="jlabel">限幅端 2</text></g>
   <text x="72" y="281" text-anchor="middle" class="comp-name">DC</text>
-  <text x="72" y="310" text-anchor="middle" class="comp-name">CH1 直流源</text>
-  <text x="72" y="324" text-anchor="middle" class="val">6 ~ 12 V</text>
+  <text x="72" y="310" text-anchor="start" class="comp-name">CH1 直流源</text>
+  <text x="72" y="324" text-anchor="start" class="val">6 ~ 12 V</text>
   <text x="240" y="168" text-anchor="middle" class="comp-name">限流电阻 R</text>
   <text x="240" y="200" text-anchor="middle" class="val">470 Ω</text>
   <text x="338" y="283" text-anchor="end" class="comp-name">2CW51</text>
   <text x="338" y="297" text-anchor="end" class="val">Uz ≈ 3.3 V</text>
   <text x="430" y="286" text-anchor="middle" class="meter-txt">V</text>
-  <text x="430" y="306" text-anchor="middle" class="probe-txt">测 Uz</text>
+  <text x="430" y="306" text-anchor="start" class="probe-txt">测 Uz</text>
   <text x="556" y="281" text-anchor="middle" class="comp-name">~</text>
-  <text x="556" y="310" text-anchor="middle" class="comp-name">正弦 1 kHz</text>
-  <text x="556" y="324" text-anchor="middle" class="val">4 Vpp</text>
+  <text x="556" y="310" text-anchor="start" class="comp-name">正弦 1 kHz</text>
+  <text x="556" y="324" text-anchor="start" class="val">4 Vpp</text>
   <text x="722" y="168" text-anchor="middle" class="comp-name">限流电阻 R</text>
   <text x="722" y="200" text-anchor="middle" class="val">470 Ω</text>
   <text x="722" y="146" text-anchor="middle" class="val">(改接自 470Ω 左/右)</text>
@@ -93,6 +94,6 @@
   <text x="850" y="283" text-anchor="start" class="comp-name">D2</text>
   <text x="850" y="297" text-anchor="start" class="val">1N4148</text>
   <text x="924" y="266" text-anchor="middle" class="meter-txt">OSC</text>
-  <text x="924" y="286" text-anchor="middle" class="probe-txt">±0.65V</text>
+  <text x="924" y="286" text-anchor="start" class="probe-txt">±0.65V</text>
   <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

@@ -12,7 +12,10 @@
     "调谐电容",
     "LC选频"
   ],
+  "photo": "learn/cmp-variable-cap/photo.webp",
+  "photoCaption": "可变电容与微调电容典型实物外观与封装形态",
   "model": "models/components/cmp-potentiometer.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-rlc-transient"
   ],

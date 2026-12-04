@@ -22,10 +22,12 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="960" height="520" fill="#ffffff"/>
   <text x="480" y="30" class="title">SD-09 二-五-十进制计数器（74LS90）与译码显示原理图</text>
   <text x="480" y="52" class="sub">二五十进制与可逆计数器实验箱 · 蓝虚线：8421 BCD（CLK→CP0, Q0→CP1）；琥珀虚线：5421 BCD（CLK→CP1, Q3→CP0）</text>
+  <rect x="16" y="62" width="928" height="424" rx="6" class="zone"/><text x="26" y="79" class="sec">二五十进制与可逆计数器实验箱</text>
   <path class="pwr" d="M60 80 H900"/>
   <path class="gnd" d="M60 456 H900"/>
   <path class="gnd" d="M900 456 V466 M890 466 H910 M894 471 H906 M897.5 476 H902.5"/>

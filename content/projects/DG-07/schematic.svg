@@ -1,72 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 450" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
   <title id="title">DG-07 实际电压源与实际电流源等效变换原理图</title>
-  <desc id="desc">左侧为实际电压源模型（CH1 10 V 串联 R0 100 Ω 驱动负载 Rbox）；右侧为诺顿等效实际电流源模型（Is 100 mA 并联 R0 100 Ω 驱动相同负载 Rbox）。</desc>
+  <desc id="desc">阶段 1 为实际电压源（CH1 10 V 串联 R0 100 Ω 驱动负载 Rbox）；阶段 2 为等效实际电流源（恒流源 Is 100 mA 并联 R0 100 Ω 驱动同一负载 Rbox）。</desc>
   <style>
-    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 14px; }
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
     .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .box { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
     .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
-    .small { font-size: 12.5px; fill: #52525b; }
-    .center { text-anchor: middle; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
   </style>
-  <rect width="820" height="450" fill="#ffffff"/>
-  <text x="410" y="32" class="center" style="font-size: 20px; font-weight: 600">DG-07 实际电压源与实际电流源外特性及等效变换</text>
-  <text x="410" y="56" class="center small">电路基础元件箱 · 阶段 1：E=10 V 串联 R0=100 Ω  ⟺  阶段 2：Is=100 mA 并联 R0=100 Ω</text>
-
-  <!-- 左：实际电压源 -->
-  <text x="200" y="90" class="center" style="font-weight: 600">阶段 1：实际直流电压源</text>
-  <g class="wire">
-    <path d="M70 130 H140 M205 130 H245 M280 130 H335 V180 M335 250 V320 H70 V250 M70 190 V130"/>
-    <path d="M245 130 H280" stroke-dasharray="3 3"/>
-  </g>
-  <circle cx="70" cy="220" r="24" class="box"/>
-  <text x="70" y="215" class="center">+</text>
-  <text x="70" y="235" class="center">−</text>
-  <text x="28" y="220" class="center small">10 V</text>
-  <rect x="140" y="120" width="65" height="20" class="box"/>
-  <text x="172" y="108" class="center small">R0 100Ω</text>
-  <rect x="325" y="180" width="20" height="70" class="box"/>
-  <text x="366" y="220" class="center small">Rbox</text>
-
-  <circle id="JACK_CH1P" data-jack="ins-dc-power.CH1P" cx="70" cy="160" r="4.5" class="jack"/>
-  <circle id="JACK_CH1N" data-jack="ins-dc-power.CH1N" cx="70" cy="285" r="4.5" class="jack"/>
-  <circle id="JACK_R0_1" data-jack="comp1.R0_1" cx="122" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_R0_2" data-jack="comp1.R0_2" cx="220" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_IM_IN" data-jack="comp1.IM_IN" cx="232" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_IM_A" data-jack="comp1.IM_A" cx="248" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_IM_B" data-jack="comp1.IM_B" cx="277" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_IM_OUT" data-jack="comp1.IM_OUT" cx="293" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_RBOX_1" data-jack="comp1.RBOX_1" cx="335" cy="155" r="4.5" class="jack"/>
-  <circle id="JACK_RBOX_2" data-jack="comp1.RBOX_2" cx="335" cy="285" r="4.5" class="jack"/>
-  <text x="98" y="164" class="small">CH1+</text>
-  <text x="98" y="289" class="small">CH1−</text>
-  <text x="262" y="152" class="center small">I+/I−</text>
-
-  <line x1="410" y1="84" x2="410" y2="355" stroke="#d4d4d8" stroke-width="1.5" stroke-dasharray="4 4"/>
-  <text x="410" y="226" class="center" style="font-size: 20px; fill: #2563eb; font-weight: 700">⟺</text>
-
-  <!-- 右：实际电流源 -->
-  <text x="615" y="90" class="center" style="font-weight: 600">阶段 2：诺顿等效实际电流源</text>
-  <g class="wire">
-    <path d="M475 130 H640 M675 130 H745 V180 M745 250 V320 H475 V250 M475 190 V130"/>
-    <path d="M580 130 V180 M580 250 V320"/>
-    <path d="M640 130 H675" stroke-dasharray="3 3"/>
-  </g>
-  <circle cx="475" cy="220" r="24" class="box"/>
-  <path d="M475 234 V206 M469 213 L475 206 L481 213" class="wire"/>
-  <text x="440" y="216" class="center small">Is</text>
-  <text x="440" y="234" class="center small">100mA</text>
-  <rect x="570" y="180" width="20" height="70" class="box"/>
-  <text x="536" y="220" class="center small">R0 100Ω</text>
-  <rect x="735" y="180" width="20" height="70" class="box"/>
-  <text x="778" y="220" class="center small">Rbox</text>
-
-  <circle id="JACK_ISP" data-jack="ins-dc-power.ISP" cx="475" cy="160" r="4.5" class="jack"/>
-  <circle id="JACK_ISN" data-jack="ins-dc-power.ISN" cx="475" cy="285" r="4.5" class="jack"/>
-  <text x="502" y="164" class="small">Is+</text>
-  <text x="502" y="289" class="small">Is−</text>
-  <text x="658" y="152" class="center small">I+/I−</text>
-
-  <text x="410" y="392" class="center small">两阶段均用同一只 R0=100 Ω 与 Rbox（50~2000 Ω），验证 U = 10 − 100·I 外特性重合。</text>
-  <text x="410" y="420" class="center small">本项目自绘离线原理图 · 悬停或点击插孔与 3D 台面双向联动</text>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">DG-07 实际电压源与实际电流源等效变换原理图</text>
+  <text x="490" y="48" class="sub">阶段 1：实际电压源（Us = 10 V 串 R0 = 100 Ω） · 阶段 2：等效实际电流源（Is = 100 mA 并 R0 = 100 Ω）外特性验证</text>
+  <rect x="20" y="66" width="204" height="428" rx="6" class="zone-src"/><text x="30" y="84" class="sec">直流电源 · 稳压 / 恒流</text>
+  <rect x="240" y="66" width="720" height="428" rx="6" class="zone"/><text x="250" y="84" class="sec">电路基础元件箱（阶段 1 蓝虚线 / 阶段 2 青虚线）</text>
+  <path class="pwr" d="M82 174 V134 H178"/>
+  <path class="gnd" d="M82 214 V252 H178"/>
+  <path class="pwr" d="M82 344 V308 H178"/>
+  <path class="gnd" d="M82 384 V428 H178"/>
+  <path class="ext" d="M178 134 H284"/>
+  <path class="ext" d="M420 134 H466"/>
+  <path class="ext" d="M656 134 H752 V210"/>
+  <path class="ext" d="M178 252 H248 V428 H752 V368"/>
+  <path class="alt" d="M178 308 H284 V134 M284 308 H466 V134"/>
+  <path class="alt" d="M178 428 H420 V134"/>
+  <path class="wire" d="M284 134 H328 M376 134 H420"/>
+  <path class="wire" d="M466 134 H526 M596 134 H656"/>
+  <path class="probe" d="M526 134 V98 H548 M574 98 H596 V134"/>
+  <path class="wire" d="M752 210 V262 M752 316 V368"/>
+  <path class="probe" d="M752 210 H852 V276 M852 302 V368 H752"/>
+  <circle cx="82" cy="194" r="20" class="comp"/><text x="82" y="190" text-anchor="middle" class="comp-name">+</text><text x="82" y="207" text-anchor="middle" class="comp-name">−</text>
+  <circle cx="82" cy="364" r="20" class="comp"/><path class="wire" d="M82 375 V354"/><polygon points="82,352 78,360 86,360" class="node"/>
+  <rect x="328" y="126" width="48" height="16" class="comp"/>
+  <path class="wire" stroke-dasharray="3 3" d="M526 134 H596"/>
+  <circle cx="561" cy="98" r="13" class="meter"/>
+  <rect x="744" y="262" width="16" height="54" class="comp"/>
+  <path class="wire" d="M737 305 L767 273"/><polygon points="767,273 759,275 764,281" class="node"/>
+  <circle cx="852" cy="289" r="13" class="meter"/>
+  <circle cx="752" cy="210" r="3.2" class="node"/>
+  <circle cx="752" cy="368" r="3.2" class="node"/>
+  <g id="JACK_ins_dc_power_CH1P" data-jack="ins-dc-power.CH1P"><circle cx="178" cy="134" r="5.2" class="jack-pwr"/><text x="178" y="123" text-anchor="middle" class="jlabel">CH1+</text></g>
+  <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="178" cy="252" r="5.2" class="jack-gnd"/><text x="178" y="241" text-anchor="middle" class="jlabel">CH1−</text></g>
+  <g id="JACK_ins_dc_power_ISP" data-jack="ins-dc-power.ISP"><circle cx="178" cy="308" r="5.2" class="jack-pwr"/><text x="178" y="297" text-anchor="middle" class="jlabel">恒流 Is+</text></g>
+  <g id="JACK_ins_dc_power_ISN" data-jack="ins-dc-power.ISN"><circle cx="178" cy="428" r="5.2" class="jack-gnd"/><text x="178" y="447" text-anchor="middle" class="jlabel">恒流 Is−</text></g>
+  <g id="JACK_comp1_R0_1" data-jack="comp1.R0_1"><circle cx="284" cy="134" r="5.2" class="jack"/><text x="276" y="125" text-anchor="end" class="jlabel">R0 左</text></g>
+  <g id="JACK_comp1_R0_2" data-jack="comp1.R0_2"><circle cx="420" cy="134" r="5.2" class="jack"/><text x="428" y="125" text-anchor="start" class="jlabel">R0 右</text></g>
+  <g id="JACK_comp1_IM_IN" data-jack="comp1.IM_IN"><circle cx="466" cy="134" r="5.2" class="jack"/><text x="466" y="123" text-anchor="middle" class="jlabel">IM 入口</text></g>
+  <g id="JACK_comp1_IM_A" data-jack="comp1.IM_A"><circle cx="526" cy="134" r="5.2" class="jack"/><text x="526" y="153" text-anchor="middle" class="jlabel">I+</text></g>
+  <g id="JACK_comp1_IM_B" data-jack="comp1.IM_B"><circle cx="596" cy="134" r="5.2" class="jack"/><text x="596" y="153" text-anchor="middle" class="jlabel">I−</text></g>
+  <g id="JACK_comp1_IM_OUT" data-jack="comp1.IM_OUT"><circle cx="656" cy="134" r="5.2" class="jack"/><text x="656" y="153" text-anchor="middle" class="jlabel">IM 出口</text></g>
+  <g id="JACK_comp1_RBOX_1" data-jack="comp1.RBOX_1"><circle cx="752" cy="210" r="5.2" class="jack"/><text x="744" y="201" text-anchor="end" class="jlabel">Rbox 左</text></g>
+  <g id="JACK_comp1_RBOX_2" data-jack="comp1.RBOX_2"><circle cx="752" cy="368" r="5.2" class="jack"/><text x="744" y="385" text-anchor="end" class="jlabel">Rbox 右</text></g>
+  <text x="110" y="190" text-anchor="start" class="comp-name">CH1</text>
+  <text x="110" y="206" text-anchor="start" class="val">Us = 10 V</text>
+  <text x="110" y="360" text-anchor="start" class="comp-name">恒流源 Is</text>
+  <text x="110" y="376" text-anchor="start" class="val">100 mA</text>
+  <text x="352" y="114" text-anchor="middle" class="comp-name">内阻 R0</text>
+  <text x="352" y="158" text-anchor="middle" class="val">100 Ω</text>
+  <text x="561" y="102" text-anchor="middle" class="meter-txt">mA</text>
+  <text x="561" y="80" text-anchor="middle" class="probe-txt">测 I_L</text>
+  <text x="722" y="284" text-anchor="end" class="comp-name">负载 Rbox</text>
+  <text x="722" y="300" text-anchor="end" class="val">50~500 Ω</text>
+  <text x="852" y="293" text-anchor="middle" class="meter-txt">V</text>
+  <text x="870" y="293" text-anchor="start" class="probe-txt">测 U_L</text>
+  <text x="560" y="466" text-anchor="middle" class="val">等效关系：Us = Is · R0 = 100 mA × 100 Ω = 10 V（外特性曲线完全重合）</text>
+  <text x="490" y="546" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

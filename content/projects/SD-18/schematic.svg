@@ -22,10 +22,12 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="1020" height="540" fill="#ffffff"/>
   <text x="510" y="30" class="title">SD-18 八路时分复用单总线数据传输电路原理图</text>
   <text x="510" y="52" class="sub">8 线时分复用数据传输实验箱 · 74LS161 产生 3 位同步地址 A2..A0 → 74LS151 8 选 1 串行发送 (Y) → 74LS138 3-8 译码分配恢复</text>
+  <rect x="16" y="62" width="988" height="444" rx="6" class="zone"/><text x="26" y="79" class="sec">8 线时分复用数据传输实验箱</text>
   <path class="pwr" d="M55 78 H965"/>
   <path class="gnd" d="M55 480 H965"/>
   <path class="gnd" d="M965 480 V490 M955 490 H975 M959 495 H971 M962.5 500 H967.5"/>
@@ -72,10 +74,10 @@
   <g id="JACK_mux1_CP_MAN" data-jack="mux1.CP_MAN"><circle cx="165" cy="205" r="5" class="jack"/><text x="153" y="209" text-anchor="end" class="jlabel">单次 CP</text></g>
   <g id="JACK_mux1_CLK_OUT" data-jack="mux1.CLK_OUT"><circle cx="165" cy="255" r="5" class="jack"/><text x="153" y="259" text-anchor="end" class="jlabel">连续 CLK</text></g>
   <g id="JACK_mux1_CNT_CP" data-jack="mux1.CNT_CP"><circle cx="225" cy="205" r="5" class="jack"/><text x="225" y="195" text-anchor="middle" class="jlabel">地址 CP</text></g>
-  <g id="JACK_mux1_CNT_CLR" data-jack="mux1.CNT_CLR"><circle cx="225" cy="270" r="5" class="jack"/><text x="225" y="260" text-anchor="middle" class="jlabel">清零 /CLR</text></g>
+  <g id="JACK_mux1_CNT_CLR" data-jack="mux1.CNT_CLR"><circle cx="225" cy="270" r="5" class="jack"/><text x="225" y="260" text-anchor="start" class="jlabel">清零 /CLR</text></g>
   <g id="JACK_mux1_CNT_A0" data-jack="mux1.CNT_A0"><circle cx="428" cy="195" r="5" class="jack"/><text x="428" y="185" text-anchor="middle" class="jlabel">地址 A0</text></g>
-  <g id="JACK_mux1_CNT_A1" data-jack="mux1.CNT_A1"><circle cx="428" cy="245" r="5" class="jack"/><text x="428" y="235" text-anchor="middle" class="jlabel">地址 A1</text></g>
-  <g id="JACK_mux1_CNT_A2" data-jack="mux1.CNT_A2"><circle cx="428" cy="295" r="5" class="jack"/><text x="428" y="285" text-anchor="middle" class="jlabel">地址 A2</text></g>
+  <g id="JACK_mux1_CNT_A1" data-jack="mux1.CNT_A1"><circle cx="428" cy="245" r="5" class="jack"/><text x="428" y="235" text-anchor="end" class="jlabel">地址 A1</text></g>
+  <g id="JACK_mux1_CNT_A2" data-jack="mux1.CNT_A2"><circle cx="428" cy="295" r="5" class="jack"/><text x="428" y="285" text-anchor="end" class="jlabel">地址 A2</text></g>
   <g id="JACK_mux1_TX_A0" data-jack="mux1.TX_A0"><circle cx="485" cy="195" r="5" class="jack"/><text x="485" y="185" text-anchor="middle" class="jlabel">发 A0</text></g>
   <g id="JACK_mux1_TX_A1" data-jack="mux1.TX_A1"><circle cx="485" cy="245" r="5" class="jack"/><text x="485" y="235" text-anchor="middle" class="jlabel">发 A1</text></g>
   <g id="JACK_mux1_TX_A2" data-jack="mux1.TX_A2"><circle cx="485" cy="295" r="5" class="jack"/><text x="485" y="285" text-anchor="middle" class="jlabel">发 A2</text></g>
@@ -83,6 +85,6 @@
   <g id="JACK_mux1_RX_A0" data-jack="mux1.RX_A0"><circle cx="755" cy="195" r="5" class="jack"/><text x="755" y="185" text-anchor="middle" class="jlabel">收 A0</text></g>
   <g id="JACK_mux1_RX_A1" data-jack="mux1.RX_A1"><circle cx="755" cy="245" r="5" class="jack"/><text x="755" y="235" text-anchor="middle" class="jlabel">收 A1</text></g>
   <g id="JACK_mux1_RX_A2" data-jack="mux1.RX_A2"><circle cx="755" cy="295" r="5" class="jack"/><text x="755" y="285" text-anchor="middle" class="jlabel">收 A2</text></g>
-  <g id="JACK_mux1_RX_DIN" data-jack="mux1.RX_DIN"><circle cx="755" cy="325" r="5" class="jack"/><text x="755" y="341" text-anchor="middle" class="jlabel">接收 DIN</text></g>
+  <g id="JACK_mux1_RX_DIN" data-jack="mux1.RX_DIN"><circle cx="755" cy="325" r="5" class="jack"/><text x="755" y="355" text-anchor="start" class="jlabel">接收 DIN</text></g>
   <text x="510" y="526" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>
 </svg>

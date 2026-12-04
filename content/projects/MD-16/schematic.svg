@@ -32,6 +32,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="560" fill="#ffffff"/>
   <text x="490" y="28" class="title">MD-16 MQ-2 气敏传感器与 LM393 烟雾声光报警器原理图（+5 V）</text>
@@ -94,8 +95,8 @@
   <g id="JACK_smk1_SMK_SND_P" data-jack="smk1.SMK_SND_P"><circle cx="872" cy="338" r="5.2" class="jack-pwr"/><text x="862" y="342" text-anchor="end" class="jlabel">蜂鸣输出 +</text></g>
   <g id="JACK_smk1_SMK_SND_N" data-jack="smk1.SMK_SND_N"><circle cx="872" cy="420" r="5.2" class="jack-gnd"/><text x="862" y="424" text-anchor="end" class="jlabel">蜂鸣输出 −</text></g>
   <text x="64" y="281" text-anchor="middle" class="comp-name">+5V</text>
-  <text x="64" y="310" text-anchor="middle" class="comp-name">固定 +5 V</text>
-  <text x="64" y="324" text-anchor="middle" class="val">直流电源</text>
+  <text x="64" y="310" text-anchor="start" class="comp-name">固定 +5 V</text>
+  <text x="64" y="324" text-anchor="start" class="val">直流电源</text>
   <text x="243" y="192" text-anchor="start" class="comp-name">MQ-2 气敏</text>
   <text x="243" y="207" text-anchor="start" class="val">20k→1.3kΩ</text>
   <text x="241" y="343" text-anchor="start" class="comp-name">R_L</text>
@@ -117,6 +118,6 @@
   <text x="872" y="177" text-anchor="middle" class="pin">BZ</text>
   <text x="892" y="180" text-anchor="start" class="val">蜂鸣器</text>
   <text x="926" y="286" text-anchor="middle" class="meter-txt">OSC</text>
-  <text x="926" y="306" text-anchor="middle" class="probe-txt">2.4kHz</text>
+  <text x="926" y="306" text-anchor="start" class="probe-txt">2.4kHz</text>
   <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

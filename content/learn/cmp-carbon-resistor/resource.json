@@ -5,13 +5,34 @@
   "title": "碳膜电阻器",
   "subtitle": "固定线性无源限流与分压元件（色环标称）",
   "summary": "碳膜电阻器在陶瓷骨架上沉积碳膜并刻槽调阻，成本低、稳定性适中，广泛用于直流分压网络、偏置支路和限流回路。",
-  "keywords": ["碳膜电阻", "电阻", "色环", "欧姆定律", "分压", "限流", "resistor"],
+  "keywords": [
+    "碳膜电阻",
+    "电阻",
+    "色环",
+    "欧姆定律",
+    "分压",
+    "限流",
+    "resistor"
+  ],
+  "photo": "learn/cmp-carbon-resistor/photo.webp",
+  "photoCaption": "碳膜电阻器典型实物外观与封装形态",
   "model": "models/components/cmp-resistor.glb",
-  "relatedModules": ["mod-dc-circuit"],
+  "relatedModules": [
+    "mod-dc-circuit"
+  ],
   "specs": [
-    { "label": "常见功率", "value": "1/4 W ~ 2 W" },
-    { "label": "常见精度", "value": "±5%（金环）" },
-    { "label": "阻值范围", "value": "1 Ω ~ 10 MΩ" }
+    {
+      "label": "常见功率",
+      "value": "1/4 W ~ 2 W"
+    },
+    {
+      "label": "常见精度",
+      "value": "±5%（金环）"
+    },
+    {
+      "label": "阻值范围",
+      "value": "1 Ω ~ 10 MΩ"
+    }
   ],
   "sections": {
     "structure": "## 内部结构与特性描述\n\n- 由高纯陶瓷基体、碳膜导电层、两端金属端帽、轴向镀锡引线与绝缘保护漆组成。\n- 属线性无极性元件，两端伏安特性满足 $U = I \\cdot R$；安装时支持卧式贴板插装或立式插装，弯折引脚时距根部不少于 2 mm，避免损伤端帽密封漆。",

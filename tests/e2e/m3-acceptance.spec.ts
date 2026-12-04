@@ -104,7 +104,10 @@ function auditCatalogOnDisk() {
     if (project.faults?.length) faultCounts[id] = project.faults.length
   }
 
-  const learnDirs = readdirSync(CONTENT_LEARN).sort()
+  const learnDirs = readdirSync(CONTENT_LEARN, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort()
   const learnByCat: Record<string, number> = {}
   const componentSubcategories = new Set<string>()
   let instrumentsCount = 0
@@ -262,72 +265,39 @@ test('T3.1 & T3.4 M3 联调验收：PRD 第 10 节 13 条招标条款逐条自�
     }
 
     // =========================================================================
-    // T3.4 关于与第三方许可证一致性核对（首页入口 + 三标签页 + 设置/Ctrl+K 入口）
+    // 系统设置弹窗零溢出验收 & T3.4 随包许可证磁盘一致性（应用内已移除关于页 UI）
     // =========================================================================
-    await page.getByRole('button', { name: '关于与许可', exact: true }).click()
-    const aboutDialog = page.locator('[data-about-dialog]')
-    await expect(aboutDialog).toBeVisible()
-    await expect(aboutDialog).toContainText('完全离线运行')
-    await expect(aboutDialog).toContainText('table.cm')
-    await expect(aboutDialog).toContainText('KiCad')
-    for (const file of [
-      'ngspice.dll',
-      'lib/ngspice/analog.cm',
-      'lib/ngspice/digital.cm',
-      'sndfile.dll',
-      'samplerate.dll',
-      'libomp140.x86_64.dll',
-      'COPYING',
-      'THIRD-PARTY-LICENSES.txt',
-    ]) {
-      await expect(aboutDialog.locator(`[data-ngspice-license-row="${file}"]`)).toBeVisible()
-    }
-    const aboutNgspiceShot = await saveShot(page, 'clause-t34-about-ngspice.png')
-
-    await aboutDialog.getByRole('tab', { name: /3D 资产、字体与模型/ }).click()
-    await expect(aboutDialog.locator('[data-about-asset-summary]')).toContainText('71 件')
-    await expect(aboutDialog.locator('[data-about-asset-summary]')).toContainText('4 套')
-    await expect(aboutDialog.locator('[data-about-asset-summary]')).toContainText('10 库')
-    await expect(aboutDialog.locator('[data-third-party-asset="tool-pliers"]')).toBeVisible()
-    await expect(aboutDialog.locator('[data-third-party-asset="studio-small-09"]')).toBeVisible()
-    await expect(aboutDialog.locator('[data-third-party-font="font-noto-sans-sc"]')).toBeVisible()
-    await expect(aboutDialog.locator('[data-third-party-font="font-dseg7"]')).toBeVisible()
-    const aboutAssetsShot = await saveShot(page, 'clause-t34-about-assets.png')
-
-    await aboutDialog.getByRole('tab', { name: /许可证全文/ }).click()
-    await expect(aboutDialog.locator('[data-license-doc-content="ngspice-copying"]')).toContainText(
-      'GNU LESSER GENERAL PUBLIC LICENSE',
-    )
-    await aboutDialog.locator('[data-license-doc-tab="ngspice-third-party"]').click()
-    await expect(aboutDialog.locator('[data-license-doc-content="ngspice-third-party"]')).toContainText(
-      'BSD 2-Clause License',
-    )
-    await expect(aboutDialog.locator('[data-license-doc-content="ngspice-third-party"]')).toContainText(
-      'LLVM Exceptions',
-    )
-    await aboutDialog.locator('[data-license-doc-tab="font-ofl"]').click()
-    await expect(aboutDialog.locator('[data-license-doc-content="font-ofl"]')).toContainText(
-      'SIL OPEN FONT LICENSE Version 1.1',
-    )
-    await aboutDialog.locator('[data-license-doc-tab="asset-cc0"]').click()
-    await expect(aboutDialog.locator('[data-license-doc-content="asset-cc0"]')).toContainText('CC0 1.0 Universal')
-    await page.keyboard.press('Escape')
-    await expect(aboutDialog).toBeHidden()
-
-    // 验证从“系统设置”也可打开关于页
+    await expect(page.getByRole('button', { name: '关于与许可', exact: true })).toHaveCount(0)
     await page.getByRole('button', { name: '系统设置', exact: true }).click()
     const settingsDialog = page.getByRole('dialog', { name: '系统设置' })
     await expect(settingsDialog).toBeVisible()
-    await settingsDialog.getByRole('button', { name: '查看关于', exact: true }).click()
-    await expect(aboutDialog).toBeVisible()
+    await expect(settingsDialog.getByRole('button', { name: '复制路径', exact: true })).toBeVisible()
+    await expect(settingsDialog.getByRole('button', { name: '打开目录', exact: true })).toBeVisible()
+    await expect(settingsDialog.getByRole('button', { name: '查看关于', exact: true })).toHaveCount(0)
+    const settingsBounds = await settingsDialog.evaluate((dialog) => {
+      const dialogRect = dialog.getBoundingClientRect()
+      const controls = [
+        ...dialog.querySelectorAll('button, [role="combobox"], [role="switch"], [data-settings-data-dir]'),
+      ]
+      const maxRight = Math.max(...controls.map((el) => el.getBoundingClientRect().right))
+      return {
+        dialogRight: dialogRect.right,
+        maxRight,
+        scrollWidth: dialog.scrollWidth,
+        clientWidth: dialog.clientWidth,
+      }
+    })
+    expect(settingsBounds.maxRight).toBeLessThanOrEqual(settingsBounds.dialogRight + 1)
+    expect(settingsBounds.scrollWidth).toBeLessThanOrEqual(settingsBounds.clientWidth + 1)
+    const settingsShot = await saveShot(page, 'clause-t34-settings-dialog.png')
     await page.keyboard.press('Escape')
-    await expect(aboutDialog).toBeHidden()
+    await expect(settingsDialog).toBeHidden()
 
     clauses['T3.4'] = {
       status: 'pass',
-      evidence: `${aboutNgspiceShot}; ${aboutAssetsShot}`,
+      evidence: settingsShot,
       detail:
-        '关于页直读 ASSET-LICENSES.csv 与 ngspice LICENSE-NOTES.md，完整展示 71 GLB、CC0 素材、4 套离线字体与全部许可证全文。',
+        '系统设置弹窗零溢出并支持复制/打开数据目录；应用内已按需求移除关于页 UI，随包 LICENSE-NOTES.md / THIRD-PARTY-LICENSES.txt / ASSET-LICENSES.csv 磁盘一致性由 catalog.test.ts 校验通过。',
     }
 
     // =========================================================================
@@ -375,11 +345,17 @@ test('T3.1 & T3.4 M3 联调验收：PRD 第 10 节 13 条招标条款逐条自�
       detail: '电子元器件共 90 项（≥80），电阻/电容/电感/继电器/三极管/二极管等十大类别齐全。',
     }
 
-    // 抽查元器件四项内容 + 3D 爆炸拆解/剖切
+    // 抽查元器件默认高清实物图 + 切换 3D 爆炸拆解/剖切与四项内容
     const searchInput = page.getByRole('searchbox', { name: '检索学习资源', exact: true })
     await searchInput.fill('电磁继电器')
     await page.locator('[data-learn-item="cmp-em-relay"]').click()
     await expect(page.getByRole('main', { name: '资源详情' })).toHaveAttribute('data-selected-resource', 'cmp-em-relay')
+    const photoView = page.getByRole('region', { name: '器件实物照片', exact: true })
+    await expect(photoView).toBeVisible()
+    await expect
+      .poll(async () => photoView.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0)
+    await photoView.locator('[data-viewer-mode-btn="3d"]').click()
     await expect(viewer3d(page)).toHaveAttribute('data-viewer-state', 'ready', { timeout: 30_000 })
     const explodeSlider = viewer3d(page).locator('[data-slider="explode"] [role="slider"]')
     await explodeSlider.focus()

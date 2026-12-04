@@ -12,6 +12,8 @@
     "阻抗匹配",
     "推挽倒相"
   ],
+  "photo": "learn/cmp-audio-transformer/photo.webp",
+  "photoCaption": "音频变压器典型实物外观与封装形态",
   "model": "models/components/cmp-transformer.glb",
   "relatedModules": [
     "mod-transformer",

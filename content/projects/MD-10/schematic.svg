@@ -32,6 +32,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="560" fill="#ffffff"/>
   <text x="490" y="28" class="title">MD-10 典型复合互补 OTL 功率放大电路原理图（+12 V 单电源）</text>
@@ -88,13 +89,13 @@
   <circle cx="912" cy="210" r="12" class="meter"/>
   <g id="JACK_ins_dc_power_CH1P" data-jack="ins-dc-power.CH1P"><circle cx="84" cy="106" r="5.2" class="jack-pwr"/><text x="84" y="124" text-anchor="middle" class="jlabel">电源 +12V</text></g>
   <g id="JACK_generator1_CH1" data-jack="generator1.CH1"><circle cx="122" cy="236" r="5.2" class="jack"/><text x="122" y="225" text-anchor="middle" class="jlabel">信号 CH1</text></g>
-  <g id="JACK_generator1_GND" data-jack="generator1.GND"><circle cx="122" cy="420" r="5.2" class="jack-gnd"/><text x="112" y="424" text-anchor="end" class="jlabel">信号 GND</text></g>
+  <g id="JACK_generator1_GND" data-jack="generator1.GND"><circle cx="122" cy="420" r="5.2" class="jack-gnd"/><text x="112" y="438" text-anchor="end" class="jlabel">信号 GND</text></g>
   <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="84" cy="466" r="5.2" class="jack-gnd"/><text x="84" y="484" text-anchor="middle" class="jlabel">电源 CH1−</text></g>
   <g id="JACK_otl1_OTL_VCC" data-jack="otl1.OTL_VCC"><circle cx="564" cy="106" r="5.2" class="jack-pwr"/><text x="564" y="95" text-anchor="middle" class="jlabel">+12V 电源</text></g>
   <g id="JACK_otl1_OTL_GND1" data-jack="otl1.OTL_GND1"><circle cx="296" cy="466" r="5.2" class="jack-gnd"/><text x="296" y="484" text-anchor="middle" class="jlabel">GND 1</text></g>
   <g id="JACK_otl1_OTL_GND2" data-jack="otl1.OTL_GND2"><circle cx="564" cy="466" r="5.2" class="jack-gnd"/><text x="564" y="484" text-anchor="middle" class="jlabel">GND 2</text></g>
   <g id="JACK_otl1_OTL_IN" data-jack="otl1.OTL_IN"><circle cx="182" cy="236" r="5.2" class="jack"/><text x="182" y="225" text-anchor="middle" class="jlabel">音频输入</text></g>
-  <g id="JACK_otl1_OTL_BDRV" data-jack="otl1.OTL_BDRV"><circle cx="256" cy="236" r="5.2" class="jack"/><text x="264" y="224" text-anchor="start" class="jlabel">推动基极 B</text></g>
+  <g id="JACK_otl1_OTL_BDRV" data-jack="otl1.OTL_BDRV"><circle cx="256" cy="236" r="5.2" class="jack"/><text x="256" y="202" text-anchor="end" class="jlabel">推动基极 B</text></g>
   <g id="JACK_otl1_OTL_BOOT" data-jack="otl1.OTL_BOOT"><circle cx="432" cy="166" r="5.2" class="jack"/><text x="422" y="170" text-anchor="end" class="jlabel">自举节点</text></g>
   <g id="JACK_otl1_OTL_BUP" data-jack="otl1.OTL_BUP"><circle cx="494" cy="196" r="5.2" class="jack"/><text x="494" y="214" text-anchor="middle" class="jlabel">上复合基极</text></g>
   <g id="JACK_otl1_OTL_BDN" data-jack="otl1.OTL_BDN"><circle cx="494" cy="348" r="5.2" class="jack"/><text x="494" y="366" text-anchor="middle" class="jlabel">下复合基极</text></g>
@@ -102,8 +103,8 @@
   <g id="JACK_otl1_OTL_SPK_P" data-jack="otl1.OTL_SPK_P"><circle cx="850" cy="276" r="5.2" class="jack-pwr"/><text x="850" y="265" text-anchor="middle" class="jlabel">扬声器 +</text></g>
   <g id="JACK_otl1_OTL_SPK_N" data-jack="otl1.OTL_SPK_N"><circle cx="850" cy="420" r="5.2" class="jack-gnd"/><text x="840" y="424" text-anchor="end" class="jlabel">扬声器 −</text></g>
   <text x="68" y="296" text-anchor="middle" class="comp-name">~</text>
-  <text x="68" y="325" text-anchor="middle" class="comp-name">信号源 1kHz</text>
-  <text x="68" y="339" text-anchor="middle" class="val">正弦激励</text>
+  <text x="68" y="325" text-anchor="start" class="comp-name">信号源 1kHz</text>
+  <text x="68" y="339" text-anchor="start" class="val">正弦激励</text>
   <text x="210" y="235" text-anchor="end" class="pin">+</text>
   <text x="218" y="220" text-anchor="middle" class="comp-name">Cin</text>
   <text x="218" y="260" text-anchor="middle" class="val">10 µF</text>
@@ -129,12 +130,12 @@
   <text x="578" y="346" text-anchor="start" class="comp-name">T4/T5</text>
   <text x="578" y="360" text-anchor="start" class="val">下复合 PNP</text>
   <text x="690" y="216" text-anchor="middle" class="meter-txt">V</text>
-  <text x="690" y="236" text-anchor="middle" class="probe-txt">测中点 K</text>
+  <text x="690" y="236" text-anchor="start" class="probe-txt">测中点 K</text>
   <text x="760" y="275" text-anchor="end" class="pin">+</text>
   <text x="768" y="260" text-anchor="middle" class="comp-name">Co</text>
   <text x="768" y="300" text-anchor="middle" class="val">470 µF</text>
   <text x="869" y="344" text-anchor="start" class="val">8 Ω 扬声器</text>
   <text x="912" y="214" text-anchor="middle" class="meter-txt">OSC</text>
-  <text x="912" y="234" text-anchor="middle" class="probe-txt">输出波形</text>
+  <text x="912" y="234" text-anchor="start" class="probe-txt">输出波形</text>
   <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

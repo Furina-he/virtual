@@ -22,15 +22,17 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="880" height="440" fill="#ffffff"/>
   <text x="440" y="30" class="title">SD-14 微分型单稳态触发器（74LS00 双与非门 + RC 微分）原理图</text>
   <text x="440" y="52" class="sub">脉冲整形与单稳态实验箱 · 负脉冲触发经 G1 与非门 + 耦合电容 C (100 nF) + 电阻 R (1 kΩ/2.2 kΩ) + G2 反馈形成暂稳脉宽 tw</text>
+  <rect x="16" y="62" width="848" height="344" rx="6" class="zone"/><text x="26" y="79" class="sec">脉冲整形与单稳态实验箱</text>
   <path class="pwr" d="M60 80 H820"/>
   <path class="gnd" d="M60 378 H820"/>
   <path class="gnd" d="M820 378 V388 M810 388 H830 M814 393 H826 M817.5 398 H822.5"/>
   <circle cx="90" cy="215" r="22" class="comp"/><text x="90" y="220" text-anchor="middle">~</text>
-  <text x="90" y="254" text-anchor="middle" class="small">FG 1 kHz</text>
+  <text x="90" y="254" text-anchor="start" class="small">FG 1 kHz</text>
   <path class="ext" d="M112 215 H235 M90 237 V378"/>
   <path class="wire" d="M235 215 H275 M328 225 H415 M424 225 H530 M583 225 H730"/>
   <path class="ic" d="M275 205 H299 A20 20 0 0 1 299 245 H275 Z"/>
@@ -43,7 +45,7 @@
   <circle cx="578.5" cy="225" r="4.5" class="bubble"/><text x="549" y="229" text-anchor="middle" class="pin">G2</text>
   <path class="wire" d="M635 225 V325 H240 V235 H275 M530 235 H510 V215 H530"/>
   <circle cx="635" cy="225" r="3" class="node"/>
-  <text x="450" y="346" text-anchor="middle" class="small">正反馈回路 (G2 输出 → G1 输入，暂稳态恢复)</text>
+  <text x="450" y="346" text-anchor="end" class="small">正反馈回路 (G2 输出 → G1 输入，暂稳态恢复)</text>
   <g id="JACK_ins_dc_power_V5P" data-jack="ins-dc-power.V5P"><circle cx="90" cy="80" r="5" class="jack-pwr"/><text x="90" y="69" text-anchor="middle" class="jlabel">+5V (V5P)</text></g>
   <g id="JACK_pls1_VCC" data-jack="pls1.VCC"><circle cx="440" cy="80" r="5" class="jack-pwr"/><text x="440" y="69" text-anchor="middle" class="jlabel">VCC</text></g>
   <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="90" cy="378" r="5" class="jack-gnd"/><text x="90" y="396" text-anchor="middle" class="jlabel">GND (V5N)</text></g>

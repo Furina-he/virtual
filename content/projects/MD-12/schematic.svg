@@ -22,15 +22,17 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="960" height="500" fill="#ffffff"/>
   <text x="480" y="30" class="title">MD-12 LM386 集成音响功率放大电路原理图（+9 V，20× / 200×）</text>
   <text x="480" y="52" class="sub">LM386 集成音响功放实验板 · 10 µF + 10 kΩ 音量电位器 → LM386（1–8 脚 20×/200×）→ 5 脚 Zobel (10 Ω + 47 nF) 与 220 µF → 8 Ω 扬声器</text>
+  <rect x="16" y="62" width="928" height="404" rx="6" class="zone"/><text x="26" y="79" class="sec">LM386 集成音响功放实验板</text>
   <path class="pwr" d="M60 80 H890"/>
   <path class="gnd" d="M60 436 H890"/>
   <path class="gnd" d="M890 436 V446 M880 446 H900 M884 451 H896 M887.5 456 H892.5"/>
   <circle cx="85" cy="235" r="20" class="comp"/><text x="85" y="240" text-anchor="middle">~</text>
-  <text x="85" y="272" text-anchor="middle" class="small">FG 1 kHz</text>
+  <text x="85" y="272" text-anchor="start" class="small">FG 1 kHz</text>
   <path class="ext" d="M105 235 H175 M85 255 V436"/>
   <path class="wire" d="M200 224 V246 M209 224 V246"/><text x="194" y="227" text-anchor="end" class="pin">+</text><text x="204.5" y="220" text-anchor="middle" class="small">Ci 10µF</text>
   <rect x="238" y="250" width="14" height="72" class="comp"/><text x="231" y="290" text-anchor="end" class="small">VOL 10kΩ</text>
@@ -47,7 +49,7 @@
   <path class="gnd" d="M405 306 V436"/>
   <text x="414" y="325" class="pin">4 GND</text>
   <path class="wire" d="M380 192 V135 H422 M475 135 H475 V238"/>
-  <path class="wire" d="M422 124 V146 M431 124 V146"/><text x="416" y="127" text-anchor="end" class="pin">+</text><text x="426.5" y="110" text-anchor="middle" class="small">10 µF (增益开关)</text>
+  <path class="wire" d="M422 124 V146 M431 124 V146"/><text x="416" y="127" text-anchor="end" class="pin">+</text><text x="426.5" y="110" text-anchor="start" class="small">10 µF (增益开关)</text>
   <path class="wire" d="M431 135 H475"/>
   <path class="wire" d="M460 280 V345 M460 354 V436"/>
   <path class="wire" d="M449 345 H471 M449 354 H471"/><text x="446" y="343" text-anchor="end" class="pin">+</text><text x="478" y="353" text-anchor="start" class="small">C_byp 10µF</text>
@@ -65,7 +67,7 @@
   <g id="JACK_lm1_AMP_GND1" data-jack="lm1.AMP_GND1"><circle cx="315" cy="436" r="5" class="jack-gnd"/><text x="315" y="454" text-anchor="middle" class="jlabel">GND 1</text></g>
   <g id="JACK_lm1_AMP_GND2" data-jack="lm1.AMP_GND2"><circle cx="460" cy="436" r="5" class="jack-gnd"/><text x="460" y="454" text-anchor="middle" class="jlabel">GND 2</text></g>
   <g id="JACK_lm1_AMP_IN" data-jack="lm1.AMP_IN"><circle cx="175" cy="235" r="5" class="jack"/><text x="175" y="253" text-anchor="middle" class="jlabel">音频 IN</text></g>
-  <g id="JACK_lm1_AMP_WIP" data-jack="lm1.AMP_WIP"><circle cx="295" cy="286" r="5" class="jack"/><text x="295" y="274" text-anchor="middle" class="jlabel">抽头 IN+</text></g>
+  <g id="JACK_lm1_AMP_WIP" data-jack="lm1.AMP_WIP"><circle cx="295" cy="286" r="5" class="jack"/><text x="295" y="274" text-anchor="end" class="jlabel">抽头 IN+</text></g>
   <g id="JACK_lm1_AMP_G1" data-jack="lm1.AMP_G1"><circle cx="380" cy="135" r="5" class="jack"/><text x="370" y="139" text-anchor="end" class="jlabel">增益脚 1</text></g>
   <g id="JACK_lm1_AMP_G8" data-jack="lm1.AMP_G8"><circle cx="475" cy="135" r="5" class="jack"/><text x="485" y="139" text-anchor="start" class="jlabel">增益脚 8</text></g>
   <g id="JACK_lm1_AMP_BYP" data-jack="lm1.AMP_BYP"><circle cx="460" cy="315" r="5" class="jack"/><text x="472" y="319" text-anchor="start" class="jlabel">旁路脚 7</text></g>

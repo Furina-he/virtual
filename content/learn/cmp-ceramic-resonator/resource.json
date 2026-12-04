@@ -12,7 +12,10 @@
     "ZTT",
     "压电陶瓷"
   ],
+  "photo": "learn/cmp-ceramic-resonator/photo.webp",
+  "photoCaption": "陶瓷谐振器典型实物外观与封装形态",
   "model": "models/components/cmp-crystal.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-app-second-pulse"
   ],

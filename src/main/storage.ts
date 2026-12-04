@@ -1,9 +1,10 @@
 import { randomUUID } from 'node:crypto'
 import { mkdir, readdir, readFile, rename, unlink, writeFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
-import { app, ipcMain } from 'electron'
+import { app, ipcMain, shell } from 'electron'
 import type {
   LoadSaveResult,
+  OpenDataDirResult,
   RecoveryCheckResult,
   SaveSummary,
   SettingsReadResult,
@@ -265,6 +266,18 @@ export function registerStorageHandlers(): ProjectStorage {
   ipcMain.handle('storage:listSaves', () => storage.listSaves())
   ipcMain.handle('storage:readSettings', () => storage.readSettings())
   ipcMain.handle('storage:writeSettings', (_e, patch: unknown) => storage.writeSettings(patch))
+  ipcMain.handle('storage:openUserDataDir', async (): Promise<OpenDataDirResult> => {
+    try {
+      await mkdir(storage.userDataDir, { recursive: true })
+      const err = await shell.openPath(storage.userDataDir)
+      return err ? { ok: false, message: `无法打开数据目录：${err}` } : { ok: true }
+    } catch (error) {
+      return {
+        ok: false,
+        message: `无法打开数据目录：${error instanceof Error ? error.message : String(error)}`,
+      }
+    }
+  })
 
   return storage
 }

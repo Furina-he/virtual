@@ -12,7 +12,10 @@
     "LG",
     "滤波电感"
   ],
+  "photo": "learn/cmp-color-inductor/photo.webp",
+  "photoCaption": "色环电感典型实物外观与封装形态",
   "model": "models/components/cmp-inductor.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-rlc-transient"
   ],

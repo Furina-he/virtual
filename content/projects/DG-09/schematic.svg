@@ -1,109 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-35 0 895 470" role="img" aria-labelledby="title desc">
-  <title id="title">DG-09 戴维南有源二端网络与 Cu50 测温电桥原理图</title>
-  <desc id="desc">左侧为 dc1 下半部戴维南有源二端网络（Us 12 V, Is 10 mA, R6~R9）接 comp1 电阻箱负载；右侧为 comp1 的 1:1 比例上臂与 Cu50 铜热电阻非平衡测温电桥。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">DG-09 戴维南定理与 Cu50 铜电阻测温电桥原理图</title>
+  <desc id="desc">左侧为有源二端网络（Us 12 V, Is 10 mA, R6~R9）测定开路电压 Uoc 与等效内阻 Req 并接负载验证；右侧为 Cu50 铜电阻非平衡测温电桥。</desc>
   <style>
-    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 13.5px; }
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
     .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .ext { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5 4; stroke-linecap: round; }
-    .box { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
     .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
-    .ext-jack { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; cursor: pointer; }
-    .meter { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5 4; }
-    .small { font-size: 12px; fill: #52525b; }
-    .ext-label { font-size: 11.5px; fill: #1d4ed8; font-weight: 600; }
-    .center { text-anchor: middle; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
   </style>
-  <rect x="-35" y="0" width="895" height="470" fill="#ffffff"/>
-  <text x="415" y="32" class="center" style="font-size: 19px; font-weight: 600">DG-09 戴维南定理（左）与 Cu50 铜电阻温度计电桥（右）</text>
-  <text x="415" y="56" class="center small">双挂箱协同：直流电路综合挂箱（一）+ 直流元件与电桥挂箱（二）</text>
-
-  <!-- 左半：直流电路综合挂箱戴维南有源二端网络 + 电阻箱 -->
-  <text x="225" y="88" class="center" style="font-weight: 600">阶段 1：有源二端网络戴维南等效（网络 + 电阻箱）</text>
-  <g class="wire">
-    <path d="M55 135 H100 M150 135 H190 H210 M245 135 H275 M325 135 H355 M380 135 H415 V190 M415 260 V330 H55 V255 M55 195 V135"/>
-    <path d="M170 135 V195 M170 260 V330"/>
-    <path d="M258 135 V195 M258 255 V330"/>
-    <path d="M355 135 H380" stroke-dasharray="3 3"/>
-  </g>
-  <circle cx="55" cy="225" r="22" class="box"/>
-  <text x="55" y="220" class="center">+</text>
-  <text x="55" y="238" class="center">−</text>
-  <text x="12" y="229" class="center small">12V</text>
-
-  <g class="ext">
-    <path d="M-2 162 H50 M-2 292 H50"/>
-    <path d="M262 168 H312 M262 292 H312"/>
-  </g>
-  <g data-jack="ins-dc-power.CH1P"><circle cx="-7" cy="162" r="4.5" class="ext-jack"/><text x="-7" y="148" class="center ext-label">CH1+</text></g>
-  <g data-jack="ins-dc-power.CH1N"><circle cx="-7" cy="292" r="4.5" class="ext-jack"/><text x="-7" y="312" class="center ext-label">CH1−</text></g>
-  <g data-jack="ins-dc-power.ISP"><circle cx="317" cy="168" r="4.5" class="ext-jack"/><text x="342" y="172" class="center ext-label">恒流 Is+</text></g>
-  <g data-jack="ins-dc-power.ISN"><circle cx="317" cy="292" r="4.5" class="ext-jack"/><text x="342" y="296" class="center ext-label">恒流 Is−</text></g>
-
-  <rect x="100" y="126" width="50" height="18" class="box"/>
-  <text x="125" y="116" class="center small">R6 330Ω</text>
-  <rect x="161" y="195" width="18" height="65" class="box"/>
-  <text x="132" y="232" class="center small">R7 510Ω</text>
-  <rect x="210" y="126" width="35" height="18" class="box"/>
-  <text x="228" y="116" class="center small">R8 10Ω</text>
-  <circle cx="258" cy="225" r="20" class="box"/>
-  <path d="M258 237 V213 M253 219 L258 213 L263 219" class="wire"/>
-  <text x="298" y="228" class="center small">Is 10mA</text>
-  <rect x="275" y="126" width="50" height="18" class="box"/>
-  <text x="300" y="116" class="center small">R9 510Ω</text>
-  <rect x="406" y="190" width="18" height="70" class="box"/>
-  <text x="378" y="230" class="center small">Rbox</text>
-
-  <circle id="JACK_TH_USP" data-jack="dc1.TH_USP" cx="55" cy="162" r="4" class="jack"/>
-  <circle id="JACK_TH_USN" data-jack="dc1.TH_USN" cx="55" cy="292" r="4" class="jack"/>
-  <circle id="JACK_TH_ISP" data-jack="dc1.TH_ISP" cx="258" cy="168" r="4" class="jack"/>
-  <circle id="JACK_TH_ISN" data-jack="dc1.TH_ISN" cx="258" cy="292" r="4" class="jack"/>
-  <circle id="JACK_TH_IA" data-jack="dc1.TH_IA" cx="355" cy="135" r="4" class="jack"/>
-  <circle id="JACK_TH_IB" data-jack="dc1.TH_IB" cx="380" cy="135" r="4" class="jack"/>
-  <circle id="JACK_TH_A" data-jack="dc1.TH_A" cx="415" cy="155" r="4.5" class="jack"/>
-  <circle id="JACK_TH_B" data-jack="dc1.TH_B" cx="415" cy="295" r="4.5" class="jack"/>
-  <text x="80" y="166" class="small">Us+</text>
-  <text x="80" y="296" class="small">Us−</text>
-  <text x="430" y="159" class="small">A</text>
-  <text x="430" y="299" class="small">B</text>
-
-  <line x1="460" y1="84" x2="460" y2="365" stroke="#d4d4d8" stroke-width="1.5" stroke-dasharray="4 4"/>
-
-  <!-- 右半：直流元件挂箱 Cu50 测温电桥 -->
-  <text x="660" y="88" class="center" style="font-weight: 600">阶段 2：Cu50 非平衡测温电桥（电桥区）</text>
-  <g class="wire">
-    <path d="M510 130 H665 L565 230 L665 330 L765 230 L665 130"/>
-    <path d="M510 130 V200 M510 260 V330 H665"/>
-  </g>
-  <g class="meter">
-    <path d="M565 230 H642 M688 230 H765"/>
-  </g>
-  <circle cx="510" cy="230" r="22" class="box"/>
-  <text x="510" y="225" class="center">+</text>
-  <text x="510" y="243" class="center">−</text>
-  <text x="480" y="232" class="center small">6V</text>
-
-  <circle cx="665" cy="230" r="20" class="box" style="stroke: #2563eb"/>
-  <text x="665" y="235" class="center" style="fill: #2563eb; font-weight: 600">mV</text>
-  <text x="665" y="266" class="center small">200 mV 档 U_BC</text>
-
-  <text x="595" y="166" class="center small">R1 1kΩ</text>
-  <text x="735" y="166" class="center small">R2 1kΩ</text>
-  <text x="582" y="302" class="center small">Cu50 (0~100℃)</text>
-  <text x="748" y="302" class="center small">Rbox 50.0Ω</text>
-
-  <circle id="JACK_BR_P" data-jack="comp1.BR_P" cx="665" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_BR_L" data-jack="comp1.BR_L" cx="565" cy="230" r="4.5" class="jack"/>
-  <circle id="JACK_BR_R" data-jack="comp1.BR_R" cx="765" cy="230" r="4.5" class="jack"/>
-  <circle id="JACK_BR_N" data-jack="comp1.BR_N" cx="665" cy="330" r="4.5" class="jack"/>
-  <circle id="JACK_CU_1" data-jack="comp1.CU_1" cx="595" cy="260" r="4" class="jack"/>
-  <circle id="JACK_CU_2" data-jack="comp1.CU_2" cx="635" cy="300" r="4" class="jack"/>
-  <circle id="JACK_RBOX_1" data-jack="comp1.RBOX_1" cx="735" cy="260" r="4" class="jack"/>
-  <circle id="JACK_RBOX_2" data-jack="comp1.RBOX_2" cx="695" cy="300" r="4" class="jack"/>
-  <text x="665" y="118" class="center small">A+</text>
-  <text x="550" y="234" class="small" text-anchor="end">B</text>
-  <text x="778" y="234" class="small">C</text>
-  <text x="665" y="350" class="center small">D−</text>
-
-  <text x="430" y="405" class="center small">U_oc ≈ 9.39 V, R_eq ≈ 720.4 Ω；Cu50 测温电桥 0 ℃ 平衡于 0.0 mV，100 ℃ 输出约 114.1 mV。</text>
-  <text x="430" y="432" class="center small">本项目自绘离线原理图 · 悬停或点击插孔与 3D 台面双向联动</text>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">DG-09 戴维南定理与 Cu50 铜电阻测温电桥原理图</text>
+  <text x="490" y="48" class="sub">阶段 1：有源二端网络戴维南等效（Us=12 V · Is=10 mA） · 阶段 2：Cu50 铜热电阻非平衡测温电桥</text>
+  <rect x="16" y="66" width="134" height="428" rx="6" class="zone-src"/><text x="26" y="84" class="sec">直流稳压/恒流</text>
+  <rect x="164" y="66" width="392" height="428" rx="6" class="zone"/><text x="174" y="84" class="sec">电路基础挂箱（一）· 有源网络</text>
+  <rect x="570" y="66" width="394" height="428" rx="6" class="zone"/><text x="580" y="84" class="sec">电路基础元件箱 · 负载与 Cu50 电桥</text>
+  <path class="pwr" d="M64 166 V132 H126"/>
+  <path class="gnd" d="M64 206 V236 H126"/>
+  <path class="pwr" d="M64 334 V302 H126"/>
+  <path class="gnd" d="M64 374 V420 H126"/>
+  <path class="ext" d="M126 132 H202 M126 236 H202"/>
+  <path class="ext" d="M126 302 H202 M126 420 H202"/>
+  <path class="wire" d="M202 132 H234 M282 132 H340 V218 M340 266 V302 H202"/>
+  <path class="wire" d="M340 132 H390 M438 132 H486 V176 M486 220 V268 H520"/>
+  <path class="wire" d="M202 236 H270 V420 H520"/>
+  <path class="wire" d="M202 420 H270"/>
+  <path class="ext" d="M520 268 H618"/>
+  <path class="ext" d="M520 420 H618"/>
+  <path class="probe" d="M520 268 V226 H554"/>
+  <path class="wire" d="M618 268 V318 M618 366 V420"/>
+  <path class="wire" d="M824 128 L754 220 M824 128 L894 220"/>
+  <path class="probe" d="M754 220 H811 M837 220 H894"/>
+  <path class="alt" d="M754 220 V272"/>
+  <path class="alt" d="M894 220 V272 H618"/>
+  <path class="wire" d="M754 272 V304 M754 352 V388"/>
+  <path class="alt" d="M754 388 V428 H824 M618 420 H824"/>
+  <circle cx="64" cy="186" r="18" class="comp"/><text x="64" y="182" text-anchor="middle" class="comp-name">+</text><text x="64" y="199" text-anchor="middle" class="comp-name">−</text>
+  <circle cx="64" cy="354" r="18" class="comp"/><path class="wire" d="M64 365 V344"/><polygon points="64,342 60,350 68,350" class="node"/>
+  <rect x="234" y="125" width="48" height="14" class="comp"/>
+  <rect x="333" y="218" width="14" height="48" class="comp"/>
+  <rect x="390" y="125" width="48" height="14" class="comp"/>
+  <path class="wire" stroke-dasharray="3 3" d="M486 176 V220"/>
+  <circle cx="340" cy="132" r="3.2" class="node"/>
+  <circle cx="270" cy="420" r="3.2" class="node"/>
+  <circle cx="568" cy="226" r="13" class="meter"/>
+  <rect x="611" y="318" width="14" height="48" class="comp"/>
+  <path class="wire" d="M603 358 L633 326"/><polygon points="633,326 625,328 630,334" class="node"/>
+  <g transform="translate(789,174) rotate(-52)"><rect x="-18" y="-6" width="36" height="12" class="comp"/></g>
+  <g transform="translate(859,174) rotate(52)"><rect x="-18" y="-6" width="36" height="12" class="comp"/></g>
+  <circle cx="824" cy="220" r="13" class="meter"/>
+  <rect x="747" y="304" width="14" height="48" class="comp"/>
+  <path class="wire" d="M739 344 L769 312"/><polygon points="769,312 761,314 766,320" class="node"/>
+  <circle cx="824" cy="128" r="3.2" class="node"/>
+  <circle cx="824" cy="428" r="3.2" class="node"/>
+  <g id="JACK_ins_dc_power_CH1P" data-jack="ins-dc-power.CH1P"><circle cx="126" cy="132" r="5.2" class="jack-pwr"/><text x="126" y="121" text-anchor="middle" class="jlabel">CH1+</text></g>
+  <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="126" cy="236" r="5.2" class="jack-gnd"/><text x="126" y="255" text-anchor="middle" class="jlabel">CH1−</text></g>
+  <g id="JACK_ins_dc_power_ISP" data-jack="ins-dc-power.ISP"><circle cx="126" cy="302" r="5.2" class="jack-pwr"/><text x="126" y="291" text-anchor="middle" class="jlabel">Is+</text></g>
+  <g id="JACK_ins_dc_power_ISN" data-jack="ins-dc-power.ISN"><circle cx="126" cy="420" r="5.2" class="jack-gnd"/><text x="126" y="439" text-anchor="middle" class="jlabel">Is−</text></g>
+  <g id="JACK_dc1_TH_USP" data-jack="dc1.TH_USP"><circle cx="202" cy="132" r="5.2" class="jack-pwr"/><text x="202" y="121" text-anchor="middle" class="jlabel">Us+</text></g>
+  <g id="JACK_dc1_TH_USN" data-jack="dc1.TH_USN"><circle cx="202" cy="236" r="5.2" class="jack-gnd"/><text x="202" y="255" text-anchor="middle" class="jlabel">Us−</text></g>
+  <g id="JACK_dc1_TH_ISP" data-jack="dc1.TH_ISP"><circle cx="202" cy="302" r="5.2" class="jack-pwr"/><text x="202" y="291" text-anchor="middle" class="jlabel">Is+</text></g>
+  <g id="JACK_dc1_TH_ISN" data-jack="dc1.TH_ISN"><circle cx="202" cy="420" r="5.2" class="jack-gnd"/><text x="202" y="439" text-anchor="middle" class="jlabel">Is−</text></g>
+  <g id="JACK_dc1_TH_IA" data-jack="dc1.TH_IA"><circle cx="486" cy="176" r="5.2" class="jack"/><text x="476" y="180" text-anchor="end" class="jlabel">I+</text></g>
+  <g id="JACK_dc1_TH_IB" data-jack="dc1.TH_IB"><circle cx="486" cy="220" r="5.2" class="jack"/><text x="476" y="224" text-anchor="end" class="jlabel">I−</text></g>
+  <g id="JACK_dc1_TH_A" data-jack="dc1.TH_A"><circle cx="520" cy="268" r="5.2" class="jack"/><text x="512" y="285" text-anchor="end" class="jlabel">端口 A</text></g>
+  <g id="JACK_dc1_TH_B" data-jack="dc1.TH_B"><circle cx="520" cy="420" r="5.2" class="jack"/><text x="520" y="439" text-anchor="middle" class="jlabel">端口 B</text></g>
+  <g id="JACK_comp1_RBOX_1" data-jack="comp1.RBOX_1"><circle cx="618" cy="268" r="5.2" class="jack"/><text x="618" y="257" text-anchor="middle" class="jlabel">Rbox 左</text></g>
+  <g id="JACK_comp1_RBOX_2" data-jack="comp1.RBOX_2"><circle cx="618" cy="420" r="5.2" class="jack"/><text x="618" y="439" text-anchor="middle" class="jlabel">Rbox 右</text></g>
+  <g id="JACK_comp1_BR_P" data-jack="comp1.BR_P"><circle cx="824" cy="128" r="5.2" class="jack-pwr"/><text x="824" y="117" text-anchor="middle" class="jlabel">电桥 A(+)</text></g>
+  <g id="JACK_comp1_BR_L" data-jack="comp1.BR_L"><circle cx="754" cy="220" r="5.2" class="jack"/><text x="744" y="224" text-anchor="end" class="jlabel">电桥 B</text></g>
+  <g id="JACK_comp1_BR_R" data-jack="comp1.BR_R"><circle cx="894" cy="220" r="5.2" class="jack"/><text x="904" y="224" text-anchor="start" class="jlabel">电桥 C</text></g>
+  <g id="JACK_comp1_BR_N" data-jack="comp1.BR_N"><circle cx="824" cy="428" r="5.2" class="jack-gnd"/><text x="824" y="447" text-anchor="middle" class="jlabel">电桥 D(−)</text></g>
+  <g id="JACK_comp1_CU_1" data-jack="comp1.CU_1"><circle cx="754" cy="272" r="5.2" class="jack"/><text x="762" y="263" text-anchor="start" class="jlabel">Cu50 端1</text></g>
+  <g id="JACK_comp1_CU_2" data-jack="comp1.CU_2"><circle cx="754" cy="388" r="5.2" class="jack"/><text x="764" y="392" text-anchor="start" class="jlabel">Cu50 端2</text></g>
+  <text x="88" y="182" text-anchor="start" class="comp-name">CH1</text>
+  <text x="88" y="198" text-anchor="start" class="val">12 V</text>
+  <text x="88" y="350" text-anchor="start" class="comp-name">Is</text>
+  <text x="88" y="366" text-anchor="start" class="val">10 mA</text>
+  <text x="258" y="116" text-anchor="middle" class="val">R6 510 Ω</text>
+  <text x="360" y="246" text-anchor="start" class="val">R7 1 kΩ</text>
+  <text x="414" y="116" text-anchor="middle" class="val">R8 510 Ω</text>
+  <text x="568" y="230" text-anchor="middle" class="meter-txt">V</text>
+  <text x="568" y="208" text-anchor="middle" class="probe-txt">测 Uoc</text>
+  <text x="642" y="338" text-anchor="start" class="comp-name">Rbox</text>
+  <text x="642" y="354" text-anchor="start" class="val">负载/平衡臂</text>
+  <text x="764" y="166" text-anchor="end" class="val">1 kΩ</text>
+  <text x="884" y="166" text-anchor="start" class="val">1 kΩ</text>
+  <text x="824" y="224" text-anchor="middle" class="meter-txt">V/G</text>
+  <text x="824" y="247" text-anchor="middle" class="probe-txt">测 U_BC</text>
+  <text x="776" y="324" text-anchor="start" class="comp-name">Cu50</text>
+  <text x="776" y="340" text-anchor="start" class="val">0~100 °C</text>
+  <text x="490" y="546" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

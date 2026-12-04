@@ -1,77 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 450" role="img" aria-labelledby="title desc">
-  <title id="title">DG-18 互感线圈与铁芯变压器实验原理图</title>
-  <desc id="desc">左侧为互感线圈 L1 与 L2 串联测定同名端与互感 M 电路；右侧为 220 V/36 V 铁芯变压器原边供电与副边可变负载外特性测试电路。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">DG-18 互感线圈同名端测定与铁芯变压器特性原理图</title>
+  <desc id="desc">左侧为互感线圈 L1/L2 顺串与反串测定同名端与互感系数 M；右侧为 220 V/36 V 铁芯变压器原边供电与副边经共用电流插座 IM1 接可变负载外特性测试电路。</desc>
   <style>
-    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 14px; }
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
     .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .box { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
     .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
-    .small { font-size: 12.5px; fill: #52525b; }
-    .center { text-anchor: middle; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
   </style>
-  <rect width="820" height="450" fill="#ffffff"/>
-  <text x="410" y="32" class="center" style="font-size: 20px; font-weight: 600">DG-18 互感线圈串联测定与 220V/36V 铁芯变压器特性</text>
-  <text x="410" y="56" class="center small">互感与铁芯变压器挂箱 · 左：L1/L2 (0.2 H, k=0.60, M=0.12 H) · 右：50 VA 220 V / 36 V 变压器</text>
-
-  <!-- 左：互感 -->
-  <text x="200" y="90" class="center" style="font-weight: 600">阶段 1：互感线圈顺串 / 反串</text>
-  <g class="wire">
-    <path d="M65 130 H130 M170 130 H225 V175 M225 255 V295 H315 V255 M315 175 V130"/>
-    <path d="M315 295 V330 H65 V255 M65 195 V130"/>
-    <path d="M130 130 H170" stroke-dasharray="3 3"/>
-  </g>
-  <circle cx="65" cy="225" r="24" class="box"/>
-  <text x="65" y="230" class="center">~</text>
-  <text x="28" y="225" class="center small">36V</text>
-  <rect x="211" y="175" width="28" height="80" class="box"/>
-  <text x="225" y="220" class="center small">L1</text>
-  <rect x="301" y="175" width="28" height="80" class="box"/>
-  <text x="315" y="220" class="center small">L2</text>
-  <circle cx="203" cy="180" r="3" fill="#18181b"/>
-  <circle cx="293" cy="180" r="3" fill="#18181b"/>
-
-  <circle id="JACK_U" data-jack="ins-ac-power.U" cx="65" cy="160" r="4.5" class="jack"/>
-  <circle id="JACK_N" data-jack="ins-ac-power.N" cx="65" cy="290" r="4.5" class="jack"/>
-  <circle id="JACK_IM1_IN" data-jack="xf1.IM1_IN" cx="105" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_IM1_A" data-jack="xf1.IM1_A" cx="130" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_IM1_B" data-jack="xf1.IM1_B" cx="170" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_IM1_OUT" data-jack="xf1.IM1_OUT" cx="195" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_M1_DOT" data-jack="xf1.M1_DOT" cx="225" cy="155" r="4.5" class="jack"/>
-  <circle id="JACK_M1_END" data-jack="xf1.M1_END" cx="225" cy="275" r="4.5" class="jack"/>
-  <circle id="JACK_M2_DOT" data-jack="xf1.M2_DOT" cx="315" cy="155" r="4.5" class="jack"/>
-  <circle id="JACK_M2_END" data-jack="xf1.M2_END" cx="315" cy="275" r="4.5" class="jack"/>
-  <text x="242" y="158" class="small">1*</text>
-  <text x="242" y="280" class="small">1</text>
-  <text x="332" y="158" class="small">2*</text>
-  <text x="332" y="280" class="small">2</text>
-
-  <line x1="400" y1="84" x2="400" y2="355" stroke="#d4d4d8" stroke-width="1.5" stroke-dasharray="4 4"/>
-
-  <!-- 右：变压器 -->
-  <text x="615" y="90" class="center" style="font-weight: 600">阶段 2：220V / 36V 铁芯变压器</text>
-  <g class="wire">
-    <path d="M455 155 H545 V295 H455 V155"/>
-    <path d="M580 155 V295 M590 155 V295"/>
-    <path d="M625 155 H745 V195 M745 255 V295 H625 V155"/>
-  </g>
-  <rect x="533" y="185" width="24" height="80" class="box"/>
-  <text x="510" y="228" class="center small">220V</text>
-  <rect x="613" y="185" width="24" height="80" class="box"/>
-  <text x="662" y="228" class="center small">36V</text>
-  <rect x="733" y="195" width="24" height="60" class="box"/>
-  <text x="782" y="228" class="center small">RL</text>
-
-  <circle id="JACK_TP_1" data-jack="xf1.TP_1" cx="505" cy="155" r="4.5" class="jack"/>
-  <circle id="JACK_TP_2" data-jack="xf1.TP_2" cx="505" cy="295" r="4.5" class="jack"/>
-  <circle id="JACK_TS_1" data-jack="xf1.TS_1" cx="660" cy="155" r="4.5" class="jack"/>
-  <circle id="JACK_TS_2" data-jack="xf1.TS_2" cx="660" cy="295" r="4.5" class="jack"/>
-  <circle id="JACK_TL_1" data-jack="xf1.TL_1" cx="745" cy="175" r="4.5" class="jack"/>
-  <circle id="JACK_TL_2" data-jack="xf1.TL_2" cx="745" cy="275" r="4.5" class="jack"/>
-  <text x="505" y="140" class="center small">P1</text>
-  <text x="505" y="316" class="center small">P2</text>
-  <text x="660" y="140" class="center small">S1</text>
-  <text x="660" y="316" class="center small">S2</text>
-
-  <text x="410" y="392" class="center small">顺串（1→2*）阻抗大（≈205 Ω）；反串（1→2）阻抗小（≈64 Ω）；变压器副边经电流插座接 RL。</text>
-  <text x="410" y="420" class="center small">本项目自绘离线原理图 · 悬停或点击插孔与 3D 台面双向联动</text>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">DG-18 互感线圈同名端测定与铁芯变压器特性原理图</text>
+  <text x="490" y="48" class="sub">阶段 1：互感线圈顺串/反串测定同名端与互感 M · 阶段 2：220 V → 36 V 铁芯变压器空载/负载外特性</text>
+  <rect x="16" y="64" width="136" height="444" rx="6" class="zone-src"/><text x="26" y="82" class="sec">三相调压电源</text>
+  <rect x="166" y="64" width="798" height="444" rx="6" class="zone"/><text x="176" y="82" class="sec">互感与变压器挂箱（共用电流插座 IM1）</text>
+  <path class="pwr" d="M68 250 V136 H124"/>
+  <path class="gnd" d="M68 290 V460 H124"/>
+  <!-- 阶段 1a 顺串参考接线（蓝虚线）：U→IM进、IM出→1*、1尾→(中通道绕行)→2*、2尾→N -->
+  <path class="ext" d="M124 136 H226"/>
+  <path class="ext" d="M406 136 V196 H314 V246"/>
+  <path class="ext" d="M314 370 V400 H374 V224 H434 V246"/>
+  <path class="ext" d="M434 370 V460 H124"/>
+  <!-- 阶段 2 铁芯变压器带载参考接线（青虚线）：U→原边+、N→原边-、副边+→IM进、IM出→负载1、副边-→负载2 -->
+  <path class="alt" d="M124 136 H158 V424 H546 V246 H588"/>
+  <path class="alt" d="M124 460 H588 V370"/>
+  <path class="alt" d="M760 246 V174 H226 V136"/>
+  <path class="alt" d="M406 136 H890 V246"/>
+  <path class="alt" d="M760 370 H890"/>
+  <!-- 板内固定电路连线 -->
+  <path class="wire" d="M226 136 H286 M346 136 H406"/>
+  <path class="wire" d="M314 246 V268 M314 348 V370"/>
+  <path class="wire" d="M434 246 V268 M434 348 V370"/>
+  <path class="wire" d="M588 246 H638 M588 370 H638 M710 246 H760 M710 370 H760"/>
+  <path class="wire" d="M890 246 V284 M890 332 V370"/>
+  <!-- 仪表测点接入（琥珀点线） -->
+  <path class="probe" d="M286 136 V98 H303 M329 98 H346 V136"/>
+  <path class="probe" d="M760 246 H824 V295 M824 321 V370 H760"/>
+  <!-- 电源与元件符号 -->
+  <circle cx="68" cy="270" r="20" class="comp"/><path class="wire" d="M58 270 Q63 262 68 270 T78 270"/>
+  <path class="wire" stroke-dasharray="3 3" d="M286 136 H346"/>
+  <circle cx="316" cy="98" r="13" class="meter"/>
+  <path class="wire" d="M314 268 A11 10 0 0 1 314 288 A11 10 0 0 1 314 308 A11 10 0 0 1 314 328 A11 10 0 0 1 314 348"/>
+  <path class="wire" d="M434 268 A11 10 0 0 0 434 288 A11 10 0 0 0 434 308 A11 10 0 0 0 434 328 A11 10 0 0 0 434 348"/>
+  <circle cx="308" cy="274" r="3" class="node"/>
+  <circle cx="440" cy="274" r="3" class="node"/>
+  <path class="wire" d="M638 246 A11 15.5 0 0 1 638 277 A11 15.5 0 0 1 638 308 A11 15.5 0 0 1 638 339 A11 15.5 0 0 1 638 370"/>
+  <path class="wire" d="M710 246 A11 15.5 0 0 0 710 277 A11 15.5 0 0 0 710 308 A11 15.5 0 0 0 710 339 A11 15.5 0 0 0 710 370"/>
+  <path class="wire" d="M670.5 250 V366 M677.5 250 V366"/>
+  <circle cx="632" cy="252" r="3" class="node"/>
+  <circle cx="716" cy="252" r="3" class="node"/>
+  <rect x="883" y="284" width="14" height="48" class="comp"/>
+  <path class="wire" d="M875 324 L905 292"/><polygon points="905,292 897,294 902,300" class="node"/>
+  <circle cx="824" cy="308" r="13" class="meter"/>
+  <!-- 可点击交互插孔 -->
+  <g id="JACK_ins_ac_power_U" data-jack="ins-ac-power.U"><circle cx="124" cy="136" r="5.2" class="jack-pwr"/><text x="124" y="125" text-anchor="middle" class="jlabel">电源 U</text></g>
+  <g id="JACK_ins_ac_power_N" data-jack="ins-ac-power.N"><circle cx="124" cy="460" r="5.2" class="jack-gnd"/><text x="124" y="479" text-anchor="middle" class="jlabel">电源 N</text></g>
+  <g id="JACK_xf1_IM1_IN" data-jack="xf1.IM1_IN"><circle cx="226" cy="136" r="5.2" class="jack"/><text x="226" y="124" text-anchor="middle" class="jlabel">IM 入口</text></g>
+  <g id="JACK_xf1_IM1_A" data-jack="xf1.IM1_A"><circle cx="286" cy="136" r="5.2" class="jack"/><text x="286" y="155" text-anchor="middle" class="jlabel">I+</text></g>
+  <g id="JACK_xf1_IM1_B" data-jack="xf1.IM1_B"><circle cx="346" cy="136" r="5.2" class="jack"/><text x="346" y="155" text-anchor="middle" class="jlabel">I−</text></g>
+  <g id="JACK_xf1_IM1_OUT" data-jack="xf1.IM1_OUT"><circle cx="406" cy="136" r="5.2" class="jack"/><text x="406" y="124" text-anchor="middle" class="jlabel">IM 出口</text></g>
+  <g id="JACK_xf1_M1_DOT" data-jack="xf1.M1_DOT"><circle cx="314" cy="246" r="5.2" class="jack"/><text x="304" y="242" text-anchor="end" class="jlabel">1*</text></g>
+  <g id="JACK_xf1_M1_END" data-jack="xf1.M1_END"><circle cx="314" cy="370" r="5.2" class="jack"/><text x="304" y="382" text-anchor="end" class="jlabel">1 尾</text></g>
+  <g id="JACK_xf1_M2_DOT" data-jack="xf1.M2_DOT"><circle cx="434" cy="246" r="5.2" class="jack"/><text x="444" y="242" text-anchor="start" class="jlabel">2*</text></g>
+  <g id="JACK_xf1_M2_END" data-jack="xf1.M2_END"><circle cx="434" cy="370" r="5.2" class="jack"/><text x="444" y="382" text-anchor="start" class="jlabel">2 尾</text></g>
+  <g id="JACK_xf1_TP_1" data-jack="xf1.TP_1"><circle cx="588" cy="246" r="5.2" class="jack-pwr"/><text x="588" y="234" text-anchor="middle" class="jlabel">原边 220V+</text></g>
+  <g id="JACK_xf1_TP_2" data-jack="xf1.TP_2"><circle cx="588" cy="370" r="5.2" class="jack-gnd"/><text x="600" y="386" text-anchor="start" class="jlabel">原边 220V−</text></g>
+  <g id="JACK_xf1_TS_1" data-jack="xf1.TS_1"><circle cx="760" cy="246" r="5.2" class="jack"/><text x="748" y="234" text-anchor="end" class="jlabel">副边 36V+</text></g>
+  <g id="JACK_xf1_TS_2" data-jack="xf1.TS_2"><circle cx="760" cy="370" r="5.2" class="jack"/><text x="760" y="389" text-anchor="middle" class="jlabel">副边 36V−</text></g>
+  <g id="JACK_xf1_TL_1" data-jack="xf1.TL_1"><circle cx="890" cy="246" r="5.2" class="jack"/><text x="900" y="242" text-anchor="start" class="jlabel">负载 1</text></g>
+  <g id="JACK_xf1_TL_2" data-jack="xf1.TL_2"><circle cx="890" cy="370" r="5.2" class="jack"/><text x="890" y="389" text-anchor="middle" class="jlabel">负载 2</text></g>
+  <!-- 文字标注 -->
+  <text x="94" y="266" text-anchor="start" class="comp-name">AC 调压</text>
+  <text x="94" y="282" text-anchor="start" class="val">50 Hz</text>
+  <text x="316" y="102" text-anchor="middle" class="meter-txt">A</text>
+  <text x="358" y="102" text-anchor="start" class="probe-txt">测电流 I（串入 IM1）</text>
+  <text x="284" y="312" text-anchor="end" class="comp-name">L1</text>
+  <text x="464" y="312" text-anchor="start" class="comp-name">L2</text>
+  <text x="674" y="220" text-anchor="middle" class="comp-name">铁芯变压器</text>
+  <text x="674" y="394" text-anchor="middle" class="val">220 V → 36 V</text>
+  <text x="912" y="304" text-anchor="start" class="comp-name">副边 RL</text>
+  <text x="912" y="320" text-anchor="start" class="val">多档切换</text>
+  <text x="824" y="312" text-anchor="middle" class="meter-txt">V</text>
+  <text x="805" y="312" text-anchor="end" class="probe-txt">副边 U2</text>
+  <text x="358" y="492" text-anchor="middle" class="val ext-txt">阶段 1（蓝虚线）：顺串 1尾→2* / 反串 1尾→2尾、2*→N</text>
+  <text x="748" y="492" text-anchor="middle" class="val alt-txt">阶段 2（青虚线）：副边 36V+→IM 入口、IM 出口→负载 1</text>
+  <text x="490" y="546" class="sub">黑实线：挂箱板内电路连线 · 蓝/青虚线：分阶段外接导线 · 琥珀点线/圆标：仪表接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

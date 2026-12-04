@@ -5,13 +5,36 @@
   "title": "NPN 小功率三极管（TO-92）",
   "subtitle": "电流控制型双极结型晶体管（放大与开关核心）",
   "summary": "NPN 型硅三极管通过基极微小电流控制集电极电流，工作于放大、饱和与截止三个区域，是单管放大与故障排查的核心器件。",
-  "keywords": ["三极管", "BJT", "NPN", "9013", "3DG6", "TO-92", "放大", "饱和", "截止"],
+  "keywords": [
+    "三极管",
+    "BJT",
+    "NPN",
+    "9013",
+    "3DG6",
+    "TO-92",
+    "放大",
+    "饱和",
+    "截止"
+  ],
+  "photo": "learn/cmp-bjt-npn/photo.webp",
+  "photoCaption": "NPN 小功率三极管（TO-92）实物外观（TO-92）",
   "model": "models/components/cmp-transistor-to92.glb",
-  "relatedModules": ["mod-analog-amp"],
+  "relatedModules": [
+    "mod-analog-amp"
+  ],
   "specs": [
-    { "label": "封装形式", "value": "TO-92" },
-    { "label": "典型 UBE", "value": "0.65 ~ 0.75 V" },
-    { "label": "饱和压降 UCE(sat)", "value": "≈ 0.1 ~ 0.3 V" }
+    {
+      "label": "封装形式",
+      "value": "TO-92"
+    },
+    {
+      "label": "典型 UBE",
+      "value": "0.65 ~ 0.75 V"
+    },
+    {
+      "label": "饱和压降 UCE(sat)",
+      "value": "≈ 0.1 ~ 0.3 V"
+    }
   ],
   "sections": {
     "structure": "## 内部结构与三区工作机理\n\n- 内部包含发射区、极薄的基区与集电区，构成发射结与集电结两个背靠背 PN 结。\n- **放大区**：发射结正偏、集电结反偏，满足 $I_C = \\beta I_B$；**截止区**：两结反偏，$I_C \\approx 0$；**饱和区**：两结均正偏，$U_{CE} \\le 0.3\\ \\text{V}$。",

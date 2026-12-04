@@ -1,60 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="title desc">
-  <title id="title">DG-19 一阶 RC 与 RL 暂态过程研究原理图</title>
-  <desc id="desc">左侧为方波激励一阶 RC 电路（Rt=1/5/10 kΩ 与 Ct=0.1 µF），右侧为方波激励一阶 RL 电路（L=10 mH 与 Rs=51 Ω），由示波器双通道观测输入方波与暂态响应。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">DG-19 一阶 RC 与 RL 电路暂态过程研究原理图</title>
+  <desc id="desc">阶段 1 为方波激励一阶 RC 电路（Rt=1/5/10 kΩ, Ct=0.1 µF），示波器双通道观测方波与电容指数充放电曲线测时间常数 τ=RC；阶段 2 为一阶 RL 电路（L1=10 mH, Rs=51 Ω）。</desc>
   <style>
-    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 14px; }
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
     .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .box { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
     .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
-    .small { font-size: 12.5px; fill: #52525b; }
-    .center { text-anchor: middle; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
   </style>
-  <rect width="800" height="440" fill="#ffffff"/>
-  <text x="400" y="32" class="center" style="font-size: 20px; font-weight: 600">DG-19 一阶 RC / RL 暂态响应与时间常数 τ 测定电路</text>
-  <text x="400" y="56" class="center small">动态电路与 RLC 综合挂箱 · 方波激励 (0↔4 V) · 左：RC (1/5/10 kΩ + 0.1 µF) · 右：RL (10 mH + 51 Ω)</text>
-
-  <!-- 左：RC -->
-  <text x="200" y="90" class="center" style="font-weight: 600">阶段 1：一阶 RC 电路</text>
-  <g class="wire">
-    <path d="M72 130 H155 M235 130 H320 V200 M320 220 V310 H72 V250 M72 190 V130"/>
-    <path d="M298 200 H342 M298 220 H342"/>
-  </g>
-  <circle cx="72" cy="220" r="26" class="box"/>
-  <path d="M58 226 H65 V214 H79 V226 H86" class="wire"/>
-  <rect x="155" y="118" width="80" height="24" class="box"/>
-  <text x="195" y="106" class="center small">Rt 1/5/10 kΩ</text>
-  <text x="268" y="214" class="center small">Ct 0.1µF</text>
-
-  <circle id="JACK_CH1" data-jack="generator1.CH1" cx="72" cy="158" r="4.5" class="jack"/>
-  <circle id="JACK_GND" data-jack="generator1.GND" cx="72" cy="282" r="4.5" class="jack"/>
-  <circle id="JACK_TR_1" data-jack="rlc1.TR_1" cx="132" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_TR_2" data-jack="rlc1.TR_2" cx="258" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_TC_1" data-jack="rlc1.TC_1" cx="320" cy="160" r="4.5" class="jack"/>
-  <circle id="JACK_TC_2" data-jack="rlc1.TC_2" cx="320" cy="278" r="4.5" class="jack"/>
-  <text x="342" y="164" class="small">Ct1 (CH2)</text>
-  <text x="342" y="282" class="small">Ct2 (GND)</text>
-
-  <line x1="400" y1="84" x2="400" y2="345" stroke="#d4d4d8" stroke-width="1.5" stroke-dasharray="4 4"/>
-
-  <!-- 右：RL -->
-  <text x="605" y="90" class="center" style="font-weight: 600">阶段 2：一阶 RL 电路</text>
-  <g class="wire">
-    <path d="M475 130 H555 M635 130 H715 V180 M715 260 V310 H475 V250 M475 190 V130"/>
-  </g>
-  <circle cx="475" cy="220" r="26" class="box"/>
-  <path d="M461 226 H468 V214 H482 V226 H489" class="wire"/>
-  <rect x="555" y="118" width="80" height="24" class="box"/>
-  <text x="595" y="106" class="center small">L 10 mH</text>
-  <rect x="703" y="180" width="24" height="80" class="box"/>
-  <text x="670" y="224" class="center small">Rs 51Ω</text>
-
-  <circle id="JACK_LS_1" data-jack="rlc1.LS_1" cx="535" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_LS_2" data-jack="rlc1.LS_2" cx="658" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_RS_1" data-jack="rlc1.RS_1" cx="715" cy="158" r="4.5" class="jack"/>
-  <circle id="JACK_RS_2" data-jack="rlc1.RS_2" cx="715" cy="282" r="4.5" class="jack"/>
-  <text x="738" y="162" class="small">Rs1 (CH2)</text>
-  <text x="738" y="286" class="small">Rs2 (GND)</text>
-
-  <text x="400" y="384" class="center small">示波器 CH1 观测输入方波，CH2 观测指数过渡波形；DC 耦合 + 双光标测定 0.632·Um 处 τ。</text>
-  <text x="400" y="412" class="center small">本项目自绘离线原理图 · 悬停或点击插孔与 3D 台面双向联动</text>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">DG-19 一阶 RC 与 RL 电路暂态过程研究原理图</text>
+  <text x="490" y="48" class="sub">函数信号发生器方波激励 · 阶段 1：一阶 RC (τ = Rt · Ct) · 阶段 2：一阶 RL (τ = L1 / Rs) · 示波器双通道对比</text>
+  <rect x="16" y="66" width="152" height="428" rx="6" class="zone-src"/><text x="26" y="84" class="sec">函数信号发生器</text>
+  <rect x="184" y="66" width="372" height="428" rx="6" class="zone"/><text x="194" y="84" class="sec">RLC 综合挂箱 · 一阶 RC 暂态</text>
+  <rect x="572" y="66" width="390" height="428" rx="6" class="zone"/><text x="582" y="84" class="sec">RLC 综合挂箱 · 一阶 RL 暂态</text>
+  <path class="pwr" d="M74 250 V160 H138"/>
+  <path class="gnd" d="M74 290 V420 H138"/>
+  <path class="ext" d="M138 160 H226"/>
+  <path class="ext" d="M368 160 H448 V216"/>
+  <path class="ext" d="M138 420 H448 V364"/>
+  <path class="wire" d="M226 160 H272 M322 160 H368"/>
+  <path class="wire" d="M448 216 V284 M448 296 V364"/>
+  <path class="probe" d="M226 160 V112 H276"/>
+  <path class="probe" d="M448 216 H512 V277"/>
+  <path class="wire" d="M616 160 H662 M742 160 H788"/>
+  <path class="alt" d="M788 160 H856 V216"/>
+  <path class="wire" d="M856 216 V264 M856 316 V364"/>
+  <path class="alt" d="M856 364 V420 H448"/>
+  <path class="probe" d="M856 216 H918 V277"/>
+  <circle cx="74" cy="270" r="20" class="comp"/><path class="wire" d="M64 270 Q69 262 74 270 T84 270"/>
+  <rect x="272" y="152" width="50" height="16" class="comp"/>
+  <path class="wire" d="M274.5 178.4 L319.5 141.6"/><polygon points="319.5,141.6 311.5,143.6 316.5,149.6" class="node"/>
+  <path class="wire" d="M434 284 H462 M434 296 H462"/>
+  <circle cx="290" cy="112" r="13" class="meter"/>
+  <circle cx="512" cy="290" r="13" class="meter"/>
+  <circle cx="448" cy="216" r="3.2" class="node"/>
+  <path class="wire" d="M662 160 A10 11 0 0 1 682 160 A10 11 0 0 1 702 160 A10 11 0 0 1 722 160 A10 11 0 0 1 742 160"/>
+  <rect x="848" y="264" width="16" height="52" class="comp"/>
+  <circle cx="918" cy="290" r="13" class="meter"/>
+  <circle cx="856" cy="216" r="3.2" class="node"/>
+  <g id="JACK_generator1_CH1" data-jack="generator1.CH1"><circle cx="138" cy="160" r="5.2" class="jack-pwr"/><text x="138" y="149" text-anchor="middle" class="jlabel">FG CH1</text></g>
+  <g id="JACK_generator1_GND" data-jack="generator1.GND"><circle cx="138" cy="420" r="5.2" class="jack-gnd"/><text x="138" y="439" text-anchor="middle" class="jlabel">FG GND</text></g>
+  <g id="JACK_rlc1_TR_1" data-jack="rlc1.TR_1"><circle cx="226" cy="160" r="5.2" class="jack"/><text x="226" y="179" text-anchor="middle" class="jlabel">Rt1</text></g>
+  <g id="JACK_rlc1_TR_2" data-jack="rlc1.TR_2"><circle cx="368" cy="160" r="5.2" class="jack"/><text x="368" y="179" text-anchor="middle" class="jlabel">Rt2</text></g>
+  <g id="JACK_rlc1_TC_1" data-jack="rlc1.TC_1"><circle cx="448" cy="216" r="5.2" class="jack"/><text x="440" y="207" text-anchor="end" class="jlabel">Ct1</text></g>
+  <g id="JACK_rlc1_TC_2" data-jack="rlc1.TC_2"><circle cx="448" cy="364" r="5.2" class="jack"/><text x="440" y="381" text-anchor="end" class="jlabel">Ct2</text></g>
+  <g id="JACK_rlc1_LS_1" data-jack="rlc1.LS_1"><circle cx="616" cy="160" r="5.2" class="jack"/><text x="616" y="149" text-anchor="middle" class="jlabel">L1 左</text></g>
+  <g id="JACK_rlc1_LS_2" data-jack="rlc1.LS_2"><circle cx="788" cy="160" r="5.2" class="jack"/><text x="788" y="149" text-anchor="middle" class="jlabel">L2 右</text></g>
+  <g id="JACK_rlc1_RS_1" data-jack="rlc1.RS_1"><circle cx="856" cy="216" r="5.2" class="jack"/><text x="848" y="207" text-anchor="end" class="jlabel">Rs1</text></g>
+  <g id="JACK_rlc1_RS_2" data-jack="rlc1.RS_2"><circle cx="856" cy="364" r="5.2" class="jack"/><text x="848" y="381" text-anchor="end" class="jlabel">Rs2</text></g>
+  <text x="102" y="266" text-anchor="start" class="comp-name">FG 方波</text>
+  <text x="102" y="282" text-anchor="start" class="val">CH1 激励</text>
+  <text x="297" y="138" text-anchor="middle" class="comp-name">暂态电阻 Rt</text>
+  <text x="297" y="186" text-anchor="middle" class="val">1 / 5 / 10 kΩ</text>
+  <text x="416" y="286" text-anchor="end" class="comp-name">Ct</text>
+  <text x="416" y="302" text-anchor="end" class="val">0.1 µF</text>
+  <text x="290" y="116" text-anchor="middle" class="meter-txt">CH1</text>
+  <text x="308" y="116" text-anchor="start" class="probe-txt">测输入方波</text>
+  <text x="512" y="294" text-anchor="middle" class="meter-txt">CH2</text>
+  <text x="512" y="317" text-anchor="middle" class="probe-txt">测 Uc(t)</text>
+  <text x="370" y="464" text-anchor="middle" class="val">RC 时间常数：τ = Rt · Ct</text>
+  <text x="702" y="136" text-anchor="middle" class="comp-name">空心电感 L1</text>
+  <text x="702" y="186" text-anchor="middle" class="val">10 mH</text>
+  <text x="830" y="286" text-anchor="end" class="comp-name">Rs</text>
+  <text x="830" y="302" text-anchor="end" class="val">51 Ω</text>
+  <text x="918" y="294" text-anchor="middle" class="meter-txt">CH2</text>
+  <text x="918" y="317" text-anchor="middle" class="probe-txt">测 Ur(t)∝iL</text>
+  <text x="768" y="464" text-anchor="middle" class="val">RL 时间常数：τ = L1 / (Rs + rL)</text>
+  <text x="490" y="546" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

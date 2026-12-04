@@ -32,6 +32,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="560" fill="#ffffff"/>
   <text x="490" y="28" class="title">MD-08 单相整流、多档电容滤波与 LM317 可调稳压电路原理图</text>
@@ -106,19 +107,19 @@
   <g id="JACK_ab1_AC_P2" data-jack="ab1.AC_P2"><circle cx="168" cy="330" r="5.2" class="jack-gnd"/><text x="168" y="348" text-anchor="middle" class="jlabel">原边 220V−</text></g>
   <g id="JACK_ab1_AC_S1" data-jack="ab1.AC_S1"><circle cx="306" cy="220" r="5.2" class="jack"/><text x="306" y="209" text-anchor="middle" class="jlabel">副边 15V A</text></g>
   <g id="JACK_ab1_AC_CT" data-jack="ab1.AC_CT"><circle cx="306" cy="330" r="5.2" class="jack"/><text x="306" y="348" text-anchor="middle" class="jlabel">中心抽头 0V</text></g>
-  <g id="JACK_reg1_HW_OUT" data-jack="reg1.HW_OUT"><circle cx="458" cy="118" r="5.2" class="jack"/><text x="458" y="107" text-anchor="middle" class="jlabel">半波输出 HW</text></g>
+  <g id="JACK_reg1_HW_OUT" data-jack="reg1.HW_OUT"><circle cx="458" cy="118" r="5.2" class="jack"/><text x="450" y="107" text-anchor="end" class="jlabel">半波输出 HW</text></g>
   <g id="JACK_reg1_AC_1" data-jack="reg1.AC_1"><circle cx="364" cy="220" r="5.2" class="jack"/><text x="372" y="210" text-anchor="start" class="jlabel">交流 ~1</text></g>
   <g id="JACK_reg1_AC_2" data-jack="reg1.AC_2"><circle cx="364" cy="330" r="5.2" class="jack"/><text x="372" y="347" text-anchor="start" class="jlabel">交流 ~2</text></g>
   <g id="JACK_reg1_RECT_N" data-jack="reg1.RECT_N"><circle cx="422" cy="396" r="5.2" class="jack-gnd"/><text x="412" y="400" text-anchor="end" class="jlabel">桥式 −Ui</text></g>
-  <g id="JACK_reg1_RECT_P" data-jack="reg1.RECT_P"><circle cx="636" cy="200" r="5.2" class="jack-pwr"/><text x="636" y="189" text-anchor="middle" class="jlabel">桥式正输出 +Ui</text></g>
+  <g id="JACK_reg1_RECT_P" data-jack="reg1.RECT_P"><circle cx="636" cy="200" r="5.2" class="jack-pwr"/><text x="628" y="189" text-anchor="end" class="jlabel">桥式正输出 +Ui</text></g>
   <g id="JACK_reg1_REG317_IN" data-jack="reg1.REG317_IN"><circle cx="692" cy="200" r="5.2" class="jack-pwr"/><text x="692" y="218" text-anchor="middle" class="jlabel">LM317 输入</text></g>
-  <g id="JACK_reg1_REG317_OUT" data-jack="reg1.REG317_OUT"><circle cx="850" cy="200" r="5.2" class="jack-pwr"/><text x="850" y="189" text-anchor="middle" class="jlabel">LM317 输出 Vo</text></g>
+  <g id="JACK_reg1_REG317_OUT" data-jack="reg1.REG317_OUT"><circle cx="850" cy="200" r="5.2" class="jack-pwr"/><text x="842" y="189" text-anchor="end" class="jlabel">LM317 输出 Vo</text></g>
   <g id="JACK_reg1_LOAD_IN" data-jack="reg1.LOAD_IN"><circle cx="922" cy="270" r="5.2" class="jack"/><text x="912" y="274" text-anchor="end" class="jlabel">负载端 RL</text></g>
   <g id="JACK_reg1_REG_GND" data-jack="reg1.REG_GND"><circle cx="422" cy="460" r="5.2" class="jack-gnd"/><text x="422" y="478" text-anchor="middle" class="jlabel">公共地 GND</text></g>
   <g id="JACK_reg1_REG_GND2" data-jack="reg1.REG_GND2"><circle cx="668" cy="460" r="5.2" class="jack-gnd"/><text x="668" y="478" text-anchor="middle" class="jlabel">地端 GND2 (表/示波器地)</text></g>
   <text x="64" y="281" text-anchor="middle" class="comp-name">~</text>
-  <text x="64" y="310" text-anchor="middle" class="comp-name">AC 220 V</text>
-  <text x="64" y="324" text-anchor="middle" class="val">50 Hz</text>
+  <text x="72" y="310" text-anchor="start" class="comp-name">AC 220 V</text>
+  <text x="72" y="324" text-anchor="start" class="val">50 Hz</text>
   <text x="237" y="192" text-anchor="middle" class="comp-name">降压变压器 T</text>
   <text x="237" y="364" text-anchor="middle" class="val">220 V → 15 Vrms</text>
   <text x="401" y="104" text-anchor="middle" class="comp-name">D_hw</text>
@@ -134,8 +135,8 @@
   <text x="558" y="260" text-anchor="end" class="pin">S2</text>
   <text x="588" y="318" text-anchor="end" class="pin">+</text>
   <text x="594" y="260" text-anchor="end" class="pin">S3</text>
-  <text x="566" y="228" text-anchor="middle" class="comp-name">滤波电容容量档位</text>
-  <text x="566" y="241" text-anchor="middle" class="val">(0 / 100 / 470 / 1000 µF)</text>
+  <text x="564" y="162" text-anchor="middle" class="comp-name">滤波电容容量档位</text>
+  <text x="564" y="136" text-anchor="middle" class="val">(0 / 100 / 470 / 1000 µF)</text>
   <text x="688" y="146" text-anchor="middle" class="meter-txt">V/C2</text>
   <text x="688" y="166" text-anchor="middle" class="probe-txt">测 +Ui/纹波</text>
   <text x="754" y="198" text-anchor="middle" class="comp-name">LM317</text>
@@ -148,7 +149,7 @@
   <text x="835" y="261" text-anchor="start" class="val">240 Ω</text>
   <text x="739" y="350" text-anchor="end" class="comp-name">调压电阻 R2</text>
   <text x="739" y="365" text-anchor="end" class="val">200~2200 Ω</text>
-  <text x="754" y="426" text-anchor="middle" class="val">Vo = 1.25×(1 + R2/240)</text>
+  <text x="838" y="426" text-anchor="middle" class="val">Vo = 1.25×(1 + R2/240)</text>
   <text x="907" y="338" text-anchor="end" class="comp-name">RL</text>
   <text x="907" y="353" text-anchor="end" class="val">10k/240/120Ω</text>
   <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>

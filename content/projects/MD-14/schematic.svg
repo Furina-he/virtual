@@ -32,6 +32,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="560" fill="#ffffff"/>
   <text x="490" y="28" class="title">MD-14 运放积分（方波→三角波）与微分（三角波→方波）电路原理图（±12 V）</text>
@@ -81,16 +82,16 @@
   <g id="JACK_oa1_OA_GND2" data-jack="oa1.OA_GND2"><circle cx="740" cy="462" r="5.2" class="jack-gnd"/><text x="740" y="480" text-anchor="middle" class="jlabel">公共地 2</text></g>
   <g id="JACK_oa1_OA1_IN1" data-jack="oa1.OA1_IN1"><circle cx="240" cy="256" r="5.2" class="jack"/><text x="240" y="245" text-anchor="middle" class="jlabel">输入 1 (10k)</text></g>
   <g id="JACK_oa1_OA1_SUM" data-jack="oa1.OA1_SUM"><circle cx="442" cy="256" r="5.2" class="jack"/><text x="442" y="274" text-anchor="middle" class="jlabel">反相端 (−)</text></g>
-  <g id="JACK_oa1_OA1_C1" data-jack="oa1.OA1_C1"><circle cx="466" cy="154" r="5.2" class="jack"/><text x="456" y="158" text-anchor="end" class="jlabel">电容端 1</text></g>
-  <g id="JACK_oa1_OA1_C2" data-jack="oa1.OA1_C2"><circle cx="648" cy="154" r="5.2" class="jack"/><text x="658" y="158" text-anchor="start" class="jlabel">电容端 2</text></g>
-  <g id="JACK_oa1_OA1_FB" data-jack="oa1.OA1_FB"><circle cx="666" cy="206" r="5.2" class="jack"/><text x="676" y="210" text-anchor="start" class="jlabel">反馈端 (20k)</text></g>
+  <g id="JACK_oa1_OA1_C1" data-jack="oa1.OA1_C1"><circle cx="466" cy="154" r="5.2" class="jack"/><text x="444" y="172" text-anchor="end" class="jlabel">电容端 1</text></g>
+  <g id="JACK_oa1_OA1_C2" data-jack="oa1.OA1_C2"><circle cx="648" cy="154" r="5.2" class="jack"/><text x="658" y="144" text-anchor="start" class="jlabel">电容端 2</text></g>
+  <g id="JACK_oa1_OA1_FB" data-jack="oa1.OA1_FB"><circle cx="666" cy="206" r="5.2" class="jack"/><text x="676" y="196" text-anchor="start" class="jlabel">反馈端 (20k)</text></g>
   <g id="JACK_oa1_OA1_OUT" data-jack="oa1.OA1_OUT"><circle cx="838" cy="275" r="5.2" class="jack-pwr"/><text x="838" y="264" text-anchor="middle" class="jlabel">运放输出 Uo1</text></g>
   <g id="JACK_oa1_OA1_PIN" data-jack="oa1.OA1_PIN"><circle cx="330" cy="356" r="5.2" class="jack"/><text x="320" y="360" text-anchor="end" class="jlabel">同相入 (10k)</text></g>
   <text x="26" y="126" text-anchor="start" class="val">CH1=CH2=12V</text>
   <text x="28" y="184" text-anchor="start" class="probe-txt">串联共地</text>
   <text x="64" y="352" text-anchor="middle" class="comp-name">~</text>
-  <text x="64" y="379" text-anchor="middle" class="comp-name">信号源</text>
-  <text x="64" y="393" text-anchor="middle" class="val">CH1</text>
+  <text x="64" y="379" text-anchor="start" class="comp-name">信号源</text>
+  <text x="64" y="393" text-anchor="start" class="val">CH1</text>
   <text x="550" y="261.08" text-anchor="middle" class="pin-bold">−</text>
   <text x="550" y="298.92" text-anchor="middle" class="pin-bold">+</text>
   <text x="577.84" y="273" text-anchor="middle" class="comp-name">OA1</text>
@@ -100,14 +101,14 @@
   <text x="526" y="174" text-anchor="middle" class="comp-name">Rd</text>
   <text x="526" y="142" text-anchor="middle" class="val">470Ω</text>
   <text x="586" y="138" text-anchor="middle" class="comp-name">C</text>
-  <text x="586" y="178" text-anchor="middle" class="val">22 nF</text>
-  <text x="560" y="104" text-anchor="middle" class="comp-name">R_leak</text>
-  <text x="560" y="136" text-anchor="middle" class="val">500 kΩ</text>
-  <text x="576" y="194" text-anchor="middle" class="comp-name">Rf (微分用)</text>
-  <text x="576" y="226" text-anchor="middle" class="val">20 kΩ</text>
+  <text x="586" y="178" text-anchor="start" class="val">22 nF</text>
+  <text x="572" y="104" text-anchor="start" class="comp-name">R_leak</text>
+  <text x="548" y="114" text-anchor="middle" class="val">500 kΩ</text>
+  <text x="576" y="194" text-anchor="start" class="comp-name">Rf (微分用)</text>
+  <text x="576" y="226" text-anchor="start" class="val">20 kΩ</text>
   <text x="312" y="146" text-anchor="middle" class="val">微分改接：CH1→电容端1，端2→反相端，反馈端→输出</text>
   <text x="902" y="232" text-anchor="middle" class="meter-txt">OSC</text>
-  <text x="902" y="252" text-anchor="middle" class="probe-txt">CH1入/CH2出</text>
+  <text x="902" y="252" text-anchor="start" class="probe-txt">CH1入/CH2出</text>
   <text x="408" y="344" text-anchor="middle" class="comp-name">Rp1</text>
   <text x="408" y="376" text-anchor="middle" class="val">10 kΩ</text>
   <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>

@@ -1,6 +1,6 @@
 import { buildCategoryTree, filterLearnResources, LEARN_SECTION_TABS, learnCategoryLabel } from '@domain/learn/catalog'
 import type { LearnCategory } from '@shared/schema/learn'
-import { ArrowLeft, Box, Search, Wrench } from 'lucide-react'
+import { ArrowLeft, Box, Image as ImageIcon, Search, Wrench } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import Markdown from 'react-markdown'
 import { useLocation, useNavigate, useParams } from 'react-router'
@@ -170,7 +170,12 @@ export function LearnPage() {
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="truncate text-sm font-medium">{item.title}</span>
-                          {item.model && <Box className="size-3.5 shrink-0 text-primary" aria-label="含 3D 模型" />}
+                          <span className="flex shrink-0 items-center gap-1">
+                            {item.photo && (
+                              <ImageIcon className="size-3.5 text-muted-foreground" aria-label="含实物照片" />
+                            )}
+                            {item.model && <Box className="size-3.5 text-primary" aria-label="含 3D 模型" />}
+                          </span>
                         </div>
                         <span className="line-clamp-1 text-xs text-muted-foreground">{item.subtitle}</span>
                         <div className="flex items-center gap-1.5 pt-0.5">
@@ -190,11 +195,11 @@ export function LearnPage() {
         <main
           aria-label="资源详情"
           data-selected-resource={selected?.id ?? ''}
-          className="col-span-6 flex min-h-0 flex-col"
+          className="col-span-6 flex min-h-0 min-w-0 flex-col"
         >
           {selected ? (
-            <ScrollArea className="min-h-0 flex-1">
-              <div className="space-y-4 p-4">
+            <div className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden">
+              <div className="min-w-0 space-y-4 p-4">
                 <header className="space-y-1.5 border-b pb-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <h2 className="text-base font-medium">{selected.title}</h2>
@@ -241,7 +246,11 @@ export function LearnPage() {
                           p: ({ children }) => <p className="text-sm leading-relaxed">{children}</p>,
                           ol: ({ children }) => <ol className="list-decimal space-y-1.5 pl-5 text-sm">{children}</ol>,
                           ul: ({ children }) => <ul className="list-disc space-y-1.5 pl-5 text-sm">{children}</ul>,
-                          table: ({ children }) => <Table>{children}</Table>,
+                          table: ({ children }) => (
+                            <div className="w-full overflow-x-auto">
+                              <Table>{children}</Table>
+                            </div>
+                          ),
                           thead: ({ children }) => <TableHeader>{children}</TableHeader>,
                           tbody: ({ children }) => <TableBody>{children}</TableBody>,
                           tr: ({ children }) => <TableRow>{children}</TableRow>,
@@ -255,7 +264,7 @@ export function LearnPage() {
                   ))}
                 </Tabs>
               </div>
-            </ScrollArea>
+            </div>
           ) : (
             <p className="p-4 text-sm text-muted-foreground">请从左侧选择要查看的学习资源。</p>
           )}

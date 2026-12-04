@@ -12,7 +12,10 @@
     "多音调",
     "PWM发声"
   ],
+  "photo": "learn/cmp-passive-buzzer/photo.webp",
+  "photoCaption": "无源蜂鸣器典型实物外观与封装形态",
   "model": "models/components/cmp-speaker.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-555-app"
   ],

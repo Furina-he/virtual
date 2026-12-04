@@ -12,7 +12,10 @@
     "叠层电感",
     "4R7"
   ],
+  "photo": "learn/cmp-smd-inductor/photo.webp",
+  "photoCaption": "贴片电感（SMD）典型实物外观与封装形态",
   "model": "models/components/cmp-inductor.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-power-reg"
   ],

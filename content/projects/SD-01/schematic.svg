@@ -32,6 +32,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="560" fill="#ffffff"/>
   <text x="490" y="28" class="title">SD-01 六种基本 TTL 逻辑门功能测试电路原理图（+5 V）</text>
@@ -102,17 +103,17 @@
   <g id="JACK_dg1_K1" data-jack="dg1.K1"><circle cx="270" cy="326" r="5.2" class="jack"/><text x="270" y="315" text-anchor="middle" class="jlabel">K1</text></g>
   <g id="JACK_dg1_G_A" data-jack="dg1.G_A"><circle cx="352" cy="210" r="5.2" class="jack"/><text x="352" y="199" text-anchor="middle" class="jlabel">门输入 A</text></g>
   <g id="JACK_dg1_G_B" data-jack="dg1.G_B"><circle cx="352" cy="326" r="5.2" class="jack"/><text x="352" y="344" text-anchor="middle" class="jlabel">门输入 B</text></g>
-  <g id="JACK_dg1_Y_NAND" data-jack="dg1.Y_NAND"><circle cx="678" cy="142" r="5.2" class="jack"/><text x="688" y="146" text-anchor="start" class="jlabel">74LS00 与非</text></g>
+  <g id="JACK_dg1_Y_NAND" data-jack="dg1.Y_NAND"><circle cx="678" cy="142" r="5.2" class="jack"/><text x="688" y="132" text-anchor="start" class="jlabel">74LS00 与非</text></g>
   <g id="JACK_dg1_Y_NOR" data-jack="dg1.Y_NOR"><circle cx="678" cy="202" r="5.2" class="jack"/><text x="688" y="206" text-anchor="start" class="jlabel">74LS02 或非</text></g>
   <g id="JACK_dg1_Y_NOT" data-jack="dg1.Y_NOT"><circle cx="678" cy="262" r="5.2" class="jack"/><text x="688" y="266" text-anchor="start" class="jlabel">74LS04 非</text></g>
   <g id="JACK_dg1_Y_AND" data-jack="dg1.Y_AND"><circle cx="678" cy="322" r="5.2" class="jack"/><text x="688" y="326" text-anchor="start" class="jlabel">74LS08 与</text></g>
   <g id="JACK_dg1_Y_OR" data-jack="dg1.Y_OR"><circle cx="678" cy="382" r="5.2" class="jack"/><text x="688" y="386" text-anchor="start" class="jlabel">74LS32 或</text></g>
-  <g id="JACK_dg1_Y_XOR" data-jack="dg1.Y_XOR"><circle cx="678" cy="442" r="5.2" class="jack"/><text x="688" y="446" text-anchor="start" class="jlabel">74LS86 异或</text></g>
+  <g id="JACK_dg1_Y_XOR" data-jack="dg1.Y_XOR"><circle cx="678" cy="442" r="5.2" class="jack"/><text x="688" y="432" text-anchor="start" class="jlabel">74LS86 异或</text></g>
   <g id="JACK_dg1_LED0" data-jack="dg1.LED0"><circle cx="810" cy="180" r="5.2" class="jack"/><text x="810" y="169" text-anchor="middle" class="jlabel">指示 L0</text></g>
   <g id="JACK_dg1_LED1" data-jack="dg1.LED1"><circle cx="810" cy="402" r="5.2" class="jack"/><text x="810" y="391" text-anchor="middle" class="jlabel">指示 L1</text></g>
   <text x="64" y="281" text-anchor="middle" class="comp-name">+5V</text>
-  <text x="64" y="310" text-anchor="middle" class="comp-name">固定 +5 V</text>
-  <text x="64" y="324" text-anchor="middle" class="val">TTL 供电</text>
+  <text x="64" y="310" text-anchor="start" class="comp-name">固定 +5 V</text>
+  <text x="64" y="324" text-anchor="start" class="val">TTL 供电</text>
   <text x="202" y="206" text-anchor="middle" class="comp-name">开关 K0 (A)</text>
   <text x="202" y="222" text-anchor="middle" class="val">H(1) / L(0)</text>
   <text x="202" y="322" text-anchor="middle" class="comp-name">开关 K1 (B)</text>
@@ -132,6 +133,6 @@
   <text x="860" y="201" text-anchor="middle" class="comp-name">H/L LED0</text>
   <text x="860" y="423" text-anchor="middle" class="comp-name">H/L LED1</text>
   <text x="892" y="266" text-anchor="middle" class="meter-txt">V</text>
-  <text x="892" y="286" text-anchor="middle" class="probe-txt">测高/低电平</text>
+  <text x="892" y="286" text-anchor="end" class="probe-txt">测高/低电平</text>
   <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

@@ -32,6 +32,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="560" fill="#ffffff"/>
   <text x="490" y="28" class="title">MD-05 便携式助听器整机电路原理图（+5 V 供电）</text>
@@ -105,19 +106,19 @@
   <g id="JACK_ha1_HA_GND1" data-jack="ha1.HA_GND1"><circle cx="260" cy="462" r="5.2" class="jack-gnd"/><text x="260" y="480" text-anchor="middle" class="jlabel">GND 1</text></g>
   <g id="JACK_ha1_HA_GND2" data-jack="ha1.HA_GND2"><circle cx="640" cy="462" r="5.2" class="jack-gnd"/><text x="640" y="480" text-anchor="middle" class="jlabel">GND 2</text></g>
   <g id="JACK_ha1_HA_MIC" data-jack="ha1.HA_MIC"><circle cx="204" cy="224" r="5.2" class="jack"/><text x="194" y="228" text-anchor="end" class="jlabel">话筒 MIC</text></g>
-  <g id="JACK_ha1_HA_EXT" data-jack="ha1.HA_EXT"><circle cx="184" cy="374" r="5.2" class="jack"/><text x="184" y="392" text-anchor="middle" class="jlabel">外接 EXT</text></g>
+  <g id="JACK_ha1_HA_EXT" data-jack="ha1.HA_EXT"><circle cx="184" cy="374" r="5.2" class="jack"/><text x="184" y="392" text-anchor="end" class="jlabel">外接 EXT</text></g>
   <g id="JACK_ha1_HA_Q1C" data-jack="ha1.HA_Q1C"><circle cx="452" cy="198" r="5.2" class="jack"/><text x="452" y="187" text-anchor="middle" class="jlabel">前级 C1</text></g>
   <g id="JACK_ha1_HA_VOL" data-jack="ha1.HA_VOL"><circle cx="550" cy="270" r="5.2" class="jack"/><text x="550" y="288" text-anchor="middle" class="jlabel">音量抽头</text></g>
   <g id="JACK_ha1_HA_Q2C" data-jack="ha1.HA_Q2C"><circle cx="724" cy="232" r="5.2" class="jack"/><text x="724" y="221" text-anchor="middle" class="jlabel">推动 C2</text></g>
   <g id="JACK_ha1_HA_SPK_P" data-jack="ha1.HA_SPK_P"><circle cx="888" cy="282" r="5.2" class="jack-pwr"/><text x="888" y="271" text-anchor="middle" class="jlabel">耳机输出 +</text></g>
   <g id="JACK_ha1_HA_SPK_N" data-jack="ha1.HA_SPK_N"><circle cx="888" cy="418" r="5.2" class="jack-gnd"/><text x="878" y="422" text-anchor="end" class="jlabel">耳机输出 −</text></g>
   <text x="64" y="281" text-anchor="middle" class="comp-name">+5V</text>
-  <text x="64" y="310" text-anchor="middle" class="comp-name">固定 +5 V</text>
-  <text x="64" y="324" text-anchor="middle" class="val">直流电源</text>
+  <text x="64" y="310" text-anchor="start" class="comp-name">固定 +5 V</text>
+  <text x="64" y="324" text-anchor="start" class="val">直流电源</text>
   <text x="217" y="168" text-anchor="start" class="comp-name">R_mic</text>
   <text x="217" y="182" text-anchor="start" class="val">2.2k</text>
   <text x="204" y="283" text-anchor="middle" class="pin">MIC</text>
-  <text x="204" y="308" text-anchor="middle" class="val">驻极体话筒</text>
+  <text x="204" y="308" text-anchor="start" class="val">驻极体话筒</text>
   <text x="252" y="223" text-anchor="end" class="pin">+</text>
   <text x="260" y="208" text-anchor="middle" class="comp-name">C_m</text>
   <text x="260" y="248" text-anchor="middle" class="val">10µF</text>
@@ -158,6 +159,6 @@
   <text x="842" y="306" text-anchor="middle" class="val">100 µF</text>
   <text x="907" y="344" text-anchor="start" class="val">32 Ω 耳机</text>
   <text x="934" y="218" text-anchor="middle" class="meter-txt">OSC</text>
-  <text x="934" y="238" text-anchor="middle" class="probe-txt">耳机波形</text>
+  <text x="934" y="238" text-anchor="end" class="probe-txt">耳机波形</text>
   <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

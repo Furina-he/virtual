@@ -12,7 +12,10 @@
     "线性电感",
     "无磁饱和"
   ],
+  "photo": "learn/cmp-air-core-coil/photo.webp",
+  "photoCaption": "空心线圈典型实物外观与封装形态",
   "model": "models/components/cmp-inductor.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-transformer",
     "mod-rlc-transient"

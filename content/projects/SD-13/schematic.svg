@@ -22,6 +22,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="620" fill="#ffffff"/>
   <text x="490" y="30" class="title">SD-13 NE555 定时器基本应用电路原理图（多谐 / 单稳 / 施密特）</text>
@@ -50,10 +51,10 @@
   <path class="ext" d="M235 86 V120 M485 86 V195 M235 245 H440 M235 360 H355 V295 H440 M355 295 V345 H440"/>
   <path class="ext" d="M235 515 V546 M720 515 V546"/>
   <circle cx="95" cy="345" r="22" class="comp"/><text x="95" y="350" text-anchor="middle" style="font-size:15px">~</text>
-  <text x="95" y="382" text-anchor="middle" class="small">信号源 FG</text>
+  <text x="95" y="382" text-anchor="start" class="small">信号源 FG</text>
   <path class="alt" d="M117 345 H340"/>
   <path class="ext" d="M95 367 V546"/>
-  <text x="200" y="336" text-anchor="middle" class="small" style="fill:#b45309">单稳接 TR / 施密特并接 TR+TH</text>
+  <text x="188" y="322" text-anchor="start" class="small" style="fill:#b45309">单稳接 TR / 施密特并接 TR+TH</text>
   <rect x="775" y="425" width="160" height="92" rx="4" class="zone"/>
   <text x="855" y="445" text-anchor="middle" class="small">板载其余电容地端</text>
   <path class="ext" d="M805 495 V546 M855 495 V546 M905 495 V546"/>
@@ -71,7 +72,7 @@
   <g id="JACK_timer1_T2_RA_1" data-jack="timer1.T2_RA_1"><circle cx="235" cy="120" r="5" class="jack"/><text x="247" y="124" text-anchor="start" class="jlabel">RA2 1</text></g>
   <g id="JACK_timer1_T2_RA_2" data-jack="timer1.T2_RA_2"><circle cx="235" cy="224" r="5" class="jack"/><text x="247" y="228" text-anchor="start" class="jlabel">RA2 2</text></g>
   <g id="JACK_timer1_T2_RB_1" data-jack="timer1.T2_RB_1"><circle cx="235" cy="260" r="5" class="jack"/><text x="247" y="264" text-anchor="start" class="jlabel">RB2 1</text></g>
-  <g id="JACK_timer1_T2_RB_2" data-jack="timer1.T2_RB_2"><circle cx="235" cy="344" r="5" class="jack"/><text x="247" y="348" text-anchor="start" class="jlabel">RB2 2</text></g>
+  <g id="JACK_timer1_T2_RB_2" data-jack="timer1.T2_RB_2"><circle cx="235" cy="344" r="5" class="jack"/><text x="247" y="370" text-anchor="start" class="jlabel">RB2 2</text></g>
   <g id="JACK_timer1_T2_CT_P" data-jack="timer1.T2_CT_P"><circle cx="235" cy="396" r="5" class="jack"/><text x="247" y="400" text-anchor="start" class="jlabel">C2 +</text></g>
   <g id="JACK_timer1_T2_CT_N" data-jack="timer1.T2_CT_N"><circle cx="235" cy="510" r="5" class="jack"/><text x="247" y="514" text-anchor="start" class="jlabel">C2 −</text></g>
   <g id="JACK_timer1_T2_DIS" data-jack="timer1.T2_DIS"><circle cx="405" cy="245" r="5" class="jack"/><text x="405" y="235" text-anchor="middle" class="jlabel">IC2 7 DIS</text></g>

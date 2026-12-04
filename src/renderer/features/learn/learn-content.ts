@@ -11,6 +11,12 @@ const glbUrls = import.meta.glob<string>('../../../../content/**/*.glb', {
   import: 'default',
 })
 
+const photoUrls = import.meta.glob<string>('../../../../content/learn/**/*.{webp,png,jpg,jpeg}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+
 export const learnCatalog: LearnResource[] = Object.values(resourceFiles)
   .map((data) => LearnResource.parse(data))
   .sort((a, b) => a.id.localeCompare(b.id))
@@ -23,4 +29,10 @@ export function resolveLearnModelUrl(modelPath?: string): string | undefined {
   if (!modelPath) return undefined
   const key = `../../../../content/${modelPath.replace(/^\/+/, '')}`
   return glbUrls[key]
+}
+
+export function resolveLearnPhotoUrl(photoPath?: string): string | undefined {
+  if (!photoPath) return undefined
+  const key = `../../../../content/${photoPath.replace(/^\/+/, '')}`
+  return photoUrls[key]
 }

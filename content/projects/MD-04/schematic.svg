@@ -32,6 +32,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="560" fill="#ffffff"/>
   <text x="490" y="28" class="title">MD-04 两级阻容耦合放大电路与电压串联负反馈原理图（+12 V）</text>
@@ -112,10 +113,10 @@
   <g id="JACK_fb1_FB_C2" data-jack="fb1.FB_C2"><circle cx="698" cy="158" r="5.2" class="jack"/><text x="698" y="176" text-anchor="middle" class="jlabel">二级 C2</text></g>
   <g id="JACK_fb1_FB_UO" data-jack="fb1.FB_UO"><circle cx="798" cy="158" r="5.2" class="jack-pwr"/><text x="806" y="175" text-anchor="start" class="jlabel">输出 Uo</text></g>
   <g id="JACK_fb1_FB_RL" data-jack="fb1.FB_RL"><circle cx="906" cy="188" r="5.2" class="jack"/><text x="916" y="192" text-anchor="start" class="jlabel">负载 RL</text></g>
-  <g id="JACK_fb1_FB_VF" data-jack="fb1.FB_VF"><circle cx="714" cy="424" r="5.2" class="jack"/><text x="714" y="442" text-anchor="middle" class="jlabel">反馈监测 Vf</text></g>
+  <g id="JACK_fb1_FB_VF" data-jack="fb1.FB_VF"><circle cx="714" cy="424" r="5.2" class="jack"/><text x="714" y="472" text-anchor="middle" class="jlabel">反馈监测 Vf</text></g>
   <text x="68" y="256" text-anchor="middle" class="comp-name">~</text>
-  <text x="68" y="285" text-anchor="middle" class="comp-name">信号源 1kHz</text>
-  <text x="68" y="299" text-anchor="middle" class="val">20 mVpp</text>
+  <text x="68" y="285" text-anchor="start" class="comp-name">信号源 1kHz</text>
+  <text x="68" y="299" text-anchor="start" class="val">20 mVpp</text>
   <text x="234" y="194" text-anchor="middle" class="comp-name">Rin</text>
   <text x="234" y="226" text-anchor="middle" class="val">5.1 kΩ</text>
   <text x="302" y="205" text-anchor="end" class="pin">+</text>
@@ -137,8 +138,8 @@
   <text x="405" y="375" text-anchor="end" class="comp-name">Re1b</text>
   <text x="405" y="389" text-anchor="end" class="val">1k</text>
   <text x="456" y="372" text-anchor="end" class="pin">+</text>
-  <text x="482" y="376" text-anchor="start" class="comp-name">Ce1</text>
-  <text x="482" y="390" text-anchor="start" class="val">47µF</text>
+  <text x="474" y="376" text-anchor="start" class="comp-name">Ce1</text>
+  <text x="482" y="390" text-anchor="middle" class="val">47µF</text>
   <text x="563" y="142" text-anchor="end" class="comp-name">Rb21</text>
   <text x="563" y="156" text-anchor="end" class="val">47k</text>
   <text x="563" y="264" text-anchor="end" class="comp-name">Rb22</text>
@@ -166,7 +167,7 @@
   <text x="764" y="408" text-anchor="middle" class="comp-name">Cf</text>
   <text x="764" y="448" text-anchor="middle" class="val">10 µF</text>
   <text x="650" y="412" text-anchor="middle" class="comp-name">Rf</text>
-  <text x="650" y="444" text-anchor="middle" class="val">2.2k / 6.8k</text>
+  <text x="638" y="474" text-anchor="end" class="val">2.2k / 6.8k</text>
   <text x="553" y="409" text-anchor="middle" class="val">反馈档位</text>
   <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

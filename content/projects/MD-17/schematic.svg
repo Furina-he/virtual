@@ -32,6 +32,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="560" fill="#ffffff"/>
   <text x="490" y="28" class="title">MD-17 方波、三角波与不对称锯齿波发生器原理图（±12 V，C = 33 nF）</text>
@@ -81,8 +82,8 @@
   <g id="JACK_oa1_OA_VM" data-jack="oa1.OA_VM"><circle cx="388" cy="414" r="5.2" class="jack-neg"/><text x="388" y="432" text-anchor="middle" class="jlabel">−12V 电源</text></g>
   <g id="JACK_oa1_OA_GND1" data-jack="oa1.OA_GND1"><circle cx="420" cy="462" r="5.2" class="jack-gnd"/><text x="420" y="480" text-anchor="middle" class="jlabel">公共地 1</text></g>
   <g id="JACK_oa1_OA_GND2" data-jack="oa1.OA_GND2"><circle cx="740" cy="462" r="5.2" class="jack-gnd"/><text x="740" y="480" text-anchor="middle" class="jlabel">公共地 2</text></g>
-  <g id="JACK_oa1_FG_SQ" data-jack="oa1.FG_SQ"><circle cx="488" cy="230" r="5.2" class="jack-pwr"/><text x="488" y="219" text-anchor="middle" class="jlabel">方波输出 SQ</text></g>
-  <g id="JACK_oa1_FG_TRI" data-jack="oa1.FG_TRI"><circle cx="884" cy="230" r="5.2" class="jack-pwr"/><text x="884" y="219" text-anchor="middle" class="jlabel">三角/锯齿 TRI</text></g>
+  <g id="JACK_oa1_FG_SQ" data-jack="oa1.FG_SQ"><circle cx="488" cy="230" r="5.2" class="jack-pwr"/><text x="488" y="219" text-anchor="end" class="jlabel">方波输出 SQ</text></g>
+  <g id="JACK_oa1_FG_TRI" data-jack="oa1.FG_TRI"><circle cx="884" cy="230" r="5.2" class="jack-pwr"/><text x="884" y="219" text-anchor="start" class="jlabel">三角/锯齿 TRI</text></g>
   <text x="26" y="126" text-anchor="start" class="val">CH1=CH2=12V</text>
   <text x="28" y="184" text-anchor="start" class="probe-txt">串联共地</text>
   <text x="318" y="122" text-anchor="middle" class="sec">供电使能线</text>
@@ -92,10 +93,10 @@
   <text x="375.2" y="242" text-anchor="middle" class="val">滞回比较</text>
   <text x="460" y="344" text-anchor="middle" class="comp-name">Rh1</text>
   <text x="460" y="376" text-anchor="middle" class="val">10 kΩ</text>
-  <text x="386" y="296" text-anchor="middle" class="comp-name">Rh2</text>
-  <text x="386" y="328" text-anchor="middle" class="val">20 kΩ</text>
+  <text x="386" y="296" text-anchor="start" class="comp-name">Rh2</text>
+  <text x="386" y="328" text-anchor="start" class="val">20 kΩ</text>
   <text x="488" y="156" text-anchor="middle" class="meter-txt">CH1</text>
-  <text x="488" y="176" text-anchor="middle" class="probe-txt">方波 ±11V</text>
+  <text x="488" y="176" text-anchor="end" class="probe-txt">方波 ±11V</text>
   <text x="564" y="215" text-anchor="middle" class="comp-name">调频电阻 Rf</text>
   <text x="564" y="251" text-anchor="middle" class="val">5~35 kΩ</text>
   <text x="543" y="158" text-anchor="middle" class="comp-name">D1</text>
@@ -106,8 +107,8 @@
   <text x="725.2" y="228" text-anchor="middle" class="comp-name">OA4</text>
   <text x="725.2" y="242" text-anchor="middle" class="val">反相积分</text>
   <text x="738" y="130" text-anchor="middle" class="comp-name">C_fg</text>
-  <text x="738" y="170" text-anchor="middle" class="val">33 nF</text>
+  <text x="738" y="170" text-anchor="start" class="val">33 nF</text>
   <text x="884" y="156" text-anchor="middle" class="meter-txt">CH2</text>
-  <text x="884" y="176" text-anchor="middle" class="probe-txt">三角/锯齿</text>
+  <text x="884" y="176" text-anchor="start" class="probe-txt">三角/锯齿</text>
   <text x="490" y="548" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

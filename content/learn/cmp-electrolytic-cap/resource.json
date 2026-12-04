@@ -5,13 +5,35 @@
   "title": "铝电解电容器",
   "subtitle": "大容量有极性储能、滤波与耦合电容",
   "summary": "铝电解电容利用铝箔表面氧化膜作为介质，在较小体积内获得微法至毫法级电容量，广泛用于电源滤波、低频耦合和发射极旁路。",
-  "keywords": ["铝电解电容", "电解电容", "滤波", "耦合", "旁路", "极性", "capacitor"],
+  "keywords": [
+    "铝电解电容",
+    "电解电容",
+    "滤波",
+    "耦合",
+    "旁路",
+    "极性",
+    "capacitor"
+  ],
+  "photo": "learn/cmp-electrolytic-cap/photo.webp",
+  "photoCaption": "铝电解电容器典型实物外观与封装形态",
   "model": "models/components/cmp-capacitor-electrolytic.glb",
-  "relatedModules": ["mod-analog-amp", "mod-555-app"],
+  "relatedModules": [
+    "mod-analog-amp",
+    "mod-555-app"
+  ],
   "specs": [
-    { "label": "容值范围", "value": "1 μF ~ 10000 μF" },
-    { "label": "极性要求", "value": "有极性（禁反接）" },
-    { "label": "典型用途", "value": "滤波 / 耦合 / 旁路" }
+    {
+      "label": "容值范围",
+      "value": "1 μF ~ 10000 μF"
+    },
+    {
+      "label": "极性要求",
+      "value": "有极性（禁反接）"
+    },
+    {
+      "label": "典型用途",
+      "value": "滤波 / 耦合 / 旁路"
+    }
   ],
   "sections": {
     "structure": "## 结构原理与安装说明\n\n- 内部由阳极铝箔（带氧化铝绝缘膜）、电解液浸渍隔离纸、阴极铝箔卷绕密封于铝壳内，顶部通常压有防爆泄压槽。\n- **安装要点**：必须核对正负极方向与耐压裕量（额定耐压通常取工作电压的 1.5 倍以上），远离大功率发热电阻，避免电解液干涸。",

@@ -12,7 +12,10 @@
     "精密标准电容",
     "低温漂"
   ],
+  "photo": "learn/cmp-mica-cap/photo.webp",
+  "photoCaption": "云母电容典型实物外观与封装形态",
   "model": "models/components/cmp-capacitor-ceramic.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-rlc-transient"
   ],

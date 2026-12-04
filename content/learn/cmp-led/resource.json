@@ -14,6 +14,8 @@
     "MD-01",
     "SD-01"
   ],
+  "photo": "learn/cmp-led/photo.webp",
+  "photoCaption": "发光二极管（LED）典型实物外观与封装形态",
   "model": "models/components/cmp-led.glb",
   "relatedModules": [
     "mod-analog-base",

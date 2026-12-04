@@ -22,10 +22,12 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="960" height="540" fill="#ffffff"/>
   <text x="480" y="30" class="title">SD-03 3-8 译码器（74LS138）与数据选择器（74LS151 / 74LS153）原理图</text>
   <text x="480" y="52" class="sub">编码译码与数据选择实验箱 · 公用地址总线 A/B/C 同步驱动 74LS138 译码输出与 74LS151 / 74LS153 多路选通输出</text>
+  <rect x="16" y="62" width="928" height="444" rx="6" class="zone"/><text x="26" y="79" class="sec">编码译码与数据选择实验箱</text>
   <path class="pwr" d="M60 84 H900"/>
   <path class="gnd" d="M60 476 H900"/>
   <path class="gnd" d="M900 476 V486 M890 486 H910 M894 491 H906 M897.5 496 H902.5"/>

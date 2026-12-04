@@ -22,6 +22,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="1120" height="680" fill="#ffffff"/>
   <text x="560" y="30" class="title">SD-21 伺服电机光电测速与数字测频系统原理图（双挂箱协同）</text>
@@ -32,8 +33,8 @@
   <rect x="45" y="102" width="470" height="494" rx="5" class="zone"/>
   <text x="280" y="124" text-anchor="middle" class="sec">挂箱 1：伺服电机光电测速模块</text>
   <circle cx="110" cy="215" r="28" class="ic"/><text x="110" y="222" text-anchor="middle" style="font-size:18px;font-weight:700">M</text>
-  <text x="110" y="262" text-anchor="middle" class="small">伺服电机 (0~12 V)</text>
-  <text x="110" y="278" text-anchor="middle" class="small">60 槽码盘 f=n(r/min)</text>
+  <text x="110" y="262" text-anchor="start" class="small">伺服电机 (0~12 V)</text>
+  <text x="110" y="278" text-anchor="start" class="small">60 槽码盘 f=n(r/min)</text>
   <path class="pwr" d="M110 148 V187"/>
   <path class="ext" d="M110 148 H180"/>
   <path class="wire" d="M110 243 V624 M138 215 H215"/>
@@ -43,8 +44,8 @@
   <path class="ext" d="M215 215 H275"/>
   <rect x="75" y="345" width="160" height="125" rx="4" class="ic"/>
   <text x="155" y="375" text-anchor="middle" style="font-weight:600">1 s 标准闸门时基</text>
-  <text x="155" y="400" text-anchor="middle" class="small">闸门脉宽 = 1.000 s</text>
-  <text x="155" y="425" text-anchor="middle" class="small">前导 20 ms 清零脉冲</text>
+  <text x="155" y="400" text-anchor="start" class="small">闸门脉宽 = 1.000 s</text>
+  <text x="167" y="425" text-anchor="middle" class="small">前导 20 ms 清零脉冲</text>
   <text x="155" y="450" text-anchor="middle" class="small">自动清零</text>
   <path class="ic" d="M375 295 H399 A20 20 0 0 1 399 335 H375 Z"/>
   <text x="394" y="320" text-anchor="middle" class="pin">74LS08</text>

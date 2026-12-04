@@ -13,7 +13,10 @@
     "转速测量",
     "SD-21"
   ],
+  "photo": "learn/cmp-servo-motor/photo.webp",
+  "photoCaption": "伺服电机（配 60 槽光电测速盘）典型实物外观与封装形态",
   "model": "models/components/cmp-motor.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-motor-speed"
   ],

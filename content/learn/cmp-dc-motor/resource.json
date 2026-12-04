@@ -12,6 +12,8 @@
     "反电动势",
     "PWM调速"
   ],
+  "photo": "learn/cmp-dc-motor/photo.webp",
+  "photoCaption": "直流电机（有刷永磁电机）典型实物外观与封装形态",
   "model": "models/components/cmp-motor.glb",
   "relatedModules": [
     "mod-motor-speed"

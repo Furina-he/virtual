@@ -22,6 +22,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="1040" height="560" fill="#ffffff"/>
   <text x="520" y="30" class="title">SD-07 基本 RS（74LS00）、D（74LS74）与 JK（74LS112）触发器原理图</text>
@@ -87,21 +88,21 @@
   <g id="JACK_ff1_K3" data-jack="ff1.K3"><circle cx="170" cy="375" r="5" class="jack"/><text x="156" y="379" text-anchor="end" class="jlabel">K3</text></g>
   <g id="JACK_ff1_CP_MAN" data-jack="ff1.CP_MAN"><circle cx="170" cy="415" r="5" class="jack"/><text x="156" y="419" text-anchor="end" class="jlabel">单次 CP</text></g>
   <g id="JACK_ff1_CLK_OUT" data-jack="ff1.CLK_OUT"><circle cx="170" cy="445" r="5" class="jack"/><text x="156" y="449" text-anchor="end" class="jlabel">连续 CLK</text></g>
-  <g id="JACK_ff1_RS_S" data-jack="ff1.RS_S"><circle cx="250" cy="180" r="5" class="jack"/><text x="250" y="170" text-anchor="middle" class="jlabel">RS /S</text></g>
+  <g id="JACK_ff1_RS_S" data-jack="ff1.RS_S"><circle cx="250" cy="180" r="5" class="jack"/><text x="250" y="170" text-anchor="start" class="jlabel">RS /S</text></g>
   <g id="JACK_ff1_RS_R" data-jack="ff1.RS_R"><circle cx="250" cy="285" r="5" class="jack"/><text x="250" y="301" text-anchor="middle" class="jlabel">RS /R</text></g>
   <g id="JACK_ff1_RS_Q" data-jack="ff1.RS_Q"><circle cx="415" cy="190" r="5" class="jack"/><text x="415" y="180" text-anchor="middle" class="jlabel">RS Q</text></g>
   <g id="JACK_ff1_RS_NQ" data-jack="ff1.RS_NQ"><circle cx="415" cy="275" r="5" class="jack"/><text x="415" y="291" text-anchor="middle" class="jlabel">RS /Q</text></g>
   <g id="JACK_ff1_D_PRE" data-jack="ff1.D_PRE"><circle cx="485" cy="180" r="5" class="jack"/><text x="485" y="170" text-anchor="middle" class="jlabel">74 /PRE</text></g>
-  <g id="JACK_ff1_D_CLR" data-jack="ff1.D_CLR"><circle cx="485" cy="218" r="5" class="jack"/><text x="475" y="222" text-anchor="end" class="jlabel">74 /CLR</text></g>
-  <g id="JACK_ff1_D_D" data-jack="ff1.D_D"><circle cx="485" cy="256" r="5" class="jack"/><text x="475" y="260" text-anchor="end" class="jlabel">74 D</text></g>
-  <g id="JACK_ff1_D_CP" data-jack="ff1.D_CP"><circle cx="485" cy="294" r="5" class="jack"/><text x="485" y="310" text-anchor="middle" class="jlabel">74 CP</text></g>
+  <g id="JACK_ff1_D_CLR" data-jack="ff1.D_CLR"><circle cx="485" cy="218" r="5" class="jack"/><text x="467" y="222" text-anchor="end" class="jlabel">74 /CLR</text></g>
+  <g id="JACK_ff1_D_D" data-jack="ff1.D_D"><circle cx="485" cy="256" r="5" class="jack"/><text x="467" y="246" text-anchor="end" class="jlabel">74 D</text></g>
+  <g id="JACK_ff1_D_CP" data-jack="ff1.D_CP"><circle cx="485" cy="294" r="5" class="jack"/><text x="497" y="324" text-anchor="middle" class="jlabel">74 CP</text></g>
   <g id="JACK_ff1_D_Q" data-jack="ff1.D_Q"><circle cx="702" cy="210" r="5" class="jack"/><text x="702" y="200" text-anchor="middle" class="jlabel">74 Q</text></g>
   <g id="JACK_ff1_D_NQ" data-jack="ff1.D_NQ"><circle cx="702" cy="268" r="5" class="jack"/><text x="692" y="285" text-anchor="middle" class="jlabel">74 /Q</text></g>
-  <g id="JACK_ff1_JK_PRE" data-jack="ff1.JK_PRE"><circle cx="750" cy="180" r="5" class="jack"/><text x="750" y="170" text-anchor="middle" class="jlabel">112 /PRE</text></g>
-  <g id="JACK_ff1_JK_CLR" data-jack="ff1.JK_CLR"><circle cx="750" cy="216" r="5" class="jack"/><text x="740" y="220" text-anchor="end" class="jlabel">112 /CLR</text></g>
-  <g id="JACK_ff1_JK_J" data-jack="ff1.JK_J"><circle cx="750" cy="252" r="5" class="jack"/><text x="740" y="256" text-anchor="end" class="jlabel">112 J</text></g>
-  <g id="JACK_ff1_JK_K" data-jack="ff1.JK_K"><circle cx="750" cy="288" r="5" class="jack"/><text x="740" y="292" text-anchor="end" class="jlabel">112 K</text></g>
-  <g id="JACK_ff1_JK_CP" data-jack="ff1.JK_CP"><circle cx="750" cy="324" r="5" class="jack"/><text x="750" y="340" text-anchor="middle" class="jlabel">112 /CP</text></g>
+  <g id="JACK_ff1_JK_PRE" data-jack="ff1.JK_PRE"><circle cx="750" cy="180" r="5" class="jack"/><text x="750" y="170" text-anchor="start" class="jlabel">112 /PRE</text></g>
+  <g id="JACK_ff1_JK_CLR" data-jack="ff1.JK_CLR"><circle cx="750" cy="216" r="5" class="jack"/><text x="732" y="220" text-anchor="end" class="jlabel">112 /CLR</text></g>
+  <g id="JACK_ff1_JK_J" data-jack="ff1.JK_J"><circle cx="750" cy="252" r="5" class="jack"/><text x="732" y="242" text-anchor="end" class="jlabel">112 J</text></g>
+  <g id="JACK_ff1_JK_K" data-jack="ff1.JK_K"><circle cx="750" cy="288" r="5" class="jack"/><text x="740" y="278" text-anchor="start" class="jlabel">112 K</text></g>
+  <g id="JACK_ff1_JK_CP" data-jack="ff1.JK_CP"><circle cx="750" cy="324" r="5" class="jack"/><text x="762" y="354" text-anchor="middle" class="jlabel">112 /CP</text></g>
   <g id="JACK_ff1_JK_Q" data-jack="ff1.JK_Q"><circle cx="975" cy="215" r="5" class="jack"/><text x="975" y="205" text-anchor="middle" class="jlabel">112 Q</text></g>
   <g id="JACK_ff1_JK_NQ" data-jack="ff1.JK_NQ"><circle cx="975" cy="275" r="5" class="jack"/><text x="975" y="291" text-anchor="middle" class="jlabel">112 /Q</text></g>
   <text x="520" y="546" class="sub">实线：板内/电路连线 · 蓝色虚线：学员外接导线 · 圆圈：可点击交互插孔（悬停与 3D 台面双向联动）</text>

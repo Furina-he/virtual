@@ -13,6 +13,8 @@
     "光电对管",
     "SD-21"
   ],
+  "photo": "learn/cmp-ir-led/photo.webp",
+  "photoCaption": "红外发射管（IR LED）典型实物外观与封装形态",
   "model": "models/components/cmp-led.glb",
   "relatedModules": [
     "mod-motor-speed"

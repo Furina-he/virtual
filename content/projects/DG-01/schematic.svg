@@ -1,63 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
   <title id="title">DG-01 电气仪表使用与测量误差原理图</title>
-  <desc id="desc">CH1 12 V 直流电源经电流插座 IM 与 RB 2 kΩ、RC 10 kΩ 串联分压；直流电压表并联在 RC 两端测试不同输入内阻加载误差，毫安表串入电流插座测试量程内阻误差。</desc>
+  <desc id="desc">CH1 12 V 直流电源经电流插座 IM 与 RB 2 kΩ、RC 10 kΩ 串联分压；直流电压表并联在 RC 两端测试加载误差，毫安表串入电流插座测试量程内阻误差。</desc>
   <style>
-    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 15px; }
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
     .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .meter { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5 4; }
-    .box { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
     .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
-    .small { font-size: 13px; fill: #52525b; }
-    .center { text-anchor: middle; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
   </style>
-  <rect width="760" height="440" fill="#ffffff"/>
-  <text x="380" y="34" class="center" style="font-size: 20px; font-weight: 600">DG-01 高阻分压与仪表内阻加载误差测量电路</text>
-  <text x="380" y="58" class="center small">电路基础元件箱 · CH1 = 12 V · RB = 2 kΩ · RC = 10 kΩ · U0 = 10.00 V</text>
-
-  <g class="wire">
-    <path d="M120 120 H220 M260 120 H340 M410 120 H500 V170 M500 250 V320 H120 V260 M120 180 V120"/>
-    <path d="M220 120 H260" stroke-dasharray="3 3"/>
-  </g>
-  <g class="meter">
-    <path d="M500 150 H630 V190 M630 230 V270 H500"/>
-  </g>
-
-  <circle cx="120" cy="220" r="28" class="box"/>
-  <text x="120" y="214" class="center">+</text>
-  <text x="120" y="238" class="center">−</text>
-  <text x="64" y="216" class="center">CH1</text>
-  <text x="64" y="236" class="center small">12 V</text>
-
-  <rect x="340" y="110" width="70" height="20" class="box"/>
-  <text x="375" y="98" class="center">RB · 2 kΩ</text>
-
-  <rect x="490" y="170" width="20" height="80" class="box"/>
-  <text x="452" y="214" class="center">RC</text>
-  <text x="452" y="234" class="center small">10 kΩ</text>
-
-  <circle cx="630" cy="210" r="22" class="box" style="stroke: #2563eb"/>
-  <text x="630" y="216" class="center" style="fill: #2563eb; font-weight: 600">V</text>
-  <text x="630" y="256" class="center small">Rv = 10M / 10k / 1k</text>
-
-  <circle id="JACK_CH1P" data-jack="ins-dc-power.CH1P" cx="120" cy="160" r="4.5" class="jack"/>
-  <circle id="JACK_CH1N" data-jack="ins-dc-power.CH1N" cx="120" cy="280" r="4.5" class="jack"/>
-  <circle id="JACK_IM_IN" data-jack="comp1.IM_IN" cx="195" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_IM_A" data-jack="comp1.IM_A" cx="220" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_IM_B" data-jack="comp1.IM_B" cx="260" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_IM_OUT" data-jack="comp1.IM_OUT" cx="285" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_RB_1" data-jack="comp1.RB_1" cx="320" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_RB_2" data-jack="comp1.RB_2" cx="430" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_RC_1" data-jack="comp1.RC_1" cx="500" cy="150" r="4.5" class="jack"/>
-  <circle id="JACK_RC_2" data-jack="comp1.RC_2" cx="500" cy="270" r="4.5" class="jack"/>
-
-  <text x="148" y="164" class="small">CH1+</text>
-  <text x="148" y="284" class="small">CH1−</text>
-  <text x="240" y="144" class="center small">电流插座 I（常闭）</text>
-  <text x="320" y="144" class="center small">RB1</text>
-  <text x="430" y="144" class="center small">RB2</text>
-  <text x="526" y="146" class="small">RC1</text>
-  <text x="526" y="286" class="small">RC2</text>
-
-  <text x="380" y="376" class="center small">蓝虚线为直流电压表测 U_RC 接法；测回路电流时断电拆电压表，将毫安表串入 I+ / I−。</text>
-  <text x="380" y="402" class="center small">本项目自绘离线原理图 · 悬停或点击插孔与 3D 台面双向联动</text>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">DG-01 电气仪表使用与测量误差原理图</text>
+  <text x="490" y="48" class="sub">直流稳压电源 CH1 (12 V) · 电流插座 IM · RB (2 kΩ) + RC (10 kΩ) 高阻分压 · 电压表输入内阻与电流表分压误差测定</text>
+  <rect x="24" y="66" width="176" height="424" rx="6" class="zone-src"/><text x="34" y="84" class="sec">直流稳压电源</text>
+  <rect x="222" y="66" width="734" height="424" rx="6" class="zone"/><text x="232" y="84" class="sec">电路基础元件箱</text>
+  <path class="pwr" d="M90 250 V160 H164"/>
+  <path class="gnd" d="M90 290 V420 H164"/>
+  <path class="ext" d="M164 160 H264"/>
+  <path class="ext" d="M456 160 H514"/>
+  <path class="ext" d="M656 160 H736 V196"/>
+  <path class="ext" d="M164 420 H736 V374"/>
+  <path class="wire" d="M264 160 H322 M398 160 H456"/>
+  <path class="probe" d="M322 160 V114 H347 M373 114 H398 V160"/>
+  <path class="wire" d="M514 160 H561 M609 160 H656"/>
+  <path class="wire" d="M736 196 V258 M736 312 V374"/>
+  <path class="probe" d="M736 196 H824 V272 M824 298 V374 H736"/>
+  <circle cx="90" cy="270" r="20" class="comp"/><text x="90" y="266" text-anchor="middle" class="comp-name">+</text><text x="90" y="283" text-anchor="middle" class="comp-name">−</text>
+  <path class="wire" stroke-dasharray="3 3" d="M322 160 H398"/>
+  <circle cx="360" cy="114" r="13" class="meter"/>
+  <rect x="561" y="152" width="48" height="16" class="comp"/>
+  <rect x="728" y="258" width="16" height="54" class="comp"/>
+  <circle cx="824" cy="285" r="13" class="meter"/>
+  <circle cx="736" cy="196" r="3.2" class="node"/>
+  <circle cx="736" cy="374" r="3.2" class="node"/>
+  <g id="JACK_ins_dc_power_CH1P" data-jack="ins-dc-power.CH1P"><circle cx="164" cy="160" r="5.2" class="jack-pwr"/><text x="164" y="149" text-anchor="middle" class="jlabel">CH1+</text></g>
+  <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="164" cy="420" r="5.2" class="jack-gnd"/><text x="164" y="439" text-anchor="middle" class="jlabel">CH1−</text></g>
+  <g id="JACK_comp1_IM_IN" data-jack="comp1.IM_IN"><circle cx="264" cy="160" r="5.2" class="jack"/><text x="264" y="179" text-anchor="middle" class="jlabel">电流入口</text></g>
+  <g id="JACK_comp1_IM_A" data-jack="comp1.IM_A"><circle cx="322" cy="160" r="5.2" class="jack"/><text x="322" y="179" text-anchor="middle" class="jlabel">I+</text></g>
+  <g id="JACK_comp1_IM_B" data-jack="comp1.IM_B"><circle cx="398" cy="160" r="5.2" class="jack"/><text x="398" y="179" text-anchor="middle" class="jlabel">I−</text></g>
+  <g id="JACK_comp1_IM_OUT" data-jack="comp1.IM_OUT"><circle cx="456" cy="160" r="5.2" class="jack"/><text x="456" y="179" text-anchor="middle" class="jlabel">电流出口</text></g>
+  <g id="JACK_comp1_RB_1" data-jack="comp1.RB_1"><circle cx="514" cy="160" r="5.2" class="jack"/><text x="514" y="149" text-anchor="middle" class="jlabel">RB 左</text></g>
+  <g id="JACK_comp1_RB_2" data-jack="comp1.RB_2"><circle cx="656" cy="160" r="5.2" class="jack"/><text x="656" y="149" text-anchor="middle" class="jlabel">RB 右</text></g>
+  <g id="JACK_comp1_RC_1" data-jack="comp1.RC_1"><circle cx="736" cy="196" r="5.2" class="jack"/><text x="728" y="187" text-anchor="end" class="jlabel">RC 左</text></g>
+  <g id="JACK_comp1_RC_2" data-jack="comp1.RC_2"><circle cx="736" cy="374" r="5.2" class="jack"/><text x="728" y="391" text-anchor="end" class="jlabel">RC 右</text></g>
+  <text x="122" y="266" text-anchor="start" class="comp-name">CH1</text>
+  <text x="122" y="282" text-anchor="start" class="val">12.0 V</text>
+  <text x="360" y="118" text-anchor="middle" class="meter-txt">mA</text>
+  <text x="360" y="96" text-anchor="middle" class="probe-txt">串测回路电流</text>
+  <text x="585" y="142" text-anchor="middle" class="comp-name">RB</text>
+  <text x="585" y="186" text-anchor="middle" class="val">2 kΩ</text>
+  <text x="708" y="282" text-anchor="end" class="comp-name">RC</text>
+  <text x="708" y="298" text-anchor="end" class="val">10 kΩ</text>
+  <text x="824" y="289" text-anchor="middle" class="meter-txt">V</text>
+  <text x="842" y="289" text-anchor="start" class="probe-txt">测 U_RC (10M/10k/1k)</text>
+  <text x="360" y="196" text-anchor="middle" class="small">常闭电流插座 IM（插表自动断开短接）</text>
+  <text x="490" y="546" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

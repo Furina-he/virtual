@@ -14,6 +14,8 @@
     "SD-10",
     "SD-21"
   ],
+  "photo": "learn/cmp-segment7-cc/photo.webp",
+  "photoCaption": "共阴极七段数码管典型实物外观与封装形态",
   "model": "models/components/cmp-segment7.glb",
   "relatedModules": [
     "mod-digital-logic",

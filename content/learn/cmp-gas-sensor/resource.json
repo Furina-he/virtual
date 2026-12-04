@@ -13,7 +13,10 @@
     "可燃气体",
     "MD-16"
   ],
+  "photo": "learn/cmp-gas-sensor/photo.webp",
+  "photoCaption": "气敏传感器（MQ-2）典型实物外观与封装形态",
   "model": "models/components/cmp-speaker.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-app-smoke"
   ],

@@ -22,10 +22,12 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="920" height="500" fill="#ffffff"/>
   <text x="460" y="30" class="title">SD-08 4 位双向移位寄存器（74LS194）功能测试原理图</text>
   <text x="460" y="52" class="sub">双向移位寄存器实验箱 · S1/S0 控制保持(00)/右移(01)/左移(10)/并行置数(11)，并行初值由 并行置数旋钮设定（默认 1010）</text>
+  <rect x="16" y="62" width="888" height="404" rx="6" class="zone"/><text x="26" y="79" class="sec">双向移位寄存器实验箱</text>
   <path class="pwr" d="M60 82 H860"/>
   <path class="gnd" d="M60 438 H860"/>
   <path class="gnd" d="M860 438 V448 M850 448 H870 M854 453 H866 M857.5 458 H862.5"/>

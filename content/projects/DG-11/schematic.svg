@@ -1,71 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 440" role="img" aria-labelledby="title desc">
-  <title id="title">DG-11 阻容移相双向晶闸管调光台灯原理图</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">DG-11 阻容移相双向晶闸管调光台灯电路原理图</title>
   <desc id="desc">220 V 50 Hz 交流电源串联 25 W 灯泡与 BTA06 双向晶闸管；并联 RC 移相网络经 DB3 双向触发二极管向 BTA06 门极提供移相触发脉冲。</desc>
   <style>
-    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 14px; }
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
     .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .meter { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5 4; }
-    .box { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
     .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
-    .small { font-size: 12.5px; fill: #52525b; }
-    .center { text-anchor: middle; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
   </style>
-  <rect width="780" height="440" fill="#ffffff"/>
-  <text x="390" y="34" class="center" style="font-size: 20px; font-weight: 600">DG-11 阻容移相双向晶闸管调光台灯电路</text>
-  <text x="390" y="58" class="center small">阻容移相调光挂箱 · AC 220 V 50 Hz · RP (5~350 kΩ) + 0.1 µF · DB3 (32 V) · BTA06</text>
-
-  <g class="wire">
-    <path d="M90 110 H200 M260 110 H560 V180 M560 250 V330 H90 V250 M90 185 V110"/>
-    <path d="M360 110 V145 M360 215 V260 M360 278 V330"/>
-    <path d="M360 235 H430 M486 235 H540 L552 222"/>
-    <path d="M342 260 H378 M342 278 H378"/>
-  </g>
-  <g class="meter">
-    <path d="M180 110 V165 H215 M255 165 H290 V110"/>
-  </g>
-
-  <circle cx="90" cy="218" r="26" class="box"/>
-  <text x="90" y="223" class="center">~</text>
-  <text x="44" y="216" class="center small">220V</text>
-  <text x="44" y="234" class="center small">50Hz</text>
-
-  <circle cx="230" cy="110" r="22" class="box"/>
-  <path d="M216 96 L244 124 M244 96 L216 124" class="wire"/>
-  <text x="230" y="78" class="center small">25 W 灯泡</text>
-
-  <circle cx="235" cy="165" r="18" class="box" style="stroke: #2563eb"/>
-  <text x="235" y="170" class="center" style="fill: #2563eb; font-weight: 600">V</text>
-
-  <rect x="348" y="145" width="24" height="70" class="box"/>
-  <text x="310" y="185" class="center small">RP</text>
-  <text x="316" y="274" class="center small">0.1µF</text>
-
-  <rect x="430" y="223" width="56" height="24" class="box"/>
-  <text x="458" y="214" class="center small">DB3 32V</text>
-
-  <rect x="536" y="180" width="48" height="70" class="box"/>
-  <text x="560" y="212" class="center small">BTA06</text>
-  <text x="560" y="230" class="center small">TRIAC</text>
-
-  <circle id="JACK_U" data-jack="ins-ac-power.U" cx="90" cy="150" r="4.5" class="jack"/>
-  <circle id="JACK_N" data-jack="ins-ac-power.N" cx="90" cy="285" r="4.5" class="jack"/>
-  <circle id="JACK_AC_L" data-jack="dim1.AC_L" cx="140" cy="110" r="4.5" class="jack"/>
-  <circle id="JACK_LP_1" data-jack="dim1.LP_1" cx="180" cy="110" r="4.5" class="jack"/>
-  <circle id="JACK_LP_2" data-jack="dim1.LP_2" cx="290" cy="110" r="4.5" class="jack"/>
-  <circle id="JACK_RC_IN" data-jack="dim1.RC_IN" cx="360" cy="110" r="4.5" class="jack"/>
-  <circle id="JACK_RC_MID" data-jack="dim1.RC_MID" cx="360" cy="235" r="4.5" class="jack"/>
-  <circle id="JACK_DB_1" data-jack="dim1.DB_1" cx="412" cy="235" r="4.5" class="jack"/>
-  <circle id="JACK_DB_2" data-jack="dim1.DB_2" cx="504" cy="235" r="4.5" class="jack"/>
-  <circle id="JACK_MT2" data-jack="dim1.MT2" cx="560" cy="155" r="4.5" class="jack"/>
-  <circle id="JACK_GATE" data-jack="dim1.GATE" cx="536" cy="222" r="4.5" class="jack"/>
-  <circle id="JACK_MT1" data-jack="dim1.MT1" cx="560" cy="285" r="4.5" class="jack"/>
-  <circle id="JACK_RC_N" data-jack="dim1.RC_N" cx="360" cy="330" r="4.5" class="jack"/>
-  <circle id="JACK_AC_N" data-jack="dim1.AC_N" cx="140" cy="330" r="4.5" class="jack"/>
-
-  <text x="582" y="159" class="small">MT2</text>
-  <text x="582" y="289" class="small">MT1</text>
-  <text x="380" y="254" class="small">C点</text>
-
-  <text x="390" y="382" class="center small">示波器 CH1 测 MT2、CH2 测 移相电容节点 C，参考地 GND 接 MT1；交流电压表跨接 LP1–LP2。</text>
-  <text x="390" y="408" class="center small">本项目自绘离线原理图 · 悬停或点击插孔与 3D 台面双向联动</text>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">DG-11 阻容移相双向晶闸管调光台灯电路原理图</text>
+  <text x="490" y="48" class="sub">AC 220 V / 50 Hz · 25 W 白炽灯 · RP+C 阻容移相网络 · DB3 双向触发二极管 · BTA06 双向晶闸管调功</text>
+  <rect x="20" y="66" width="162" height="428" rx="6" class="zone-src"/><text x="30" y="84" class="sec">三相调压电源</text>
+  <rect x="200" y="66" width="760" height="428" rx="6" class="zone"/><text x="210" y="84" class="sec">阻容移相调光实验挂箱</text>
+  <path class="pwr" d="M78 250 V142 H148"/>
+  <path class="gnd" d="M78 290 V432 H148"/>
+  <path class="ext" d="M148 142 H292"/>
+  <path class="ext" d="M456 142 H540 V210 H770"/>
+  <path class="ext" d="M540 318 H594"/>
+  <path class="ext" d="M696 318 H754"/>
+  <path class="ext" d="M148 432 H770"/>
+  <path class="wire" d="M292 142 H358 M390 142 H456"/>
+  <path class="wire" d="M540 210 V240 M540 288 V318 M540 318 V364 M540 374 V432"/>
+  <path class="wire" d="M594 318 H637 M653 318 H696"/>
+  <path class="wire" d="M770 210 V290 M770 310 V432"/>
+  <path class="probe" d="M292 142 V102 H360 M388 102 H456 V142"/>
+  <path class="probe" d="M770 210 H872 V288 M872 314 V432 H770"/>
+  <circle cx="78" cy="270" r="20" class="comp"/><path class="wire" d="M68 270 Q73 262 78 270 T88 270"/>
+  <circle cx="374" cy="142" r="16" class="comp"/><path class="wire" d="M362.7 130.7 L385.3 153.3 M385.3 130.7 L362.7 153.3"/>
+  <rect x="533" y="240" width="14" height="48" class="comp"/>
+  <path class="wire" d="M525 280 L555 248"/><polygon points="555,248 547,250 552,256" class="node"/>
+  <path class="wire" d="M527 364 H553 M527 374 H553"/>
+  <polygon points="637,310 637,318 653,314" class="comp"/><polygon points="653,326 653,318 637,322" class="comp"/><path class="wire" d="M637 308 V328 M653 308 V328"/>
+  <polygon points="760,290 770,290 765,310" class="comp"/><polygon points="770,310 780,310 775,290" class="comp"/><path class="wire" d="M758 290 H782 M758 310 H782 M762 310 L754 318"/>
+  <circle cx="374" cy="102" r="13" class="meter"/>
+  <circle cx="872" cy="301" r="13" class="meter"/>
+  <circle cx="540" cy="210" r="3.2" class="node"/>
+  <circle cx="540" cy="318" r="3.2" class="node"/>
+  <circle cx="540" cy="432" r="3.2" class="node"/>
+  <circle cx="770" cy="210" r="3.2" class="node"/>
+  <circle cx="770" cy="432" r="3.2" class="node"/>
+  <g id="JACK_ins_ac_power_U" data-jack="ins-ac-power.U"><circle cx="148" cy="142" r="5.2" class="jack-pwr"/><text x="148" y="131" text-anchor="middle" class="jlabel">电源 U</text></g>
+  <g id="JACK_ins_ac_power_N" data-jack="ins-ac-power.N"><circle cx="148" cy="432" r="5.2" class="jack-gnd"/><text x="148" y="451" text-anchor="middle" class="jlabel">电源 N</text></g>
+  <g id="JACK_dim1_AC_L" data-jack="dim1.AC_L"><circle cx="230" cy="142" r="5.2" class="jack-pwr"/><text x="230" y="161" text-anchor="middle" class="jlabel">挂箱 L</text></g>
+  <g id="JACK_dim1_LP_1" data-jack="dim1.LP_1"><circle cx="292" cy="142" r="5.2" class="jack"/><text x="292" y="161" text-anchor="middle" class="jlabel">灯端 1</text></g>
+  <g id="JACK_dim1_LP_2" data-jack="dim1.LP_2"><circle cx="456" cy="142" r="5.2" class="jack"/><text x="456" y="161" text-anchor="middle" class="jlabel">灯端 2</text></g>
+  <g id="JACK_dim1_RC_IN" data-jack="dim1.RC_IN"><circle cx="540" cy="210" r="5.2" class="jack"/><text x="532" y="201" text-anchor="end" class="jlabel">移相输入</text></g>
+  <g id="JACK_dim1_RC_MID" data-jack="dim1.RC_MID"><circle cx="540" cy="318" r="5.2" class="jack"/><text x="532" y="335" text-anchor="end" class="jlabel">电容节点 C</text></g>
+  <g id="JACK_dim1_RC_N" data-jack="dim1.RC_N"><circle cx="540" cy="432" r="5.2" class="jack-gnd"/><text x="540" y="451" text-anchor="middle" class="jlabel">移相公共端</text></g>
+  <g id="JACK_dim1_DB_1" data-jack="dim1.DB_1"><circle cx="594" cy="318" r="5.2" class="jack"/><text x="594" y="337" text-anchor="middle" class="jlabel">DB3 端 1</text></g>
+  <g id="JACK_dim1_DB_2" data-jack="dim1.DB_2"><circle cx="696" cy="318" r="5.2" class="jack"/><text x="696" y="337" text-anchor="middle" class="jlabel">DB3 端 2</text></g>
+  <g id="JACK_dim1_GATE" data-jack="dim1.GATE"><circle cx="754" cy="318" r="5.2" class="jack"/><text x="754" y="307" text-anchor="middle" class="jlabel">门极 G</text></g>
+  <g id="JACK_dim1_MT2" data-jack="dim1.MT2"><circle cx="770" cy="210" r="5.2" class="jack"/><text x="770" y="199" text-anchor="middle" class="jlabel">MT2</text></g>
+  <g id="JACK_dim1_MT1" data-jack="dim1.MT1"><circle cx="770" cy="432" r="5.2" class="jack-gnd"/><text x="770" y="451" text-anchor="middle" class="jlabel">MT1</text></g>
+  <g id="JACK_dim1_AC_N" data-jack="dim1.AC_N"><circle cx="230" cy="432" r="5.2" class="jack-gnd"/><text x="230" y="451" text-anchor="middle" class="jlabel">挂箱 N</text></g>
+  <text x="106" y="266" text-anchor="start" class="comp-name">AC 220 V</text>
+  <text x="106" y="282" text-anchor="start" class="val">50 Hz</text>
+  <text x="374" y="114" text-anchor="middle" class="comp-name">照明灯泡 EL (25 W)</text>
+  <text x="512" y="260" text-anchor="end" class="comp-name">移相 RP</text>
+  <text x="512" y="276" text-anchor="end" class="val">0~250 kΩ</text>
+  <text x="512" y="366" text-anchor="end" class="comp-name">移相电容 C</text>
+  <text x="512" y="382" text-anchor="end" class="val">0.1 µF</text>
+  <text x="645" y="296" text-anchor="middle" class="comp-name">DB3 双向触发管</text>
+  <text x="802" y="296" text-anchor="start" class="comp-name">BTA06</text>
+  <text x="802" y="312" text-anchor="start" class="val">双向晶闸管</text>
+  <text x="374" y="106" text-anchor="middle" class="meter-txt">V</text>
+  <text x="374" y="84" text-anchor="middle" class="probe-txt">测灯压 U_EL</text>
+  <text x="872" y="305" text-anchor="middle" class="meter-txt">CH1</text>
+  <text x="890" y="305" text-anchor="start" class="probe-txt">测晶闸管波形</text>
+  <text x="490" y="546" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

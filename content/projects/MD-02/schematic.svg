@@ -32,6 +32,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="560" fill="#ffffff"/>
   <text x="490" y="28" class="title">MD-02 双极晶体管（S9013）与场效应管（3DJ6 / 2N7000）输出特性测试原理图</text>
@@ -70,7 +71,7 @@
   <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="146" cy="238" r="5.2" class="jack-gnd"/><text x="146" y="256" text-anchor="middle" class="jlabel">CH1 −</text></g>
   <g id="JACK_ins_dc_power_CH2P" data-jack="ins-dc-power.CH2P"><circle cx="146" cy="316" r="5.2" class="jack-pwr"/><text x="146" y="305" text-anchor="middle" class="jlabel">CH2 +</text></g>
   <g id="JACK_ins_dc_power_CH2N" data-jack="ins-dc-power.CH2N"><circle cx="146" cy="452" r="5.2" class="jack-gnd"/><text x="146" y="470" text-anchor="middle" class="jlabel">CH2 −</text></g>
-  <g id="JACK_ab1_RB_1" data-jack="ab1.RB_1"><circle cx="214" cy="252" r="5.2" class="jack"/><text x="214" y="241" text-anchor="middle" class="jlabel">100kΩ 左</text></g>
+  <g id="JACK_ab1_RB_1" data-jack="ab1.RB_1"><circle cx="214" cy="252" r="5.2" class="jack"/><text x="214" y="227" text-anchor="start" class="jlabel">100kΩ 左</text></g>
   <g id="JACK_ab1_RB_2" data-jack="ab1.RB_2"><circle cx="326" cy="252" r="5.2" class="jack"/><text x="326" y="241" text-anchor="middle" class="jlabel">100kΩ 右</text></g>
   <g id="JACK_ab1_BJT_B" data-jack="ab1.BJT_B"><circle cx="382" cy="252" r="5.2" class="jack"/><text x="382" y="270" text-anchor="middle" class="jlabel">基极 B</text></g>
   <g id="JACK_ab1_BJT_C" data-jack="ab1.BJT_C"><circle cx="442" cy="192" r="5.2" class="jack-pwr"/><text x="432" y="196" text-anchor="end" class="jlabel">集电极 C</text></g>
@@ -82,19 +83,19 @@
   <g id="JACK_ab1_MOS_D" data-jack="ab1.MOS_D"><circle cx="764" cy="342" r="5.2" class="jack-pwr"/><text x="754" y="346" text-anchor="end" class="jlabel">漏极 D</text></g>
   <g id="JACK_ab1_MOS_S" data-jack="ab1.MOS_S"><circle cx="764" cy="450" r="5.2" class="jack-gnd"/><text x="754" y="454" text-anchor="end" class="jlabel">源极 S</text></g>
   <text x="72" y="184" text-anchor="middle" class="comp-name">CH1</text>
-  <text x="72" y="213" text-anchor="middle" class="comp-name">偏置源 CH1</text>
-  <text x="72" y="227" text-anchor="middle" class="val">控制 Ib / Ugs</text>
+  <text x="72" y="213" text-anchor="start" class="comp-name">偏置源 CH1</text>
+  <text x="72" y="227" text-anchor="start" class="val">控制 Ib / Ugs</text>
   <text x="72" y="374" text-anchor="middle" class="comp-name">CH2</text>
-  <text x="72" y="403" text-anchor="middle" class="comp-name">扫描源 CH2</text>
-  <text x="72" y="417" text-anchor="middle" class="val">0 ~ 10 V</text>
+  <text x="72" y="403" text-anchor="start" class="comp-name">扫描源 CH2</text>
+  <text x="72" y="417" text-anchor="start" class="val">0 ~ 10 V</text>
   <text x="272" y="240" text-anchor="middle" class="comp-name">Rb</text>
   <text x="272" y="272" text-anchor="middle" class="val">100 kΩ</text>
   <text x="456" y="250" text-anchor="start" class="comp-name">S9013</text>
   <text x="456" y="264" text-anchor="start" class="val">NPN</text>
   <text x="442" y="156" text-anchor="middle" class="meter-txt">mA</text>
-  <text x="442" y="176" text-anchor="middle" class="probe-txt">串测 Ic</text>
+  <text x="442" y="176" text-anchor="start" class="probe-txt">串测 Ic</text>
   <text x="524" y="280" text-anchor="middle" class="meter-txt">V</text>
-  <text x="524" y="300" text-anchor="middle" class="probe-txt">测 Uce</text>
+  <text x="524" y="300" text-anchor="start" class="probe-txt">测 Uce</text>
   <text x="778" y="166" text-anchor="start" class="comp-name">3DJ6</text>
   <text x="778" y="180" text-anchor="start" class="val">N-JFET</text>
   <text x="608" y="164" text-anchor="start" class="val">接 CH1 −</text>

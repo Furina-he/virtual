@@ -13,10 +13,21 @@
     .center { text-anchor: middle; }
     .end { text-anchor: end; }
     .external { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 7 5; }
+      .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect x="-85" y="0" width="1035" height="600" fill="white"/>
   <text x="432" y="34" class="center" style="font-size: 24px; font-weight: 600">共射极单管放大器：偏置、增益与失真</text>
   <text x="432" y="61" class="center small">MD-03 · 12 V · RW默认22 kΩ · 3DG6自建估计模型β≈60 · 非厂家拟合</text>
+  <rect x="-72" y="76" width="112" height="484" rx="6" class="zone-src"/><text x="-64" y="94" class="sec">信号源</text>
+  <rect x="52" y="76" width="778" height="484" rx="6" class="zone"/><text x="62" y="94" class="sec">共射极单管放大器实验板</text>
+  <rect x="842" y="76" width="98" height="484" rx="6" class="zone-src"/><text x="850" y="94" class="sec">直流电源</text>
   <g class="wire">
     <path d="M80 310 H119 M161 310 H200 H260 M270 310 H430"/>
     <path d="M340 110 H730 M340 110 V145 M340 197 V224 M340 266 V310"/>
@@ -86,8 +97,8 @@
   <text x="730" y="548" class="center small">GND (电源侧)</text>
   <text x="405" y="544" class="center small">两 GND 孔内部共地</text>
   <path class="external" d="M736 220 H826 V340 H736"/>
-  <text x="802" y="278" class="center small">外接短线</text>
-  <text x="802" y="297" class="center small">接通才带载</text>
+  <text x="802" y="278" class="center small" text-anchor="end">外接短线</text>
+  <text x="802" y="297" class="center small" text-anchor="end">接通才带载</text>
 
   <!-- 外接信号源（左侧）与直流电源（右侧） -->
   <g class="external">

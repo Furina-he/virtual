@@ -1,134 +1,109 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 550" role="img" aria-labelledby="title description">
-  <title id="title">DG-05 基尔霍夫双电源电阻网络原理图</title>
-  <desc id="description">挂箱上半部的 F、A、B 和 E、D、C 六个节点。CH1 设定六伏、CH2 设定十二伏。R1、R3、R4 为五百一十欧，R2 为一千欧，R5 为三百三十欧。三个电流插座在未插表时常闭。I1 的参考方向为 F 到 A，I2 为 A 到 B，I3 为 A 到 D；虚线标明左侧 KVL 回路。</desc>
-  <metadata>Original code-native teaching schematic authored for this project. No third-party panel artwork or remote assets. Current estimated model, K1=1, K2=1, K3=0.</metadata>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">DG-05 基尔霍夫定律验证与应用原理图</title>
+  <desc id="desc">挂箱上半部的 F、A、B 和 E、D、C 六个节点，CH1=6 V、CH2=12 V，R1/R3/R4=510 Ω、R2=1000 Ω、R5=330 Ω，含三个常闭电流插座验证 KCL 与 KVL。</desc>
   <style>
-    text { font-family: "Noto Sans SC Variable", sans-serif; fill: black; font-size: 16px; }
-    .wire { fill: none; stroke: black; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .ext { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5 4; stroke-linecap: round; }
-    .component { fill: white; stroke: black; stroke-width: 2; }
-    .jack { fill: white; stroke: black; stroke-width: 2; }
-    .ext-jack { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; cursor: pointer; }
-    .node { fill: black; }
-    .small { font-size: 13px; fill: dimgray; }
-    .ext-label { font-size: 12px; fill: #1d4ed8; font-weight: 600; }
-    .center { text-anchor: middle; }
-    .direction { fill: none; stroke: black; stroke-width: 1.5; }
-    .loop { fill: none; stroke: dimgray; stroke-width: 1.5; stroke-dasharray: 6 5; }
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
+    .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
   </style>
-  <rect width="820" height="550" fill="white"/>
-  <text x="410" y="34" class="center" style="font-size: 24px; font-weight: 600">基尔霍夫定律：双电源电阻网络</text>
-  <text x="410" y="64" class="center small">DG-05 · 仅绘制上半部 · K1=1，K2=1，K3=0</text>
-
-  <g class="wire">
-    <path d="M120 170 H155 M207 170 H243 M273 170 H390"/>
-    <path d="M390 170 H429 M459 170 H495 M557 170 H660"/>
-    <path d="M390 170 V218 M390 244 V285 M390 337 V390"/>
-    <path d="M120 390 H210 M270 390 H390 M390 390 H497 M557 390 H660"/>
-    <path d="M120 170 V185 M120 208 V252 M120 308 V390"/>
-    <path d="M660 170 V185 M660 208 V252 M660 308 V390"/>
-  </g>
-
-  <g class="component">
-    <rect x="155" y="162" width="52" height="16"/>
-    <rect x="495" y="162" width="62" height="16"/>
-    <rect x="382" y="285" width="16" height="52"/>
-    <rect x="210" y="382" width="60" height="16"/>
-    <rect x="497" y="382" width="60" height="16"/>
-    <circle cx="120" cy="280" r="28"/>
-    <circle cx="660" cy="280" r="28"/>
-  </g>
-  <text x="181" y="143" class="center">R1</text>
-  <text x="181" y="197" class="center small">510 Ω</text>
-  <text x="526" y="143" class="center">R2</text>
-  <text x="526" y="197" class="center small">1000 Ω</text>
-  <text x="426" y="304">R3</text>
-  <text x="426" y="327" class="small">510 Ω</text>
-  <text x="240" y="423" class="center">R4 · 510 Ω</text>
-  <text x="527" y="423" class="center">R5 · 330 Ω</text>
-  <text x="527" y="447" class="center small">K3=0：选择 R5，二极管支路不接入</text>
-
-  <g class="wire">
-    <path d="M120 185 L116 203 L120 208"/>
-    <path d="M660 185 L664 203 L660 208"/>
-  </g>
-  <circle cx="120" cy="185" r="2.5" class="jack"/>
-  <circle cx="120" cy="208" r="2.5" class="jack"/>
-  <circle cx="660" cy="185" r="2.5" class="jack"/>
-  <circle cx="660" cy="208" r="2.5" class="jack"/>
-  <text x="63" y="202" class="small">K1 接入</text>
-  <text x="681" y="202" class="small">K2 接入</text>
-  <text x="120" y="275" class="center">+</text>
-  <text x="120" y="299" class="center">−</text>
-  <text x="660" y="275" class="center">+</text>
-  <text x="660" y="299" class="center">−</text>
-  <text x="44" y="275" class="center">CH1</text>
-  <text x="44" y="295" class="center small">6 V 外接</text>
-  <text x="752" y="275" class="center">CH2</text>
-  <text x="752" y="295" class="center small">12 V 外接</text>
-
-  <g class="direction">
-    <path d="M216 116 H285 M279 111 L285 116 L279 121"/>
-    <path d="M414 116 H490 M484 111 L490 116 L484 121"/>
-    <path d="M349 217 V269 M344 263 L349 269 L354 263"/>
-  </g>
-  <text x="250" y="101" class="center small">I1：F→A</text>
-  <text x="452" y="101" class="center small">I2：A→B</text>
-  <text x="414" y="269" class="small">I3：A→D</text>
-
-  <path class="loop" d="M164 226 H322 V350 H164 Z"/>
-  <path class="direction" d="M317 321 L322 329 L327 321"/>
-  <text x="243" y="268" class="center small">F→A→D→E→F</text>
-  <text x="243" y="294" class="center">KVL 左回路</text>
-  <text x="243" y="319" class="center small">U_FA + U_AD + U_DE</text>
-
-  <g class="wire">
-    <path d="M243 170 H273"/>
-    <path d="M429 170 H459"/>
-    <path d="M390 218 V244"/>
-  </g>
-  <circle id="JACK_KH_I1A" data-jack="dc1.KH_I1A" cx="243" cy="170" r="4" class="jack"/>
-  <circle id="JACK_KH_I1B" data-jack="dc1.KH_I1B" cx="273" cy="170" r="4" class="jack"/>
-  <circle id="JACK_KH_I2A" data-jack="dc1.KH_I2A" cx="429" cy="170" r="4" class="jack"/>
-  <circle id="JACK_KH_I2B" data-jack="dc1.KH_I2B" cx="459" cy="170" r="4" class="jack"/>
-  <circle id="JACK_KH_I3A" data-jack="dc1.KH_I3A" cx="390" cy="218" r="4" class="jack"/>
-  <circle id="JACK_KH_I3B" data-jack="dc1.KH_I3B" cx="390" cy="244" r="4" class="jack"/>
-  <text x="258" y="195" class="center small">I1 常闭插座</text>
-  <text x="444" y="195" class="center small">I2 常闭插座</text>
-  <text x="409" y="234" class="small">I3 常闭插座</text>
-
-  <g class="ext">
-    <path d="M41 230 H116 M41 340 H116"/>
-    <path d="M664 230 H765 M664 340 H765"/>
-  </g>
-  <g data-jack="ins-dc-power.CH1P"><circle cx="36" cy="230" r="4.5" class="ext-jack"/><text x="36" y="216" class="center ext-label">CH1+</text></g>
-  <g data-jack="ins-dc-power.CH1N"><circle cx="36" cy="340" r="4.5" class="ext-jack"/><text x="36" y="362" class="center ext-label">CH1−</text></g>
-  <g data-jack="ins-dc-power.CH2P"><circle cx="770" cy="230" r="4.5" class="ext-jack"/><text x="770" y="216" class="center ext-label">CH2+</text></g>
-  <g data-jack="ins-dc-power.CH2N"><circle cx="770" cy="340" r="4.5" class="ext-jack"/><text x="770" y="362" class="center ext-label">CH2−</text></g>
-
-  <circle id="JACK_KH_U1P" data-jack="dc1.KH_U1P" cx="120" cy="230" r="4" class="jack"/>
-  <circle id="JACK_KH_U1N" data-jack="dc1.KH_U1N" cx="120" cy="340" r="4" class="jack"/>
-  <circle id="JACK_KH_U2P" data-jack="dc1.KH_U2P" cx="660" cy="230" r="4" class="jack"/>
-  <circle id="JACK_KH_U2N" data-jack="dc1.KH_U2N" cx="660" cy="340" r="4" class="jack"/>
-  <text x="86" y="222" class="center small">U1+</text>
-  <text x="86" y="332" class="center small">U1−</text>
-  <text x="706" y="222" class="center small">U2+</text>
-  <text x="706" y="332" class="center small">U2−</text>
-
-  <circle id="JACK_KH_F" data-jack="dc1.KH_F" cx="120" cy="170" r="3.5" class="node"/>
-  <circle id="JACK_KH_A" data-jack="dc1.KH_A" cx="390" cy="170" r="3.5" class="node"/>
-  <circle id="JACK_KH_B" data-jack="dc1.KH_B" cx="660" cy="170" r="3.5" class="node"/>
-  <circle id="JACK_KH_E" data-jack="dc1.KH_E" cx="120" cy="390" r="3.5" class="node"/>
-  <circle id="JACK_KH_D" data-jack="dc1.KH_D" cx="390" cy="390" r="3.5" class="node"/>
-  <circle id="JACK_KH_C" data-jack="dc1.KH_C" cx="660" cy="390" r="3.5" class="node"/>
-  <text x="120" y="152" class="center" style="font-weight: 600">F</text>
-  <text x="390" y="152" class="center" style="font-weight: 600">A</text>
-  <text x="660" y="152" class="center" style="font-weight: 600">B</text>
-  <text x="108" y="416" style="font-weight: 600">E</text>
-  <text x="385" y="416" style="font-weight: 600">D</text>
-  <text x="655" y="416" style="font-weight: 600">C</text>
-
-  <text x="410" y="486" class="center small">图示电流插座未插表时短接；两根表线均插入后，对应短接断开，串入表内阻。</text>
-  <text x="410" y="510" class="center small">虚线仅表示回路方向，不是导线。省略铜箔与开关的微小导通电阻；参数见指导。</text>
-  <text x="410" y="534" class="center small">本项目自绘 · 当前估计电路模型 · CH1−与 CH2−不得外部短接</text>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">DG-05 基尔霍夫定律验证与应用原理图</text>
+  <text x="490" y="48" class="sub">直流电源 CH1 (6 V) / CH2 (12 V) · K1=1, K2=1, K3=0 · 三个常闭电流插座测 I1/I2/I3 验证 KCL 与左回路 KVL</text>
+  <rect x="18" y="66" width="142" height="428" rx="6" class="zone-src"/><text x="28" y="84" class="sec">直流电源 CH1</text>
+  <rect x="174" y="66" width="632" height="428" rx="6" class="zone"/><text x="184" y="84" class="sec">电路基础实验挂箱（一）</text>
+  <rect x="820" y="66" width="142" height="428" rx="6" class="zone-src"/><text x="830" y="84" class="sec">直流电源 CH2</text>
+  <path class="pwr" d="M72 254 V216 H130"/>
+  <path class="gnd" d="M72 294 V344 H130"/>
+  <path class="pwr" d="M908 254 V216 H850"/>
+  <path class="gnd" d="M908 294 V344 H850"/>
+  <path class="ext" d="M130 216 H226 M130 344 H226"/>
+  <path class="ext" d="M850 216 H754 M850 344 H754"/>
+  <path class="wire" d="M226 216 V150 H266 M318 150 H356 M404 150 H490"/>
+  <path class="wire" d="M490 150 H544 M592 150 H630 M682 150 H754 V216"/>
+  <path class="wire" d="M490 150 V198 M490 242 V284 M490 336 V406"/>
+  <path class="wire" d="M226 344 V406 H330 M382 406 H490 H598 M650 406 H754 V344"/>
+  <path class="probe" d="M356 150 V106 H367 M393 106 H404 V150"/>
+  <path class="probe" d="M544 150 V106 H555 M581 106 H592 V150"/>
+  <path class="probe" d="M490 198 H544 V207 M544 233 V242 H490"/>
+  <circle cx="72" cy="274" r="20" class="comp"/><text x="72" y="270" text-anchor="middle" class="comp-name">+</text><text x="72" y="287" text-anchor="middle" class="comp-name">−</text>
+  <circle cx="908" cy="274" r="20" class="comp"/><text x="908" y="270" text-anchor="middle" class="comp-name">+</text><text x="908" y="287" text-anchor="middle" class="comp-name">−</text>
+  <path class="wire" stroke-dasharray="3 3" d="M356 150 H404"/>
+  <path class="wire" stroke-dasharray="3 3" d="M544 150 H592"/>
+  <path class="wire" stroke-dasharray="3 3" d="M490 198 V242"/>
+  <rect x="266" y="142" width="52" height="16" class="comp"/>
+  <rect x="630" y="142" width="52" height="16" class="comp"/>
+  <rect x="482" y="284" width="16" height="52" class="comp"/>
+  <rect x="330" y="398" width="52" height="16" class="comp"/>
+  <rect x="598" y="398" width="52" height="16" class="comp"/>
+  <circle cx="380" cy="106" r="13" class="meter"/>
+  <circle cx="568" cy="106" r="13" class="meter"/>
+  <circle cx="544" cy="220" r="13" class="meter"/>
+  <rect x="274" y="246" width="166" height="96" rx="6" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <g id="JACK_ins_dc_power_CH1P" data-jack="ins-dc-power.CH1P"><circle cx="130" cy="216" r="5.2" class="jack-pwr"/><text x="130" y="205" text-anchor="middle" class="jlabel">CH1+</text></g>
+  <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="130" cy="344" r="5.2" class="jack-gnd"/><text x="130" y="363" text-anchor="middle" class="jlabel">CH1−</text></g>
+  <g id="JACK_ins_dc_power_CH2P" data-jack="ins-dc-power.CH2P"><circle cx="850" cy="216" r="5.2" class="jack-pwr"/><text x="850" y="205" text-anchor="middle" class="jlabel">CH2+</text></g>
+  <g id="JACK_ins_dc_power_CH2N" data-jack="ins-dc-power.CH2N"><circle cx="850" cy="344" r="5.2" class="jack-gnd"/><text x="850" y="363" text-anchor="middle" class="jlabel">CH2−</text></g>
+  <g id="JACK_KH_U1P" data-jack="dc1.KH_U1P"><circle cx="226" cy="216" r="5.2" class="jack-pwr"/><text x="236" y="220" text-anchor="start" class="jlabel">U1+</text></g>
+  <g id="JACK_KH_U1N" data-jack="dc1.KH_U1N"><circle cx="226" cy="344" r="5.2" class="jack-gnd"/><text x="236" y="348" text-anchor="start" class="jlabel">U1−</text></g>
+  <g id="JACK_KH_U2P" data-jack="dc1.KH_U2P"><circle cx="754" cy="216" r="5.2" class="jack-pwr"/><text x="744" y="220" text-anchor="end" class="jlabel">U2+</text></g>
+  <g id="JACK_KH_U2N" data-jack="dc1.KH_U2N"><circle cx="754" cy="344" r="5.2" class="jack-gnd"/><text x="744" y="348" text-anchor="end" class="jlabel">U2−</text></g>
+  <g id="JACK_KH_I1A" data-jack="dc1.KH_I1A"><circle cx="356" cy="150" r="5.2" class="jack"/><text x="356" y="169" text-anchor="middle" class="jlabel">I1+</text></g>
+  <g id="JACK_KH_I1B" data-jack="dc1.KH_I1B"><circle cx="404" cy="150" r="5.2" class="jack"/><text x="404" y="169" text-anchor="middle" class="jlabel">I1−</text></g>
+  <g id="JACK_KH_I2A" data-jack="dc1.KH_I2A"><circle cx="544" cy="150" r="5.2" class="jack"/><text x="544" y="169" text-anchor="middle" class="jlabel">I2+</text></g>
+  <g id="JACK_KH_I2B" data-jack="dc1.KH_I2B"><circle cx="592" cy="150" r="5.2" class="jack"/><text x="592" y="169" text-anchor="middle" class="jlabel">I2−</text></g>
+  <g id="JACK_KH_I3A" data-jack="dc1.KH_I3A"><circle cx="490" cy="198" r="5.2" class="jack"/><text x="480" y="202" text-anchor="end" class="jlabel">I3+</text></g>
+  <g id="JACK_KH_I3B" data-jack="dc1.KH_I3B"><circle cx="490" cy="242" r="5.2" class="jack"/><text x="480" y="246" text-anchor="end" class="jlabel">I3−</text></g>
+  <g id="JACK_KH_F" data-jack="dc1.KH_F"><circle cx="226" cy="150" r="5.2" class="jack"/><text x="226" y="139" text-anchor="middle" class="jlabel">F</text></g>
+  <g id="JACK_KH_A" data-jack="dc1.KH_A"><circle cx="490" cy="150" r="5.2" class="jack"/><text x="490" y="139" text-anchor="middle" class="jlabel">A</text></g>
+  <g id="JACK_KH_B" data-jack="dc1.KH_B"><circle cx="754" cy="150" r="5.2" class="jack"/><text x="754" y="139" text-anchor="middle" class="jlabel">B</text></g>
+  <g id="JACK_KH_E" data-jack="dc1.KH_E"><circle cx="226" cy="406" r="5.2" class="jack"/><text x="226" y="425" text-anchor="middle" class="jlabel">E</text></g>
+  <g id="JACK_KH_D" data-jack="dc1.KH_D"><circle cx="490" cy="406" r="5.2" class="jack"/><text x="490" y="425" text-anchor="middle" class="jlabel">D</text></g>
+  <g id="JACK_KH_C" data-jack="dc1.KH_C"><circle cx="754" cy="406" r="5.2" class="jack"/><text x="754" y="425" text-anchor="middle" class="jlabel">C</text></g>
+  <text x="98" y="270" text-anchor="start" class="comp-name">CH1</text>
+  <text x="98" y="286" text-anchor="start" class="val">6.0 V</text>
+  <text x="882" y="270" text-anchor="end" class="comp-name">CH2</text>
+  <text x="882" y="286" text-anchor="end" class="val">12.0 V</text>
+  <text x="292" y="132" text-anchor="middle" class="comp-name">R1 510 Ω</text>
+  <text x="656" y="132" text-anchor="middle" class="comp-name">R2 1 kΩ</text>
+  <text x="512" y="306" text-anchor="start" class="comp-name">R3</text>
+  <text x="512" y="322" text-anchor="start" class="val">510 Ω</text>
+  <text x="356" y="434" text-anchor="middle" class="comp-name">R4 · 510 Ω</text>
+  <text x="624" y="434" text-anchor="middle" class="comp-name">R5 · 330 Ω</text>
+  <text x="380" y="110" text-anchor="middle" class="meter-txt">mA</text>
+  <text x="380" y="88" text-anchor="middle" class="probe-txt">I1 (F→A)</text>
+  <text x="568" y="110" text-anchor="middle" class="meter-txt">mA</text>
+  <text x="568" y="88" text-anchor="middle" class="probe-txt">I2 (A→B)</text>
+  <text x="544" y="224" text-anchor="middle" class="meter-txt">mA</text>
+  <text x="562" y="224" text-anchor="start" class="probe-txt">I3 (A→D)</text>
+  <text x="357" y="278" text-anchor="middle" class="comp-name">左回路 KVL</text>
+  <text x="357" y="299" text-anchor="middle" class="val">U_FA + U_AD + U_DE = U_FE</text>
+  <text x="357" y="319" text-anchor="middle" class="small">（U_FE ≈ 6.0 V，电源端压）</text>
+  <text x="490" y="470" text-anchor="middle" class="small">电流插座未插表时常闭短接；CH1− 与 CH2− 严禁外部短接</text>
+  <text x="490" y="546" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

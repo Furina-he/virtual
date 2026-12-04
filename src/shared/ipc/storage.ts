@@ -37,3 +37,5 @@ export type SettingsReadResult = {
   corruptFallback: boolean
   userDataDir: string
 }
+
+export type OpenDataDirResult = { ok: true } | { ok: false; message: string }

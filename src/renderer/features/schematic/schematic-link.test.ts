@@ -285,7 +285,8 @@ describe('T1.8 TSK-02 原理图插孔标识解析与双向高亮映射', () => {
 
     // #3 WIR-08：DG-05 四根电源参考线位于 .ext 层，且 globals.css 在自主模式 data-hide-reference-wiring="true" 下隐藏全部参考线
     const dg05Svg = readFileSync(resolve('content/projects/DG-05/schematic.svg'), 'utf8')
-    expect(dg05Svg).toMatch(/<g class="ext">[\s\S]*M41 230 H116[\s\S]*M664 340 H765[\s\S]*<\/g>/)
+    expect(dg05Svg).toContain('class="ext" d="M130 216 H226 M130 344 H226"')
+    expect(dg05Svg).toContain('class="ext" d="M850 216 H754 M850 344 H754"')
     const css = readFileSync(resolve('src/renderer/styles/globals.css'), 'utf8')
     expect(css).toContain('[data-hide-reference-wiring="true"] .ext')
     expect(css).toContain('[data-hide-reference-wiring="true"] .external')

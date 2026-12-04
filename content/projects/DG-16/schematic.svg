@@ -1,67 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 450" role="img" aria-labelledby="title desc">
-  <title id="title">DG-16 三相三线星形与三角形接法原理图</title>
-  <desc id="desc">左侧为三相三线星形 Y 接法（A2-B2-C2 短接），右侧为三相三线三角形 △ 接法（A2-B1、B2-C1、C2-Av 首尾相接），线电流插座测 IL，相电流插座测 Ip。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">DG-16 三相三线对称负载星形 (Y) 与三角形 (△) 接法原理图</title>
+  <desc id="desc">三相三线交流电源 U/V/W 经线电流插座 IA 与相电流插座 Ip 驱动三相灯组；阶段 1 短接 A2-B2-C2 成星形 Y 接法，阶段 2 交叉跨接 A2-B1、B2-C1、C2-Av 成三角形 △ 接法。</desc>
   <style>
-    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 14px; }
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
     .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .box { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
     .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
-    .small { font-size: 12.5px; fill: #52525b; }
-    .center { text-anchor: middle; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
   </style>
-  <rect width="820" height="450" fill="#ffffff"/>
-  <text x="410" y="32" class="center" style="font-size: 20px; font-weight: 600">DG-16 三相三线对称负载星形（Y）与三角形（△）接法</text>
-  <text x="410" y="56" class="center small">三相灯组负载挂箱 · U相 = 127 V / U线 = 220 V · KA = KB = KC = 3</text>
-
-  <!-- 左：Y 接 -->
-  <text x="200" y="90" class="center" style="font-weight: 600">阶段 1：星形（Y）接法</text>
-  <g class="wire">
-    <path d="M56 130 H120 M155 130 H215 M275 130 H330 V310"/>
-    <path d="M56 220 H215 M275 220 H330"/>
-    <path d="M56 310 H215 M275 310 H330"/>
-    <path d="M120 130 H155" stroke-dasharray="3 3"/>
-  </g>
-  <rect x="215" y="118" width="60" height="24" class="box"/>
-  <text x="245" y="135" class="center small">LA</text>
-  <rect x="215" y="208" width="60" height="24" class="box"/>
-  <text x="245" y="225" class="center small">LB</text>
-  <rect x="215" y="298" width="60" height="24" class="box"/>
-  <text x="245" y="315" class="center small">LC</text>
-  <circle id="JACK_U" data-jack="ins-ac-power.U" cx="56" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_V" data-jack="ins-ac-power.V" cx="56" cy="220" r="4.5" class="jack"/>
-  <circle id="JACK_W" data-jack="ins-ac-power.W" cx="56" cy="310" r="4.5" class="jack"/>
-  <circle id="JACK_U_IN" data-jack="lamp3.U_IN" cx="92" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_IA_A" data-jack="lamp3.IA_A" cx="120" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_IA_B" data-jack="lamp3.IA_B" cx="155" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_A_VTX" data-jack="lamp3.A_VTX" cx="178" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_A1" data-jack="lamp3.A1" cx="202" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_A2" data-jack="lamp3.A2" cx="295" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_V_IN" data-jack="lamp3.V_IN" cx="92" cy="220" r="4.5" class="jack"/>
-  <circle id="JACK_B1" data-jack="lamp3.B1" cx="202" cy="220" r="4.5" class="jack"/>
-  <circle id="JACK_B2" data-jack="lamp3.B2" cx="295" cy="220" r="4.5" class="jack"/>
-  <circle id="JACK_W_IN" data-jack="lamp3.W_IN" cx="92" cy="310" r="4.5" class="jack"/>
-  <circle id="JACK_C1" data-jack="lamp3.C1" cx="202" cy="310" r="4.5" class="jack"/>
-  <circle id="JACK_C2" data-jack="lamp3.C2" cx="295" cy="310" r="4.5" class="jack"/>
-  <text x="138" y="152" class="center small">I_L</text>
-
-  <line x1="410" y1="84" x2="410" y2="355" stroke="#d4d4d8" stroke-width="1.5" stroke-dasharray="4 4"/>
-
-  <!-- 右：△ 接 -->
-  <text x="615" y="90" class="center" style="font-weight: 600">阶段 2：三角形（△）接法</text>
-  <g class="wire">
-    <path d="M460 130 H615 L725 310 L505 310 L615 130"/>
-    <path d="M460 220 H545 L725 310"/>
-    <path d="M460 310 H505"/>
-  </g>
-  <circle id="JACK_IPA_A" data-jack="lamp3.IPA_A" cx="645" cy="180" r="4.5" class="jack"/>
-  <circle id="JACK_IPA_B" data-jack="lamp3.IPA_B" cx="662" cy="208" r="4.5" class="jack"/>
-  <text x="688" y="196" class="small">LA (I_p)</text>
-  <text x="615" y="334" class="center small">LB (B1-B2)</text>
-  <text x="530" y="210" class="small" text-anchor="end">LC</text>
-  <text x="615" y="116" class="center small">Av / C2</text>
-  <text x="742" y="314" class="small">A2 / B1</text>
-  <text x="488" y="330" class="center small">B2 / C1</text>
-
-  <text x="410" y="392" class="center small">Y 接：U_L = √3·U_p = 220 V，I_L = I_p ≈ 0.315 A；△ 接：U_p = U_L = 220 V，I_L = √3·I_p ≈ 0.945 A。</text>
-  <text x="410" y="420" class="center small">本项目自绘离线原理图 · 悬停或点击插孔与 3D 台面双向联动</text>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">DG-16 三相三线对称负载星形 (Y) 与三角形 (△) 接法原理图</text>
+  <text x="490" y="48" class="sub">阶段 1：星形 Y 接法（U_L = √3 U_p, I_L = I_p） · 阶段 2：三角形 △ 接法（U_L = U_p, I_L = √3 I_p）</text>
+  <rect x="20" y="66" width="146" height="428" rx="6" class="zone-src"/><text x="30" y="84" class="sec">三相调压电源</text>
+  <rect x="180" y="66" width="780" height="428" rx="6" class="zone"/><text x="190" y="84" class="sec">三相灯组负载实验挂箱（Y / △ 切换）</text>
+  <path class="ext" d="M130 154 H216"/>
+  <path class="ext" d="M130 278 H216"/>
+  <path class="ext" d="M130 402 H216"/>
+  <path class="wire" d="M216 154 H284 M340 154 H406 H452 M508 154 H572 H618 M650 154 H716"/>
+  <path class="wire" d="M216 278 H572 H618 M650 278 H716"/>
+  <path class="wire" d="M216 402 H572 H618 M650 402 H716"/>
+  <path class="ext" d="M716 154 H764 V402 H716 M716 278 H764"/>
+  <path class="alt" d="M716 154 V216 H572 V278"/>
+  <path class="alt" d="M716 278 V340 H572 V402"/>
+  <path class="alt" d="M716 402 V452 H406 V154"/>
+  <path class="probe" d="M284 154 V108 H300 M326 108 H340 V154"/>
+  <path class="probe" d="M452 154 V108 H468 M494 108 H508 V154"/>
+  <path class="wire" stroke-dasharray="3 3" d="M284 154 H340"/>
+  <path class="wire" stroke-dasharray="3 3" d="M452 154 H508"/>
+  <circle cx="634" cy="154" r="16" class="comp"/><path class="wire" d="M622.7 142.7 L645.3 165.3 M645.3 142.7 L622.7 165.3"/>
+  <circle cx="634" cy="278" r="16" class="comp"/><path class="wire" d="M622.7 266.7 L645.3 289.3 M645.3 266.7 L622.7 289.3"/>
+  <circle cx="634" cy="402" r="16" class="comp"/><path class="wire" d="M622.7 390.7 L645.3 413.3 M645.3 390.7 L622.7 413.3"/>
+  <circle cx="313" cy="108" r="13" class="meter"/>
+  <circle cx="481" cy="108" r="13" class="meter"/>
+  <g id="JACK_ins_ac_power_U" data-jack="ins-ac-power.U"><circle cx="130" cy="154" r="5.2" class="jack-pwr"/><text x="130" y="143" text-anchor="middle" class="jlabel">电源 U</text></g>
+  <g id="JACK_ins_ac_power_V" data-jack="ins-ac-power.V"><circle cx="130" cy="278" r="5.2" class="jack-pwr"/><text x="130" y="267" text-anchor="middle" class="jlabel">电源 V</text></g>
+  <g id="JACK_ins_ac_power_W" data-jack="ins-ac-power.W"><circle cx="130" cy="402" r="5.2" class="jack-pwr"/><text x="130" y="391" text-anchor="middle" class="jlabel">电源 W</text></g>
+  <g id="JACK_lamp3_U_IN" data-jack="lamp3.U_IN"><circle cx="216" cy="154" r="5.2" class="jack-pwr"/><text x="216" y="143" text-anchor="middle" class="jlabel">U 相入</text></g>
+  <g id="JACK_lamp3_IA_A" data-jack="lamp3.IA_A"><circle cx="284" cy="154" r="5.2" class="jack"/><text x="284" y="173" text-anchor="middle" class="jlabel">IA+</text></g>
+  <g id="JACK_lamp3_IA_B" data-jack="lamp3.IA_B"><circle cx="340" cy="154" r="5.2" class="jack"/><text x="340" y="173" text-anchor="middle" class="jlabel">IA−</text></g>
+  <g id="JACK_lamp3_A_VTX" data-jack="lamp3.A_VTX"><circle cx="406" cy="154" r="5.2" class="jack"/><text x="406" y="143" text-anchor="middle" class="jlabel">A 节点</text></g>
+  <g id="JACK_lamp3_IPA_A" data-jack="lamp3.IPA_A"><circle cx="452" cy="154" r="5.2" class="jack"/><text x="452" y="173" text-anchor="middle" class="jlabel">Ip+</text></g>
+  <g id="JACK_lamp3_IPA_B" data-jack="lamp3.IPA_B"><circle cx="508" cy="154" r="5.2" class="jack"/><text x="508" y="173" text-anchor="middle" class="jlabel">Ip−</text></g>
+  <g id="JACK_lamp3_A1" data-jack="lamp3.A1"><circle cx="572" cy="154" r="5.2" class="jack"/><text x="572" y="143" text-anchor="middle" class="jlabel">A1</text></g>
+  <g id="JACK_lamp3_A2" data-jack="lamp3.A2"><circle cx="716" cy="154" r="5.2" class="jack"/><text x="716" y="143" text-anchor="middle" class="jlabel">A2</text></g>
+  <g id="JACK_lamp3_V_IN" data-jack="lamp3.V_IN"><circle cx="216" cy="278" r="5.2" class="jack-pwr"/><text x="216" y="267" text-anchor="middle" class="jlabel">V 相入</text></g>
+  <g id="JACK_lamp3_B1" data-jack="lamp3.B1"><circle cx="572" cy="278" r="5.2" class="jack"/><text x="564" y="269" text-anchor="end" class="jlabel">B1</text></g>
+  <g id="JACK_lamp3_B2" data-jack="lamp3.B2"><circle cx="716" cy="278" r="5.2" class="jack"/><text x="724" y="269" text-anchor="start" class="jlabel">B2</text></g>
+  <g id="JACK_lamp3_W_IN" data-jack="lamp3.W_IN"><circle cx="216" cy="402" r="5.2" class="jack-pwr"/><text x="216" y="391" text-anchor="middle" class="jlabel">W 相入</text></g>
+  <g id="JACK_lamp3_C1" data-jack="lamp3.C1"><circle cx="572" cy="402" r="5.2" class="jack"/><text x="564" y="393" text-anchor="end" class="jlabel">C1</text></g>
+  <g id="JACK_lamp3_C2" data-jack="lamp3.C2"><circle cx="716" cy="402" r="5.2" class="jack"/><text x="724" y="419" text-anchor="start" class="jlabel">C2</text></g>
+  <text x="74" y="248" text-anchor="middle" class="comp-name">三相三线</text>
+  <text x="74" y="266" text-anchor="middle" class="val">U / V / W</text>
+  <text x="74" y="284" text-anchor="middle" class="val">50 Hz 对称</text>
+  <text x="634" y="126" text-anchor="middle" class="comp-name">A 相灯组</text>
+  <text x="634" y="250" text-anchor="middle" class="comp-name">B 相灯组</text>
+  <text x="634" y="374" text-anchor="middle" class="comp-name">C 相灯组</text>
+  <text x="780" y="282" text-anchor="start" class="comp-name ext-txt">Y 接：A2-B2-C2</text>
+  <text x="560" y="472" text-anchor="middle" class="val alt-txt">△ 接（青虚线）：A2→B1、B2→C1、C2→A 相节点</text>
+  <text x="313" y="112" text-anchor="middle" class="meter-txt">A</text>
+  <text x="313" y="90" text-anchor="middle" class="probe-txt">测线电流 I_L</text>
+  <text x="481" y="112" text-anchor="middle" class="meter-txt">A</text>
+  <text x="481" y="90" text-anchor="middle" class="probe-txt">测相电流 I_p</text>
+  <text x="490" y="546" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

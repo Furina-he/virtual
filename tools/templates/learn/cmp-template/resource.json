@@ -6,6 +6,8 @@
   "subtitle": "一句话概括器件类型、物理本质与典型用途",
   "summary": "简明扼要说明该元器件的结构特点、电学特性及在电工电子实训中的常见应用场景。",
   "keywords": ["元器件模板", "电阻", "示例关键词"],
+  "photo": "learn/cmp-carbon-resistor/photo.webp",
+  "photoCaption": "典型实物外观与封装形态",
   "model": "models/components/cmp-resistor.glb",
   "relatedInstruments": [],
   "relatedModules": ["mod-dc-circuit"],

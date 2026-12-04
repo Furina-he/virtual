@@ -22,6 +22,7 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="960" height="500" fill="#ffffff"/>
   <text x="480" y="30" class="title">SD-16 集成施密特触发器（74LS14 / CD40106）波形整形与 RC 多谐振荡原理图</text>
@@ -32,7 +33,7 @@
   <rect x="55" y="108" width="380" height="305" rx="4" class="zone"/>
   <text x="245" y="130" text-anchor="middle" class="sec">1. 波形整形与回差特性 (74LS14)</text>
   <circle cx="95" cy="255" r="22" class="comp"/><text x="95" y="260" text-anchor="middle">~</text>
-  <text x="95" y="294" text-anchor="middle" class="small">FG 1 kHz 正弦</text>
+  <text x="95" y="294" text-anchor="start" class="small">FG 1 kHz 正弦</text>
   <polygon points="240,235 240,275 282,255" class="ic"/>
   <circle cx="286.5" cy="255" r="4.5" class="bubble"/>
   <path class="wire" d="M248 260 H257 V250 H263 M252 260 V250 H259" style="stroke-width:1.4"/><text x="260" y="229" text-anchor="middle" class="small">74LS14 (TTL)</text>
@@ -49,7 +50,7 @@
   <path class="wire" d="M574 325 H596 M574 334 H596"/><text x="603" y="333" text-anchor="start" class="small">C 100 nF</text>
   <path class="wire" d="M585 305 V325 M585 334 V440"/>
   <path class="ext" d="M790 265 V180 H716 M660 180 H585 V305 M585 305 V265"/>
-  <text x="687" y="395" text-anchor="middle" class="small">阶段 2 拆信号源并连 40106 Y→反馈 R、电容 C→40106 A 起振</text>
+  <text x="687" y="461" text-anchor="middle" class="small">阶段 2 拆信号源并连 40106 Y→反馈 R、电容 C→40106 A 起振</text>
   <g id="JACK_ins_dc_power_V5P" data-jack="ins-dc-power.V5P"><circle cx="95" cy="80" r="5" class="jack-pwr"/><text x="95" y="69" text-anchor="middle" class="jlabel">+5V (V5P)</text></g>
   <g id="JACK_pls1_VCC" data-jack="pls1.VCC"><circle cx="450" cy="80" r="5" class="jack-pwr"/><text x="450" y="69" text-anchor="middle" class="jlabel">VCC</text></g>
   <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="95" cy="440" r="5" class="jack-gnd"/><text x="95" y="458" text-anchor="middle" class="jlabel">GND (V5N)</text></g>

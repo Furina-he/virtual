@@ -1,96 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 490" role="img" aria-labelledby="title desc">
-  <title id="title">DG-08 叠加定理线性与非线性切换原理图</title>
-  <desc id="desc">mod-dc-circuit 上半部电路：K1 控制 U1 投入或短路置零，K2 控制 U2 投入或短路置零，K3 切换 D-C 支路在线性电阻 R5（330 Ω）与非线性二极管 VD1（1N4007）之间切换。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">DG-08 叠加定理验证与非线性支路对比原理图</title>
+  <desc id="desc">电路基础挂箱（一）双电源网络：K1 控制 U1 投入/短路置零，K2 控制 U2 投入/短路置零，K3 切换 D-C 支路在线性电阻 R5（330 Ω）与非线性二极管 VD1（1N4007）之间切换。</desc>
   <style>
-    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 14.5px; }
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
     .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .ext { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5 4; stroke-linecap: round; }
-    .box { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
     .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
-    .ext-jack { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; cursor: pointer; }
-    .hi { fill: none; stroke: #2563eb; stroke-width: 2; }
-    .small { font-size: 12.5px; fill: #52525b; }
-    .ext-label { font-size: 12px; fill: #1d4ed8; font-weight: 600; }
-    .center { text-anchor: middle; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
   </style>
-  <rect width="820" height="490" fill="#ffffff"/>
-  <text x="410" y="34" class="center" style="font-size: 20px; font-weight: 600">DG-08 叠加定理验证电路（K1/K2 置零 + K3 线性/非线性切换）</text>
-  <text x="410" y="58" class="center small">直流电路挂箱上半部 · K1/K2: 1=接入电源, 0=短路置零 · K3: 0=R5 (330 Ω), 1=VD1 (1N4007)</text>
-
-  <g class="wire">
-    <path d="M120 135 H180 M240 135 H285 M315 135 H410 H475 M505 135 H560 M625 135 H700"/>
-    <path d="M410 135 V180 M410 208 V245 M410 305 V355"/>
-    <path d="M120 355 H225 M290 355 H410 H475"/>
-    <path d="M475 355 V325 H510 M570 325 H620 V355 H700"/>
-    <path d="M475 355 V392 H515 M565 392 H620 V355"/>
-    <path d="M120 135 V210 M120 270 V355"/>
-    <path d="M700 135 V210 M700 270 V355"/>
-    <path d="M285 135 H315 M475 135 H505 M410 180 V208" stroke-dasharray="3 3"/>
-  </g>
-
-  <rect x="180" y="125" width="60" height="20" class="box"/>
-  <rect x="560" y="125" width="65" height="20" class="box"/>
-  <rect x="400" y="245" width="20" height="60" class="box"/>
-  <rect x="225" y="345" width="65" height="20" class="box"/>
-  <rect x="510" y="315" width="60" height="20" class="box"/>
-  <path d="M525 382 L552 392 L525 402 Z M552 382 V402" class="box" style="stroke: #2563eb"/>
-  <circle cx="120" cy="240" r="26" class="box"/>
-  <circle cx="700" cy="240" r="26" class="box"/>
-
-  <text x="210" y="114" class="center small">R1 510Ω</text>
-  <text x="592" y="114" class="center small">R2 1kΩ</text>
-  <text x="454" y="280" class="center small">R3 510Ω</text>
-  <text x="258" y="384" class="center small">R4 510Ω</text>
-  <text x="540" y="306" class="center small">K3=0: R5 330Ω</text>
-  <text x="540" y="422" class="center small" style="fill: #2563eb">K3=1: VD1 1N4007（非线性）</text>
-  <text x="120" y="235" class="center">+</text>
-  <text x="120" y="256" class="center">−</text>
-  <text x="700" y="235" class="center">+</text>
-  <text x="700" y="256" class="center">−</text>
-  <text x="48" y="236" class="center">U1 (6V)</text>
-  <text x="48" y="256" class="center small" style="fill: #2563eb">K1 切换</text>
-  <text x="772" y="236" class="center">U2 (12V)</text>
-  <text x="772" y="256" class="center small" style="fill: #2563eb">K2 切换</text>
-
-  <g class="ext">
-    <path d="M45 182 H115 M45 298 H115"/>
-    <path d="M705 182 H775 M705 298 H775"/>
-  </g>
-  <g data-jack="ins-dc-power.CH1P"><circle cx="40" cy="182" r="4.5" class="ext-jack"/><text x="40" y="168" class="center ext-label">CH1+</text></g>
-  <g data-jack="ins-dc-power.CH1N"><circle cx="40" cy="298" r="4.5" class="ext-jack"/><text x="40" y="318" class="center ext-label">CH1−</text></g>
-  <g data-jack="ins-dc-power.CH2P"><circle cx="780" cy="182" r="4.5" class="ext-jack"/><text x="780" y="168" class="center ext-label">CH2+</text></g>
-  <g data-jack="ins-dc-power.CH2N"><circle cx="780" cy="298" r="4.5" class="ext-jack"/><text x="780" y="318" class="center ext-label">CH2−</text></g>
-
-  <circle id="JACK_KH_U1P" data-jack="dc1.KH_U1P" cx="120" cy="182" r="4.5" class="jack"/>
-  <circle id="JACK_KH_U1N" data-jack="dc1.KH_U1N" cx="120" cy="298" r="4.5" class="jack"/>
-  <circle id="JACK_KH_U2P" data-jack="dc1.KH_U2P" cx="700" cy="182" r="4.5" class="jack"/>
-  <circle id="JACK_KH_U2N" data-jack="dc1.KH_U2N" cx="700" cy="298" r="4.5" class="jack"/>
-  <text x="134" y="186" class="small">U1+</text>
-  <text x="134" y="302" class="small">U1−</text>
-  <text x="686" y="186" class="small" text-anchor="end">U2+</text>
-  <text x="686" y="302" class="small" text-anchor="end">U2−</text>
-  <circle id="JACK_KH_I1A" data-jack="dc1.KH_I1A" cx="285" cy="135" r="4.5" class="jack"/>
-  <circle id="JACK_KH_I1B" data-jack="dc1.KH_I1B" cx="315" cy="135" r="4.5" class="jack"/>
-  <circle id="JACK_KH_I2A" data-jack="dc1.KH_I2A" cx="475" cy="135" r="4.5" class="jack"/>
-  <circle id="JACK_KH_I2B" data-jack="dc1.KH_I2B" cx="505" cy="135" r="4.5" class="jack"/>
-  <circle id="JACK_KH_I3A" data-jack="dc1.KH_I3A" cx="410" cy="180" r="4.5" class="jack"/>
-  <circle id="JACK_KH_I3B" data-jack="dc1.KH_I3B" cx="410" cy="208" r="4.5" class="jack"/>
-  <circle id="JACK_KH_F" data-jack="dc1.KH_F" cx="120" cy="135" r="4" class="jack"/>
-  <circle id="JACK_KH_A" data-jack="dc1.KH_A" cx="410" cy="135" r="4" class="jack"/>
-  <circle id="JACK_KH_B" data-jack="dc1.KH_B" cx="700" cy="135" r="4" class="jack"/>
-  <circle id="JACK_KH_E" data-jack="dc1.KH_E" cx="120" cy="355" r="4" class="jack"/>
-  <circle id="JACK_KH_D" data-jack="dc1.KH_D" cx="410" cy="355" r="4" class="jack"/>
-  <circle id="JACK_KH_C" data-jack="dc1.KH_C" cx="700" cy="355" r="4" class="jack"/>
-
-  <text x="300" y="158" class="center small">I1</text>
-  <text x="490" y="158" class="center small">I2</text>
-  <text x="430" y="198" class="small">I3</text>
-  <text x="120" y="120" class="center">F</text>
-  <text x="410" y="120" class="center">A</text>
-  <text x="700" y="120" class="center">B</text>
-  <text x="104" y="378">E</text>
-  <text x="404" y="378">D</text>
-  <text x="694" y="378">C</text>
-
-  <text x="410" y="464" class="center small">本项目自绘离线原理图 · 悬停或点击插孔与 3D 台面双向联动</text>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">DG-08 叠加定理验证与非线性支路对比原理图</text>
+  <text x="490" y="48" class="sub">CH1 (6 V) / CH2 (12 V) · K1/K2 独立源置零切换 · K3 切换线性 R5 (330 Ω) 与非线性 1N4007 验证叠加适用边界</text>
+  <rect x="18" y="66" width="142" height="428" rx="6" class="zone-src"/><text x="28" y="84" class="sec">直流电源 CH1</text>
+  <rect x="174" y="66" width="632" height="428" rx="6" class="zone"/><text x="184" y="84" class="sec">电路基础实验挂箱（一）</text>
+  <rect x="820" y="66" width="142" height="428" rx="6" class="zone-src"/><text x="830" y="84" class="sec">直流电源 CH2</text>
+  <path class="pwr" d="M72 254 V216 H130"/>
+  <path class="gnd" d="M72 294 V344 H130"/>
+  <path class="pwr" d="M908 254 V216 H850"/>
+  <path class="gnd" d="M908 294 V344 H850"/>
+  <path class="ext" d="M130 216 H226 M130 344 H226"/>
+  <path class="ext" d="M850 216 H754 M850 344 H754"/>
+  <path class="wire" d="M226 216 V196 M226 172 V150 H268 M320 150 H356 M404 150 H490"/>
+  <path class="wire" d="M490 150 H544 M592 150 H630 M682 150 H754 V172 M754 196 V216"/>
+  <path class="wire" d="M490 150 V198 M490 242 V284 M490 336 V396"/>
+  <path class="wire" d="M226 344 V396 H330 M382 396 H490 H544"/>
+  <path class="wire" d="M544 396 H598 M650 396 H754 V344"/>
+  <path class="alt" d="M544 396 V444 H615 M633 444 H754 V396"/>
+  <path class="probe" d="M356 150 V106 H367 M393 106 H404 V150"/>
+  <path class="probe" d="M490 150 V106 H554"/>
+  <circle cx="72" cy="274" r="20" class="comp"/><text x="72" y="270" text-anchor="middle" class="comp-name">+</text><text x="72" y="287" text-anchor="middle" class="comp-name">−</text>
+  <circle cx="908" cy="274" r="20" class="comp"/><text x="908" y="270" text-anchor="middle" class="comp-name">+</text><text x="908" y="287" text-anchor="middle" class="comp-name">−</text>
+  <circle cx="226" cy="172" r="2.5" class="comp"/><circle cx="226" cy="196" r="2.5" class="comp"/><path class="wire" d="M226 174 L226 194"/>
+  <circle cx="754" cy="172" r="2.5" class="comp"/><circle cx="754" cy="196" r="2.5" class="comp"/><path class="wire" d="M754 174 L754 194"/>
+  <circle cx="544" cy="396" r="3.2" class="node"/>
+  <circle cx="754" cy="396" r="3.2" class="node"/>
+  <path class="wire" stroke-dasharray="3 3" d="M356 150 H404"/>
+  <path class="wire" stroke-dasharray="3 3" d="M544 150 H592"/>
+  <path class="wire" stroke-dasharray="3 3" d="M490 198 V242"/>
+  <rect x="268" y="142" width="52" height="16" class="comp"/>
+  <rect x="630" y="142" width="52" height="16" class="comp"/>
+  <rect x="482" y="284" width="16" height="52" class="comp"/>
+  <rect x="330" y="388" width="52" height="16" class="comp"/>
+  <rect x="598" y="388" width="52" height="16" class="comp"/>
+  <polygon points="615,435 615,453 633,444" class="comp"/>
+  <path class="wire" d="M633 435 V453"/>
+  <circle cx="380" cy="106" r="13" class="meter"/>
+  <circle cx="568" cy="106" r="13" class="meter"/>
+  <g id="JACK_ins_dc_power_CH1P" data-jack="ins-dc-power.CH1P"><circle cx="130" cy="216" r="5.2" class="jack-pwr"/><text x="130" y="205" text-anchor="middle" class="jlabel">CH1+</text></g>
+  <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="130" cy="344" r="5.2" class="jack-gnd"/><text x="130" y="363" text-anchor="middle" class="jlabel">CH1−</text></g>
+  <g id="JACK_ins_dc_power_CH2P" data-jack="ins-dc-power.CH2P"><circle cx="850" cy="216" r="5.2" class="jack-pwr"/><text x="850" y="205" text-anchor="middle" class="jlabel">CH2+</text></g>
+  <g id="JACK_ins_dc_power_CH2N" data-jack="ins-dc-power.CH2N"><circle cx="850" cy="344" r="5.2" class="jack-gnd"/><text x="850" y="363" text-anchor="middle" class="jlabel">CH2−</text></g>
+  <g id="JACK_dc1_KH_U1P" data-jack="dc1.KH_U1P"><circle cx="226" cy="216" r="5.2" class="jack-pwr"/><text x="236" y="220" text-anchor="start" class="jlabel">U1+</text></g>
+  <g id="JACK_dc1_KH_U1N" data-jack="dc1.KH_U1N"><circle cx="226" cy="344" r="5.2" class="jack-gnd"/><text x="236" y="348" text-anchor="start" class="jlabel">U1−</text></g>
+  <g id="JACK_dc1_KH_U2P" data-jack="dc1.KH_U2P"><circle cx="754" cy="216" r="5.2" class="jack-pwr"/><text x="744" y="220" text-anchor="end" class="jlabel">U2+</text></g>
+  <g id="JACK_dc1_KH_U2N" data-jack="dc1.KH_U2N"><circle cx="754" cy="344" r="5.2" class="jack-gnd"/><text x="744" y="348" text-anchor="end" class="jlabel">U2−</text></g>
+  <g id="JACK_dc1_KH_I1A" data-jack="dc1.KH_I1A"><circle cx="356" cy="150" r="5.2" class="jack"/><text x="356" y="169" text-anchor="middle" class="jlabel">I1+</text></g>
+  <g id="JACK_dc1_KH_I1B" data-jack="dc1.KH_I1B"><circle cx="404" cy="150" r="5.2" class="jack"/><text x="404" y="169" text-anchor="middle" class="jlabel">I1−</text></g>
+  <g id="JACK_dc1_KH_I2A" data-jack="dc1.KH_I2A"><circle cx="544" cy="150" r="5.2" class="jack"/><text x="544" y="169" text-anchor="middle" class="jlabel">I2+</text></g>
+  <g id="JACK_dc1_KH_I2B" data-jack="dc1.KH_I2B"><circle cx="592" cy="150" r="5.2" class="jack"/><text x="592" y="169" text-anchor="middle" class="jlabel">I2−</text></g>
+  <g id="JACK_dc1_KH_I3A" data-jack="dc1.KH_I3A"><circle cx="490" cy="198" r="5.2" class="jack"/><text x="480" y="202" text-anchor="end" class="jlabel">I3+</text></g>
+  <g id="JACK_dc1_KH_I3B" data-jack="dc1.KH_I3B"><circle cx="490" cy="242" r="5.2" class="jack"/><text x="480" y="246" text-anchor="end" class="jlabel">I3−</text></g>
+  <g id="JACK_dc1_KH_F" data-jack="dc1.KH_F"><circle cx="226" cy="150" r="5.2" class="jack"/><text x="226" y="139" text-anchor="middle" class="jlabel">F</text></g>
+  <g id="JACK_dc1_KH_A" data-jack="dc1.KH_A"><circle cx="490" cy="150" r="5.2" class="jack"/><text x="482" y="141" text-anchor="end" class="jlabel">A</text></g>
+  <g id="JACK_dc1_KH_B" data-jack="dc1.KH_B"><circle cx="754" cy="150" r="5.2" class="jack"/><text x="754" y="139" text-anchor="middle" class="jlabel">B</text></g>
+  <g id="JACK_dc1_KH_E" data-jack="dc1.KH_E"><circle cx="226" cy="396" r="5.2" class="jack"/><text x="226" y="415" text-anchor="middle" class="jlabel">E</text></g>
+  <g id="JACK_dc1_KH_D" data-jack="dc1.KH_D"><circle cx="490" cy="396" r="5.2" class="jack"/><text x="490" y="415" text-anchor="middle" class="jlabel">D</text></g>
+  <g id="JACK_dc1_KH_C" data-jack="dc1.KH_C"><circle cx="754" cy="396" r="5.2" class="jack"/><text x="762" y="413" text-anchor="start" class="jlabel">C</text></g>
+  <text x="98" y="270" text-anchor="start" class="comp-name">CH1</text>
+  <text x="98" y="286" text-anchor="start" class="val">6.0 V</text>
+  <text x="882" y="270" text-anchor="end" class="comp-name">CH2</text>
+  <text x="882" y="286" text-anchor="end" class="val">12.0 V</text>
+  <text x="244" y="188" text-anchor="start" class="comp-name">K1</text>
+  <text x="736" y="188" text-anchor="end" class="comp-name">K2</text>
+  <text x="294" y="132" text-anchor="middle" class="comp-name">R1 510 Ω</text>
+  <text x="656" y="132" text-anchor="middle" class="comp-name">R2 1 kΩ</text>
+  <text x="512" y="306" text-anchor="start" class="comp-name">R3 510 Ω</text>
+  <text x="356" y="424" text-anchor="middle" class="comp-name">R4 · 510 Ω</text>
+  <text x="624" y="380" text-anchor="middle" class="val">K3=0: R5 (330 Ω)</text>
+  <text x="624" y="468" text-anchor="middle" class="val">K3=1: VD1 (1N4007 非线性)</text>
+  <text x="380" y="110" text-anchor="middle" class="meter-txt">mA</text>
+  <text x="380" y="88" text-anchor="middle" class="probe-txt">测 I1</text>
+  <text x="568" y="110" text-anchor="middle" class="meter-txt">V</text>
+  <text x="586" y="110" text-anchor="start" class="probe-txt">测 U_AD</text>
+  <text x="490" y="546" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

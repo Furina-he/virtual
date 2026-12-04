@@ -1,84 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" role="img" aria-labelledby="title desc">
-  <title id="title">DG-03 单臂电桥与白炽灯热态测温原理图</title>
-  <desc id="desc">左侧为单臂惠斯通电桥，上臂为 1 kΩ 比例电阻 R1 与 R2，下臂接未知电阻 Rx（或冷态白炽灯 EL1）与十进制电阻箱 Rbox，对角线 B-C 跨接指针式检流计；右侧为伏安法测白炽灯热态电阻电路。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">DG-03 单臂电桥测电阻与白炽灯热态测温原理图</title>
+  <desc id="desc">左侧为 1:1 比例臂单臂惠斯通电桥（R1=R2=1 kΩ）配检流计 G 测 Rx 与冷态灯丝电阻；右侧为伏安法测白炽灯热态电阻与灯丝温度电路。</desc>
   <style>
-    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 14px; }
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
     .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .box { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
     .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
-    .meter { fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5 4; }
-    .small { font-size: 12.5px; fill: #52525b; }
-    .center { text-anchor: middle; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
   </style>
-  <rect width="820" height="460" fill="#ffffff"/>
-  <text x="410" y="32" class="center" style="font-size: 20px; font-weight: 600">DG-03 单臂电桥测未知电阻与白炽灯灯丝测温</text>
-  <text x="410" y="56" class="center small">电路基础元件箱 · 左：1:1 单臂电桥测 Rx / 冷态 EL1 · 右：伏安法测热态 EL1</text>
-
-  <!-- 左侧：单臂惠斯通电桥 -->
-  <text x="235" y="88" class="center" style="font-weight: 600">阶段 1/2：单臂惠斯通电桥</text>
-  <g class="wire">
-    <path d="M68 120 H235 L130 225 L235 330 L340 225 L235 120"/>
-    <path d="M68 120 V195 M68 255 V330 H235"/>
-  </g>
-  <g class="meter">
-    <path d="M130 225 H208 M262 225 H340"/>
-  </g>
-  <circle cx="68" cy="225" r="24" class="box"/>
-  <text x="68" y="220" class="center">+</text>
-  <text x="68" y="240" class="center">−</text>
-  <text x="28" y="225" class="center small">CH1</text>
-
-  <circle cx="235" cy="225" r="22" class="box" style="stroke: #2563eb"/>
-  <text x="235" y="230" class="center" style="fill: #2563eb; font-weight: 600">G</text>
-  <text x="235" y="264" class="center small">检流计 ±100µA</text>
-
-  <text x="158" y="160" class="center small">R1 1kΩ</text>
-  <text x="312" y="160" class="center small">R2 1kΩ</text>
-  <text x="148" y="296" class="center small">Rx / EL1(冷)</text>
-  <text x="322" y="296" class="center small">Rbox 调零</text>
-
-  <circle id="JACK_CH1P" data-jack="ins-dc-power.CH1P" cx="68" cy="155" r="4.5" class="jack"/>
-  <circle id="JACK_CH1N" data-jack="ins-dc-power.CH1N" cx="68" cy="295" r="4.5" class="jack"/>
-  <circle id="JACK_BR_P" data-jack="comp1.BR_P" cx="235" cy="120" r="4.5" class="jack"/>
-  <circle id="JACK_BR_L" data-jack="comp1.BR_L" cx="130" cy="225" r="4.5" class="jack"/>
-  <circle id="JACK_BR_R" data-jack="comp1.BR_R" cx="340" cy="225" r="4.5" class="jack"/>
-  <circle id="JACK_BR_N" data-jack="comp1.BR_N" cx="235" cy="330" r="4.5" class="jack"/>
-  <circle id="JACK_RX_1" data-jack="comp1.RX_1" cx="160" cy="255" r="4" class="jack"/>
-  <circle id="JACK_RX_2" data-jack="comp1.RX_2" cx="205" cy="300" r="4" class="jack"/>
-  <circle id="JACK_RBOX_1" data-jack="comp1.RBOX_1" cx="310" cy="255" r="4" class="jack"/>
-  <circle id="JACK_RBOX_2" data-jack="comp1.RBOX_2" cx="265" cy="300" r="4" class="jack"/>
-
-  <text x="235" y="108" class="center small">A+</text>
-  <text x="114" y="229" class="small" text-anchor="end">B</text>
-  <text x="354" y="229" class="small">C</text>
-  <text x="235" y="352" class="center small">D−</text>
-
-  <!-- 右侧：伏安法热态测温 -->
-  <line x1="430" y1="84" x2="430" y2="365" stroke="#d4d4d8" stroke-width="1.5" stroke-dasharray="4 4"/>
-  <text x="625" y="88" class="center" style="font-weight: 600">阶段 3：白炽灯热态伏安测温</text>
-  <g class="wire">
-    <path d="M510 130 H585 M625 130 H700 V190 M700 250 V320 H510 V250 M510 190 V130"/>
-    <path d="M585 130 H625" stroke-dasharray="3 3"/>
-  </g>
-  <circle cx="510" cy="220" r="24" class="box"/>
-  <text x="510" y="215" class="center">+</text>
-  <text x="510" y="235" class="center">−</text>
-  <text x="470" y="220" class="center small">2~12V</text>
-
-  <circle cx="700" cy="220" r="22" class="box"/>
-  <path d="M685 205 L715 235 M715 205 L685 235" class="wire"/>
-  <text x="748" y="224" class="center small">EL1</text>
-
-  <circle id="JACK_IM_IN" data-jack="comp1.IM_IN" cx="563" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_IM_A" data-jack="comp1.IM_A" cx="585" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_IM_B" data-jack="comp1.IM_B" cx="625" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_IM_OUT" data-jack="comp1.IM_OUT" cx="647" cy="130" r="4.5" class="jack"/>
-  <circle id="JACK_EL_1" data-jack="comp1.EL_1" cx="700" cy="170" r="4.5" class="jack"/>
-  <circle id="JACK_EL_2" data-jack="comp1.EL_2" cx="700" cy="270" r="4.5" class="jack"/>
-  <text x="605" y="154" class="center small">电流插座 I</text>
-  <text x="722" y="174" class="small">EL1</text>
-  <text x="722" y="274" class="small">EL2</text>
-
-  <text x="410" y="406" class="center small">电桥平衡条件：Rx = (R1/R2)·Rbox = Rbox；测冷态白炽灯时请先将 CH1 降至 2 V。</text>
-  <text x="410" y="432" class="center small">本项目自绘离线原理图 · 悬停或点击插孔与 3D 台面双向联动</text>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">DG-03 单臂电桥测电阻与白炽灯热态测温原理图</text>
+  <text x="490" y="48" class="sub">阶段 1：惠斯通单臂电桥（R1=R2=1 kΩ · 检流计 G 调零） · 阶段 2：CH1 伏安法测白炽灯热态阻值与温度</text>
+  <rect x="20" y="66" width="152" height="424" rx="6" class="zone-src"/><text x="30" y="84" class="sec">直流稳压电源</text>
+  <rect x="188" y="66" width="470" height="424" rx="6" class="zone"/><text x="198" y="84" class="sec">电路基础元件箱 · 单臂电桥区</text>
+  <rect x="672" y="66" width="288" height="424" rx="6" class="zone"/><text x="682" y="84" class="sec">阶段 2 · 白炽灯热态伏安区</text>
+  <path class="pwr" d="M76 250 V132 H140"/>
+  <path class="gnd" d="M76 290 V434 H140"/>
+  <path class="ext" d="M140 132 H418"/>
+  <path class="ext" d="M140 434 H418"/>
+  <path class="wire" d="M418 132 L308 242 M418 132 L528 242"/>
+  <path class="probe" d="M308 242 H405 M431 242 H528"/>
+  <path class="ext" d="M308 242 V288"/>
+  <path class="ext" d="M528 242 V288"/>
+  <path class="ext" d="M308 386 V434 H418 M528 386 V434 H418"/>
+  <path class="wire" d="M308 288 V315 M308 359 V386"/>
+  <path class="wire" d="M528 288 V315 M528 359 V386"/>
+  <path class="alt" d="M418 132 H708"/>
+  <path class="wire" d="M708 132 H746 M806 132 H858 V236"/>
+  <path class="probe" d="M746 132 V96 H763 M789 96 H806 V132"/>
+  <path class="alt" d="M858 236 V282 M858 314 V366 M858 366 V434 H418"/>
+  <path class="probe" d="M858 236 H912 V285 M912 311 V366 H858"/>
+  <circle cx="76" cy="270" r="20" class="comp"/><text x="76" y="266" text-anchor="middle" class="comp-name">+</text><text x="76" y="283" text-anchor="middle" class="comp-name">−</text>
+  <g transform="translate(363,187) rotate(-45)"><rect x="-22" y="-7" width="44" height="14" class="comp"/></g>
+  <g transform="translate(473,187) rotate(45)"><rect x="-22" y="-7" width="44" height="14" class="comp"/></g>
+  <circle cx="418" cy="242" r="13" class="meter"/>
+  <rect x="301" y="315" width="14" height="44" class="comp"/>
+  <rect x="521" y="315" width="14" height="44" class="comp"/>
+  <path class="wire" d="M513 353 L543 321"/><polygon points="543,321 535,323 540,329" class="node"/>
+  <circle cx="418" cy="132" r="3.2" class="node"/>
+  <circle cx="418" cy="434" r="3.2" class="node"/>
+  <path class="wire" stroke-dasharray="3 3" d="M746 132 H806"/>
+  <circle cx="776" cy="96" r="13" class="meter"/>
+  <circle cx="858" cy="298" r="16" class="comp"/><path class="wire" d="M846.7 286.7 L869.3 309.3 M869.3 286.7 L846.7 309.3"/>
+  <circle cx="912" cy="298" r="13" class="meter"/>
+  <g id="JACK_ins_dc_power_CH1P" data-jack="ins-dc-power.CH1P"><circle cx="140" cy="132" r="5.2" class="jack-pwr"/><text x="140" y="121" text-anchor="middle" class="jlabel">CH1+</text></g>
+  <g id="JACK_ins_dc_power_CH1N" data-jack="ins-dc-power.CH1N"><circle cx="140" cy="434" r="5.2" class="jack-gnd"/><text x="140" y="453" text-anchor="middle" class="jlabel">CH1−</text></g>
+  <g id="JACK_comp1_BR_P" data-jack="comp1.BR_P"><circle cx="418" cy="132" r="5.2" class="jack-pwr"/><text x="418" y="121" text-anchor="middle" class="jlabel">电桥 A (+)</text></g>
+  <g id="JACK_comp1_BR_L" data-jack="comp1.BR_L"><circle cx="308" cy="242" r="5.2" class="jack"/><text x="298" y="246" text-anchor="end" class="jlabel">电桥 B</text></g>
+  <g id="JACK_comp1_BR_R" data-jack="comp1.BR_R"><circle cx="528" cy="242" r="5.2" class="jack"/><text x="538" y="246" text-anchor="start" class="jlabel">电桥 C</text></g>
+  <g id="JACK_comp1_BR_N" data-jack="comp1.BR_N"><circle cx="418" cy="434" r="5.2" class="jack-gnd"/><text x="418" y="453" text-anchor="middle" class="jlabel">电桥 D (−)</text></g>
+  <g id="JACK_comp1_RX_1" data-jack="comp1.RX_1"><circle cx="308" cy="288" r="5.2" class="jack"/><text x="298" y="292" text-anchor="end" class="jlabel">Rx 左</text></g>
+  <g id="JACK_comp1_RX_2" data-jack="comp1.RX_2"><circle cx="308" cy="386" r="5.2" class="jack"/><text x="298" y="390" text-anchor="end" class="jlabel">Rx 右</text></g>
+  <g id="JACK_comp1_RBOX_1" data-jack="comp1.RBOX_1"><circle cx="528" cy="288" r="5.2" class="jack"/><text x="538" y="292" text-anchor="start" class="jlabel">Rbox 左</text></g>
+  <g id="JACK_comp1_RBOX_2" data-jack="comp1.RBOX_2"><circle cx="528" cy="386" r="5.2" class="jack"/><text x="538" y="390" text-anchor="start" class="jlabel">Rbox 右</text></g>
+  <g id="JACK_comp1_IM_IN" data-jack="comp1.IM_IN"><circle cx="708" cy="132" r="5.2" class="jack"/><text x="708" y="151" text-anchor="middle" class="jlabel">IM 入口</text></g>
+  <g id="JACK_comp1_IM_A" data-jack="comp1.IM_A"><circle cx="746" cy="132" r="5.2" class="jack"/><text x="746" y="151" text-anchor="middle" class="jlabel">I+</text></g>
+  <g id="JACK_comp1_IM_B" data-jack="comp1.IM_B"><circle cx="806" cy="132" r="5.2" class="jack"/><text x="806" y="151" text-anchor="middle" class="jlabel">I−</text></g>
+  <g id="JACK_comp1_IM_OUT" data-jack="comp1.IM_OUT"><circle cx="858" cy="132" r="5.2" class="jack"/><text x="858" y="121" text-anchor="middle" class="jlabel">IM 出口</text></g>
+  <g id="JACK_comp1_EL_1" data-jack="comp1.EL_1"><circle cx="858" cy="236" r="5.2" class="jack"/><text x="850" y="227" text-anchor="end" class="jlabel">灯左</text></g>
+  <g id="JACK_comp1_EL_2" data-jack="comp1.EL_2"><circle cx="858" cy="366" r="5.2" class="jack"/><text x="850" y="383" text-anchor="end" class="jlabel">灯右</text></g>
+  <text x="104" y="266" text-anchor="start" class="comp-name">CH1</text>
+  <text x="104" y="282" text-anchor="start" class="val">2~12 V</text>
+  <text x="320" y="174" text-anchor="end" class="val">R1 = 1 kΩ</text>
+  <text x="516" y="174" text-anchor="start" class="val">R2 = 1 kΩ</text>
+  <text x="418" y="246" text-anchor="middle" class="meter-txt">G</text>
+  <text x="418" y="269" text-anchor="middle" class="probe-txt">检流计调零</text>
+  <text x="286" y="332" text-anchor="end" class="comp-name">待测 Rx</text>
+  <text x="286" y="348" text-anchor="end" class="val">或冷态 EL1</text>
+  <text x="554" y="332" text-anchor="start" class="comp-name">电阻箱 Rbox</text>
+  <text x="554" y="348" text-anchor="start" class="val">0~9999 Ω</text>
+  <text x="776" y="100" text-anchor="middle" class="meter-txt">mA</text>
+  <text x="776" y="78" text-anchor="middle" class="probe-txt">测灯丝电流</text>
+  <text x="834" y="294" text-anchor="end" class="comp-name">EL1</text>
+  <text x="834" y="310" text-anchor="end" class="val">12V/0.1A</text>
+  <text x="912" y="302" text-anchor="middle" class="meter-txt">V</text>
+  <text x="930" y="302" text-anchor="start" class="probe-txt">测 U_EL</text>
+  <text x="490" y="546" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

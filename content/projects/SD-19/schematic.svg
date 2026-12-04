@@ -22,10 +22,12 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="520" fill="#ffffff"/>
   <text x="490" y="30" class="title">SD-19 四位环形（74LS194）与扭环形（74LS175）节拍发生器原理图</text>
   <text x="490" y="52" class="sub">4 位环形计数节拍发生器板 · 左：74LS194 自启动 4 拍环形（f/4）；右：74LS175 约翰逊 8 拍扭环形（/Q4→D1，f/8）</text>
+  <rect x="16" y="62" width="948" height="424" rx="6" class="zone"/><text x="26" y="79" class="sec">4 位环形计数节拍发生器板</text>
   <path class="pwr" d="M55 80 H925"/>
   <path class="gnd" d="M55 460 H925"/>
   <path class="gnd" d="M925 460 V470 M915 470 H935 M919 475 H931 M922.5 480 H927.5"/>
@@ -66,14 +68,14 @@
   <g id="JACK_ins_dc_power_V5N" data-jack="ins-dc-power.V5N"><circle cx="85" cy="460" r="5" class="jack-gnd"/><text x="85" y="478" text-anchor="middle" class="jlabel">GND (V5N)</text></g>
   <g id="JACK_rng1_GND" data-jack="rng1.GND"><circle cx="340" cy="460" r="5" class="jack-gnd"/><text x="340" y="478" text-anchor="middle" class="jlabel">GND</text></g>
   <g id="JACK_rng1_CLK_OUT" data-jack="rng1.CLK_OUT"><circle cx="150" cy="255" r="5" class="jack"/><text x="140" y="259" text-anchor="end" class="jlabel">连续 CLK</text></g>
-  <g id="JACK_rng1_R194_CLR" data-jack="rng1.R194_CLR"><circle cx="225" cy="195" r="5" class="jack"/><text x="225" y="185" text-anchor="middle" class="jlabel">194 /CLR</text></g>
-  <g id="JACK_rng1_R194_S0" data-jack="rng1.R194_S0"><circle cx="225" cy="235" r="5" class="jack"/><text x="225" y="225" text-anchor="middle" class="jlabel">194 S0</text></g>
+  <g id="JACK_rng1_R194_CLR" data-jack="rng1.R194_CLR"><circle cx="225" cy="195" r="5" class="jack"/><text x="225" y="185" text-anchor="start" class="jlabel">194 /CLR</text></g>
+  <g id="JACK_rng1_R194_S0" data-jack="rng1.R194_S0"><circle cx="225" cy="235" r="5" class="jack"/><text x="225" y="225" text-anchor="start" class="jlabel">194 S0</text></g>
   <g id="JACK_rng1_R194_S1" data-jack="rng1.R194_S1"><circle cx="225" cy="275" r="5" class="jack"/><text x="225" y="265" text-anchor="middle" class="jlabel">194 S1</text></g>
-  <g id="JACK_rng1_R194_CP" data-jack="rng1.R194_CP"><circle cx="225" cy="315" r="5" class="jack"/><text x="225" y="305" text-anchor="middle" class="jlabel">194 CP</text></g>
-  <g id="JACK_rng1_R194_SR" data-jack="rng1.R194_SR"><circle cx="225" cy="355" r="5" class="jack"/><text x="225" y="345" text-anchor="middle" class="jlabel">右移 SR</text></g>
+  <g id="JACK_rng1_R194_CP" data-jack="rng1.R194_CP"><circle cx="225" cy="315" r="5" class="jack"/><text x="225" y="305" text-anchor="start" class="jlabel">194 CP</text></g>
+  <g id="JACK_rng1_R194_SR" data-jack="rng1.R194_SR"><circle cx="225" cy="355" r="5" class="jack"/><text x="225" y="345" text-anchor="start" class="jlabel">右移 SR</text></g>
   <g id="JACK_rng1_R194_QA" data-jack="rng1.R194_QA"><circle cx="495" cy="215" r="5" class="jack"/><text x="495" y="205" text-anchor="middle" class="jlabel">节拍 T1</text></g>
   <g id="JACK_rng1_R194_FB" data-jack="rng1.R194_FB"><circle cx="485" cy="305" r="5" class="jack"/><text x="485" y="295" text-anchor="middle" class="jlabel">自启动反馈</text></g>
-  <g id="JACK_rng1_R175_CLR" data-jack="rng1.R175_CLR"><circle cx="605" cy="205" r="5" class="jack"/><text x="605" y="195" text-anchor="middle" class="jlabel">175 /CLR</text></g>
+  <g id="JACK_rng1_R175_CLR" data-jack="rng1.R175_CLR"><circle cx="605" cy="205" r="5" class="jack"/><text x="605" y="195" text-anchor="start" class="jlabel">175 /CLR</text></g>
   <g id="JACK_rng1_R175_CP" data-jack="rng1.R175_CP"><circle cx="605" cy="265" r="5" class="jack"/><text x="605" y="255" text-anchor="middle" class="jlabel">175 CP</text></g>
   <g id="JACK_rng1_R175_D1" data-jack="rng1.R175_D1"><circle cx="605" cy="335" r="5" class="jack"/><text x="605" y="325" text-anchor="middle" class="jlabel">首级 1D</text></g>
   <g id="JACK_rng1_R175_Q1" data-jack="rng1.R175_Q1"><circle cx="895" cy="215" r="5" class="jack"/><text x="895" y="205" text-anchor="middle" class="jlabel">扭环 Q1</text></g>

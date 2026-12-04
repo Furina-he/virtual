@@ -1,69 +1,108 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 450" role="img" aria-labelledby="title desc">
-  <title id="title">DG-13 RLC 频率特性与桥式整流滤波原理图</title>
-  <desc id="desc">左侧为信号发生器经 1 kΩ 电阻与 10 mH 电感或 0.1 µF 电容串联测频电路；右侧为 1N4007 全波整流桥与可切换无滤波/电容/π型 LC 滤波电路。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">DG-13 RLC 频率特性与桥式整流滤波电路原理图</title>
+  <desc id="desc">左侧为函数信号发生器经 1 kΩ 电阻与 10 mH 电感或 0.1 µF 电容串联测阻抗频率特性；右侧为 1N4007 全波桥式整流与多档电容/π型 LC 滤波电路。</desc>
   <style>
-    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 14px; }
+    text { font-family: "Noto Sans SC Variable", sans-serif; fill: #18181b; font-size: 12.5px; }
+    .title { font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 12px; fill: #52525b; text-anchor: middle; }
+    .sec { font-size: 12.5px; font-weight: 600; fill: #1e3a8a; }
+    .comp-name { font-size: 12px; font-weight: 600; fill: #18181b; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .val { font-family: "JetBrains Mono Variable", "Noto Sans SC Variable", monospace; font-size: 11px; fill: #475569; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .pin { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; fill: #27272a; }
+    .jlabel { font-family: "Noto Sans SC Variable", "JetBrains Mono Variable", sans-serif; font-size: 11px; fill: #18181b; font-weight: 600; paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    .small { font-size: 11.5px; fill: #52525b; }
+    .probe-txt { font-size: 11px; font-weight: 600; fill: #b45309; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .meter-txt { font-family: "JetBrains Mono Variable", sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400e; }
     .wire { fill: none; stroke: #18181b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .box { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .pwr { fill: none; stroke: #dc2626; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pwr-neg { fill: none; stroke: #1d4ed8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: #18181b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ext { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .alt { fill: none; stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+    .probe { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ic { fill: #ffffff; stroke: #18181b; stroke-width: 2; }
+    .comp { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+    .meter { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+    .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .zone-src { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
     .jack { fill: #ffffff; stroke: #18181b; stroke-width: 2; cursor: pointer; }
-    .small { font-size: 12.5px; fill: #52525b; }
-    .center { text-anchor: middle; }
+    .jack-pwr { fill: #ffffff; stroke: #dc2626; stroke-width: 2.2; cursor: pointer; }
+    .jack-neg { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; cursor: pointer; }
+    .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.4; cursor: pointer; }
+    .node { fill: #18181b; }
+    .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
   </style>
-  <rect width="820" height="450" fill="#ffffff"/>
-  <text x="410" y="32" class="center" style="font-size: 20px; font-weight: 600">DG-13 R/L/C 交流频率特性与全波整流滤波电路</text>
-  <text x="410" y="56" class="center small">动态电路与 RLC 综合挂箱 · 左：RL/RC 分压扫频（500 Hz ~ 8 kHz） · 右：全波整流与 C / π型 LC 滤波</text>
-
-  <!-- 左：频率特性 -->
-  <text x="200" y="90" class="center" style="font-weight: 600">阶段 1：R–L / R–C 阻抗频率特性</text>
-  <g class="wire">
-    <path d="M72 135 H155 M225 135 H315 V190 M315 260 V320 H72 V255 M72 195 V135"/>
-  </g>
-  <circle cx="72" cy="225" r="26" class="box"/>
-  <text x="72" y="230" class="center">~</text>
-  <text x="32" y="225" class="center small">FG</text>
-  <rect x="155" y="125" width="70" height="20" class="box"/>
-  <text x="190" y="112" class="center small">Rs 1 kΩ</text>
-  <rect x="299" y="190" width="32" height="70" class="box"/>
-  <text x="360" y="220" class="center small">L 10mH</text>
-  <text x="360" y="240" class="center small">或 C 0.1µF</text>
-
-  <circle id="JACK_FG_CH1" data-jack="generator1.CH1" cx="72" cy="162" r="4.5" class="jack"/>
-  <circle id="JACK_FG_GND" data-jack="generator1.GND" cx="72" cy="288" r="4.5" class="jack"/>
-  <circle id="JACK_RS_1" data-jack="rlc1.RS_1" cx="135" cy="135" r="4.5" class="jack"/>
-  <circle id="JACK_RS_2" data-jack="rlc1.RS_2" cx="245" cy="135" r="4.5" class="jack"/>
-  <circle id="JACK_LS_1" data-jack="rlc1.LS_1" cx="315" cy="168" r="4.5" class="jack"/>
-  <circle id="JACK_LS_2" data-jack="rlc1.LS_2" cx="315" cy="282" r="4.5" class="jack"/>
-  <circle id="JACK_CS_1" data-jack="rlc1.CS_1" cx="275" cy="168" r="4" class="jack"/>
-  <circle id="JACK_CS_2" data-jack="rlc1.CS_2" cx="275" cy="282" r="4" class="jack"/>
-
-  <line x1="418" y1="86" x2="418" y2="355" stroke="#d4d4d8" stroke-width="1.5" stroke-dasharray="4 4"/>
-
-  <!-- 右：桥式整流滤波 -->
-  <text x="615" y="90" class="center" style="font-weight: 600">阶段 2：全波整流桥与 C / π型 LC 滤波</text>
-  <g class="wire">
-    <path d="M460 175 H515 M460 265 H515"/>
-    <path d="M555 150 L595 220 L555 290 L515 220 Z"/>
-    <path d="M555 150 H730 V190 M730 250 V290 H555"/>
-    <path d="M620 150 V205 M620 223 V290 M604 205 H636 M604 223 H636"/>
-    <path d="M688 150 V205 M688 223 V290 M672 205 H704 M672 223 H704"/>
-  </g>
-  <rect x="638" y="140" width="38" height="20" class="box"/>
-  <text x="657" y="130" class="center small">L 0.2H</text>
-  <rect x="720" y="190" width="20" height="60" class="box"/>
-  <text x="766" y="224" class="center small">RL 1kΩ</text>
-  <text x="555" y="224" class="center small">4×1N4007</text>
-
-  <circle id="JACK_BR_AC1" data-jack="rlc1.BR_AC1" cx="468" cy="175" r="4.5" class="jack"/>
-  <circle id="JACK_BR_AC2" data-jack="rlc1.BR_AC2" cx="468" cy="265" r="4.5" class="jack"/>
-  <circle id="JACK_BR_P" data-jack="rlc1.BR_P" cx="595" cy="150" r="4.5" class="jack"/>
-  <circle id="JACK_FL_OUT" data-jack="rlc1.FL_OUT" cx="730" cy="150" r="4.5" class="jack"/>
-  <circle id="JACK_BR_N" data-jack="rlc1.BR_N" cx="730" cy="290" r="4.5" class="jack"/>
-  <text x="468" y="160" class="center small">~1</text>
-  <text x="468" y="286" class="center small">~2</text>
-  <text x="595" y="136" class="center small">桥+</text>
-  <text x="730" y="136" class="center small">Vo</text>
-  <text x="730" y="310" class="center small">桥−</text>
-
-  <text x="410" y="394" class="center small">阶段 1 用毫伏表测 L/C 电压；阶段 2 用直流电压表和示波器接 Vo 与 桥− 对比三种滤波方式。</text>
-  <text x="410" y="422" class="center small">本项目自绘离线原理图 · 悬停或点击插孔与 3D 台面双向联动</text>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" class="title">DG-13 RLC 频率特性与桥式整流滤波电路原理图</text>
+  <text x="490" y="48" class="sub">阶段 1：信号源驱动 R+L / R+C 测频特性（10 mH / 0.1 µF） · 阶段 2：1N4007 桥式整流与可切换无滤波/电容/π型滤波</text>
+  <rect x="16" y="66" width="146" height="428" rx="6" class="zone-src"/><text x="26" y="84" class="sec">函数信号发生器</text>
+  <rect x="176" y="66" width="366" height="428" rx="6" class="zone"/><text x="186" y="84" class="sec">RLC 综合挂箱 · 阶段 1 频率特性</text>
+  <rect x="556" y="66" width="408" height="428" rx="6" class="zone"/><text x="566" y="84" class="sec">RLC 综合挂箱 · 阶段 2 整流滤波</text>
+  <path class="pwr" d="M72 252 V156 H132"/>
+  <path class="gnd" d="M72 292 V428 H132"/>
+  <path class="ext" d="M132 156 H208"/>
+  <path class="ext" d="M334 156 H386 V218"/>
+  <path class="alt" d="M386 218 H478"/>
+  <path class="ext" d="M132 428 H386 V362"/>
+  <path class="alt" d="M386 428 H478 V362"/>
+  <path class="wire" d="M208 156 H246 M294 156 H334"/>
+  <path class="wire" d="M386 218 V256 M386 320 V362"/>
+  <path class="wire" d="M478 218 V284 M478 294 V362"/>
+  <path class="probe" d="M334 156 V112 H360"/>
+  <path class="wire" d="M588 220 H614 M588 330 H656 Q664 323 672 330 H716 V275 H710"/>
+  <path class="wire" d="M614 275 L662 227 L710 275 L662 323 Z"/>
+  <path class="wire" d="M614 220 V275"/>
+  <path class="wire" d="M662 227 V186 H764 M812 186 H888 V254 M888 302 V428 H662 V323"/>
+  <path class="wire" d="M756 186 V272 M756 282 V428 M822 186 V272 M822 282 V428"/>
+  <path class="probe" d="M888 186 V136 H912"/>
+  <circle cx="72" cy="272" r="20" class="comp"/><path class="wire" d="M62 272 Q67 264 72 272 T82 272"/>
+  <rect x="246" y="149" width="48" height="14" class="comp"/>
+  <path class="wire" d="M386 256 A9.2 8 0 0 1 386 272 A9.2 8 0 0 1 386 288 A9.2 8 0 0 1 386 304 A9.2 8 0 0 1 386 320"/>
+  <path class="wire" d="M466 284 H490 M466 294 H490"/>
+  <circle cx="374" cy="112" r="13" class="meter"/>
+  <g transform="translate(638,251) rotate(-45)"><polygon points="-6,-6 -6,6 6,0" class="comp"/><path class="wire" d="M6 -6 V6"/></g>
+  <g transform="translate(686,251) rotate(-135)"><polygon points="-6,-6 -6,6 6,0" class="comp"/><path class="wire" d="M6 -6 V6"/></g>
+  <g transform="translate(638,299) rotate(-135)"><polygon points="-6,-6 -6,6 6,0" class="comp"/><path class="wire" d="M6 -6 V6"/></g>
+  <g transform="translate(686,299) rotate(-45)"><polygon points="-6,-6 -6,6 6,0" class="comp"/><path class="wire" d="M6 -6 V6"/></g>
+  <path class="wire" d="M764 186 A8 9.2 0 0 1 780 186 A8 9.2 0 0 1 796 186 A8 9.2 0 0 1 812 186"/>
+  <path class="wire" d="M767 172.8 H809 M767 168.8 H809"/>
+  <path class="wire" d="M746 272 H766 M746 282 H766"/>
+  <path class="wire" d="M812 272 H832 M812 282 H832"/>
+  <rect x="881" y="254" width="14" height="48" class="comp"/>
+  <circle cx="926" cy="136" r="13" class="meter"/>
+  <circle cx="662" cy="227" r="3.2" class="node"/>
+  <circle cx="662" cy="323" r="3.2" class="node"/>
+  <circle cx="756" cy="186" r="3.2" class="node"/>
+  <circle cx="822" cy="186" r="3.2" class="node"/>
+  <circle cx="888" cy="186" r="3.2" class="node"/>
+  <g id="JACK_generator1_CH1" data-jack="generator1.CH1"><circle cx="132" cy="156" r="5.2" class="jack-pwr"/><text x="132" y="145" text-anchor="middle" class="jlabel">FG CH1</text></g>
+  <g id="JACK_generator1_GND" data-jack="generator1.GND"><circle cx="132" cy="428" r="5.2" class="jack-gnd"/><text x="132" y="447" text-anchor="middle" class="jlabel">FG GND</text></g>
+  <g id="JACK_rlc1_RS_1" data-jack="rlc1.RS_1"><circle cx="208" cy="156" r="5.2" class="jack"/><text x="208" y="175" text-anchor="middle" class="jlabel">Rs1</text></g>
+  <g id="JACK_rlc1_RS_2" data-jack="rlc1.RS_2"><circle cx="334" cy="156" r="5.2" class="jack"/><text x="334" y="175" text-anchor="middle" class="jlabel">Rs2</text></g>
+  <g id="JACK_rlc1_LS_1" data-jack="rlc1.LS_1"><circle cx="386" cy="218" r="5.2" class="jack"/><text x="378" y="209" text-anchor="end" class="jlabel">L1 左</text></g>
+  <g id="JACK_rlc1_LS_2" data-jack="rlc1.LS_2"><circle cx="386" cy="362" r="5.2" class="jack"/><text x="378" y="379" text-anchor="end" class="jlabel">L2 右</text></g>
+  <g id="JACK_rlc1_CS_1" data-jack="rlc1.CS_1"><circle cx="478" cy="218" r="5.2" class="jack"/><text x="486" y="209" text-anchor="start" class="jlabel">C1 左</text></g>
+  <g id="JACK_rlc1_CS_2" data-jack="rlc1.CS_2"><circle cx="478" cy="362" r="5.2" class="jack"/><text x="486" y="379" text-anchor="start" class="jlabel">C2 右</text></g>
+  <g id="JACK_rlc1_BR_AC1" data-jack="rlc1.BR_AC1"><circle cx="588" cy="220" r="5.2" class="jack"/><text x="588" y="209" text-anchor="middle" class="jlabel">桥 ~1</text></g>
+  <g id="JACK_rlc1_BR_AC2" data-jack="rlc1.BR_AC2"><circle cx="588" cy="330" r="5.2" class="jack"/><text x="588" y="349" text-anchor="middle" class="jlabel">桥 ~2</text></g>
+  <g id="JACK_rlc1_BR_P" data-jack="rlc1.BR_P"><circle cx="724" cy="186" r="5.2" class="jack-pwr"/><text x="724" y="175" text-anchor="middle" class="jlabel">桥正 +</text></g>
+  <g id="JACK_rlc1_FL_OUT" data-jack="rlc1.FL_OUT"><circle cx="888" cy="186" r="5.2" class="jack-pwr"/><text x="880" y="177" text-anchor="end" class="jlabel">滤波 Vo</text></g>
+  <g id="JACK_rlc1_BR_N" data-jack="rlc1.BR_N"><circle cx="662" cy="428" r="5.2" class="jack-gnd"/><text x="662" y="447" text-anchor="middle" class="jlabel">桥地 −</text></g>
+  <text x="100" y="268" text-anchor="start" class="comp-name">FG CH1</text>
+  <text x="100" y="284" text-anchor="start" class="val">正弦扫频</text>
+  <text x="270" y="180" text-anchor="middle" class="comp-name">Rs = 1 kΩ</text>
+  <text x="364" y="286" text-anchor="end" class="comp-name">L1</text>
+  <text x="364" y="302" text-anchor="end" class="val">10 mH</text>
+  <text x="498" y="286" text-anchor="start" class="comp-name">C1</text>
+  <text x="498" y="302" text-anchor="start" class="val">0.1 µF</text>
+  <text x="374" y="116" text-anchor="middle" class="meter-txt">mV</text>
+  <text x="392" y="116" text-anchor="start" class="probe-txt">测 U_R / U_L / U_C</text>
+  <text x="788" y="166" text-anchor="middle" class="comp-name">π型滤波 L/C</text>
+  <text x="742" y="270" text-anchor="end" class="pin">+</text>
+  <text x="808" y="270" text-anchor="end" class="pin">+</text>
+  <text x="904" y="274" text-anchor="start" class="comp-name">RL</text>
+  <text x="904" y="290" text-anchor="start" class="val">1 kΩ</text>
+  <text x="926" y="140" text-anchor="middle" class="meter-txt">CH1</text>
+  <text x="926" y="163" text-anchor="middle" class="probe-txt">测 Vo/纹波</text>
+  <text x="490" y="546" class="sub">黑实线：挂箱板内电路连线 · 蓝虚线：学员需连接的外接导线 · 琥珀点线/圆标：仪表或示波器接入点 · 圆圈：可点击交互插孔（与 3D 台面双向高亮）</text>
 </svg>

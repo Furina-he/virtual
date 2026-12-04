@@ -13,7 +13,10 @@
     "洛伦兹力",
     "非接触测速"
   ],
+  "photo": "learn/cmp-hall-sensor/photo.webp",
+  "photoCaption": "霍尔元件（磁敏传感器）典型实物外观与封装形态",
   "model": "models/components/cmp-transistor-to92.glb",
+  "modelStructure": "package-proxy",
   "relatedModules": [
     "mod-motor-speed"
   ],

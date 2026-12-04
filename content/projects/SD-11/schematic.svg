@@ -22,10 +22,12 @@
     .jack-gnd { fill: #ffffff; stroke: #18181b; stroke-width: 2.2; cursor: pointer; }
     .node { fill: #18181b; }
     .bubble { fill: #ffffff; stroke: #18181b; stroke-width: 1.8; }
+      .comp-name, .val, .jlabel, .probe-txt, .small, .ext-label { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
   </style>
   <rect width="980" height="540" fill="#ffffff"/>
   <text x="490" y="30" class="title">SD-11 可逆十进制计数器（74LS192）与译码显示原理图</text>
   <text x="490" y="52" class="sub">二五十进制与可逆计数器实验箱 · 加计数：CLK→UP、DN=+5V；减计数：CLK→DN、UP=+5V；含清零 CLR、置数 /LD 及进/借位 CO/BO</text>
+  <rect x="16" y="62" width="948" height="444" rx="6" class="zone"/><text x="26" y="79" class="sec">二五十进制与可逆计数器实验箱</text>
   <path class="pwr" d="M55 80 H925"/>
   <path class="gnd" d="M55 478 H925"/>
   <path class="gnd" d="M925 478 V488 M915 488 H935 M919 493 H931 M922.5 498 H927.5"/>
