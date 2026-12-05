@@ -15,7 +15,7 @@
   ],
   "photo": "learn/cmp-bjt-pnp/photo.webp",
   "photoCaption": "PNP 小功率三极管（S9012）实物外观（TO-92（平面朝己：E-B-C））",
-  "model": "models/components/cmp-transistor-to92.glb",
+  "model": "models/components/cmp-bjt-pnp.glb",
   "relatedModules": [
     "mod-analog-otl",
     "mod-analog-base"

@@ -14,8 +14,7 @@
   ],
   "photo": "learn/cmp-mlcc-cap/photo.webp",
   "photoCaption": "独石电容（多层片式瓷介电容）典型实物外观与封装形态",
-  "model": "models/components/cmp-capacitor-ceramic.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-mlcc-cap.glb",
   "relatedModules": [
     "mod-dig-pulse",
     "mod-app-second-pulse",

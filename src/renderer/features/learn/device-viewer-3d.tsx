@@ -4,6 +4,7 @@ import { Box, Image as ImageIcon, RotateCcw, Tag, ZoomIn } from 'lucide-react'
 import { type ComponentRef, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import {
   Box3,
+  CanvasTexture,
   DoubleSide,
   type Material,
   Mesh,
@@ -11,6 +12,8 @@ import {
   NeutralToneMapping,
   type Object3D,
   Plane,
+  PlaneGeometry,
+  SRGBColorSpace,
   Vector3,
 } from 'three'
 import { Button } from '@/components/ui/button'
@@ -42,6 +45,39 @@ type MeshEntry = {
   baseEmissiveIntensity: number[]
 }
 
+type SectionAxis = 'z' | 'x' | 'y'
+
+const SECTION_AXIS_OPTIONS: readonly { value: SectionAxis; label: string }[] = [
+  { value: 'z', label: '前后' },
+  { value: 'x', label: '左右' },
+  { value: 'y', label: '上下' },
+]
+
+function extractIcMarking(resource: LearnResource): string | null {
+  if (resource.category !== 'ic') return null
+  const firstToken = resource.title.trim().split(/\s+/)[0]
+  return firstToken || resource.id.replace(/^ic-/i, '').toUpperCase()
+}
+
+function createIcMarkingTexture(marking: string): CanvasTexture | null {
+  if (typeof document === 'undefined') return null
+  const canvas = document.createElement('canvas')
+  canvas.width = 256
+  canvas.height = 96
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return null
+  ctx.clearRect(0, 0, canvas.width, canvas.height)
+  ctx.fillStyle = 'hsl(210, 14%, 88%)'
+  ctx.font = '700 46px "JetBrains Mono Variable", "JetBrains Mono", monospace'
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillText(marking, canvas.width / 2, canvas.height / 2, canvas.width * 0.9)
+  const texture = new CanvasTexture(canvas)
+  texture.colorSpace = SRGBColorSpace
+  texture.needsUpdate = true
+  return texture
+}
+
 function parseExplodeAxis(raw: unknown): Vector3 | null {
   if (!Array.isArray(raw) || raw.length !== 3) return null
   const x = Number(raw[0])
@@ -54,8 +90,10 @@ function parseExplodeAxis(raw: unknown): Vector3 | null {
 
 function DeviceModelScene({
   url,
+  icMarking,
   explode,
   sectionEnabled,
+  sectionAxis,
   sectionOffset,
   showLabels,
   activePartId,
@@ -63,8 +101,10 @@ function DeviceModelScene({
   onReady,
 }: {
   url: string
+  icMarking: string | null
   explode: number
   sectionEnabled: boolean
+  sectionAxis: SectionAxis
   sectionOffset: number
   showLabels: boolean
   activePartId: string | null
@@ -90,9 +130,59 @@ function DeviceModelScene({
     const normBox = new Box3().setFromObject(root)
     const normCenter = normBox.getCenter(new Vector3())
 
+    const extraDisposables: { dispose: () => void }[] = []
+    if (icMarking) {
+      let targetMesh: Mesh | undefined
+      let isTo220 = false
+      root.traverse((obj: Object3D) => {
+        if (!(obj instanceof Mesh)) return
+        const pid = (obj.userData as Record<string, unknown> | undefined)?.partId
+        if (pid === 'ic_package') {
+          targetMesh = obj
+          isTo220 = false
+        } else if (pid === 'epoxy_body') {
+          targetMesh = obj
+          isTo220 = true
+        }
+      })
+      if (targetMesh) {
+        const tex = createIcMarkingTexture(icMarking)
+        if (tex) {
+          targetMesh.geometry.computeBoundingBox()
+          const gb = targetMesh.geometry.boundingBox
+          if (gb) {
+            const gSize = gb.getSize(new Vector3())
+            const gCenter = gb.getCenter(new Vector3())
+            const decalW = isTo220 ? gSize.x * 0.84 : gSize.x * 0.68
+            const decalH = isTo220 ? gSize.y * 0.44 : gSize.z * 0.56
+            const decalGeo = new PlaneGeometry(decalW, decalH)
+            const decalMat = new MeshStandardMaterial({
+              map: tex,
+              alphaTest: 0.15,
+              side: DoubleSide,
+              roughness: 0.58,
+              metalness: 0.04,
+              polygonOffset: true,
+              polygonOffsetFactor: -1,
+            })
+            const decal = new Mesh(decalGeo, decalMat)
+            decal.name = 'IC_SILKSCREEN_MARKING'
+            if (isTo220) {
+              decal.position.set(gCenter.x, gCenter.y, gb.max.z + 0.00012)
+            } else {
+              decal.position.set(gCenter.x + gSize.x * 0.04, gb.max.y + 0.00012, gCenter.z)
+              decal.rotation.x = -Math.PI / 2
+            }
+            targetMesh.add(decal)
+            extraDisposables.push(tex, decalGeo)
+          }
+        }
+      }
+    }
+
     const meshes: Mesh[] = []
     root.traverse((obj: Object3D) => {
-      if (obj instanceof Mesh) meshes.push(obj)
+      if (obj instanceof Mesh && obj.name !== 'IC_SILKSCREEN_MARKING') meshes.push(obj)
     })
 
     const partAgg = new Map<string, { label: string; boxes: Box3[]; direction: Vector3; explodeDistance: number }>()
@@ -139,16 +229,33 @@ function DeviceModelScene({
         }
       }
 
-      const clonedMaterials = (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).map((mat) => {
+      const rawMats = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
+      const clonedMaterials = rawMats.map((mat) => {
         const next = mat.clone()
         next.side = DoubleSide
         next.clipShadows = true
+        const isGlass = next.transparent || next.opacity < 0.99 || userData?.translucent === true
+        if (isGlass) {
+          next.transparent = true
+          next.depthWrite = false
+          mesh.renderOrder = 2
+        } else {
+          mesh.renderOrder = 0
+        }
         return next
       })
       const baseEmissiveIntensity = clonedMaterials.map((mat) =>
         mat instanceof MeshStandardMaterial ? mat.emissiveIntensity : 0,
       )
       mesh.material = Array.isArray(mesh.material) ? clonedMaterials : (clonedMaterials[0] ?? mesh.material)
+
+      const childMats: Material[] = []
+      mesh.traverse((child) => {
+        if (child !== mesh && child instanceof Mesh) {
+          const mats = Array.isArray(child.material) ? child.material : [child.material]
+          for (const m of mats) childMats.push(m)
+        }
+      })
 
       return {
         mesh,
@@ -157,8 +264,8 @@ function DeviceModelScene({
         direction,
         explodeDistance,
         semanticExplode,
-        materials: clonedMaterials,
-        baseEmissiveIntensity,
+        materials: [...clonedMaterials, ...childMats],
+        baseEmissiveIntensity: [...baseEmissiveIntensity, ...childMats.map(() => 0)],
       }
     })
 
@@ -179,22 +286,35 @@ function DeviceModelScene({
       root,
       entries,
       namedParts,
-      halfDepth: Math.max((normBox.max.z - normBox.min.z) * 0.55, 0.35),
+      extraDisposables,
+      normCenter,
+      halfExtents: {
+        x: Math.max((normBox.max.x - normBox.min.x) * 0.55, 0.35),
+        y: Math.max((normBox.max.y - normBox.min.y) * 0.55, 0.35),
+        z: Math.max((normBox.max.z - normBox.min.z) * 0.55, 0.35),
+      },
       scale,
     }
-  }, [gltf.scene])
+  }, [gltf.scene, icMarking])
 
   useEffect(() => {
     return () => {
       for (const entry of prepared.entries) {
         for (const mat of entry.materials) mat.dispose()
       }
+      for (const res of prepared.extraDisposables) res.dispose()
     }
   }, [prepared])
 
   useEffect(() => {
     const invScale = 1 / Math.max(prepared.scale, 1e-3)
-    const clipPlane = sectionEnabled ? new Plane(new Vector3(0, 0, -1), sectionOffset * prepared.halfDepth) : null
+    const clipPlane = sectionEnabled
+      ? sectionAxis === 'x'
+        ? new Plane(new Vector3(-1, 0, 0), prepared.normCenter.x + sectionOffset * prepared.halfExtents.x)
+        : sectionAxis === 'y'
+          ? new Plane(new Vector3(0, -1, 0), prepared.normCenter.y + sectionOffset * prepared.halfExtents.y)
+          : new Plane(new Vector3(0, 0, -1), prepared.normCenter.z + sectionOffset * prepared.halfExtents.z)
+      : null
 
     for (const entry of prepared.entries) {
       const distance = explode * entry.explodeDistance * invScale
@@ -215,7 +335,7 @@ function DeviceModelScene({
       })
     }
     invalidate()
-  }, [prepared, explode, sectionEnabled, sectionOffset, activePartId, invalidate])
+  }, [prepared, explode, sectionEnabled, sectionAxis, sectionOffset, activePartId, invalidate])
 
   useEffect(() => {
     const unsubscribe = addAfterEffect(() => {
@@ -271,7 +391,9 @@ export function DeviceViewer3D({ resource }: { resource: LearnResource }) {
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [explode, setExplode] = useState(0)
   const [sectionEnabled, setSectionEnabled] = useState(false)
+  const [sectionAxis, setSectionAxis] = useState<SectionAxis>('z')
   const [sectionOffset, setSectionOffset] = useState(0)
+  const icMarking = useMemo(() => extractIcMarking(resource), [resource])
   const [showLabels, setShowLabels] = useState(true)
   const [activePartId, setActivePartId] = useState<string | null>(null)
   const [namedParts, setNamedParts] = useState<NamedPart[]>([])
@@ -300,6 +422,7 @@ export function DeviceViewer3D({ resource }: { resource: LearnResource }) {
   const resetView = () => {
     setExplode(0)
     setSectionEnabled(false)
+    setSectionAxis('z')
     setSectionOffset(0)
     setActivePartId(null)
     void controlsRef.current?.setLookAt(1.6, 1.1, 1.8, 0, 0.42, 0, true)
@@ -487,6 +610,22 @@ export function DeviceViewer3D({ resource }: { resource: LearnResource }) {
           <span className="min-w-11 shrink-0 text-right font-mono tabular-nums text-muted-foreground">
             {sectionEnabled ? `${Math.round(sectionOffset * 100)}%` : '关'}
           </span>
+          {sectionEnabled && (
+            <div className="inline-flex shrink-0 items-center rounded-sm border bg-muted/40 p-0.5">
+              {SECTION_AXIS_OPTIONS.map((opt) => (
+                <Button
+                  key={opt.value}
+                  type="button"
+                  size="xs"
+                  variant={sectionAxis === opt.value ? 'secondary' : 'ghost'}
+                  className="h-5 px-1.5 text-xs"
+                  onClick={() => setSectionAxis(opt.value)}
+                >
+                  {opt.label}
+                </Button>
+              ))}
+            </div>
+          )}
           {namedParts.length > 0 && (
             <Button
               type="button"
@@ -522,8 +661,10 @@ export function DeviceViewer3D({ resource }: { resource: LearnResource }) {
               <Environment files={localEnvironment} environmentIntensity={0.65} />
               <DeviceModelScene
                 url={modelUrl}
+                icMarking={icMarking}
                 explode={explode}
                 sectionEnabled={sectionEnabled}
+                sectionAxis={sectionAxis}
                 sectionOffset={sectionOffset}
                 showLabels={!isProxyModel && showLabels}
                 activePartId={isProxyModel ? null : activePartId}

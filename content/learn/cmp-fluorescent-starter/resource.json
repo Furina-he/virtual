@@ -15,8 +15,7 @@
   ],
   "photo": "learn/cmp-fluorescent-starter/photo.webp",
   "photoCaption": "启辉器（辉光启动开关）实物外观（S2（4~22 W） / S10（4~65 W，220 V））",
-  "model": "models/components/cmp-capacitor-electrolytic.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-fluorescent-starter.glb",
   "relatedModules": [
     "mod-ac-fluorescent"
   ],

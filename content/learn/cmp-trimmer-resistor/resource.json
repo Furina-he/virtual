@@ -15,7 +15,7 @@
   ],
   "photo": "learn/cmp-trimmer-resistor/photo.webp",
   "photoCaption": "微调电阻（半可变电阻）实物外观（RM065（蓝白卧式） / 3362（密封式））",
-  "model": "models/components/cmp-potentiometer.glb",
+  "model": "models/components/cmp-trimmer-resistor.glb",
   "relatedModules": [
     "mod-app-smoke",
     "mod-analog-otl",

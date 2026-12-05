@@ -14,8 +14,7 @@
   ],
   "photo": "learn/cmp-cement-resistor/photo.webp",
   "photoCaption": "水泥电阻器典型实物外观与封装形态",
-  "model": "models/components/cmp-resistor.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-cement-resistor.glb",
   "relatedModules": [
     "mod-analog-otl",
     "mod-power-reg"

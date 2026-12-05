@@ -14,8 +14,7 @@
   ],
   "photo": "learn/cmp-reed-switch/photo.webp",
   "photoCaption": "干簧管（磁控开关）典型实物外观与封装形态",
-  "model": "models/components/cmp-diode.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-reed-switch.glb",
   "relatedModules": [
     "mod-motor-speed"
   ],

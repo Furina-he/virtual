@@ -3,31 +3,8 @@ export type Vector3Tuple = [number, number, number]
 
 export type AssetKind = 'bench' | 'module' | 'instrument' | 'component'
 export type BodyStyle = 'bench' | 'module' | 'meter' | 'supply' | 'handheld' | 'scope' | 'generator' | 'component'
-export type ComponentStyle =
-  | 'resistor'
-  | 'diode'
-  | 'ceramic-capacitor'
-  | 'electrolytic-capacitor'
-  | 'led'
-  | 'transistor-to92'
-  | 'potentiometer'
-  | 'toggle-switch'
-  | 'dip8'
-  | 'dip14'
-  | 'dip16'
-  | 'to220'
-  | 'inductor'
-  | 'transformer'
-  | 'relay'
-  | 'segment7'
-  | 'speaker'
-  | 'motor'
-  | 'crystal'
-  | 'screwdriver'
-  | 'soldering-iron'
-  | 'wire-stripper'
-  | 'test-pencil'
-  | 'banana-jack'
+export type ComponentComplexity = 'standard' | 'complex'
+export type ComponentStyle = string
 
 export type JackColor = 'red' | 'black' | 'yellow' | 'green' | 'blue' | 'metal'
 
@@ -116,6 +93,7 @@ export interface AssetDefinition {
   model: string
   sourceFile?: string
   triangleBudget?: number
+  complexity?: ComponentComplexity
   bodyStyle: BodyStyle
   componentStyle?: ComponentStyle
   dimensionsMm: Vector3Tuple

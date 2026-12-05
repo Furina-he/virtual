@@ -15,8 +15,7 @@
   ],
   "photo": "learn/cmp-active-buzzer/photo.webp",
   "photoCaption": "有源蜂鸣器典型实物外观与封装形态",
-  "model": "models/components/cmp-speaker.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-active-buzzer.glb",
   "relatedModules": [
     "mod-app-smoke"
   ],

@@ -17,8 +17,7 @@
   ],
   "photo": "learn/cmp-incandescent-lamp/photo.webp",
   "photoCaption": "白炽灯泡实物外观（12 V / 0.1~0.5 A（直流/声光） · 220 V / 15~40 W（交流））",
-  "model": "models/components/cmp-led.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-incandescent-lamp.glb",
   "relatedModules": [
     "mod-dc-components",
     "mod-phase-dimmer",

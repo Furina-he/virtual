@@ -14,7 +14,7 @@
   ],
   "photo": "learn/cmp-earphone/photo.webp",
   "photoCaption": "耳机（32 Ω 高阻电声听筒）典型实物外观与封装形态",
-  "model": "models/components/cmp-speaker.glb",
+  "model": "models/components/cmp-earphone.glb",
   "relatedModules": [
     "mod-app-hearing-aid"
   ],

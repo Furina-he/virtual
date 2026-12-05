@@ -14,8 +14,7 @@
   ],
   "photo": "learn/cmp-color-inductor/photo.webp",
   "photoCaption": "色环电感典型实物外观与封装形态",
-  "model": "models/components/cmp-inductor.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-color-inductor.glb",
   "relatedModules": [
     "mod-rlc-transient"
   ],

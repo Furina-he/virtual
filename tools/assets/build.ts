@@ -4,7 +4,7 @@ import { stripTypeScriptTypes } from 'node:module'
 import { tmpdir } from 'node:os'
 import { basename, dirname, extname, join, resolve } from 'node:path'
 import { _electron as electron } from '@playwright/test'
-import { embeddedPanelFont } from './font.ts'
+import { embeddedComponentFont, embeddedPanelFont } from './font.ts'
 import { writeAssetManifest } from './lint.ts'
 import { panelSvg } from './panels.ts'
 import { modelOutputPath, workspacePath, workspaceRoot } from './paths.ts'
@@ -63,6 +63,11 @@ const server = createServer(async (request, response) => {
       if (!asset) throw new Error('Unknown panel font request')
       response.setHeader('Content-Type', 'text/css')
       response.end(embeddedPanelFont(panelSvg(asset)))
+      return
+    }
+    if (request.method === 'GET' && url.pathname === '/component-font.css') {
+      response.setHeader('Content-Type', 'text/css')
+      response.end(embeddedComponentFont())
       return
     }
     if (request.method === 'POST' && url.pathname === '/output') {

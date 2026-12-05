@@ -14,8 +14,7 @@
   ],
   "photo": "learn/cmp-fluorescent-tube/photo.webp",
   "photoCaption": "日光灯管（荧光灯管）实物外观（T8 20 W / 40 W（四端双灯丝引脚））",
-  "model": "models/components/cmp-resistor.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-fluorescent-tube.glb",
   "relatedModules": [
     "mod-ac-fluorescent"
   ],

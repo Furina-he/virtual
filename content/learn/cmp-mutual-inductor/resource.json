@@ -15,8 +15,7 @@
   ],
   "photo": "learn/cmp-mutual-inductor/photo.webp",
   "photoCaption": "互感线圈典型实物外观与封装形态",
-  "model": "models/components/cmp-transformer.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-mutual-inductor.glb",
   "relatedModules": [
     "mod-transformer"
   ],

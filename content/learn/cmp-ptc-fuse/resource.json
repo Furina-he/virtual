@@ -14,8 +14,7 @@
   ],
   "photo": "learn/cmp-ptc-fuse/photo.webp",
   "photoCaption": "自恢复保险丝（PPTC）典型实物外观与封装形态",
-  "model": "models/components/cmp-capacitor-ceramic.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-ptc-fuse.glb",
   "relatedModules": [
     "mod-power-reg",
     "mod-app-charger"

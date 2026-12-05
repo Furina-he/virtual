@@ -16,7 +16,7 @@
   ],
   "photo": "learn/cmp-metal-film-resistor/photo.webp",
   "photoCaption": "金属膜电阻器典型实物外观与封装形态",
-  "model": "models/components/cmp-resistor.glb",
+  "model": "models/components/cmp-metal-film-resistor.glb",
   "relatedModules": [
     "mod-dc-circuit",
     "mod-dc-components",

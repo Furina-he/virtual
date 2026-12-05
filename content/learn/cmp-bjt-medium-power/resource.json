@@ -15,7 +15,7 @@
   ],
   "photo": "learn/cmp-bjt-medium-power/photo.webp",
   "photoCaption": "中功率三极管（BD139 / 8050）实物外观（TO-126（带安装孔散热背片））",
-  "model": "models/components/cmp-to220.glb",
+  "model": "models/components/cmp-bjt-medium-power.glb",
   "relatedModules": [
     "mod-analog-otl",
     "mod-app-charger"

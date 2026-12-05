@@ -14,8 +14,7 @@
   ],
   "photo": "learn/cmp-tantalum-cap/photo.webp",
   "photoCaption": "钽电解电容典型实物外观与封装形态",
-  "model": "models/components/cmp-capacitor-electrolytic.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-tantalum-cap.glb",
   "relatedModules": [
     "mod-power-reg",
     "mod-app-hearing-aid"

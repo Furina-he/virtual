@@ -17,7 +17,7 @@
   ],
   "photo": "learn/cmp-mosfet/photo.webp",
   "photoCaption": "MOS 场效应管（2N7000 / IRF540）典型实物外观与封装形态",
-  "model": "models/components/cmp-to220.glb",
+  "model": "models/components/cmp-mosfet.glb",
   "relatedModules": [
     "mod-analog-base",
     "mod-app-charger"

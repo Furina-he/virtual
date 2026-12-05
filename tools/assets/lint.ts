@@ -78,7 +78,11 @@ export function validateAsset(asset: AssetDefinition, info: GlbInspection): stri
   if (new Set(names).size !== names.length) issues.push('Duplicate interaction anchors')
   if (!sameIds(names, expectedAnchors(asset))) issues.push('GLB interaction anchors differ from the layout catalog')
   const hardLimit =
-    asset.kind === 'component' ? (asset.model.startsWith('content/models/tools/') ? 5000 : 1500) : 50_000
+    asset.kind === 'component'
+      ? asset.model.startsWith('content/models/tools/') || asset.complexity === 'complex'
+        ? 5000
+        : 1500
+      : 50_000
   if (asset.triangleBudget !== undefined && asset.triangleBudget > hardLimit)
     issues.push('Declared triangle budget exceeds the hard PRD limit')
   if (info.triangles > Math.min(asset.triangleBudget ?? hardLimit, hardLimit)) {

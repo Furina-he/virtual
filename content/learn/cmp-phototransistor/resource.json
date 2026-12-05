@@ -15,8 +15,7 @@
   ],
   "photo": "learn/cmp-phototransistor/photo.webp",
   "photoCaption": "光敏三极管典型实物外观与封装形态",
-  "model": "models/components/cmp-led.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-phototransistor.glb",
   "relatedModules": [
     "mod-motor-speed"
   ],

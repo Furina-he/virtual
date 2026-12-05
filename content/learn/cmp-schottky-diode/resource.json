@@ -15,8 +15,7 @@
   ],
   "photo": "learn/cmp-schottky-diode/photo.webp",
   "photoCaption": "肖特基二极管（SBD）典型实物外观与封装形态",
-  "model": "models/components/cmp-diode.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-schottky-diode.glb",
   "relatedModules": [
     "mod-power-reg",
     "mod-app-charger"

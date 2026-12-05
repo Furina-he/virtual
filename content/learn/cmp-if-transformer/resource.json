@@ -15,8 +15,7 @@
   ],
   "photo": "learn/cmp-if-transformer/photo.webp",
   "photoCaption": "中周（中频变压器）实物外观（金属屏蔽罩 + 彩色磁帽（黄/白/黑/红））",
-  "model": "models/components/cmp-inductor.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-if-transformer.glb",
   "relatedModules": [
     "mod-rlc-transient"
   ],

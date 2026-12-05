@@ -15,8 +15,7 @@
   ],
   "photo": "learn/cmp-optocoupler/photo.webp",
   "photoCaption": "光电耦合器（PC817）典型实物外观与封装形态",
-  "model": "models/components/cmp-dip8.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-optocoupler.glb",
   "relatedModules": [
     "mod-power-reg",
     "mod-motor-speed"

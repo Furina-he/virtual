@@ -14,8 +14,7 @@
   ],
   "photo": "learn/cmp-pt100-rtd/photo.webp",
   "photoCaption": "铂热电阻（Pt100）典型实物外观与封装形态",
-  "model": "models/components/cmp-resistor.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-pt100-rtd.glb",
   "relatedModules": [
     "mod-dc-components"
   ],

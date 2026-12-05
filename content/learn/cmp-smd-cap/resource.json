@@ -14,8 +14,7 @@
   ],
   "photo": "learn/cmp-smd-cap/photo.webp",
   "photoCaption": "贴片电容（SMD MLCC）实物外观（0402 / 0603 / 0805 / 1206）",
-  "model": "models/components/cmp-capacitor-ceramic.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-smd-cap.glb",
   "relatedModules": [
     "mod-dig-gates",
     "mod-dig-msi"

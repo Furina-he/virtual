@@ -1880,9 +1880,9 @@
       "kind": "component",
       "bodyStyle": "component",
       "dimensionsMm": [
-        24,
-        4,
-        3
+        25,
+        3.76,
+        3.76
       ],
       "model": "content/models/components/cmp-resistor.glb",
       "componentStyle": "resistor",
@@ -1903,9 +1903,9 @@
       "kind": "component",
       "bodyStyle": "component",
       "dimensionsMm": [
-        24,
-        4.5,
-        3.5
+        25,
+        3.12,
+        3.12
       ],
       "model": "content/models/components/cmp-diode.glb",
       "componentStyle": "diode",
@@ -1926,9 +1926,9 @@
       "kind": "component",
       "bodyStyle": "component",
       "dimensionsMm": [
-        7,
-        13,
-        3
+        7.2,
+        15.8,
+        3.2
       ],
       "model": "content/models/components/cmp-capacitor-ceramic.glb",
       "componentStyle": "ceramic-capacitor",
@@ -1949,9 +1949,9 @@
       "kind": "component",
       "bodyStyle": "component",
       "dimensionsMm": [
-        8,
-        17,
-        8
+        9.2,
+        19.22,
+        9.45
       ],
       "model": "content/models/components/cmp-capacitor-electrolytic.glb",
       "componentStyle": "electrolytic-capacitor",
@@ -1972,9 +1972,9 @@
       "kind": "component",
       "bodyStyle": "component",
       "dimensionsMm": [
-        5.8,
-        15,
-        5.8
+        5.81,
+        17.3,
+        5.9
       ],
       "model": "content/models/components/cmp-led.glb",
       "componentStyle": "led",
@@ -1995,9 +1995,9 @@
       "kind": "component",
       "bodyStyle": "component",
       "dimensionsMm": [
-        5,
-        12,
-        4
+        4.8,
+        13,
+        3.68
       ],
       "model": "content/models/components/cmp-transistor-to92.glb",
       "componentStyle": "transistor-to92",
@@ -2018,9 +2018,9 @@
       "kind": "component",
       "bodyStyle": "component",
       "dimensionsMm": [
-        17,
-        29,
-        17
+        17.2,
+        28.25,
+        18.95
       ],
       "model": "content/models/components/cmp-potentiometer.glb",
       "componentStyle": "potentiometer",
@@ -2041,9 +2041,9 @@
       "kind": "component",
       "bodyStyle": "component",
       "dimensionsMm": [
-        13,
-        26,
-        9
+        16.5,
+        34.7,
+        12.5
       ],
       "model": "content/models/components/cmp-switch.glb",
       "componentStyle": "toggle-switch",
@@ -2064,9 +2064,9 @@
       "kind": "component",
       "bodyStyle": "component",
       "dimensionsMm": [
-        11,
-        6,
-        10
+        11.71,
+        6.42,
+        9.15
       ],
       "model": "content/models/components/cmp-dip8.glb",
       "componentStyle": "dip8",
@@ -2087,7 +2087,7 @@
       "kind": "component",
       "bodyStyle": "component",
       "dimensionsMm": [
-        11,
+        10.83,
         11,
         24
       ],
@@ -13571,15 +13571,16 @@
       "bodyStyle": "component",
       "componentStyle": "dip14",
       "dimensionsMm": [
-        19.2,
-        7.6,
-        8.6
+        19.33,
+        6.42,
+        9.15
       ],
       "estimatedDimensions": true,
       "dimensionNote": "Standard 14-pin dual-inline IC package (2.54 mm pitch, 7.62 mm row spacing).",
       "jacks": [],
       "controls": [],
-      "screens": []
+      "screens": [],
+      "triangleBudget": 1500
     },
     {
       "id": "cmp-dip16",
@@ -13589,15 +13590,16 @@
       "bodyStyle": "component",
       "componentStyle": "dip16",
       "dimensionsMm": [
-        21.6,
-        7.6,
-        8.6
+        21.87,
+        6.42,
+        9.15
       ],
       "estimatedDimensions": true,
       "dimensionNote": "Standard 16-pin dual-inline IC package (2.54 mm pitch, 7.62 mm row spacing).",
       "jacks": [],
       "controls": [],
-      "screens": []
+      "screens": [],
+      "triangleBudget": 1500
     },
     {
       "id": "cmp-to220",
@@ -13608,14 +13610,15 @@
       "componentStyle": "to220",
       "dimensionsMm": [
         10.2,
-        28.5,
-        4.6
+        27.4,
+        4.65
       ],
       "estimatedDimensions": true,
       "dimensionNote": "Standard TO-220 3-lead power package with metal mounting tab.",
       "jacks": [],
       "controls": [],
-      "screens": []
+      "screens": [],
+      "triangleBudget": 1500
     },
     {
       "id": "cmp-inductor",
@@ -13625,15 +13628,17 @@
       "bodyStyle": "component",
       "componentStyle": "inductor",
       "dimensionsMm": [
-        12,
-        14,
-        12
+        11.3,
+        14.18,
+        11.3
       ],
       "estimatedDimensions": true,
       "dimensionNote": "Radial drum ferrite inductor with enameled copper winding.",
       "jacks": [],
       "controls": [],
-      "screens": []
+      "screens": [],
+      "complexity": "complex",
+      "triangleBudget": 5000
     },
     {
       "id": "cmp-transformer",
@@ -13643,15 +13648,16 @@
       "bodyStyle": "component",
       "componentStyle": "transformer",
       "dimensionsMm": [
-        46,
-        36,
-        30
+        52,
+        37.3,
+        26.5
       ],
       "estimatedDimensions": true,
       "dimensionNote": "Small E-I laminated iron-core PCB power/audio transformer.",
       "jacks": [],
       "controls": [],
-      "screens": []
+      "screens": [],
+      "triangleBudget": 1500
     },
     {
       "id": "cmp-relay",
@@ -13661,15 +13667,17 @@
       "bodyStyle": "component",
       "componentStyle": "relay",
       "dimensionsMm": [
-        19,
-        19.5,
-        15.5
+        19.6,
+        21.8,
+        15.8
       ],
       "estimatedDimensions": true,
       "dimensionNote": "Standard 5-pin miniature PCB electromagnetic relay housing.",
       "jacks": [],
       "controls": [],
-      "screens": []
+      "screens": [],
+      "triangleBudget": 5000,
+      "complexity": "complex"
     },
     {
       "id": "cmp-segment7",
@@ -13679,15 +13687,16 @@
       "bodyStyle": "component",
       "componentStyle": "segment7",
       "dimensionsMm": [
-        12.6,
-        23,
-        8.5
+        12.8,
+        23.2,
+        8.18
       ],
       "estimatedDimensions": true,
       "dimensionNote": "Single-digit 0.56-inch 7-segment LED display package.",
       "jacks": [],
       "controls": [],
-      "screens": []
+      "screens": [],
+      "triangleBudget": 1500
     },
     {
       "id": "cmp-speaker",
@@ -13697,15 +13706,17 @@
       "bodyStyle": "component",
       "componentStyle": "speaker",
       "dimensionsMm": [
-        38,
-        20,
-        38
+        40,
+        20.4,
+        39.59
       ],
       "estimatedDimensions": true,
       "dimensionNote": "Miniature electromagnetic speaker and acoustic transducer master model.",
       "jacks": [],
       "controls": [],
-      "screens": []
+      "screens": [],
+      "complexity": "complex",
+      "triangleBudget": 5000
     },
     {
       "id": "cmp-motor",
@@ -13715,15 +13726,16 @@
       "bodyStyle": "component",
       "componentStyle": "motor",
       "dimensionsMm": [
-        36,
-        36,
-        66
+        20,
+        14.2,
+        41.05
       ],
       "estimatedDimensions": true,
       "dimensionNote": "Small cylindrical DC/servo motor body with front shaft and rear terminals.",
       "jacks": [],
       "controls": [],
-      "screens": []
+      "screens": [],
+      "triangleBudget": 1500
     },
     {
       "id": "cmp-crystal",
@@ -13733,15 +13745,16 @@
       "bodyStyle": "component",
       "componentStyle": "crystal",
       "dimensionsMm": [
-        11.8,
-        16.5,
+        11.4,
+        12.48,
         5
       ],
       "estimatedDimensions": true,
       "dimensionNote": "HC-49S metallic quartz crystal resonator master model.",
       "jacks": [],
       "controls": [],
-      "screens": []
+      "screens": [],
+      "triangleBudget": 1500
     },
     {
       "id": "tool-screwdriver",
@@ -13753,13 +13766,14 @@
       "dimensionsMm": [
         29,
         29,
-        190
+        190.5
       ],
       "estimatedDimensions": true,
       "dimensionNote": "Insulated electrician screwdriver procedural 3D model.",
       "jacks": [],
       "controls": [],
-      "screens": []
+      "screens": [],
+      "triangleBudget": 1500
     },
     {
       "id": "tool-soldering-iron",
@@ -13771,13 +13785,14 @@
       "dimensionsMm": [
         22,
         22,
-        212
+        212.5
       ],
       "estimatedDimensions": true,
       "dimensionNote": "Pencil electric soldering iron procedural 3D model.",
       "jacks": [],
       "controls": [],
-      "screens": []
+      "screens": [],
+      "triangleBudget": 1500
     },
     {
       "id": "tool-wire-stripper",
@@ -13787,15 +13802,16 @@
       "bodyStyle": "component",
       "componentStyle": "wire-stripper",
       "dimensionsMm": [
-        54,
+        56.89,
         14,
-        165
+        155.08
       ],
       "estimatedDimensions": true,
       "dimensionNote": "Insulated electrician wire stripper procedural 3D model.",
       "jacks": [],
       "controls": [],
-      "screens": []
+      "screens": [],
+      "triangleBudget": 1500
     },
     {
       "id": "tool-test-pencil",
@@ -13805,12 +13821,1446 @@
       "bodyStyle": "component",
       "componentStyle": "test-pencil",
       "dimensionsMm": [
-        16,
-        18,
-        154
+        15.6,
+        17.3,
+        153
       ],
       "estimatedDimensions": true,
       "dimensionNote": "Low-voltage neon electrician test pencil procedural 3D model.",
+      "jacks": [],
+      "controls": [],
+      "screens": [],
+      "triangleBudget": 1500
+    },
+    {
+      "id": "cmp-active-buzzer",
+      "name": "有源蜂鸣器",
+      "kind": "component",
+      "model": "content/models/components/cmp-active-buzzer.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-active-buzzer",
+      "dimensionsMm": [
+        16,
+        15.8,
+        13
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-active-buzzer (有源蜂鸣器)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-air-core-coil",
+      "name": "空心线圈",
+      "kind": "component",
+      "model": "content/models/components/cmp-air-core-coil.glb",
+      "complexity": "complex",
+      "triangleBudget": 5000,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-air-core-coil",
+      "dimensionsMm": [
+        11.32,
+        14.88,
+        7.31
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-air-core-coil (空心线圈)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-audio-transformer",
+      "name": "音频变压器",
+      "kind": "component",
+      "model": "content/models/components/cmp-audio-transformer.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-audio-transformer",
+      "dimensionsMm": [
+        22,
+        23.62,
+        18.12
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-audio-transformer (音频变压器)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-battery-holder",
+      "name": "电池及电池座（3.7 V 锂电 / 1.5 V 干电池）",
+      "kind": "component",
+      "model": "content/models/components/cmp-battery-holder.glb",
+      "complexity": "complex",
+      "triangleBudget": 5000,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-battery-holder",
+      "dimensionsMm": [
+        31.5,
+        15,
+        70.64
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-battery-holder (电池及电池座（3.7 V 锂电 / 1.5 V 干电池）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-bjt-high-power",
+      "name": "大功率三极管（TIP41C / TIP42C）",
+      "kind": "component",
+      "model": "content/models/components/cmp-bjt-high-power.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-bjt-high-power",
+      "dimensionsMm": [
+        10.2,
+        27.4,
+        4.73
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-bjt-high-power (大功率三极管（TIP41C / TIP42C）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-bjt-medium-power",
+      "name": "中功率三极管（BD139 / 8050）",
+      "kind": "component",
+      "model": "content/models/components/cmp-bjt-medium-power.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-bjt-medium-power",
+      "dimensionsMm": [
+        8,
+        23,
+        2.92
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-bjt-medium-power (中功率三极管（BD139 / 8050）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-bjt-pnp",
+      "name": "PNP 小功率三极管（S9012）",
+      "kind": "component",
+      "model": "content/models/components/cmp-bjt-pnp.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-bjt-pnp",
+      "dimensionsMm": [
+        5.67,
+        13.84,
+        3.68
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-bjt-pnp (PNP 小功率三极管（S9012）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-bridge-rectifier",
+      "name": "整流桥堆",
+      "kind": "component",
+      "model": "content/models/components/cmp-bridge-rectifier.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-bridge-rectifier",
+      "dimensionsMm": [
+        19,
+        15.32,
+        19
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-bridge-rectifier (整流桥堆)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-cbb-cap",
+      "name": "CBB 电容（聚丙烯薄膜电容）",
+      "kind": "component",
+      "model": "content/models/components/cmp-cbb-cap.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-cbb-cap",
+      "dimensionsMm": [
+        18,
+        19.62,
+        7.5
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-cbb-cap (CBB 电容（聚丙烯薄膜电容）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-cement-resistor",
+      "name": "水泥电阻器",
+      "kind": "component",
+      "model": "content/models/components/cmp-cement-resistor.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-cement-resistor",
+      "dimensionsMm": [
+        72,
+        10.2,
+        10.32
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-cement-resistor (水泥电阻器)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-ceramic-resonator",
+      "name": "陶瓷谐振器",
+      "kind": "component",
+      "model": "content/models/components/cmp-ceramic-resonator.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-ceramic-resonator",
+      "dimensionsMm": [
+        9.2,
+        13,
+        3.88
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-ceramic-resonator (陶瓷谐振器)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-color-inductor",
+      "name": "色环电感",
+      "kind": "component",
+      "model": "content/models/components/cmp-color-inductor.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-color-inductor",
+      "dimensionsMm": [
+        24,
+        3.7,
+        3.7
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-color-inductor (色环电感)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-cu50-rtd",
+      "name": "铜热电阻（Cu50）",
+      "kind": "component",
+      "model": "content/models/components/cmp-cu50-rtd.glb",
+      "complexity": "complex",
+      "triangleBudget": 5000,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-cu50-rtd",
+      "dimensionsMm": [
+        32.76,
+        78.2,
+        24.4
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-cu50-rtd (铜热电阻（Cu50）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-darlington",
+      "name": "达林顿管（复合三极管）",
+      "kind": "component",
+      "model": "content/models/components/cmp-darlington.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-darlington",
+      "dimensionsMm": [
+        15.6,
+        35,
+        5.18
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-darlington (达林顿管（复合三极管）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-diac",
+      "name": "双向触发二极管（DIAC / DB3）",
+      "kind": "component",
+      "model": "content/models/components/cmp-diac.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-diac",
+      "dimensionsMm": [
+        26,
+        2.3,
+        2.37
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-diac (双向触发二极管（DIAC / DB3）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-dip-switch",
+      "name": "拨码开关（DIP Switch）",
+      "kind": "component",
+      "model": "content/models/components/cmp-dip-switch.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-dip-switch",
+      "dimensionsMm": [
+        22.52,
+        10.2,
+        9.8
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-dip-switch (拨码开关（DIP Switch）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-earphone",
+      "name": "耳机（32 Ω 高阻电声听筒）",
+      "kind": "component",
+      "model": "content/models/components/cmp-earphone.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-earphone",
+      "dimensionsMm": [
+        39.13,
+        27.57,
+        10.37
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-earphone (耳机（32 Ω 高阻电声听筒）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-electret-mic",
+      "name": "驻极体话筒（咪头）",
+      "kind": "component",
+      "model": "content/models/components/cmp-electret-mic.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-electret-mic",
+      "dimensionsMm": [
+        10.2,
+        10.8,
+        10.1
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-electret-mic (驻极体话筒（咪头）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-fast-recovery-diode",
+      "name": "快恢复二极管（FRD）",
+      "kind": "component",
+      "model": "content/models/components/cmp-fast-recovery-diode.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-fast-recovery-diode",
+      "dimensionsMm": [
+        10.2,
+        27.5,
+        4.73
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-fast-recovery-diode (快恢复二极管（FRD）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-fluorescent-ballast",
+      "name": "日光灯镇流器",
+      "kind": "component",
+      "model": "content/models/components/cmp-fluorescent-ballast.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-fluorescent-ballast",
+      "dimensionsMm": [
+        151.72,
+        17.62,
+        24
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-fluorescent-ballast (日光灯镇流器)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-fluorescent-starter",
+      "name": "启辉器（辉光启动开关）",
+      "kind": "component",
+      "model": "content/models/components/cmp-fluorescent-starter.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-fluorescent-starter",
+      "dimensionsMm": [
+        21,
+        46,
+        21.1
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-fluorescent-starter (启辉器（辉光启动开关）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-fluorescent-tube",
+      "name": "日光灯管（荧光灯管）",
+      "kind": "component",
+      "model": "content/models/components/cmp-fluorescent-tube.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-fluorescent-tube",
+      "dimensionsMm": [
+        160.2,
+        13.4,
+        13.4
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-fluorescent-tube (日光灯管（荧光灯管）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-fuse",
+      "name": "熔断器（玻璃管保险丝）",
+      "kind": "component",
+      "model": "content/models/components/cmp-fuse.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-fuse",
+      "dimensionsMm": [
+        20,
+        5.36,
+        5.36
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-fuse (熔断器（玻璃管保险丝）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-fusible-resistor",
+      "name": "熔断电阻器（保险电阻）",
+      "kind": "component",
+      "model": "content/models/components/cmp-fusible-resistor.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-fusible-resistor",
+      "dimensionsMm": [
+        27,
+        4.5,
+        4.5
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-fusible-resistor (熔断电阻器（保险电阻）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-gas-sensor",
+      "name": "气敏传感器（MQ-2）",
+      "kind": "component",
+      "model": "content/models/components/cmp-gas-sensor.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-gas-sensor",
+      "dimensionsMm": [
+        18.8,
+        22.38,
+        18.9
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-gas-sensor (气敏传感器（MQ-2）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-hall-sensor",
+      "name": "霍尔元件（磁敏传感器）",
+      "kind": "component",
+      "model": "content/models/components/cmp-hall-sensor.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-hall-sensor",
+      "dimensionsMm": [
+        22,
+        6,
+        17.5
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-hall-sensor (霍尔元件（磁敏传感器）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-humidity-sensor",
+      "name": "湿敏传感器（HR202 / DHT11）",
+      "kind": "component",
+      "model": "content/models/components/cmp-humidity-sensor.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-humidity-sensor",
+      "dimensionsMm": [
+        14.4,
+        30.3,
+        7.7
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-humidity-sensor (湿敏传感器（HR202 / DHT11）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-if-transformer",
+      "name": "中周（中频变压器）",
+      "kind": "component",
+      "model": "content/models/components/cmp-if-transformer.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-if-transformer",
+      "dimensionsMm": [
+        10.6,
+        17.05,
+        10.6
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-if-transformer (中周（中频变压器）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-incandescent-lamp",
+      "name": "白炽灯泡",
+      "kind": "component",
+      "model": "content/models/components/cmp-incandescent-lamp.glb",
+      "complexity": "complex",
+      "triangleBudget": 5000,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-incandescent-lamp",
+      "dimensionsMm": [
+        59.39,
+        106,
+        60
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-incandescent-lamp (白炽灯泡)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-ir-led",
+      "name": "红外发射管（IR LED）",
+      "kind": "component",
+      "model": "content/models/components/cmp-ir-led.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-ir-led",
+      "dimensionsMm": [
+        5.81,
+        17.3,
+        5.9
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-ir-led (红外发射管（IR LED）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-jfet",
+      "name": "结型场效应管（JFET / 3DJ6）",
+      "kind": "component",
+      "model": "content/models/components/cmp-jfet.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-jfet",
+      "dimensionsMm": [
+        6.17,
+        15.16,
+        5.5
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-jfet (结型场效应管（JFET / 3DJ6）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-latching-switch",
+      "name": "自锁按钮开关",
+      "kind": "component",
+      "model": "content/models/components/cmp-latching-switch.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-latching-switch",
+      "dimensionsMm": [
+        11,
+        16.7,
+        32.5
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-latching-switch (自锁按钮开关)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-lcd-display",
+      "name": "液晶显示屏（LCD1602）",
+      "kind": "component",
+      "model": "content/models/components/cmp-lcd-display.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-lcd-display",
+      "dimensionsMm": [
+        80,
+        36,
+        9.3
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-lcd-display (液晶显示屏（LCD1602）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-ldr",
+      "name": "光敏电阻（LDR）",
+      "kind": "component",
+      "model": "content/models/components/cmp-ldr.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-ldr",
+      "dimensionsMm": [
+        9.11,
+        10.25,
+        9.2
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-ldr (光敏电阻（LDR）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-led-matrix",
+      "name": "LED 点阵模块（8×8）",
+      "kind": "component",
+      "model": "content/models/components/cmp-led-matrix.glb",
+      "complexity": "complex",
+      "triangleBudget": 5000,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-led-matrix",
+      "dimensionsMm": [
+        32,
+        13.98,
+        32.08
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-led-matrix (LED 点阵模块（8×8）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-metal-film-resistor",
+      "name": "金属膜电阻器",
+      "kind": "component",
+      "model": "content/models/components/cmp-metal-film-resistor.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-metal-film-resistor",
+      "dimensionsMm": [
+        25,
+        3.76,
+        3.76
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-metal-film-resistor (金属膜电阻器)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-mica-cap",
+      "name": "云母电容",
+      "kind": "component",
+      "model": "content/models/components/cmp-mica-cap.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-mica-cap",
+      "dimensionsMm": [
+        12.5,
+        17.4,
+        4.68
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-mica-cap (云母电容)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-mlcc-cap",
+      "name": "独石电容（多层片式瓷介电容）",
+      "kind": "component",
+      "model": "content/models/components/cmp-mlcc-cap.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-mlcc-cap",
+      "dimensionsMm": [
+        4.6,
+        13.64,
+        2.57
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-mlcc-cap (独石电容（多层片式瓷介电容）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-mosfet",
+      "name": "MOS 场效应管（2N7000 / IRF540）",
+      "kind": "component",
+      "model": "content/models/components/cmp-mosfet.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-mosfet",
+      "dimensionsMm": [
+        10.2,
+        27.4,
+        4.68
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-mosfet (MOS 场效应管（2N7000 / IRF540）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-multiturn-potentiometer",
+      "name": "多圈精密电位器",
+      "kind": "component",
+      "model": "content/models/components/cmp-multiturn-potentiometer.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-multiturn-potentiometer",
+      "dimensionsMm": [
+        9.5,
+        16.33,
+        4.88
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-multiturn-potentiometer (多圈精密电位器)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-mutual-inductor",
+      "name": "互感线圈",
+      "kind": "component",
+      "model": "content/models/components/cmp-mutual-inductor.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-mutual-inductor",
+      "dimensionsMm": [
+        15.6,
+        23.7,
+        16
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-mutual-inductor (互感线圈)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-ntc-thermistor",
+      "name": "NTC 热敏电阻",
+      "kind": "component",
+      "model": "content/models/components/cmp-ntc-thermistor.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-ntc-thermistor",
+      "dimensionsMm": [
+        3.74,
+        29.47,
+        3.65
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-ntc-thermistor (NTC 热敏电阻)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-optical-interrupter",
+      "name": "槽型光电开关（光遮断器）",
+      "kind": "component",
+      "model": "content/models/components/cmp-optical-interrupter.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-optical-interrupter",
+      "dimensionsMm": [
+        12.6,
+        14.4,
+        6.2
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-optical-interrupter (槽型光电开关（光遮断器）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-optocoupler",
+      "name": "光电耦合器（PC817）",
+      "kind": "component",
+      "model": "content/models/components/cmp-optocoupler.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-optocoupler",
+      "dimensionsMm": [
+        5.4,
+        6.59,
+        8.55
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-optocoupler (光电耦合器（PC817）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-passive-buzzer",
+      "name": "无源蜂鸣器",
+      "kind": "component",
+      "model": "content/models/components/cmp-passive-buzzer.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-passive-buzzer",
+      "dimensionsMm": [
+        26.8,
+        1.06,
+        27
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-passive-buzzer (无源蜂鸣器)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-photodiode",
+      "name": "光电二极管",
+      "kind": "component",
+      "model": "content/models/components/cmp-photodiode.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-photodiode",
+      "dimensionsMm": [
+        6.1,
+        13.42,
+        5.5
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-photodiode (光电二极管)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-phototransistor",
+      "name": "光敏三极管",
+      "kind": "component",
+      "model": "content/models/components/cmp-phototransistor.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-phototransistor",
+      "dimensionsMm": [
+        6.25,
+        16.06,
+        5.5
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-phototransistor (光敏三极管)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-polyester-cap",
+      "name": "涤纶电容（聚酯薄膜电容）",
+      "kind": "component",
+      "model": "content/models/components/cmp-polyester-cap.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-polyester-cap",
+      "dimensionsMm": [
+        44,
+        9.2,
+        9.32
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-polyester-cap (涤纶电容（聚酯薄膜电容）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-pt100-rtd",
+      "name": "铂热电阻（Pt100）",
+      "kind": "component",
+      "model": "content/models/components/cmp-pt100-rtd.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-pt100-rtd",
+      "dimensionsMm": [
+        49,
+        4.68,
+        28.08
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-pt100-rtd (铂热电阻（Pt100）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-ptc-fuse",
+      "name": "自恢复保险丝（PPTC）",
+      "kind": "component",
+      "model": "content/models/components/cmp-ptc-fuse.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-ptc-fuse",
+      "dimensionsMm": [
+        11.2,
+        19.93,
+        2.88
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-ptc-fuse (自恢复保险丝（PPTC）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-ptc-thermistor",
+      "name": "PTC 热敏电阻",
+      "kind": "component",
+      "model": "content/models/components/cmp-ptc-thermistor.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-ptc-thermistor",
+      "dimensionsMm": [
+        16,
+        19.45,
+        12
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-ptc-thermistor (PTC 热敏电阻)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-reed-switch",
+      "name": "干簧管（磁控开关）",
+      "kind": "component",
+      "model": "content/models/components/cmp-reed-switch.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-reed-switch",
+      "dimensionsMm": [
+        31,
+        2.8,
+        2.8
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-reed-switch (干簧管（磁控开关）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-resistor-network",
+      "name": "排阻（电阻网络）",
+      "kind": "component",
+      "model": "content/models/components/cmp-resistor-network.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-resistor-network",
+      "dimensionsMm": [
+        23.46,
+        8.8,
+        2.26
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-resistor-network (排阻（电阻网络）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-rotary-switch",
+      "name": "波段开关（多档旋转选择开关）",
+      "kind": "component",
+      "model": "content/models/components/cmp-rotary-switch.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-rotary-switch",
+      "dimensionsMm": [
+        30.4,
+        35.5,
+        30.4
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-rotary-switch (波段开关（多档旋转选择开关）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-safety-cap",
+      "name": "安规电容（X / Y 电容）",
+      "kind": "component",
+      "model": "content/models/components/cmp-safety-cap.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-safety-cap",
+      "dimensionsMm": [
+        24,
+        22.05,
+        10.61
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-safety-cap (安规电容（X / Y 电容）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-schottky-diode",
+      "name": "肖特基二极管（SBD）",
+      "kind": "component",
+      "model": "content/models/components/cmp-schottky-diode.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-schottky-diode",
+      "dimensionsMm": [
+        30,
+        4.65,
+        4.74
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-schottky-diode (肖特基二极管（SBD）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-scr",
+      "name": "单向晶闸管（SCR / 可控硅）",
+      "kind": "component",
+      "model": "content/models/components/cmp-scr.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-scr",
+      "dimensionsMm": [
+        28.21,
+        55.7,
+        23
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-scr (单向晶闸管（SCR / 可控硅）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-segment7-ca",
+      "name": "共阳极七段数码管",
+      "kind": "component",
+      "model": "content/models/components/cmp-segment7-ca.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-segment7-ca",
+      "dimensionsMm": [
+        12.8,
+        23.2,
+        8.18
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-segment7-ca (共阳极七段数码管)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-servo-motor",
+      "name": "伺服电机（配 60 槽光电测速盘）",
+      "kind": "component",
+      "model": "content/models/components/cmp-servo-motor.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-servo-motor",
+      "dimensionsMm": [
+        52.75,
+        28.75,
+        12.32
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-servo-motor (伺服电机（配 60 槽光电测速盘）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-smd-cap",
+      "name": "贴片电容（SMD MLCC）",
+      "kind": "component",
+      "model": "content/models/components/cmp-smd-cap.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-smd-cap",
+      "dimensionsMm": [
+        3.29,
+        1.32,
+        1.66
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-smd-cap (贴片电容（SMD MLCC）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-smd-inductor",
+      "name": "贴片电感（SMD）",
+      "kind": "component",
+      "model": "content/models/components/cmp-smd-inductor.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-smd-inductor",
+      "dimensionsMm": [
+        4.55,
+        3.04,
+        2.95
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-smd-inductor (贴片电感（SMD）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-smd-resistor",
+      "name": "贴片电阻（SMD）",
+      "kind": "component",
+      "model": "content/models/components/cmp-smd-resistor.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-smd-resistor",
+      "dimensionsMm": [
+        3.27,
+        0.78,
+        1.66
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-smd-resistor (贴片电阻（SMD）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-solid-state-relay",
+      "name": "固态继电器（SSR）",
+      "kind": "component",
+      "model": "content/models/components/cmp-solid-state-relay.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-solid-state-relay",
+      "dimensionsMm": [
+        45.5,
+        26,
+        58
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-solid-state-relay (固态继电器（SSR）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-switching-diode",
+      "name": "开关二极管（1N4148）",
+      "kind": "component",
+      "model": "content/models/components/cmp-switching-diode.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-switching-diode",
+      "dimensionsMm": [
+        25,
+        2.18,
+        2.18
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-switching-diode (开关二极管（1N4148）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-tact-switch",
+      "name": "轻触按键开关",
+      "kind": "component",
+      "model": "content/models/components/cmp-tact-switch.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-tact-switch",
+      "dimensionsMm": [
+        7.15,
+        7.3,
+        6.1
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-tact-switch (轻触按键开关)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-tantalum-cap",
+      "name": "钽电解电容",
+      "kind": "component",
+      "model": "content/models/components/cmp-tantalum-cap.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-tantalum-cap",
+      "dimensionsMm": [
+        5.89,
+        14.3,
+        4.62
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-tantalum-cap (钽电解电容)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-thermocouple",
+      "name": "热电偶（K 型）",
+      "kind": "component",
+      "model": "content/models/components/cmp-thermocouple.glb",
+      "complexity": "complex",
+      "triangleBudget": 5000,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-thermocouple",
+      "dimensionsMm": [
+        67,
+        7.6,
+        33.61
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-thermocouple (热电偶（K 型）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-toroid-inductor",
+      "name": "磁环电感（环形电感）",
+      "kind": "component",
+      "model": "content/models/components/cmp-toroid-inductor.glb",
+      "complexity": "complex",
+      "triangleBudget": 5000,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-toroid-inductor",
+      "dimensionsMm": [
+        26.28,
+        27.49,
+        8.73
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-toroid-inductor (磁环电感（环形电感）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-triac",
+      "name": "双向晶闸管（TRIAC / BT136）",
+      "kind": "component",
+      "model": "content/models/components/cmp-triac.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-triac",
+      "dimensionsMm": [
+        10.2,
+        27.4,
+        4.73
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-triac (双向晶闸管（TRIAC / BT136）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-trimmer-resistor",
+      "name": "微调电阻（半可变电阻）",
+      "kind": "component",
+      "model": "content/models/components/cmp-trimmer-resistor.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-trimmer-resistor",
+      "dimensionsMm": [
+        7,
+        10.32,
+        7
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-trimmer-resistor (微调电阻（半可变电阻）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-varactor-diode",
+      "name": "变容二极管",
+      "kind": "component",
+      "model": "content/models/components/cmp-varactor-diode.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-varactor-diode",
+      "dimensionsMm": [
+        4.7,
+        12.5,
+        3.31
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-varactor-diode (变容二极管)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-variable-cap",
+      "name": "可变电容与微调电容",
+      "kind": "component",
+      "model": "content/models/components/cmp-variable-cap.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-variable-cap",
+      "dimensionsMm": [
+        33.3,
+        26,
+        40
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-variable-cap (可变电容与微调电容)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-varistor",
+      "name": "压敏电阻（MOV）",
+      "kind": "component",
+      "model": "content/models/components/cmp-varistor.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-varistor",
+      "dimensionsMm": [
+        13.86,
+        22.5,
+        3.68
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-varistor (压敏电阻（MOV）)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-wirewound-resistor",
+      "name": "线绕电阻器",
+      "kind": "component",
+      "model": "content/models/components/cmp-wirewound-resistor.glb",
+      "complexity": "complex",
+      "triangleBudget": 5000,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-wirewound-resistor",
+      "dimensionsMm": [
+        56.4,
+        19.9,
+        15.6
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-wirewound-resistor (线绕电阻器)",
+      "jacks": [],
+      "controls": [],
+      "screens": []
+    },
+    {
+      "id": "cmp-zener-diode",
+      "name": "稳压二极管（齐纳二极管）",
+      "kind": "component",
+      "model": "content/models/components/cmp-zener-diode.glb",
+      "triangleBudget": 1500,
+      "bodyStyle": "component",
+      "componentStyle": "cmp-zener-diode",
+      "dimensionsMm": [
+        15.14,
+        9.27,
+        3.12
+      ],
+      "estimatedDimensions": true,
+      "dimensionNote": "Photo-matched physical assembly for cmp-zener-diode (稳压二极管（齐纳二极管）)",
       "jacks": [],
       "controls": [],
       "screens": []

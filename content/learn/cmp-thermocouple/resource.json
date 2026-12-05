@@ -14,8 +14,7 @@
   ],
   "photo": "learn/cmp-thermocouple/photo.webp",
   "photoCaption": "热电偶（K 型）典型实物外观与封装形态",
-  "model": "models/components/cmp-crystal.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-thermocouple.glb",
   "relatedModules": [
     "mod-opamp"
   ],

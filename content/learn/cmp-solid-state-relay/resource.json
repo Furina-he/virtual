@@ -14,8 +14,7 @@
   ],
   "photo": "learn/cmp-solid-state-relay/photo.webp",
   "photoCaption": "固态继电器（SSR）典型实物外观与封装形态",
-  "model": "models/components/cmp-relay.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-solid-state-relay.glb",
   "relatedModules": [
     "mod-phase-dimmer"
   ],

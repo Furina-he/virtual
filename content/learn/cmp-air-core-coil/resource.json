@@ -14,8 +14,7 @@
   ],
   "photo": "learn/cmp-air-core-coil/photo.webp",
   "photoCaption": "空心线圈典型实物外观与封装形态",
-  "model": "models/components/cmp-inductor.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-air-core-coil.glb",
   "relatedModules": [
     "mod-transformer",
     "mod-rlc-transient"

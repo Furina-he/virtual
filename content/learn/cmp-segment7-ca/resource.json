@@ -14,7 +14,7 @@
   ],
   "photo": "learn/cmp-segment7-ca/photo.webp",
   "photoCaption": "共阳极七段数码管典型实物外观与封装形态",
-  "model": "models/components/cmp-segment7.glb",
+  "model": "models/components/cmp-segment7-ca.glb",
   "relatedModules": [
     "mod-digital-logic"
   ],

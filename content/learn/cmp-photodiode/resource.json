@@ -14,8 +14,7 @@
   ],
   "photo": "learn/cmp-photodiode/photo.webp",
   "photoCaption": "光电二极管典型实物外观与封装形态",
-  "model": "models/components/cmp-led.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-photodiode.glb",
   "relatedModules": [
     "mod-motor-speed",
     "mod-app-street-light"

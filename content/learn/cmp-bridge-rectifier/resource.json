@@ -17,8 +17,7 @@
   ],
   "photo": "learn/cmp-bridge-rectifier/photo.webp",
   "photoCaption": "整流桥堆典型实物外观与封装形态",
-  "model": "models/components/cmp-dip8.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-bridge-rectifier.glb",
   "relatedModules": [
     "mod-power-reg",
     "mod-analog-base"

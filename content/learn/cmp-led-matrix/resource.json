@@ -13,9 +13,8 @@
     "多路复用"
   ],
   "photo": "learn/cmp-led-matrix/photo.webp",
-  "photoCaption": "LED 点阵模块（8×8）实物外观（8×8（64 点，16 引脚））",
-  "model": "models/components/cmp-segment7.glb",
-  "modelStructure": "package-proxy",
+  "photoCaption": "单色 8×8 LED 点阵模块实物外观（1088AS/788BS 同类 16 引脚行列扫描直插封装，网格每格 1 cm）",
+  "model": "models/components/cmp-led-matrix.glb",
   "relatedModules": [
     "mod-dig-mux-bus",
     "mod-dig-ring"

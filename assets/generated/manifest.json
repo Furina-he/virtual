@@ -1575,20 +1575,20 @@
     {
       "id": "cmp-resistor",
       "model": "content/models/components/cmp-resistor.glb",
-      "bytes": 74380,
-      "sha256": "35862700d7d50e29a2f877a3b8832de04e70311edbf487f9d3a2e2667007b7df",
-      "triangles": 520,
+      "bytes": 98264,
+      "sha256": "3a7f23bad2e81f3e296bc1efa7346abd70c2ea50f6c17d95a097f139c55346dc",
+      "triangles": 864,
       "drawCalls": 4,
       "bounds": {
         "min": [
-          -0.012000000104308128,
+          -0.012500000186264515,
           0,
-          -0.001500000013038516
+          -0.001879999996162951
         ],
         "max": [
-          0.012000000104308128,
-          0.004000000189989805,
-          0.001500000013038516
+          0.012500000186264515,
+          0.003759999992325902,
+          0.001879999996162951
         ]
       },
       "anchors": [],
@@ -1597,86 +1597,104 @@
     {
       "id": "cmp-diode",
       "model": "content/models/components/cmp-diode.glb",
-      "bytes": 33376,
-      "sha256": "bdaffa4855254f831f656e545716d9085dfd6ff0d307e16ed0c74aca92175eaa",
-      "triangles": 200,
-      "drawCalls": 5,
+      "bytes": 37948,
+      "sha256": "8112e00adcb8622a9dc3be65a97bb6823d9bce8589bf3ba10b657bcaf6da390f",
+      "triangles": 254,
+      "drawCalls": 7,
       "bounds": {
         "min": [
-          -0.012000000104308128,
+          -0.012500000186264515,
           0,
-          -0.0017500000540167093
+          -0.001560000004246831
         ],
         "max": [
-          0.012000000104308128,
-          0.0044999998062849045,
-          0.0017500000540167093
+          0.012500000186264515,
+          0.003120000008493662,
+          0.001560000004246831
         ]
       },
       "anchors": [],
-      "textures": []
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 160,
+          "height": 64
+        }
+      ]
     },
     {
       "id": "cmp-capacitor-ceramic",
       "model": "content/models/components/cmp-capacitor-ceramic.glb",
-      "bytes": 55328,
-      "sha256": "e06013527d98cbd04efd373857ef99c706e18a9040af333afc0bb6afaf32f8f4",
-      "triangles": 376,
-      "drawCalls": 4,
+      "bytes": 72896,
+      "sha256": "60daab609e03844ae6f9541e8d718584c29ec807ac57a900f4ebacf387ce3c15",
+      "triangles": 594,
+      "drawCalls": 5,
       "bounds": {
         "min": [
-          -0.0035000001080334187,
+          -0.003599999938160181,
           0,
-          -0.001500000013038516
+          -0.0015999999595806003
         ],
         "max": [
-          0.0035000001080334187,
-          0.012999999336898327,
-          0.001500000013038516
+          0.003599999938160181,
+          0.015799999237060547,
+          0.0015999999595806003
         ]
       },
       "anchors": [],
-      "textures": []
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 160,
+          "height": 80
+        }
+      ]
     },
     {
       "id": "cmp-capacitor-electrolytic",
       "model": "content/models/components/cmp-capacitor-electrolytic.glb",
-      "bytes": 57752,
-      "sha256": "0b377ddcd536b1ca48150dd381be991d503bf20cef832b9c36b493de230abbf9",
-      "triangles": 364,
-      "drawCalls": 7,
+      "bytes": 59316,
+      "sha256": "631a8b122ae8355b07905d7dceb84e3cea336842ef1ee23f5f512b51d8237536",
+      "triangles": 450,
+      "drawCalls": 8,
       "bounds": {
         "min": [
-          -0.004000000189989805,
+          -0.004600000102072954,
           0,
-          -0.004000000189989805
+          -0.004724999889731407
         ],
         "max": [
-          0.004000000189989805,
-          0.017000000923871994,
-          0.004000000189989805
+          0.004600000102072954,
+          0.019220000132918358,
+          0.004724999889731407
         ]
       },
       "anchors": [],
-      "textures": []
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 64,
+          "height": 256
+        }
+      ]
     },
     {
       "id": "cmp-led",
       "model": "content/models/components/cmp-led.glb",
-      "bytes": 47388,
-      "sha256": "c5a9975ff299add7460bf1a09e37de5ad417e73dd2945b627ca0153c28d6d26f",
-      "triangles": 316,
+      "bytes": 79132,
+      "sha256": "140f1a1e48e6544dfd622f77f9672b82a6a9f61812d93decfc4c31d59f3cbf6a",
+      "triangles": 686,
       "drawCalls": 4,
       "bounds": {
         "min": [
-          -0.002899999963119626,
+          -0.002905000001192093,
           0,
-          -0.002899999963119626
+          -0.002950000111013651
         ],
         "max": [
-          0.002899999963119626,
-          0.014999999664723873,
-          0.002899999963119626
+          0.002905000001192093,
+          0.01730000041425228,
+          0.002950000111013651
         ]
       },
       "anchors": [],
@@ -1685,42 +1703,48 @@
     {
       "id": "cmp-transistor-to92",
       "model": "content/models/components/cmp-transistor-to92.glb",
-      "bytes": 26144,
-      "sha256": "813cd1c93028adadd3a2f907ad356f84fd102dbf9233792e18923cf51ce07d4d",
-      "triangles": 164,
-      "drawCalls": 3,
+      "bytes": 18644,
+      "sha256": "f7211926359619688b11871a4715f3a2106bcbfd217244d84a73aef5099a5f95",
+      "triangles": 98,
+      "drawCalls": 4,
       "bounds": {
         "min": [
-          -0.0024999999441206455,
+          -0.002400000113993883,
           0,
-          -0.0020000000949949026
+          -0.0018400000408291817
         ],
         "max": [
-          0.0024999999441206455,
-          0.012000000104308128,
-          0.0020000000949949026
+          0.002400000113993883,
+          0.013000000268220901,
+          0.0018400000408291817
         ]
       },
       "anchors": [],
-      "textures": []
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 144,
+          "height": 128
+        }
+      ]
     },
     {
       "id": "cmp-potentiometer",
       "model": "content/models/components/cmp-potentiometer.glb",
-      "bytes": 45048,
-      "sha256": "0f425ba85a07f749376084acd96177d048bc26590244acf602701411e5b8ec61",
-      "triangles": 268,
-      "drawCalls": 7,
+      "bytes": 89020,
+      "sha256": "1fac1bfc0d83d9299deec0a6b373941782841238161ff4d8b341ac3c2bcfa025",
+      "triangles": 716,
+      "drawCalls": 10,
       "bounds": {
         "min": [
-          -0.008500000461935997,
+          -0.00860000029206276,
           0,
-          -0.008500000461935997
+          -0.009475000202655792
         ],
         "max": [
-          0.008500000461935997,
-          0.028999999165534973,
-          0.008500000461935997
+          0.00860000029206276,
+          0.02824999950826168,
+          0.009475000202655792
         ]
       },
       "anchors": [],
@@ -1729,20 +1753,20 @@
     {
       "id": "cmp-switch",
       "model": "content/models/components/cmp-switch.glb",
-      "bytes": 48920,
-      "sha256": "a1b0114a95530ac5df2b28544aa67a97bd5c0a1b6ebda930c320f3678a8717ea",
-      "triangles": 316,
+      "bytes": 64076,
+      "sha256": "6d37d7fa7e0b1f30c0f64d972f93b7b15694ecb2bb0c07c5fd058814a6d66497",
+      "triangles": 536,
       "drawCalls": 5,
       "bounds": {
         "min": [
-          -0.006500000134110451,
+          -0.008249999955296516,
           0,
-          -0.0044999998062849045
+          -0.0062500000931322575
         ],
         "max": [
-          0.006500000134110451,
-          0.026000000536441803,
-          0.0044999998062849045
+          0.008249999955296516,
+          0.034699998795986176,
+          0.0062500000931322575
         ]
       },
       "anchors": [],
@@ -1751,20 +1775,20 @@
     {
       "id": "cmp-dip8",
       "model": "content/models/components/cmp-dip8.glb",
-      "bytes": 46172,
-      "sha256": "ae9f4e326df6d8d6019c4375f8b10a4d71516a65cb3989903afc390035b6f82f",
-      "triangles": 316,
+      "bytes": 44476,
+      "sha256": "627d656971acc96eed5ea95acd32d9f34e781e0bebd4bbf51c62e5cd24cf83ab",
+      "triangles": 376,
       "drawCalls": 3,
       "bounds": {
         "min": [
-          -0.005499999970197678,
+          -0.005855000112205744,
           0,
-          -0.004999999888241291
+          -0.004575000144541264
         ],
         "max": [
-          0.005499999970197678,
-          0.006000000052154064,
-          0.004999999888241291
+          0.005855000112205744,
+          0.0064199999906122684,
+          0.004575000144541264
         ]
       },
       "anchors": [],
@@ -1773,18 +1797,18 @@
     {
       "id": "cmp-banana-jack",
       "model": "content/models/components/cmp-banana-jack.glb",
-      "bytes": 59924,
-      "sha256": "8220d376e2a115612f819ce746e96d55b9d53c3f7eab907ab3cefe7a9c50b7a7",
-      "triangles": 430,
+      "bytes": 59384,
+      "sha256": "60608393e525eca391cc956e370cb3fe2ce718b930062932d3b07b2a378041be",
+      "triangles": 524,
       "drawCalls": 2,
       "bounds": {
         "min": [
-          -0.005499999970197678,
+          -0.005415000021457672,
           0,
           -0.012000000104308128
         ],
         "max": [
-          0.005499999970197678,
+          0.005415000021457672,
           0.010999999940395355,
           0.012000000104308128
         ]
@@ -12539,20 +12563,20 @@
     {
       "id": "cmp-dip14",
       "model": "content/models/components/cmp-dip14.glb",
-      "bytes": 65200,
-      "sha256": "11871b307c41e4daa089b34023eaa05ad2e700530ceb7d5129d410a6bfdb1dc4",
-      "triangles": 460,
+      "bytes": 60040,
+      "sha256": "1942f344e96690b0085560c3c05a6594a2bc731dd5ba526f6ebf5a5fec45410d",
+      "triangles": 520,
       "drawCalls": 3,
       "bounds": {
         "min": [
-          -0.009600000455975533,
+          -0.00966500025242567,
           0,
-          -0.00430000014603138
+          -0.004575000144541264
         ],
         "max": [
-          0.009600000455975533,
-          0.007600000128149986,
-          0.00430000014603138
+          0.00966500025242567,
+          0.0064199999906122684,
+          0.004575000144541264
         ]
       },
       "anchors": [],
@@ -12561,20 +12585,20 @@
     {
       "id": "cmp-dip16",
       "model": "content/models/components/cmp-dip16.glb",
-      "bytes": 71536,
-      "sha256": "20edcf2dc2188c1f810c57120cddb7a88c07e1c9f88ccf2a1aa9e563fb67e7e5",
-      "triangles": 508,
+      "bytes": 65228,
+      "sha256": "95c0edbfb7edcc7d47b65e572b26c0c64302a2b1e181924b80860e1537f91c0b",
+      "triangles": 568,
       "drawCalls": 3,
       "bounds": {
         "min": [
-          -0.01080000028014183,
+          -0.010935000143945217,
           0,
-          -0.00430000014603138
+          -0.004575000144541264
         ],
         "max": [
-          0.01080000028014183,
-          0.007600000128149986,
-          0.00430000014603138
+          0.010935000143945217,
+          0.0064199999906122684,
+          0.004575000144541264
         ]
       },
       "anchors": [],
@@ -12583,20 +12607,20 @@
     {
       "id": "cmp-to220",
       "model": "content/models/components/cmp-to220.glb",
-      "bytes": 21812,
-      "sha256": "08b8a1aa49d3e28672445575b274646cbaf10989f370cfaf7cc7f5f48be2caff",
-      "triangles": 112,
-      "drawCalls": 5,
+      "bytes": 31768,
+      "sha256": "3cc1ee77b103b7743ce2be268b66a1d12edf871e9b0aa21af694a668b8e66bd0",
+      "triangles": 248,
+      "drawCalls": 4,
       "bounds": {
         "min": [
           -0.005100000184029341,
           0,
-          -0.0022999998182058334
+          -0.0023250000085681677
         ],
         "max": [
           0.005100000184029341,
-          0.02850000001490116,
-          0.0022999998182058334
+          0.027400000020861626,
+          0.0023250000085681677
         ]
       },
       "anchors": [],
@@ -12605,42 +12629,48 @@
     {
       "id": "cmp-inductor",
       "model": "content/models/components/cmp-inductor.glb",
-      "bytes": 65908,
-      "sha256": "7d25fc8a3eaad76f1655530531e49ff4a23dac1362056194de3953d61fb139ea",
-      "triangles": 456,
-      "drawCalls": 4,
+      "bytes": 196244,
+      "sha256": "eb2632bc3867c974c4a1f38c6a916b731ecd28c8211440b56957c397ac904738",
+      "triangles": 1730,
+      "drawCalls": 6,
       "bounds": {
         "min": [
-          -0.006000000052154064,
+          -0.0056500001810491085,
           0,
-          -0.006000000052154064
+          -0.0056500001810491085
         ],
         "max": [
-          0.006000000052154064,
-          0.014000000432133675,
-          0.006000000052154064
+          0.0056500001810491085,
+          0.014179999940097332,
+          0.0056500001810491085
         ]
       },
       "anchors": [],
-      "textures": []
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 160,
+          "height": 80
+        }
+      ]
     },
     {
       "id": "cmp-transformer",
       "model": "content/models/components/cmp-transformer.glb",
-      "bytes": 44268,
-      "sha256": "6f4aa2eff12ceaae36d6ca8abee9bb8ddd55c561430713597bc38d06efad60b3",
-      "triangles": 252,
-      "drawCalls": 8,
+      "bytes": 52836,
+      "sha256": "eb1b5c223704b68d0787327e7e49850cd81285fd596fa957b4f0d586d78b2257",
+      "triangles": 412,
+      "drawCalls": 7,
       "bounds": {
         "min": [
-          -0.023000000044703484,
+          -0.026000000536441803,
           0,
-          -0.014999999664723873
+          -0.013249999843537807
         ],
         "max": [
-          0.023000000044703484,
-          0.035999998450279236,
-          0.014999999664723873
+          0.026000000536441803,
+          0.037299998104572296,
+          0.013249999843537807
         ]
       },
       "anchors": [],
@@ -12649,20 +12679,20 @@
     {
       "id": "cmp-relay",
       "model": "content/models/components/cmp-relay.glb",
-      "bytes": 46716,
-      "sha256": "c49387a109107e18199883a83ca38a8c51e8f29c41b668bc116d2c05fcd40949",
-      "triangles": 300,
-      "drawCalls": 5,
+      "bytes": 230376,
+      "sha256": "edb0e1458b22c36b5bbaa8d7a4aac828ec9f481dc094313b7f78c3e07eefde95",
+      "triangles": 2012,
+      "drawCalls": 11,
       "bounds": {
         "min": [
-          -0.009499999694526196,
+          -0.009800000116229057,
           0,
-          -0.00774999987334013
+          -0.007899999618530273
         ],
         "max": [
-          0.009499999694526196,
-          0.019500000402331352,
-          0.00774999987334013
+          0.009800000116229057,
+          0.021800000220537186,
+          0.007899999618530273
         ]
       },
       "anchors": [],
@@ -12671,42 +12701,48 @@
     {
       "id": "cmp-segment7",
       "model": "content/models/components/cmp-segment7.glb",
-      "bytes": 66420,
-      "sha256": "ee9fef99ea228d8d6bbc011caeed2c5d8581ff9ab61f56633309bdf2852f167d",
-      "triangles": 460,
-      "drawCalls": 4,
+      "bytes": 66032,
+      "sha256": "fca1e943965f69c8553cd52dafec45ddd0890cc154a4c95055c4264b531aced2",
+      "triangles": 522,
+      "drawCalls": 6,
       "bounds": {
         "min": [
-          -0.006300000008195639,
+          -0.006399999838322401,
           0,
-          -0.0042500002309679985
+          -0.004090000409632921
         ],
         "max": [
-          0.006300000008195639,
-          0.023000000044703484,
-          0.0042500002309679985
+          0.006399999838322401,
+          0.02319999970495701,
+          0.004090000409632921
         ]
       },
       "anchors": [],
-      "textures": []
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 192,
+          "height": 64
+        }
+      ]
     },
     {
       "id": "cmp-speaker",
       "model": "content/models/components/cmp-speaker.glb",
-      "bytes": 52544,
-      "sha256": "09cd9bfbeaaa30ec508d6a311688f551f8d74bea06ef376c30b3bc0041d441cb",
-      "triangles": 344,
-      "drawCalls": 5,
+      "bytes": 185152,
+      "sha256": "bec4f827c879e3a52629b32e9b98c0eeeb6d37f21b764c4bb4b455380daac445",
+      "triangles": 1624,
+      "drawCalls": 8,
       "bounds": {
         "min": [
-          -0.01899999938905239,
+          -0.019999999552965164,
           0,
-          -0.01899999938905239
+          -0.019795000553131104
         ],
         "max": [
-          0.01899999938905239,
           0.019999999552965164,
-          0.01899999938905239
+          0.020400000736117363,
+          0.019795000553131104
         ]
       },
       "anchors": [],
@@ -12715,20 +12751,20 @@
     {
       "id": "cmp-motor",
       "model": "content/models/components/cmp-motor.glb",
-      "bytes": 43028,
-      "sha256": "7f2ad3f4d729dd632d559737920f3970eddf91d75d24bb59af726fbae323c7bd",
-      "triangles": 272,
-      "drawCalls": 5,
+      "bytes": 50776,
+      "sha256": "0835146f15131e86c23f7c6d31018ea89b2c6f6d0f2731b739865625e78b6446",
+      "triangles": 392,
+      "drawCalls": 7,
       "bounds": {
         "min": [
-          -0.017999999225139618,
+          -0.009999999776482582,
           0,
-          -0.032999999821186066
+          -0.020525000989437103
         ],
         "max": [
-          0.017999999225139618,
-          0.036000002175569534,
-          0.032999999821186066
+          0.009999999776482582,
+          0.0142000000923872,
+          0.020525000989437103
         ]
       },
       "anchors": [],
@@ -12737,42 +12773,48 @@
     {
       "id": "cmp-crystal",
       "model": "content/models/components/cmp-crystal.glb",
-      "bytes": 39636,
-      "sha256": "ed51c456bf126ea6f03e021bebbab18992feed566dde753339a15864e28edb29",
-      "triangles": 256,
-      "drawCalls": 4,
+      "bytes": 62444,
+      "sha256": "3c2bc6e15958a2ef437eadf06910dd7280c239cabeb79f4a8f891880177cf5ad",
+      "triangles": 482,
+      "drawCalls": 6,
       "bounds": {
         "min": [
-          -0.005900000222027302,
+          -0.00570000009611249,
           0,
           -0.0024999999441206455
         ],
         "max": [
-          0.005900000222027302,
-          0.016499999910593033,
+          0.00570000009611249,
+          0.012480000033974648,
           0.0024999999441206455
         ]
       },
       "anchors": [],
-      "textures": []
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 192,
+          "height": 72
+        }
+      ]
     },
     {
       "id": "tool-screwdriver",
       "model": "content/models/tools/tool-screwdriver.glb",
-      "bytes": 22596,
-      "sha256": "28d4b80e9158da848ce9eab1f9d88b89766ccacb81fab8b6206a443e0f6ab055",
-      "triangles": 148,
+      "bytes": 22996,
+      "sha256": "37231ba2c15a5a404ccf63b1fb60f52f37a386e8ab99f29cfbfa1be3e49660c2",
+      "triangles": 188,
       "drawCalls": 2,
       "bounds": {
         "min": [
           -0.014499999582767487,
           0,
-          -0.0949999988079071
+          -0.09524999558925629
         ],
         "max": [
           0.014499999582767487,
-          0.028999999165534973,
-          0.0949999988079071
+          0.029000001028180122,
+          0.09524999558925629
         ]
       },
       "anchors": [],
@@ -12781,20 +12823,20 @@
     {
       "id": "tool-soldering-iron",
       "model": "content/models/tools/tool-soldering-iron.glb",
-      "bytes": 27636,
-      "sha256": "9a650cc578ef583a4d313d5da0c0e625bf29fa241be6a475d3d07d75ce2a8e17",
-      "triangles": 176,
-      "drawCalls": 3,
+      "bytes": 30080,
+      "sha256": "e565132a26b83cd70a63ae100f0227902b5c0f099e6e74e530c7b239fd12da95",
+      "triangles": 232,
+      "drawCalls": 4,
       "bounds": {
         "min": [
           -0.010999999940395355,
           0,
-          -0.10599999874830246
+          -0.10625000298023224
         ],
         "max": [
           0.010999999940395355,
           0.02199999988079071,
-          0.10599999874830246
+          0.10625000298023224
         ]
       },
       "anchors": [],
@@ -12803,20 +12845,20 @@
     {
       "id": "tool-wire-stripper",
       "model": "content/models/tools/tool-wire-stripper.glb",
-      "bytes": 38332,
-      "sha256": "e8b938efb604ec9e3d2c62e1f0ef2e6f1535822a3b89761f32f07542638007a6",
-      "triangles": 256,
+      "bytes": 32460,
+      "sha256": "c026a4394a067f786cd21b13fba431b35a8bde2ad1e8711d154f7fd037bc2e49",
+      "triangles": 264,
       "drawCalls": 3,
       "bounds": {
         "min": [
-          -0.027000000700354576,
+          -0.02844499982893467,
           0,
-          -0.08250000327825546
+          -0.07754000276327133
         ],
         "max": [
-          0.027000000700354576,
+          0.02844499982893467,
           0.0139999995008111,
-          0.08250000327825546
+          0.07754000276327133
         ]
       },
       "anchors": [],
@@ -12825,20 +12867,1908 @@
     {
       "id": "tool-test-pencil",
       "model": "content/models/tools/tool-test-pencil.glb",
-      "bytes": 26868,
-      "sha256": "a20bccfc77b2f94e3c047d4a46b170076443cef2bd2e06d80dd8c02cc3c05f39",
-      "triangles": 160,
-      "drawCalls": 4,
+      "bytes": 42244,
+      "sha256": "21e68e49190d7fa2fc9ed1a572cc299dcfd4e0927b2772a8fb3fc95c0bd29b0f",
+      "triangles": 312,
+      "drawCalls": 7,
+      "bounds": {
+        "min": [
+          -0.007799999788403511,
+          0,
+          -0.07649999856948853
+        ],
+        "max": [
+          0.007799999788403511,
+          0.01730000041425228,
+          0.07649999856948853
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-active-buzzer",
+      "model": "content/models/components/cmp-active-buzzer.glb",
+      "bytes": 52072,
+      "sha256": "d96b942ebe725a99564d10ce5317ba5880ba32e125822a6526e2958a770250ad",
+      "triangles": 404,
+      "drawCalls": 7,
       "bounds": {
         "min": [
           -0.00800000037997961,
           0,
-          -0.07699999958276749
+          -0.006500000134110451
         ],
         "max": [
           0.00800000037997961,
-          0.018000001087784767,
-          0.07699999958276749
+          0.015799999237060547,
+          0.006500000134110451
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-air-core-coil",
+      "model": "content/models/components/cmp-air-core-coil.glb",
+      "bytes": 216200,
+      "sha256": "b016b13dbf7b1b949d77cf7c2d6feb8c8c208d58a7048b757c27c4f0d7cdc70c",
+      "triangles": 1932,
+      "drawCalls": 6,
+      "bounds": {
+        "min": [
+          -0.005659999791532755,
+          0,
+          -0.0036550001241266727
+        ],
+        "max": [
+          0.005659999791532755,
+          0.014879999682307243,
+          0.0036550001241266727
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-audio-transformer",
+      "model": "content/models/components/cmp-audio-transformer.glb",
+      "bytes": 53768,
+      "sha256": "c34df048a48405a9eebed9f5be134ce7704d899f74a404d5c4c43ada02782dc8",
+      "triangles": 360,
+      "drawCalls": 6,
+      "bounds": {
+        "min": [
+          -0.010999999940395355,
+          0,
+          -0.009059999138116837
+        ],
+        "max": [
+          0.010999999940395355,
+          0.0236200001090765,
+          0.009059999138116837
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 256,
+          "height": 192
+        },
+        {
+          "mimeType": "image/webp",
+          "width": 192,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "id": "cmp-battery-holder",
+      "model": "content/models/components/cmp-battery-holder.glb",
+      "bytes": 181032,
+      "sha256": "5be53c2352469730c1637e52e0181ac7c1907c21e815bfcd8bf39998d3d978df",
+      "triangles": 1628,
+      "drawCalls": 4,
+      "bounds": {
+        "min": [
+          -0.01575000025331974,
+          0,
+          -0.03531999886035919
+        ],
+        "max": [
+          0.01575000025331974,
+          0.014999999664723873,
+          0.03531999886035919
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-bjt-high-power",
+      "model": "content/models/components/cmp-bjt-high-power.glb",
+      "bytes": 36604,
+      "sha256": "4e1c096322d9e12d484096cad4e469668e2f70ceef8127b6a611a30f007a0ca0",
+      "triangles": 250,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.005100000184029341,
+          0,
+          -0.002365000080317259
+        ],
+        "max": [
+          0.005100000184029341,
+          0.027400000020861626,
+          0.002365000080317259
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 192,
+          "height": 144
+        }
+      ]
+    },
+    {
+      "id": "cmp-bjt-medium-power",
+      "model": "content/models/components/cmp-bjt-medium-power.glb",
+      "bytes": 23240,
+      "sha256": "a80760c86a2979019be3baca52effe4f390b6403780976cf930507960f6fdd95",
+      "triangles": 126,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.004000000189989805,
+          0,
+          -0.001459999941289425
+        ],
+        "max": [
+          0.004000000189989805,
+          0.023000000044703484,
+          0.001459999941289425
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 160,
+          "height": 96
+        }
+      ]
+    },
+    {
+      "id": "cmp-bjt-pnp",
+      "model": "content/models/components/cmp-bjt-pnp.glb",
+      "bytes": 60328,
+      "sha256": "9ee063d1b1b19aad7232477c01179cdd96315e8fbedb5ba74baa3d004604b88e",
+      "triangles": 482,
+      "drawCalls": 4,
+      "bounds": {
+        "min": [
+          -0.0028349999338388443,
+          0,
+          -0.0018400000408291817
+        ],
+        "max": [
+          0.0028349999338388443,
+          0.01384000014513731,
+          0.0018400000408291817
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 144,
+          "height": 128
+        }
+      ]
+    },
+    {
+      "id": "cmp-bridge-rectifier",
+      "model": "content/models/components/cmp-bridge-rectifier.glb",
+      "bytes": 34516,
+      "sha256": "134bc8336045a0db557398829cd45311cd50569f9656c26ba5c68c210e1121d9",
+      "triangles": 246,
+      "drawCalls": 4,
+      "bounds": {
+        "min": [
+          -0.009499999694526196,
+          0,
+          -0.009499999694526196
+        ],
+        "max": [
+          0.009499999694526196,
+          0.015320000238716602,
+          0.009499999694526196
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 224,
+          "height": 224
+        }
+      ]
+    },
+    {
+      "id": "cmp-cbb-cap",
+      "model": "content/models/components/cmp-cbb-cap.glb",
+      "bytes": 43120,
+      "sha256": "f66b76f2be2df55fb021229f72481d46373588033302be826c8f982d4d342df7",
+      "triangles": 286,
+      "drawCalls": 6,
+      "bounds": {
+        "min": [
+          -0.008999999612569809,
+          0,
+          -0.003750000149011612
+        ],
+        "max": [
+          0.008999999612569809,
+          0.019619999453425407,
+          0.003750000149011612
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 224,
+          "height": 96
+        }
+      ]
+    },
+    {
+      "id": "cmp-cement-resistor",
+      "model": "content/models/components/cmp-cement-resistor.glb",
+      "bytes": 33844,
+      "sha256": "caf2698c8be8bbc6278556dadefa62fa254f3ed2742a1028dc2cebcce7e2d8aa",
+      "triangles": 218,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.035999998450279236,
+          0,
+          -0.005160000175237656
+        ],
+        "max": [
+          0.035999998450279236,
+          0.010199999436736107,
+          0.005160000175237656
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 256,
+          "height": 80
+        }
+      ]
+    },
+    {
+      "id": "cmp-ceramic-resonator",
+      "model": "content/models/components/cmp-ceramic-resonator.glb",
+      "bytes": 32088,
+      "sha256": "83fcb41af52567764505427379951a9592b3311ed452b5d43096fe37ed9b7d94",
+      "triangles": 214,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.004600000102072954,
+          0,
+          -0.0019399999873712659
+        ],
+        "max": [
+          0.004600000102072954,
+          0.013000000268220901,
+          0.0019399999873712659
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 160,
+          "height": 96
+        }
+      ]
+    },
+    {
+      "id": "cmp-color-inductor",
+      "model": "content/models/components/cmp-color-inductor.glb",
+      "bytes": 95112,
+      "sha256": "57d1475785458060dff215267bed0129f97145cdc02a13311018988856f5cedc",
+      "triangles": 824,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.012000000104308128,
+          0,
+          -0.0018500000005587935
+        ],
+        "max": [
+          0.012000000104308128,
+          0.003700000001117587,
+          0.0018500000005587935
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-cu50-rtd",
+      "model": "content/models/components/cmp-cu50-rtd.glb",
+      "bytes": 222216,
+      "sha256": "20681d15578f4e999314532c243bb72ebbc27fde6fc78efc47f431befc1cd69a",
+      "triangles": 1978,
+      "drawCalls": 7,
+      "bounds": {
+        "min": [
+          -0.016380000859498978,
+          0,
+          -0.012199999764561653
+        ],
+        "max": [
+          0.016380000859498978,
+          0.07819999754428864,
+          0.012199999764561653
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-darlington",
+      "model": "content/models/components/cmp-darlington.glb",
+      "bytes": 30992,
+      "sha256": "a92a79aaf67bda031feb6577ab9b1dc7c54f9bf6a81833ac9e2f8f5759c0b943",
+      "triangles": 182,
+      "drawCalls": 6,
+      "bounds": {
+        "min": [
+          -0.007799999788403511,
+          0,
+          -0.0025900001637637615
+        ],
+        "max": [
+          0.007799999788403511,
+          0.03500000014901161,
+          0.0025900001637637615
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 224,
+          "height": 160
+        }
+      ]
+    },
+    {
+      "id": "cmp-diac",
+      "model": "content/models/components/cmp-diac.glb",
+      "bytes": 28556,
+      "sha256": "55e7ca61620164d7bc33aa0ef5073405df5e48296e5fae4a244555a2b67ba950",
+      "triangles": 190,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.013000000268220901,
+          0,
+          -0.001184999942779541
+        ],
+        "max": [
+          0.013000000268220901,
+          0.002300000051036477,
+          0.001184999942779541
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 128,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "id": "cmp-dip-switch",
+      "model": "content/models/components/cmp-dip-switch.glb",
+      "bytes": 75864,
+      "sha256": "1c30ffae370de08692b4a95b36621f3e0d23b11884462db1fa979c049af66ff1",
+      "triangles": 576,
+      "drawCalls": 7,
+      "bounds": {
+        "min": [
+          -0.011260000057518482,
+          0,
+          -0.004900000058114529
+        ],
+        "max": [
+          0.011260000057518482,
+          0.010200000368058681,
+          0.004900000058114529
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 384,
+          "height": 64
+        },
+        {
+          "mimeType": "image/webp",
+          "width": 384,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "id": "cmp-earphone",
+      "model": "content/models/components/cmp-earphone.glb",
+      "bytes": 166204,
+      "sha256": "d8518c0b002a379b728e530755569bc778e576da10ed1fc2a25391d39adc6992",
+      "triangles": 1424,
+      "drawCalls": 10,
+      "bounds": {
+        "min": [
+          -0.019564999267458916,
+          0,
+          -0.005185000132769346
+        ],
+        "max": [
+          0.019564999267458916,
+          0.027569999918341637,
+          0.005185000132769346
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-electret-mic",
+      "model": "content/models/components/cmp-electret-mic.glb",
+      "bytes": 82520,
+      "sha256": "1bbc3054a07e1b0d50721daccb747aa118c5b9df7732836a21a3fc726a840bb4",
+      "triangles": 696,
+      "drawCalls": 6,
+      "bounds": {
+        "min": [
+          -0.005100000184029341,
+          0,
+          -0.005049999803304672
+        ],
+        "max": [
+          0.005100000184029341,
+          0.01080000028014183,
+          0.005049999803304672
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-fast-recovery-diode",
+      "model": "content/models/components/cmp-fast-recovery-diode.glb",
+      "bytes": 34424,
+      "sha256": "de22c3304afc09de83be67611c3e8a158ed2d99fba0057367d4a86f09ca1f7b4",
+      "triangles": 226,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.005100000184029341,
+          0,
+          -0.002365000080317259
+        ],
+        "max": [
+          0.005100000184029341,
+          0.027499999850988388,
+          0.002365000080317259
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 192,
+          "height": 144
+        }
+      ]
+    },
+    {
+      "id": "cmp-fluorescent-ballast",
+      "model": "content/models/components/cmp-fluorescent-ballast.glb",
+      "bytes": 152152,
+      "sha256": "568f356f3cd9627bc61c50909afe0d4f97a94115d4ea52e8237af897ba5d6250",
+      "triangles": 1266,
+      "drawCalls": 8,
+      "bounds": {
+        "min": [
+          -0.07586000114679337,
+          0,
+          -0.012000000104308128
+        ],
+        "max": [
+          0.07586000114679337,
+          0.01761999912559986,
+          0.012000000104308128
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 384,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "id": "cmp-fluorescent-starter",
+      "model": "content/models/components/cmp-fluorescent-starter.glb",
+      "bytes": 148164,
+      "sha256": "4b601693e7a0356b71512bd6869ece38e98358a790bd7bd8de710f2b93c05f78",
+      "triangles": 1236,
+      "drawCalls": 8,
+      "bounds": {
+        "min": [
+          -0.010499999858438969,
+          0,
+          -0.01054999977350235
+        ],
+        "max": [
+          0.010499999858438969,
+          0.04600000008940697,
+          0.01054999977350235
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 192,
+          "height": 160
+        }
+      ]
+    },
+    {
+      "id": "cmp-fluorescent-tube",
+      "model": "content/models/components/cmp-fluorescent-tube.glb",
+      "bytes": 160296,
+      "sha256": "16479badc18a0533376c04f1a86d6344b569e5eb0efa0e37853bf55dd4ab123e",
+      "triangles": 1416,
+      "drawCalls": 6,
+      "bounds": {
+        "min": [
+          -0.08009999990463257,
+          0,
+          -0.0066999997943639755
+        ],
+        "max": [
+          0.08009999990463257,
+          0.013400000520050526,
+          0.0066999997943639755
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-fuse",
+      "model": "content/models/components/cmp-fuse.glb",
+      "bytes": 34368,
+      "sha256": "61e23b68fc770b0c0df713e5f1fe3e2415c657105a51e6f474660b7ca31350b9",
+      "triangles": 272,
+      "drawCalls": 4,
+      "bounds": {
+        "min": [
+          -0.009999999776482582,
+          0,
+          -0.00267999991774559
+        ],
+        "max": [
+          0.009999999776482582,
+          0.00535999983549118,
+          0.00267999991774559
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-fusible-resistor",
+      "model": "content/models/components/cmp-fusible-resistor.glb",
+      "bytes": 73212,
+      "sha256": "c739e0f3203c701ab901fe633c5ea29209ff466ae15d94a231a26f73ab099a36",
+      "triangles": 610,
+      "drawCalls": 4,
+      "bounds": {
+        "min": [
+          -0.013500000350177288,
+          0,
+          -0.0022499999031424522
+        ],
+        "max": [
+          0.013500000350177288,
+          0.0044999998062849045,
+          0.0022499999031424522
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 160,
+          "height": 72
+        }
+      ]
+    },
+    {
+      "id": "cmp-gas-sensor",
+      "model": "content/models/components/cmp-gas-sensor.glb",
+      "bytes": 126256,
+      "sha256": "90875506b9bcb01cb902f03c2ef021b692785dc247485a72bbbc518a027c93c5",
+      "triangles": 1058,
+      "drawCalls": 8,
+      "bounds": {
+        "min": [
+          -0.009399999864399433,
+          0,
+          -0.009449999779462814
+        ],
+        "max": [
+          0.009399999864399433,
+          0.022379999980330467,
+          0.009449999779462814
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 160,
+          "height": 80
+        }
+      ]
+    },
+    {
+      "id": "cmp-hall-sensor",
+      "model": "content/models/components/cmp-hall-sensor.glb",
+      "bytes": 76108,
+      "sha256": "869fb27502dd9e4c0b100a747bf2b3c9be46df9962c44e52f1b0e1d6b61d7313",
+      "triangles": 590,
+      "drawCalls": 8,
+      "bounds": {
+        "min": [
+          -0.010999999940395355,
+          0,
+          -0.008750000037252903
+        ],
+        "max": [
+          0.010999999940395355,
+          0.006000000052154064,
+          0.008750000037252903
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 256,
+          "height": 72
+        }
+      ]
+    },
+    {
+      "id": "cmp-humidity-sensor",
+      "model": "content/models/components/cmp-humidity-sensor.glb",
+      "bytes": 63268,
+      "sha256": "3d390a93f5cb202833a1a38faa993f2b6a7a44bf47a9e4ad46cb2be920479e36",
+      "triangles": 476,
+      "drawCalls": 10,
+      "bounds": {
+        "min": [
+          -0.007199999876320362,
+          0,
+          -0.0038499999791383743
+        ],
+        "max": [
+          0.007199999876320362,
+          0.030300000682473183,
+          0.0038499999791383743
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-if-transformer",
+      "model": "content/models/components/cmp-if-transformer.glb",
+      "bytes": 68576,
+      "sha256": "e0c7ccb7a36600e3b5bcdcc1c9ed07169f142ed7dffb1c7039503aff5c9028df",
+      "triangles": 556,
+      "drawCalls": 7,
+      "bounds": {
+        "min": [
+          -0.0052999998442828655,
+          0,
+          -0.0052999998442828655
+        ],
+        "max": [
+          0.0052999998442828655,
+          0.0170499999076128,
+          0.0052999998442828655
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-incandescent-lamp",
+      "model": "content/models/components/cmp-incandescent-lamp.glb",
+      "bytes": 298516,
+      "sha256": "342d3b6ef7e75e921a52a401cfd362204742dcb261325a2689d8eed2eb83c3cb",
+      "triangles": 2692,
+      "drawCalls": 6,
+      "bounds": {
+        "min": [
+          -0.029695000499486923,
+          0,
+          -0.029999999329447746
+        ],
+        "max": [
+          0.029695000499486923,
+          0.10599999874830246,
+          0.029999999329447746
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-ir-led",
+      "model": "content/models/components/cmp-ir-led.glb",
+      "bytes": 63984,
+      "sha256": "d1c91e343c0df1984e2f7a54b120a43fef35e050833009ae9f6bb8a2335be632",
+      "triangles": 546,
+      "drawCalls": 4,
+      "bounds": {
+        "min": [
+          -0.002905000001192093,
+          0,
+          -0.002950000111013651
+        ],
+        "max": [
+          0.002905000001192093,
+          0.01730000041425228,
+          0.002950000111013651
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-jfet",
+      "model": "content/models/components/cmp-jfet.glb",
+      "bytes": 52068,
+      "sha256": "ea5212147295e7ada793a51c28d25834d01546a1d388f53c5ab36074d4a187f7",
+      "triangles": 390,
+      "drawCalls": 6,
+      "bounds": {
+        "min": [
+          -0.0030850002076476812,
+          0,
+          -0.002749999985098839
+        ],
+        "max": [
+          0.0030850002076476812,
+          0.015159999951720238,
+          0.002749999985098839
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 128,
+          "height": 80
+        }
+      ]
+    },
+    {
+      "id": "cmp-latching-switch",
+      "model": "content/models/components/cmp-latching-switch.glb",
+      "bytes": 40036,
+      "sha256": "53b4b82d05570ff98c0f767fcd2554dbdc4c0477cce9607719267eae050978fb",
+      "triangles": 304,
+      "drawCalls": 6,
+      "bounds": {
+        "min": [
+          -0.005499999970197678,
+          0,
+          -0.016249999403953552
+        ],
+        "max": [
+          0.005499999970197678,
+          0.016699999570846558,
+          0.016249999403953552
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-lcd-display",
+      "model": "content/models/components/cmp-lcd-display.glb",
+      "bytes": 117240,
+      "sha256": "412dc5dd88c5d4f3533a425d3ac3b1c0cd2aa8afea42a34b9c44cccdf4ef4d23",
+      "triangles": 962,
+      "drawCalls": 7,
+      "bounds": {
+        "min": [
+          -0.03999999910593033,
+          0,
+          -0.004650000017136335
+        ],
+        "max": [
+          0.03999999910593033,
+          0.036000002175569534,
+          0.004650000017136335
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 384,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "id": "cmp-ldr",
+      "model": "content/models/components/cmp-ldr.glb",
+      "bytes": 41748,
+      "sha256": "0d7154be5fca235d0332a261da7923f367056a0f103567b5312094184a9b85e8",
+      "triangles": 340,
+      "drawCalls": 4,
+      "bounds": {
+        "min": [
+          -0.004554999992251396,
+          0,
+          -0.004600000102072954
+        ],
+        "max": [
+          0.004554999992251396,
+          0.010250000283122063,
+          0.004600000102072954
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-led-matrix",
+      "model": "content/models/components/cmp-led-matrix.glb",
+      "bytes": 354840,
+      "sha256": "428f2921b03e2b1aea53820d5336a5d3d85d6de3e71303712a0533151c435526",
+      "triangles": 3174,
+      "drawCalls": 7,
+      "bounds": {
+        "min": [
+          -0.01600000075995922,
+          0,
+          -0.016040001064538956
+        ],
+        "max": [
+          0.01600000075995922,
+          0.013980000279843807,
+          0.016040001064538956
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 224,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "id": "cmp-metal-film-resistor",
+      "model": "content/models/components/cmp-metal-film-resistor.glb",
+      "bytes": 105200,
+      "sha256": "c2d77861a792088d7450267f36ee4a6fcdd20749492cc56e328d76b7adebd5d6",
+      "triangles": 928,
+      "drawCalls": 4,
+      "bounds": {
+        "min": [
+          -0.012500000186264515,
+          0,
+          -0.001879999996162951
+        ],
+        "max": [
+          0.012500000186264515,
+          0.003759999992325902,
+          0.001879999996162951
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-mica-cap",
+      "model": "content/models/components/cmp-mica-cap.glb",
+      "bytes": 33708,
+      "sha256": "4d2ba951e5fbd1a1a8f2fb3d25f71f76ae6be2ef91b0f3668c645d6032e8c3dc",
+      "triangles": 218,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.0062500000931322575,
+          0,
+          -0.0023400001227855682
+        ],
+        "max": [
+          0.0062500000931322575,
+          0.017400000244379044,
+          0.0023400001227855682
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 192,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "id": "cmp-mlcc-cap",
+      "model": "content/models/components/cmp-mlcc-cap.glb",
+      "bytes": 68552,
+      "sha256": "830f81b13cf9ce34ddbc93af7f78c392bf3382d5748e61c3b0d470c474b755ea",
+      "triangles": 558,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.002300000051036477,
+          0,
+          -0.001285000005736947
+        ],
+        "max": [
+          0.002300000051036477,
+          0.013640000484883785,
+          0.001285000005736947
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 128,
+          "height": 80
+        }
+      ]
+    },
+    {
+      "id": "cmp-mosfet",
+      "model": "content/models/components/cmp-mosfet.glb",
+      "bytes": 38064,
+      "sha256": "f0dbe99466daf824bea087f97fc7343f3ab9cec9f8e04917cb1aa80660453495",
+      "triangles": 262,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.005100000184029341,
+          0,
+          -0.0023399998899549246
+        ],
+        "max": [
+          0.005100000184029341,
+          0.027400000020861626,
+          0.0023399998899549246
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 192,
+          "height": 144
+        }
+      ]
+    },
+    {
+      "id": "cmp-multiturn-potentiometer",
+      "model": "content/models/components/cmp-multiturn-potentiometer.glb",
+      "bytes": 48204,
+      "sha256": "27162db602c4001f745ad9a41e41fcbe21e981634197a24f583e3074b9c704b4",
+      "triangles": 322,
+      "drawCalls": 8,
+      "bounds": {
+        "min": [
+          -0.004749999847263098,
+          0,
+          -0.0024399999529123306
+        ],
+        "max": [
+          0.004749999847263098,
+          0.016330000013113022,
+          0.0024399999529123306
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 160,
+          "height": 128
+        }
+      ]
+    },
+    {
+      "id": "cmp-mutual-inductor",
+      "model": "content/models/components/cmp-mutual-inductor.glb",
+      "bytes": 59960,
+      "sha256": "7985009a6aaa3488b763eae4aeb461b405dfe565931954b31bcf79434ec937c8",
+      "triangles": 488,
+      "drawCalls": 6,
+      "bounds": {
+        "min": [
+          -0.007799999788403511,
+          0,
+          -0.00800000037997961
+        ],
+        "max": [
+          0.007799999788403511,
+          0.02370000071823597,
+          0.00800000037997961
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-ntc-thermistor",
+      "model": "content/models/components/cmp-ntc-thermistor.glb",
+      "bytes": 108788,
+      "sha256": "5edc3206549b4c4f0b18ffebde8f40a49bd4b155996129f944fb510445cfcf40",
+      "triangles": 960,
+      "drawCalls": 4,
+      "bounds": {
+        "min": [
+          -0.0018700000364333391,
+          0,
+          -0.001825000043027103
+        ],
+        "max": [
+          0.0018700000364333391,
+          0.02947000041604042,
+          0.001825000043027103
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-optical-interrupter",
+      "model": "content/models/components/cmp-optical-interrupter.glb",
+      "bytes": 54252,
+      "sha256": "181b628c4c5f09705f81860e3e2f93861894f1718205501cd8c497908a5f7556",
+      "triangles": 444,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.006300000008195639,
+          0,
+          -0.003100000089034438
+        ],
+        "max": [
+          0.006300000008195639,
+          0.014399999752640724,
+          0.003100000089034438
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-optocoupler",
+      "model": "content/models/components/cmp-optocoupler.glb",
+      "bytes": 39732,
+      "sha256": "4733297eac70d5ad90c44cef6b630122394e03c41e6fa4c5b984c099264805df",
+      "triangles": 266,
+      "drawCalls": 6,
+      "bounds": {
+        "min": [
+          -0.0027000000700354576,
+          0,
+          -0.004275000188499689
+        ],
+        "max": [
+          0.0027000000700354576,
+          0.0065899998880922794,
+          0.004275000188499689
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 160,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "id": "cmp-passive-buzzer",
+      "model": "content/models/components/cmp-passive-buzzer.glb",
+      "bytes": 35864,
+      "sha256": "23bbed861df2fc0bd1d2290e9200188bfb127550c67a76bb96866d04ff080e7b",
+      "triangles": 296,
+      "drawCalls": 3,
+      "bounds": {
+        "min": [
+          -0.013399999588727951,
+          0,
+          -0.013500000350177288
+        ],
+        "max": [
+          0.013399999588727951,
+          0.0010600000387057662,
+          0.013500000350177288
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-photodiode",
+      "model": "content/models/components/cmp-photodiode.glb",
+      "bytes": 63024,
+      "sha256": "4503edeecb58c91ec3cab50bdb2827852f733e32708aaa244686447e3231e632",
+      "triangles": 516,
+      "drawCalls": 6,
+      "bounds": {
+        "min": [
+          -0.0030499999411404133,
+          0,
+          -0.002749999985098839
+        ],
+        "max": [
+          0.0030499999411404133,
+          0.013419999741017818,
+          0.002749999985098839
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-phototransistor",
+      "model": "content/models/components/cmp-phototransistor.glb",
+      "bytes": 95660,
+      "sha256": "8fc73b547e6290db0694f09b02a37b644397f45e05f9c7a5d0bb7dfcd739f75d",
+      "triangles": 818,
+      "drawCalls": 6,
+      "bounds": {
+        "min": [
+          -0.0031250000465661287,
+          0,
+          -0.002749999985098839
+        ],
+        "max": [
+          0.0031250000465661287,
+          0.01606000028550625,
+          0.002749999985098839
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-polyester-cap",
+      "model": "content/models/components/cmp-polyester-cap.glb",
+      "bytes": 53888,
+      "sha256": "5083a3a56f56513ae5a55c0663e52d382bc722bb2b2c457128f6c0ab5f6b7499",
+      "triangles": 394,
+      "drawCalls": 6,
+      "bounds": {
+        "min": [
+          -0.02199999988079071,
+          0,
+          -0.004660000093281269
+        ],
+        "max": [
+          0.02199999988079071,
+          0.009200000204145908,
+          0.004660000093281269
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 256,
+          "height": 96
+        }
+      ]
+    },
+    {
+      "id": "cmp-pt100-rtd",
+      "model": "content/models/components/cmp-pt100-rtd.glb",
+      "bytes": 167772,
+      "sha256": "2e3e863c888dc21bf0a5c649d4fdab4574768d29f4f239f8d3a90091dc1b2090",
+      "triangles": 1496,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.02449999935925007,
+          0,
+          -0.01404000073671341
+        ],
+        "max": [
+          0.02449999935925007,
+          0.004679999779909849,
+          0.01404000073671341
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-ptc-fuse",
+      "model": "content/models/components/cmp-ptc-fuse.glb",
+      "bytes": 83384,
+      "sha256": "95dc7106d5a2c9d12deba4d06db798e567ecf21ccd69448a09de96e46886746d",
+      "triangles": 674,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.00559999980032444,
+          0,
+          -0.0014400000218302011
+        ],
+        "max": [
+          0.00559999980032444,
+          0.019929999485611916,
+          0.0014400000218302011
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 160,
+          "height": 96
+        }
+      ]
+    },
+    {
+      "id": "cmp-ptc-thermistor",
+      "model": "content/models/components/cmp-ptc-thermistor.glb",
+      "bytes": 37604,
+      "sha256": "c638d94e6ca744f98da5563299e8302f85d466eaf9fb15b555561f01fa56d7f4",
+      "triangles": 292,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.00800000037997961,
+          0,
+          -0.005999999586492777
+        ],
+        "max": [
+          0.00800000037997961,
+          0.019449999555945396,
+          0.005999999586492777
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-reed-switch",
+      "model": "content/models/components/cmp-reed-switch.glb",
+      "bytes": 59776,
+      "sha256": "a9ba74aa99a128073af07c35f47bd8c9029f3f6dea6d73f5d45e0d7b3c5c65f1",
+      "triangles": 496,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.01549999974668026,
+          0,
+          -0.00139999995008111
+        ],
+        "max": [
+          0.01549999974668026,
+          0.00279999990016222,
+          0.00139999995008111
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-resistor-network",
+      "model": "content/models/components/cmp-resistor-network.glb",
+      "bytes": 42388,
+      "sha256": "1acd8e25e1b9cc651e08096792842289cd46948382274f3f99047498d733e2cc",
+      "triangles": 310,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.011730000376701355,
+          0,
+          -0.001129999989643693
+        ],
+        "max": [
+          0.011730000376701355,
+          0.008799999952316284,
+          0.001129999989643693
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 320,
+          "height": 80
+        }
+      ]
+    },
+    {
+      "id": "cmp-rotary-switch",
+      "model": "content/models/components/cmp-rotary-switch.glb",
+      "bytes": 107292,
+      "sha256": "30acb26fdbc2de92ba214b3d6b395b01cd2af98c87d0546f46dd97b8010d6ec3",
+      "triangles": 904,
+      "drawCalls": 8,
+      "bounds": {
+        "min": [
+          -0.015200000256299973,
+          0,
+          -0.015200000256299973
+        ],
+        "max": [
+          0.015200000256299973,
+          0.03550000116229057,
+          0.015200000256299973
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-safety-cap",
+      "model": "content/models/components/cmp-safety-cap.glb",
+      "bytes": 41660,
+      "sha256": "a6fab49fd5d840a3fd2740da868640d3f6eb938777b4d8a7cd55073750c10a84",
+      "triangles": 274,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.012000000104308128,
+          0,
+          -0.005304999649524689
+        ],
+        "max": [
+          0.012000000104308128,
+          0.022050000727176666,
+          0.005304999649524689
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 256,
+          "height": 160
+        }
+      ]
+    },
+    {
+      "id": "cmp-schottky-diode",
+      "model": "content/models/components/cmp-schottky-diode.glb",
+      "bytes": 42852,
+      "sha256": "80c008d6ce7d6c12edebf860daf9aa6a0a40968fdcf0a8d9357b1141e37065c0",
+      "triangles": 306,
+      "drawCalls": 6,
+      "bounds": {
+        "min": [
+          -0.014999999664723873,
+          0,
+          -0.002369999885559082
+        ],
+        "max": [
+          0.014999999664723873,
+          0.004650000017136335,
+          0.002369999885559082
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 160,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "id": "cmp-scr",
+      "model": "content/models/components/cmp-scr.glb",
+      "bytes": 152124,
+      "sha256": "c32ada89939a6c2ff9482aab5f728bc436de8bb13074960237d3c84bb18cbf68",
+      "triangles": 1308,
+      "drawCalls": 9,
+      "bounds": {
+        "min": [
+          -0.014104999601840973,
+          0,
+          -0.011500000022351742
+        ],
+        "max": [
+          0.014104999601840973,
+          0.05570000037550926,
+          0.011500000022351742
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-segment7-ca",
+      "model": "content/models/components/cmp-segment7-ca.glb",
+      "bytes": 62300,
+      "sha256": "2179a94e3e5691b9f1f0b5075161c5bb77fe622ea4ccb2b8ea51ac9fc6579b56",
+      "triangles": 520,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.006399999838322401,
+          0,
+          -0.004090000409632921
+        ],
+        "max": [
+          0.006399999838322401,
+          0.02319999970495701,
+          0.004090000409632921
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-servo-motor",
+      "model": "content/models/components/cmp-servo-motor.glb",
+      "bytes": 134128,
+      "sha256": "b69bd61a2d74b0fedc95ba4685c0776cdc292dd94094a6692a317a77efe9c4b5",
+      "triangles": 1118,
+      "drawCalls": 8,
+      "bounds": {
+        "min": [
+          -0.026374999433755875,
+          0,
+          -0.0061599998734891415
+        ],
+        "max": [
+          0.026374999433755875,
+          0.028750000521540642,
+          0.0061599998734891415
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 192,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "id": "cmp-smd-cap",
+      "model": "content/models/components/cmp-smd-cap.glb",
+      "bytes": 40148,
+      "sha256": "a0e020758f0244b40c140ed7c87259f3014d2ad9b906f2ddf9860000c9a3f3f6",
+      "triangles": 336,
+      "drawCalls": 3,
+      "bounds": {
+        "min": [
+          -0.0016449999529868364,
+          0,
+          -0.0008299999753944576
+        ],
+        "max": [
+          0.0016449999529868364,
+          0.0013199999229982495,
+          0.0008299999753944576
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-smd-inductor",
+      "model": "content/models/components/cmp-smd-inductor.glb",
+      "bytes": 147592,
+      "sha256": "a097bdad9d286735b11560013849f8e3f543e946cfa23b6cfcc51e9d440a996f",
+      "triangles": 1320,
+      "drawCalls": 4,
+      "bounds": {
+        "min": [
+          -0.0022750000935047865,
+          0,
+          -0.0014750000555068254
+        ],
+        "max": [
+          0.0022750000935047865,
+          0.0030400000978261232,
+          0.0014750000555068254
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-smd-resistor",
+      "model": "content/models/components/cmp-smd-resistor.glb",
+      "bytes": 30304,
+      "sha256": "84855b802e0a146b7b645f1e8a599f1a74baec31b833206a92c9959db7c13136",
+      "triangles": 210,
+      "drawCalls": 4,
+      "bounds": {
+        "min": [
+          -0.0016349999932572246,
+          0,
+          -0.0008299999753944576
+        ],
+        "max": [
+          0.0016349999932572246,
+          0.0007800000021234155,
+          0.0008299999753944576
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 160,
+          "height": 96
+        }
+      ]
+    },
+    {
+      "id": "cmp-solid-state-relay",
+      "model": "content/models/components/cmp-solid-state-relay.glb",
+      "bytes": 69992,
+      "sha256": "f2e435efcb97e83cb138adeb36fd1ce843cc17d43e94f478bec7624e775c62c3",
+      "triangles": 510,
+      "drawCalls": 8,
+      "bounds": {
+        "min": [
+          -0.022749999538064003,
+          0,
+          -0.028999999165534973
+        ],
+        "max": [
+          0.022749999538064003,
+          0.026000000536441803,
+          0.028999999165534973
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 320,
+          "height": 192
+        }
+      ]
+    },
+    {
+      "id": "cmp-switching-diode",
+      "model": "content/models/components/cmp-switching-diode.glb",
+      "bytes": 38560,
+      "sha256": "e9d8539019913f4607f4d86e93f7f261bef13c4bf1442c7d17a1f32a48ed0270",
+      "triangles": 300,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.012500000186264515,
+          0,
+          -0.0010900000343099236
+        ],
+        "max": [
+          0.012500000186264515,
+          0.0021799998357892036,
+          0.0010900000343099236
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-tact-switch",
+      "model": "content/models/components/cmp-tact-switch.glb",
+      "bytes": 61996,
+      "sha256": "1a3e320848b9118d29b0c65db31ed326d22392699cce865ecd444119e1f32fa0",
+      "triangles": 506,
+      "drawCalls": 6,
+      "bounds": {
+        "min": [
+          -0.0035749999806284904,
+          0,
+          -0.0030499999411404133
+        ],
+        "max": [
+          0.0035749999806284904,
+          0.007300000172108412,
+          0.0030499999411404133
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-tantalum-cap",
+      "model": "content/models/components/cmp-tantalum-cap.glb",
+      "bytes": 63524,
+      "sha256": "7d35c7802f5bcf4c60f4fa3c769a56d7fd22e556324362988833f444bf8bf8db",
+      "triangles": 510,
+      "drawCalls": 4,
+      "bounds": {
+        "min": [
+          -0.002945000072941184,
+          0,
+          -0.002309999894350767
+        ],
+        "max": [
+          0.002945000072941184,
+          0.014299999922513962,
+          0.002309999894350767
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 128,
+          "height": 128
+        }
+      ]
+    },
+    {
+      "id": "cmp-thermocouple",
+      "model": "content/models/components/cmp-thermocouple.glb",
+      "bytes": 185352,
+      "sha256": "c7397f40cd446fcb7e62a40ab8d15074960628e8e8493ba5930e3f3eff99f0e8",
+      "triangles": 1648,
+      "drawCalls": 6,
+      "bounds": {
+        "min": [
+          -0.03350000083446503,
+          0,
+          -0.016805000603199005
+        ],
+        "max": [
+          0.03350000083446503,
+          0.007600000128149986,
+          0.016805000603199005
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-toroid-inductor",
+      "model": "content/models/components/cmp-toroid-inductor.glb",
+      "bytes": 365560,
+      "sha256": "6841608cc7549e9edb86811c7422f5ba266f8edac5a202f2e61cb6e0c2298276",
+      "triangles": 3348,
+      "drawCalls": 3,
+      "bounds": {
+        "min": [
+          -0.013140000402927399,
+          0,
+          -0.004364999942481518
+        ],
+        "max": [
+          0.013140000402927399,
+          0.027489999309182167,
+          0.004364999942481518
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-triac",
+      "model": "content/models/components/cmp-triac.glb",
+      "bytes": 36448,
+      "sha256": "31347fda37f2835203b2b789808ab949bb3013e82c4a47456c930864b096eda1",
+      "triangles": 250,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.005100000184029341,
+          0,
+          -0.002365000080317259
+        ],
+        "max": [
+          0.005100000184029341,
+          0.027400000020861626,
+          0.002365000080317259
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 192,
+          "height": 144
+        }
+      ]
+    },
+    {
+      "id": "cmp-trimmer-resistor",
+      "model": "content/models/components/cmp-trimmer-resistor.glb",
+      "bytes": 43280,
+      "sha256": "6bfb8f39ba456a75f1c876bdd7c5c41997110a4430e8f42e611500ab208fcc2d",
+      "triangles": 344,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.0035000001080334187,
+          0,
+          -0.0035000001080334187
+        ],
+        "max": [
+          0.0035000001080334187,
+          0.010320000350475311,
+          0.0035000001080334187
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-varactor-diode",
+      "model": "content/models/components/cmp-varactor-diode.glb",
+      "bytes": 27120,
+      "sha256": "f90e8db19053e87cf4cdeca2ee1c6c6e3029fe5cc81f8549445f89f3c3d655eb",
+      "triangles": 182,
+      "drawCalls": 4,
+      "bounds": {
+        "min": [
+          -0.0023499999660998583,
+          0,
+          -0.0016550000291317701
+        ],
+        "max": [
+          0.0023499999660998583,
+          0.012500000186264515,
+          0.0016550000291317701
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 144,
+          "height": 80
+        }
+      ]
+    },
+    {
+      "id": "cmp-variable-cap",
+      "model": "content/models/components/cmp-variable-cap.glb",
+      "bytes": 93520,
+      "sha256": "d8a844711786c39251333b68a9b15b055e9d8061b607d5765480af7821cbda82",
+      "triangles": 788,
+      "drawCalls": 7,
+      "bounds": {
+        "min": [
+          -0.01665000058710575,
+          0,
+          -0.019999999552965164
+        ],
+        "max": [
+          0.01665000058710575,
+          0.026000000536441803,
+          0.019999999552965164
+        ]
+      },
+      "anchors": [],
+      "textures": []
+    },
+    {
+      "id": "cmp-varistor",
+      "model": "content/models/components/cmp-varistor.glb",
+      "bytes": 47856,
+      "sha256": "45d54b9091f4693eac63f166624bae7441b8d92cb9c15ec78619ae83a1c66e09",
+      "triangles": 354,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.006930000148713589,
+          0,
+          -0.0018400000408291817
+        ],
+        "max": [
+          0.006930000148713589,
+          0.02250000089406967,
+          0.0018400000408291817
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 160,
+          "height": 96
+        }
+      ]
+    },
+    {
+      "id": "cmp-wirewound-resistor",
+      "model": "content/models/components/cmp-wirewound-resistor.glb",
+      "bytes": 264904,
+      "sha256": "fb8685b5738528590ba6b32b6b5fc73632d159dec0d441e58cf1961969e909c0",
+      "triangles": 2338,
+      "drawCalls": 6,
+      "bounds": {
+        "min": [
+          -0.028200000524520874,
+          0,
+          -0.007799999788403511
+        ],
+        "max": [
+          0.028200000524520874,
+          0.019899999722838402,
+          0.007799999788403511
+        ]
+      },
+      "anchors": [],
+      "textures": [
+        {
+          "mimeType": "image/webp",
+          "width": 256,
+          "height": 80
+        }
+      ]
+    },
+    {
+      "id": "cmp-zener-diode",
+      "model": "content/models/components/cmp-zener-diode.glb",
+      "bytes": 89712,
+      "sha256": "73d2367e9a20e4a570467eece9e925a2742615c056f3c0409b03500da4a21c86",
+      "triangles": 772,
+      "drawCalls": 5,
+      "bounds": {
+        "min": [
+          -0.007569999899715185,
+          0,
+          -0.001560000004246831
+        ],
+        "max": [
+          0.007569999899715185,
+          0.009270000271499157,
+          0.001560000004246831
         ]
       },
       "anchors": [],

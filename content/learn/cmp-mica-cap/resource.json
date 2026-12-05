@@ -14,8 +14,7 @@
   ],
   "photo": "learn/cmp-mica-cap/photo.webp",
   "photoCaption": "云母电容典型实物外观与封装形态",
-  "model": "models/components/cmp-capacitor-ceramic.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-mica-cap.glb",
   "relatedModules": [
     "mod-rlc-transient"
   ],

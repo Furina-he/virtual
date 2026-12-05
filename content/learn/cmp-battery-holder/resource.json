@@ -16,8 +16,7 @@
   ],
   "photo": "learn/cmp-battery-holder/photo.webp",
   "photoCaption": "电池及电池座（3.7 V 锂电 / 1.5 V 干电池）典型实物外观与封装形态",
-  "model": "models/components/cmp-capacitor-electrolytic.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-battery-holder.glb",
   "relatedModules": [
     "mod-app-charger",
     "mod-dc-circuit"

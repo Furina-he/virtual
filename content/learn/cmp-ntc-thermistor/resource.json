@@ -15,8 +15,7 @@
   ],
   "photo": "learn/cmp-ntc-thermistor/photo.webp",
   "photoCaption": "NTC 热敏电阻典型实物外观与封装形态",
-  "model": "models/components/cmp-capacitor-ceramic.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-ntc-thermistor.glb",
   "relatedModules": [
     "mod-dc-components",
     "mod-app-charger"

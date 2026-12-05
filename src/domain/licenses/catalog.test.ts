@@ -37,8 +37,8 @@ describe('T3.4 第三方许可证与随包清单一致性校验', () => {
     const rows = parseAssetLicensesCsv(bundledCsv)
     const summary = summarizeAssetLicenses(rows)
 
-    expect(rows.length).toBeGreaterThanOrEqual(250)
-    expect(summary.glbCount).toBe(71)
+    expect(rows.length).toBeGreaterThanOrEqual(320)
+    expect(summary.glbCount).toBe(146)
     expect(summary.hdriCount).toBe(1)
     expect(summary.photoCount).toBe(90)
     const thirdParty3dAndHdri = summary.thirdPartyRows.filter((row) => !row.assetId.startsWith('photo-'))

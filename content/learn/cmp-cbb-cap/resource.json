@@ -16,8 +16,7 @@
   ],
   "photo": "learn/cmp-cbb-cap/photo.webp",
   "photoCaption": "CBB 电容（聚丙烯薄膜电容）典型实物外观与封装形态",
-  "model": "models/components/cmp-capacitor-ceramic.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-cbb-cap.glb",
   "relatedModules": [
     "mod-ac-fluorescent",
     "mod-rlc-transient",

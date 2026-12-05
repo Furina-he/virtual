@@ -14,8 +14,7 @@
   ],
   "photo": "learn/cmp-multiturn-potentiometer/photo.webp",
   "photoCaption": "多圈精密电位器典型实物外观与封装形态",
-  "model": "models/components/cmp-potentiometer.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-multiturn-potentiometer.glb",
   "relatedModules": [
     "mod-dc-components",
     "mod-opamp",

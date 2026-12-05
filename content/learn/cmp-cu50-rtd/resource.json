@@ -15,8 +15,7 @@
   ],
   "photo": "learn/cmp-cu50-rtd/photo.webp",
   "photoCaption": "工业铠装热电阻探头实物外观（不锈钢保护套管，Cu50/RTD 典型工业封装）",
-  "model": "models/components/cmp-resistor.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-cu50-rtd.glb",
   "relatedModules": [
     "mod-dc-components"
   ],

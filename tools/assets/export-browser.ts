@@ -121,11 +121,31 @@ async function importAsset(asset: AssetDefinition): Promise<Group> {
   return root
 }
 
+async function ensureComponentFontLoaded(): Promise<void> {
+  const css = await (await fetch('/component-font.css')).text()
+  const style = document.createElement('style')
+  style.id = 'asset-component-font-style'
+  style.textContent = css
+  document.head.append(style)
+  const sample = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+-./%=~Ωμ±×•'
+  await Promise.all([
+    document.fonts.load('700 32px "Asset Component Font"', sample),
+    document.fonts.load('700 32px "Asset Panel Font"', sample),
+  ])
+  await document.fonts.ready
+  if (!document.fonts.check('700 32px "Asset Component Font"')) {
+    throw new Error('Bundled Asset Component Font failed to load before component silkscreen generation')
+  }
+}
+
 async function run() {
   const { assets }: { assets: AssetDefinition[] } = await (await fetch('/assets/layouts/catalog.json')).json()
   const onlyParam = new URLSearchParams(window.location.search).get('only')
   const only = onlyParam ? new Set(onlyParam.split(',').filter(Boolean)) : undefined
   const selected = only ? assets.filter((asset) => only.has(asset.id)) : assets
+  if (selected.some((asset) => asset.kind === 'component' && !asset.sourceFile)) {
+    await ensureComponentFontLoaded()
+  }
   for (const asset of selected) {
     const texture = asset.kind !== 'component' && !asset.sourceFile ? await makePanel(asset) : undefined
     const object = asset.sourceFile ? await importAsset(asset) : buildAsset(asset, texture)

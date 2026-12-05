@@ -14,7 +14,7 @@
   ],
   "photo": "learn/cmp-varactor-diode/photo.webp",
   "photoCaption": "变容二极管典型实物外观与封装形态",
-  "model": "models/components/cmp-diode.glb",
+  "model": "models/components/cmp-varactor-diode.glb",
   "relatedModules": [
     "mod-rlc-transient"
   ],

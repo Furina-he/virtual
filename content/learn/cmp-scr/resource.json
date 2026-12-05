@@ -15,7 +15,7 @@
   ],
   "photo": "learn/cmp-scr/photo.webp",
   "photoCaption": "单向晶闸管（SCR / 可控硅）典型实物外观与封装形态",
-  "model": "models/components/cmp-to220.glb",
+  "model": "models/components/cmp-scr.glb",
   "relatedModules": [
     "mod-phase-dimmer"
   ],

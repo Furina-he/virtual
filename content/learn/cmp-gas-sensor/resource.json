@@ -15,8 +15,7 @@
   ],
   "photo": "learn/cmp-gas-sensor/photo.webp",
   "photoCaption": "气敏传感器（MQ-2）典型实物外观与封装形态",
-  "model": "models/components/cmp-speaker.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-gas-sensor.glb",
   "relatedModules": [
     "mod-app-smoke"
   ],

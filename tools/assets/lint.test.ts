@@ -117,6 +117,29 @@ describe('asset contract', () => {
     expect(
       validateAsset({ ...component, triangleBudget: 100_000 }, info).some((issue) => issue.includes('hard PRD limit')),
     ).toBe(true)
+    const complexInfo: GlbInspection = {
+      ...info,
+      triangles: 3200,
+      bounds: { min: [-0.01, 0, -0.01], max: [0.01, 0.02, 0.01] },
+      textures: [],
+      anchors: [],
+    }
+    expect(
+      validateAsset({ ...component, triangleBudget: 3500 }, complexInfo).some((issue) =>
+        issue.includes('hard PRD limit'),
+      ),
+    ).toBe(true)
+    expect(
+      validateAsset({ ...component, complexity: 'complex', triangleBudget: 5000 }, complexInfo).some(
+        (issue) => issue.includes('Triangle') || issue.includes('hard PRD limit'),
+      ),
+    ).toBe(false)
+    expect(
+      validateAsset(
+        { ...component, complexity: 'complex', triangleBudget: 5000 },
+        { ...complexInfo, triangles: 5001 },
+      ).some((issue) => issue.includes('Triangle budget')),
+    ).toBe(true)
   })
   it('validates every shipped GLB, provenance and current content/netlist anchors', () => {
     const report = lintAssets()

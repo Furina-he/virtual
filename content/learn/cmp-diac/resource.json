@@ -15,8 +15,7 @@
   ],
   "photo": "learn/cmp-diac/photo.webp",
   "photoCaption": "双向触发二极管（DIAC / DB3）典型实物外观与封装形态",
-  "model": "models/components/cmp-diode.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-diac.glb",
   "relatedModules": [
     "mod-phase-dimmer"
   ],

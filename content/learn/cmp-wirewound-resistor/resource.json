@@ -15,8 +15,7 @@
   ],
   "photo": "learn/cmp-wirewound-resistor/photo.webp",
   "photoCaption": "线绕电阻器典型实物外观与封装形态",
-  "model": "models/components/cmp-resistor.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-wirewound-resistor.glb",
   "relatedModules": [
     "mod-dc-components",
     "mod-power-reg"

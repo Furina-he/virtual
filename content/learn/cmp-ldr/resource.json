@@ -15,8 +15,7 @@
   ],
   "photo": "learn/cmp-ldr/photo.webp",
   "photoCaption": "光敏电阻（LDR）典型实物外观与封装形态",
-  "model": "models/components/cmp-capacitor-ceramic.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-ldr.glb",
   "relatedModules": [
     "mod-app-street-light"
   ],

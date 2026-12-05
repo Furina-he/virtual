@@ -16,8 +16,7 @@
   ],
   "photo": "learn/cmp-electret-mic/photo.webp",
   "photoCaption": "驻极体话筒（咪头）实物外观（Φ6 mm / Φ9.7 mm 铝壳 + 防尘黑毡）",
-  "model": "models/components/cmp-speaker.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-electret-mic.glb",
   "relatedModules": [
     "mod-app-hearing-aid",
     "mod-app-street-light"

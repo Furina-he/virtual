@@ -15,8 +15,7 @@
   ],
   "photo": "learn/cmp-tact-switch/photo.webp",
   "photoCaption": "轻触按键开关实物外观（6×6 mm 四脚插件/贴片）",
-  "model": "models/components/cmp-switch.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-tact-switch.glb",
   "relatedModules": [
     "mod-dig-ff",
     "mod-dig-shift",

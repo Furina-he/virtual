@@ -15,8 +15,7 @@
   ],
   "photo": "learn/cmp-safety-cap/photo.webp",
   "photoCaption": "安规电容（X / Y 电容）典型实物外观与封装形态",
-  "model": "models/components/cmp-capacitor-ceramic.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-safety-cap.glb",
   "relatedModules": [
     "mod-power-reg",
     "mod-transformer"

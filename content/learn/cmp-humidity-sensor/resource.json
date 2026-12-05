@@ -15,8 +15,7 @@
   ],
   "photo": "learn/cmp-humidity-sensor/photo.webp",
   "photoCaption": "湿敏传感器（HR202 / DHT11）典型实物外观与封装形态",
-  "model": "models/components/cmp-switch.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-humidity-sensor.glb",
   "relatedModules": [
     "mod-app-smoke"
   ],

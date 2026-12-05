@@ -15,8 +15,7 @@
   ],
   "photo": "learn/cmp-varistor/photo.webp",
   "photoCaption": "压敏电阻（MOV）典型实物外观与封装形态",
-  "model": "models/components/cmp-capacitor-ceramic.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-varistor.glb",
   "relatedModules": [
     "mod-power-reg",
     "mod-transformer"

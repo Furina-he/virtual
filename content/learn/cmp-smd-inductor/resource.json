@@ -14,8 +14,7 @@
   ],
   "photo": "learn/cmp-smd-inductor/photo.webp",
   "photoCaption": "贴片电感（SMD）典型实物外观与封装形态",
-  "model": "models/components/cmp-inductor.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-smd-inductor.glb",
   "relatedModules": [
     "mod-power-reg"
   ],

@@ -14,8 +14,7 @@
   ],
   "photo": "learn/cmp-toroid-inductor/photo.webp",
   "photoCaption": "磁环电感（环形电感）典型实物外观与封装形态",
-  "model": "models/components/cmp-inductor.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-toroid-inductor.glb",
   "relatedModules": [
     "mod-power-reg",
     "mod-transformer"

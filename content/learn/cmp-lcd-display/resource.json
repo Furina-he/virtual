@@ -14,8 +14,7 @@
   ],
   "photo": "learn/cmp-lcd-display/photo.webp",
   "photoCaption": "液晶显示屏（LCD1602）典型实物外观与封装形态",
-  "model": "models/components/cmp-segment7.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-lcd-display.glb",
   "relatedModules": [
     "mod-digital-logic"
   ],

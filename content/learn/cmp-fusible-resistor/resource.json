@@ -14,7 +14,7 @@
   ],
   "photo": "learn/cmp-fusible-resistor/photo.webp",
   "photoCaption": "轴向金属膜熔断电阻器实物外观（Р1-25 阻燃保险电阻）",
-  "model": "models/components/cmp-resistor.glb",
+  "model": "models/components/cmp-fusible-resistor.glb",
   "relatedModules": [
     "mod-power-reg",
     "mod-dc-components"

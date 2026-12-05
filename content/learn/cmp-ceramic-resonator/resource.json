@@ -14,8 +14,7 @@
   ],
   "photo": "learn/cmp-ceramic-resonator/photo.webp",
   "photoCaption": "陶瓷谐振器典型实物外观与封装形态",
-  "model": "models/components/cmp-crystal.glb",
-  "modelStructure": "package-proxy",
+  "model": "models/components/cmp-ceramic-resonator.glb",
   "relatedModules": [
     "mod-app-second-pulse"
   ],

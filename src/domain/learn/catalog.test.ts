@@ -107,12 +107,12 @@ describe('T1.9 LRN-01~LRN-08 五类学习资源分类树、全文检索与四项
       const sha = createHash('sha256').update(readFileSync(fullPath)).digest('hex')
       expect(row?.[8], `${c.id} 实物图 SHA-256 与登记一致`).toBe(sha)
     }
-    // 审查 #6：共用代理 3D 模型须关闭器件专属拆解标注，专属结构模型保留标注
-    expect(components.find((c) => c.id === 'cmp-air-core-coil')?.modelStructure).toBe('package-proxy')
-    expect(components.find((c) => c.id === 'cmp-electret-mic')?.modelStructure).toBe('package-proxy')
-    expect(components.find((c) => c.id === 'cmp-power-transformer')?.modelStructure).toBeUndefined()
-    expect(components.find((c) => c.id === 'cmp-carbon-resistor')?.modelStructure).toBeUndefined()
-    expect(components.find((c) => c.id === 'cmp-em-relay')?.modelStructure).toBeUndefined()
+    // 全部 90 个元器件均采用 1:1 专属物理结构 3D 模型（零共用封装代理），并校验 74LS90 为 14 脚 DIP-14 封装
+    expect(components.every((c) => c.modelStructure === undefined)).toBe(true)
+    expect(new Set(components.map((c) => c.model)).size).toBe(90)
+    expect(components.find((c) => c.id === 'cmp-air-core-coil')?.model).toBe('models/components/cmp-air-core-coil.glb')
+    expect(components.find((c) => c.id === 'cmp-electret-mic')?.model).toBe('models/components/cmp-electret-mic.glb')
+    expect(ics.find((ic) => ic.id === 'ic-74ls90')?.model).toBe('models/components/cmp-dip14.glb')
     const compSubs = new Map<string, number>()
     for (const c of components) compSubs.set(c.subcategory, (compSubs.get(c.subcategory) ?? 0) + 1)
     expect(Object.fromEntries(compSubs)).toEqual({

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import * as THREE from 'three'
 import { describe, expect, it } from 'vitest'
+import { embeddedComponentFont } from './font.ts'
 import { buildAsset } from './geometry.ts'
 import { REQUIRED_BASELINE_ASSET_IDS } from './lint.ts'
 import { panelSvg } from './panels.ts'
@@ -141,7 +142,7 @@ describe('procedural geometry', () => {
     },
   )
 
-  it('fits each component to the declared meter-scale envelope and stays within 1500 triangles', () => {
+  it('fits each component to the declared meter-scale envelope, PRD §16.5 triangle budget, and named disassembly parts', () => {
     for (const definition of procedural.filter((asset) => asset.kind === 'component')) {
       const root = buildAsset(definition)
       const bounds = new THREE.Box3().setFromObject(root)
@@ -151,8 +152,67 @@ describe('procedural geometry', () => {
       }
       expect(bounds.min.x + bounds.max.x).toBeCloseTo(0, 7)
       expect(bounds.min.z + bounds.max.z).toBeCloseTo(0, 7)
-      expect(meshStats(root).triangles).toBeLessThanOrEqual(1500)
+      const limit =
+        definition.complexity === 'complex' || definition.model.startsWith('content/models/tools/') ? 5000 : 1500
+      expect(meshStats(root).triangles, definition.id).toBeLessThanOrEqual(limit)
+      const parts = new Map<string, string>()
+      root.traverse((node) => {
+        if (!(node instanceof THREE.Mesh)) return
+        const ud = node.userData as Record<string, unknown>
+        expect(typeof ud.partId, `${definition.id} ${node.name} partId`).toBe('string')
+        expect(typeof ud.partLabel, `${definition.id} ${node.name} partLabel`).toBe('string')
+        expect(Array.isArray(ud.explodeAxis), `${definition.id} ${node.name} explodeAxis`).toBe(true)
+        parts.set(String(ud.partId), String(ud.partLabel))
+      })
+      expect(parts.size, `${definition.id} named disassembly parts`).toBeGreaterThanOrEqual(2)
     }
+  })
+
+  it('keeps shared TO-220 pin annotations model-neutral and keeps photodiode/phototransistor optical paths unobstructed', () => {
+    const to220 = buildAsset(byId('cmp-to220'))
+    let foundPins = false
+    to220.traverse((node) => {
+      if (!(node instanceof THREE.Mesh)) return
+      if (node.userData.partId === 'pins') {
+        foundPins = true
+        expect(String(node.userData.partLabel)).not.toMatch(/IN\s*\/\s*GND\s*\/\s*OUT/i)
+        expect(String(node.userData.partLabel)).toContain('1 / 2 / 3')
+      }
+    })
+    expect(foundPins).toBe(true)
+
+    for (const [assetId, windowPart, canPart] of [
+      ['cmp-photodiode', 'glass_window', 'metal_can'],
+      ['cmp-phototransistor', 'optical_lens', 'gold_can'],
+    ] as const) {
+      const root = buildAsset(byId(assetId))
+      root.updateMatrixWorld(true)
+      const bounds = new THREE.Box3().setFromObject(root)
+      const center = bounds.getCenter(new THREE.Vector3())
+      // Shoot along optical axis of the TO-18 can center (shifted slightly away from the side index tab)
+      const rayOrigin = new THREE.Vector3(center.x - 0.0005, bounds.max.y + 0.05, center.z)
+      const hits = new THREE.Raycaster(rayOrigin, new THREE.Vector3(0, -1, 0)).intersectObject(root, true)
+      const hitParts = hits.map((h) => String(h.object.userData.partId))
+      const winIdx = hitParts.indexOf(windowPart)
+      const dieIdx = hitParts.indexOf('photo_die')
+      const canIdx = hitParts.indexOf(canPart)
+      expect(winIdx, `${assetId} optical window hit`).toBeGreaterThanOrEqual(0)
+      expect(dieIdx, `${assetId} silicon die hit`).toBeGreaterThan(winIdx)
+      expect(
+        canIdx === -1 || canIdx > dieIdx,
+        `${assetId} metal can must not block optical path (${hitParts.join(' -> ')})`,
+      ).toBe(true)
+    }
+  })
+
+  it('embeds repository-bundled fonts for component silkscreen labels instead of relying on OS fonts', () => {
+    const css = embeddedComponentFont()
+    expect(css).toContain('Asset Component Font')
+    expect(css).toContain('Asset Panel Font')
+    expect(css).toContain('url(data:font/woff2;base64,')
+    const primitivesSrc = readFileSync(new URL('./components/primitives.ts', import.meta.url), 'utf8')
+    expect(primitivesSrc).toContain('"Asset Component Font", "Asset Panel Font"')
+    expect(primitivesSrc).not.toMatch(/Consolas|sans-serif/)
   })
 
   it('keeps panel silkscreen in front of the enclosure rather than hidden by the front badge', () => {
