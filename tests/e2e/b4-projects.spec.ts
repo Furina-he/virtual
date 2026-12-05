@@ -34,7 +34,14 @@ async function launchAt(hash: string, expectedTitle: string) {
     win?.setContentSize(1366, 768)
     win?.webContents.setZoomFactor(1)
   })
-  await page.waitForFunction(() => Math.abs(window.innerWidth - 1366) <= 2 && Math.abs(window.innerHeight - 768) <= 2)
+  await page.waitForLoadState('domcontentloaded')
+  await page.waitForFunction(
+    () =>
+      window.location.protocol !== 'about:' &&
+      (document.getElementById('root')?.childElementCount ?? 0) > 0 &&
+      Math.abs(window.innerWidth - 1366) <= 2 &&
+      Math.abs(window.innerHeight - 768) <= 2,
+  )
   await page.evaluate((target) => {
     window.location.hash = target
   }, hash)

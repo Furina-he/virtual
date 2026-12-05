@@ -283,6 +283,14 @@ test('T1.9B B3/B4 可视化拔插改接、3D 旋钮零滚轮冲突与气泡调�
 
   // 直接左键点击 3D 选中导线终点球形手柄进入改接，再通过微工具条“换色”
   await editor().getByRole('button', { name: '选择导线 1', exact: true }).click()
+  await expect(viewport()).toHaveAttribute('data-camera-moving', 'false', { timeout: 10_000 })
+  await expect
+    .poll(async () => {
+      const moving = await viewport().getAttribute('data-camera-moving')
+      const handle = (await projectedEndpointHandles()).find((h) => h.end === 'b')
+      return moving === 'false' && handle?.visible ? handle.jack : null
+    })
+    .toBe('ins-dc-voltmeter.POS')
   const bHandle = (await projectedEndpointHandles()).find((h) => h.end === 'b')
   const canvasBox = await viewport().locator('canvas').boundingBox()
   if (!bHandle || !canvasBox) throw new Error('Missing projected endpoint B handle')
