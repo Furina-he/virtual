@@ -97,7 +97,8 @@
       },
       "dataTable": "ring_test",
       "settings": {
-        "rng1.CLK_RATE": 10
+        "rng1.CLK_RATE": 10,
+        "ins-oscilloscope.tdiv": 0.2
       }
     },
     {
@@ -134,7 +135,8 @@
       "recordTable": "ring_test",
       "dataTable": "ring_test",
       "settings": {
-        "rng1.CLK_RATE": 10
+        "rng1.CLK_RATE": 10,
+        "ins-oscilloscope.tdiv": 0.2
       }
     }
   ],

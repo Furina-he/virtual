@@ -786,6 +786,7 @@ function detectConnectedMeter(
   reference: Project['reference'],
   expected: UnionFind<string>,
   full: UnionFind<string>,
+  plain: UnionFind<string>,
   wired: Set<string>,
   differential: boolean,
 ):
@@ -819,9 +820,9 @@ function detectConnectedMeter(
         const rvb = `${instanceId}.${vp[1]}`
         if (!wired.has(rva) || !wired.has(rvb)) continue
         const vSign =
-          full.find(rva) === full.find(p) && full.find(rvb) === full.find(n)
+          plain.find(rva) === plain.find(p) && plain.find(rvb) === plain.find(n)
             ? 1
-            : full.find(rva) === full.find(n) && full.find(rvb) === full.find(p)
+            : plain.find(rva) === plain.find(n) && plain.find(rvb) === plain.find(p)
               ? -1
               : 0
         if (!vSign) continue
@@ -891,7 +892,7 @@ function detectConnectedMeter(
       const gnd = `${instanceId}.${ch1.negativeJack}`
       if (!wired.has(r1) || !wired.has(r2) || !wired.has(gnd)) continue
       if (!refGroundRoots.has(full.find(gnd))) continue
-      if (full.find(r1) === full.find(p) && full.find(r2) === full.find(n)) {
+      if (plain.find(r1) === plain.find(p) && plain.find(r2) === plain.find(n)) {
         return {
           status: 'connected',
           instanceId,
@@ -899,7 +900,7 @@ function detectConnectedMeter(
           voltagePair: [ch1.positiveJack, ch2.positiveJack],
         }
       }
-      if (full.find(r1) === full.find(n) && full.find(r2) === full.find(p)) {
+      if (plain.find(r1) === plain.find(n) && plain.find(r2) === plain.find(p)) {
         return {
           status: 'reversed',
           instanceId,
@@ -919,10 +920,10 @@ function detectConnectedMeter(
       const ra = `${instanceId}.${vp[0]}`
       const rb = `${instanceId}.${vp[1]}`
       if (!wired.has(ra) || !wired.has(rb)) continue
-      if (full.find(ra) === full.find(p) && full.find(rb) === full.find(n)) {
+      if (plain.find(ra) === plain.find(p) && plain.find(rb) === plain.find(n)) {
         return { status: 'connected', instanceId, instrument, voltagePair: vp }
       }
-      if (full.find(ra) === full.find(n) && full.find(rb) === full.find(p)) {
+      if (plain.find(ra) === plain.find(n) && plain.find(rb) === plain.find(p)) {
         reversedMatch = { status: 'reversed', instanceId, instrument, voltagePair: vp }
       }
     }
@@ -1052,7 +1053,7 @@ function missingRecordTableColumns(
   const table = project.dataTables.find((t) => t.id === tableId)
   if (!table) return []
   const values = taskState.tables[tableId]?.[row]
-  return rowColumns(table, step)
+  return rowColumns(table, step, project, row)
     .filter((col) => {
       if (col.computed) return false
       const val = values?.[col.id]
@@ -1168,6 +1169,9 @@ export function deriveStepGuide({
     .map((id) => project.reference.measurePoints.find((entry) => entry.id === id))
     .filter((entry): entry is MeasurePoint => Boolean(entry?.branch))
     .map((entry) => entry.branch as [string, string])
+  const activeSeriesSocketJacks = new Set(seriesBranches.flat().filter((jack) => currentSocketJacks.has(jack)))
+  const expectedVoltage =
+    activeSeriesSocketJacks.size > 0 ? buildExpectedPartition(checkInput, ref.nets, activeSeriesSocketJacks) : expected
   const netAnalysis = analyzeReferenceNets(ref.nets, effectiveInput, seriesBranches)
   const dangers = detectDanger(effectiveInput)
   // 分析收官步（isAnalyseStep）不拿阶段 1 默认网表误报多余线，只保留真实危险接法告警
@@ -1461,7 +1465,7 @@ export function deriveStepGuide({
       (!step.sequentialMeasurePoints || group.mps.every((mp) => step.sequentialMeasurePoints?.includes(mp.id))) &&
       Boolean(capturedMeasurePoints) &&
       group.mps.every((entry) => capturedMeasurePoints?.has(entry.id))
-    const connected = detectConnectedMeter(mp, checkInput, ref, expected, rawFull, wired, group.differential)
+    const connected = detectConnectedMeter(mp, checkInput, ref, expected, rawFull, plain, wired, group.differential)
     const shortedByWire =
       !connected && isMeasurePointShortedByWire(mp, checkInput, expected, rawFull, plain, internalsOnly, wired)
     const candidates = preferredInstrumentCandidates(project, mp, checkInput, instrumentCatalog)
@@ -1703,7 +1707,7 @@ export function deriveStepGuide({
             role: 'positive',
             meterLabel: shortJackLabel(checkInput, rvp),
             targetBadge: '电压 U（+）',
-            connected: wired.has(rvp) && rawFull.find(rvp) === rawFull.find(p),
+            connected: wired.has(rvp) && plain.find(rvp) === plain.find(p),
             meterEndpoint: resolveEndpoint(checkInput, rvp, instrumentCatalog),
             targetEndpoint: resolveEndpoint(checkInput, p, instrumentCatalog),
           },
@@ -1713,7 +1717,7 @@ export function deriveStepGuide({
             role: 'negative',
             meterLabel: shortJackLabel(checkInput, rvn),
             targetBadge: '电压 *U（−）',
-            connected: wired.has(rvn) && rawFull.find(rvn) === rawFull.find(n),
+            connected: wired.has(rvn) && plain.find(rvn) === plain.find(n),
             meterEndpoint: resolveEndpoint(checkInput, rvn, instrumentCatalog),
             targetEndpoint: resolveEndpoint(checkInput, n, instrumentCatalog),
           },
@@ -1825,7 +1829,7 @@ export function deriveStepGuide({
             role: mp.kind === 'waveform' ? 'scope-ch' : 'positive',
             meterLabel: posMeterLabel,
             targetBadge: mp.kind === 'waveform' ? `接 ${posMeterLabel}` : '接表 +',
-            connected: wired.has(rvp) && rawFull.find(rvp) === rawFull.find(p),
+            connected: wired.has(rvp) && plain.find(rvp) === plain.find(p),
             meterEndpoint: resolveEndpoint(checkInput, rvp, instrumentCatalog),
             targetEndpoint: resolveEndpoint(checkInput, p, instrumentCatalog),
           },
@@ -1835,7 +1839,7 @@ export function deriveStepGuide({
             role: mp.kind === 'waveform' ? (group.differential ? 'scope-ch' : 'scope-gnd') : 'negative',
             meterLabel: negMeterLabel,
             targetBadge: mp.kind === 'waveform' ? (group.differential ? `接 ${negMeterLabel}` : '接 GND') : '接表 −',
-            connected: wired.has(rvn) && rawFull.find(rvn) === rawFull.find(n),
+            connected: wired.has(rvn) && plain.find(rvn) === plain.find(n),
             meterEndpoint: resolveEndpoint(checkInput, rvn, instrumentCatalog),
             targetEndpoint: resolveEndpoint(checkInput, n, instrumentCatalog),
           },
@@ -2038,7 +2042,7 @@ export function deriveStepGuide({
           allowed.add(expectedOpenSockets.find(p.targetJack))
         }
       } else {
-        allowed.add(expected.find(p.targetJack))
+        allowed.add(expectedVoltage.find(p.targetJack))
       }
       allowedTargetsByMeterJack.set(p.meterJack, allowed)
     }
@@ -2093,7 +2097,7 @@ export function deriveStepGuide({
           const isOpenExpected = !currentSocketJacks.has(otherJack) && allowed.has(expectedOpenSockets.find(otherJack))
           if (isExact || isOpenExpected) continue
         } else {
-          if (allowed.has(otherJack) || allowed.has(expected.find(otherJack))) continue
+          if (allowed.has(otherJack) || allowed.has(expectedVoltage.find(otherJack))) continue
         }
       }
       const staleKey = wire.id ? `stale:${wire.id}` : `stale:${meterJack}:${otherJack}`

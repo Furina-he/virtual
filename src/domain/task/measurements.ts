@@ -297,14 +297,29 @@ function captureWaveform(
             previous.reading.channelId.split('-').sort().join('-') === pair,
         )
     })
-  if (matches.length > 1)
+  // 仅在同一台示波器上消除等价冗余：当某单端通道已直连该测点时，以它和接地通道合成的 CHx-CHy 属于同一物理来源；
+  // 跨示波器或独立通道对（含停用直连通道与另一台示波器有效差分通道并存）必须保留为独立候选并要求选择来源。
+  const resolvedMatches = selected
+    ? matches
+    : matches.filter((candidate) => {
+        if (!candidate.reading.channelId.includes('-')) return true
+        const legs = candidate.reading.channelId.split('-')
+        return !matches.some(
+          (other) =>
+            other.reading.instanceId === candidate.reading.instanceId &&
+            !other.reading.channelId.includes('-') &&
+            legs.includes(other.reading.channelId) &&
+            (other.reading.current || !candidate.reading.current),
+        )
+      })
+  if (resolvedMatches.length > 1)
     return {
       ok: false,
       reason: 'ambiguous',
       message: '多个示波器通道连接到该测量点，请选择记录来源通道。',
-      candidates: matches.map(({ reading }) => `${reading.instanceId}.${reading.channelId}`),
+      candidates: resolvedMatches.map(({ reading }) => `${reading.instanceId}.${reading.channelId}`),
     }
-  const match = matches[0]
+  const match = resolvedMatches[0]
   if (!match)
     return { ok: false, reason: 'not-connected', message: `请将示波器通道和 GND 接到波形测量点 ${displayName}。` }
   const { reading, sign } = match

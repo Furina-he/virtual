@@ -26,6 +26,8 @@ import type { CheckInput } from '../wiring-check/common.ts'
 
 export const METER_SAMPLE_STEP = 0.0001
 export const METER_RMS_WINDOW = 0.2
+/** DC digital meter integration window (80 ms total / 40 ms half-window = 2 PLC at 50 Hz mains). */
+export const METER_DC_MEAN_WINDOW = 0.08
 
 export type MeterPlan = {
   instanceId: string

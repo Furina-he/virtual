@@ -132,6 +132,24 @@
       "measurePoints": [
         "f_osc"
       ],
+      "referenceNets": [
+        [
+          "ins-dc-power.V5P",
+          "pls1.VCC"
+        ],
+        [
+          "ins-dc-power.V5N",
+          "pls1.GND"
+        ],
+        [
+          "pls1.S106_OUT",
+          "pls1.OSC_R"
+        ],
+        [
+          "pls1.OSC_C",
+          "pls1.S106_IN"
+        ]
+      ],
       "expect": {
         "measurePoint": "f_osc",
         "min": 1000,

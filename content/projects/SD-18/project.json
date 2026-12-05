@@ -161,7 +161,8 @@
       "recordTable": "mux_test",
       "dataTable": "mux_test",
       "settings": {
-        "mux1.CLK_RATE": 10
+        "mux1.CLK_RATE": 10,
+        "ins-oscilloscope.tdiv": 0.2
       }
     }
   ],

@@ -1,5 +1,6 @@
 export * from './config.ts'
 export * from './equivalent.ts'
+export * from './mean-window.ts'
 export * from './power.ts'
 export * from './power-window.ts'
 export * from './reading.ts'

@@ -161,7 +161,8 @@
       "dataTable": "counter_check",
       "settings": {
         "dig1.CLK_RATE": 10,
-        "dig1.RST_SW": 0
+        "dig1.RST_SW": 0,
+        "ins-oscilloscope.tdiv": 0.5
       }
     },
     {

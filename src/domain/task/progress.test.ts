@@ -586,4 +586,69 @@ describe('Explicit waveform phase expectations', () => {
       unit: 'V',
     })
   })
+
+  it('filters captureSteps columns by row-owning trials on analyse steps with recordTable', () => {
+    const project = Project.parse({
+      id: 'DG-99',
+      group: '测试',
+      title: '多阶段多行表测试',
+      type: 'basic',
+      modules: [{ instanceId: 'm1', moduleId: 'mod-a', slot: 'SLOT_BOX_L1' }],
+      allowedInstruments: ['ins-oscilloscope'],
+      reference: {
+        nets: [['m1.A', 'm1.B']],
+        measurePoints: [
+          { id: 'u_diff', kind: 'waveform', quantity: 'vpp', between: ['m1.A', 'm1.B'] },
+          { id: 'u_int', kind: 'waveform', quantity: 'vpp', between: ['m1.B', 'm1.C'] },
+        ],
+      },
+      steps: [
+        {
+          id: 'diff',
+          text: '微分阶段',
+          measurePoints: ['u_diff'],
+          dataTable: 'tbl',
+          trials: [{ row: 1, label: '微分 1' }],
+        },
+        {
+          id: 'integ',
+          text: '积分阶段',
+          measurePoints: ['u_int'],
+          dataTable: 'tbl',
+          trials: [{ row: 2, label: '积分 2' }],
+        },
+        {
+          id: 'analyse',
+          text: '分析总结',
+          measurePoints: [],
+          recordTable: 'tbl',
+          dataTable: 'tbl',
+        },
+      ],
+      dataTables: [
+        {
+          id: 'tbl',
+          title: '多阶段记录表',
+          rows: 2,
+          columns: [
+            { id: 'ratio', title: '比值' },
+            { id: 'diff_v', title: '微分 Vpp', unit: 'V', measurePoint: 'u_diff', captureSteps: ['diff'] },
+            { id: 'int_v', title: '积分 Vpp', unit: 'V', measurePoint: 'u_int', captureSteps: ['integ'] },
+          ],
+        },
+      ],
+      charts: [],
+      questions: ['思考题'],
+    })
+    let state = { ...createTaskState(project), completedSteps: ['diff', 'integ'] }
+    state = writeTableCell(project, state, 'tbl', 0, 'ratio', 0.01).state
+    state = writeTableCell(project, state, 'tbl', 0, 'diff_v', 7.6).state
+    state = writeTableCell(project, state, 'tbl', 1, 'ratio', 4.0).state
+    state = writeTableCell(project, state, 'tbl', 1, 'int_v', 0.5).state
+    const analyseStep = project.steps[2]
+    expect(analyseStep).toBeDefined()
+    expect(tableRowComplete(project, state, 'tbl', 0, analyseStep)).toBe(true)
+    expect(tableRowComplete(project, state, 'tbl', 1, analyseStep)).toBe(true)
+    expect(completeTaskStep(project, state, 'analyse', { row: 1 }).ok).toBe(true)
+  })
 })

@@ -10,6 +10,7 @@ import {
   TRIGGER_MODES,
   TRIGGER_SLOPES,
 } from '@domain/instruments'
+import type { SettingDiffItem } from '@domain/task'
 import type { Instrument } from '@shared/schema/instrument'
 import { toast } from 'sonner'
 import { captureScopePng, OscilloscopeScreen } from '@/components/instruments/oscilloscope-screen'
@@ -17,6 +18,7 @@ import { RotaryKnob } from '@/components/instruments/rotary-knob'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { acquireScope } from '@/lib/scope-acquisition'
+import { cn } from '@/lib/utils'
 import { instrumentDockStore } from '@/stores/instrument-dock'
 import { useInstrumentPanels } from '@/stores/instrument-panels'
 import { addReportScreenshot, taskStore, useTask } from '@/stores/task'
@@ -37,14 +39,17 @@ export function OscilloscopeControls({
   instrument,
   settings,
   onChange,
+  guidedDiffs,
 }: {
   instanceId: string
   instrument: Instrument
   settings: Settings
   onChange: Change
+  guidedDiffs?: readonly SettingDiffItem[]
 }) {
   const scope = resolveScope(instrument, settings)
   const { config } = scope
+  const tdivDiff = guidedDiffs?.find((entry) => entry.key === 'tdiv')
   const screenshotCount = useTask(
     (state) => state.screenshots.filter((entry) => entry.instanceId === instanceId).length,
   )
@@ -176,17 +181,39 @@ export function OscilloscopeControls({
           })}
           <Separator />
           <section aria-label="水平" className="grid grid-cols-1 gap-3 @sm:grid-cols-2">
-            <RotaryKnob
-              label="时基 s/div"
-              value={config.secondsPerDiv.indexOf(scope.secondsPerDiv)}
-              min={0}
-              max={config.secondsPerDiv.length - 1}
-              options={config.secondsPerDiv.map((value, i) => ({ value: i, label: `${formatSeconds(value)}/div` }))}
-              onChange={(i) => {
-                const value = config.secondsPerDiv[i]
-                if (value !== undefined) onChange({ tdiv: value })
-              }}
-            />
+            <div
+              className={cn(
+                'flex min-w-0 flex-col gap-1.5',
+                tdivDiff && 'rounded-sm bg-primary/5 p-1.5 ring-1 ring-primary/60',
+              )}
+            >
+              {tdivDiff && (
+                <span className="text-xs font-medium text-primary" data-guided-target-hint="tdiv">
+                  本步目标：{tdivDiff.targetText}
+                </span>
+              )}
+              <RotaryKnob
+                label="时基 s/div"
+                value={config.secondsPerDiv.indexOf(scope.secondsPerDiv)}
+                min={0}
+                max={config.secondsPerDiv.length - 1}
+                options={config.secondsPerDiv.map((value, i) => ({ value: i, label: `${formatSeconds(value)}/div` }))}
+                onChange={(i) => {
+                  const value = config.secondsPerDiv[i]
+                  if (value !== undefined) onChange({ tdiv: value })
+                }}
+              />
+              {tdivDiff && typeof tdivDiff.targetValue === 'number' && (
+                <Button
+                  size="xs"
+                  variant="secondary"
+                  data-guided-preset="tdiv"
+                  onClick={() => onChange({ tdiv: tdivDiff.targetValue as number })}
+                >
+                  设为 {tdivDiff.targetText}
+                </Button>
+              )}
+            </div>
             <RotaryKnob
               label="水平位移"
               value={scope.horizontalPosition}

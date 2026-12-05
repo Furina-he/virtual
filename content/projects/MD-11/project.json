@@ -66,14 +66,14 @@
   "steps": [
     {
       "id": "prepare",
-      "text": "保持断电，拖放函数信号发生器、数字示波器与数字万用表；设直流电源 CH1 = 12 V、信号源 CH1 = 1 kHz 0.4 Vpp 正弦波，确认 OTL 实验板控件保持默认（“中点偏置电位器 RP1” = 50%，“交越偏置开关” = 正常）。",
+      "text": "保持断电，拖放函数信号发生器、数字示波器与数字万用表；设直流电源 CH1 = 12 V、信号源 CH1 = 1 kHz 0.12 Vpp 正弦波，确认 OTL 实验板控件保持默认（“中点偏置电位器 RP1” = 50%，“交越偏置开关” = 正常）。",
       "measurePoints": [],
       "dataTable": "otl_fault_log",
       "settings": {
         "ins-dc-power.ch1_v": 12,
         "ins-func-gen.ch1_wave": "sine",
         "ins-func-gen.ch1_freq": 1000,
-        "ins-func-gen.ch1_amp": 0.4,
+        "ins-func-gen.ch1_amp": 0.12,
         "ins-func-gen.ch1_offset": 0,
         "otl1.RP_MID": 50,
         "otl1.SW_XOVER": 0
@@ -114,7 +114,7 @@
         "ins-dc-power.ch1_v": 12,
         "ins-func-gen.ch1_wave": "sine",
         "ins-func-gen.ch1_freq": 1000,
-        "ins-func-gen.ch1_amp": 0.4,
+        "ins-func-gen.ch1_amp": 0.12,
         "ins-func-gen.ch1_offset": 0,
         "otl1.RP_MID": 50,
         "otl1.SW_XOVER": 0
@@ -133,7 +133,7 @@
         "ins-dc-power.ch1_v": 12,
         "ins-func-gen.ch1_wave": "sine",
         "ins-func-gen.ch1_freq": 1000,
-        "ins-func-gen.ch1_amp": 0.4,
+        "ins-func-gen.ch1_amp": 0.12,
         "ins-func-gen.ch1_offset": 0,
         "otl1.RP_MID": 50,
         "otl1.SW_XOVER": 0

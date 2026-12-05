@@ -1133,4 +1133,40 @@ describe('slow-simulation pace status', () => {
     emit({ type: 'op', values: Object.fromEntries(op.command.probes.map((probe) => [probe.id, 5])) })
     expect(op.statuses.at(-1)).toEqual({ state: 'ready', message: '直流工作点已更新' })
   })
+
+  it('time-averages DC voltmeter readings over transient chunks instead of instantaneous zero-crossing samples', async () => {
+    useModule(true)
+    fixture.instruments = [
+      { instanceId: 'gen1', instrument: gen, settings: { ...getInstrumentDefaults(gen), ch1_freq: 50 } },
+      { instanceId: 'meter1', instrument: meter, settings: { range: 'dcv20' } },
+    ]
+    fixture.state = {
+      powered: true,
+      placedInstruments: [],
+      controlValues: {},
+      wires: [
+        { id: 'w1', a: 'gen1.CH1', b: 'box1.P', color: 'red' },
+        { id: 'w2', a: 'gen1.GND', b: 'box1.N', color: 'black' },
+        { id: 'w3', a: 'box1.P', b: 'meter1.VOHM', color: 'red' },
+        { id: 'w4', a: 'box1.N', b: 'meter1.COM', color: 'black' },
+      ],
+    }
+    const command = await start()
+    if (command.analysis.kind !== 'tran') throw new Error('Expected transient analysis')
+    const probe = command.probes.find((entry) => entry.id.includes('meter1') && entry.kind === 'v')?.id
+    if (!probe) throw new Error('Missing DC voltmeter probe')
+    const dt = 1e-4
+    // 50 Hz full-wave rectified sine |10 * sin(100*pi*t)| over 0.2 s -> exact DC mean = 20 / pi ≈ 6.366 V,
+    // while instantaneous value at t = 0.20 s is 0 V!
+    const samples = Float32Array.from({ length: 2000 }, (_, i) => Math.abs(10 * Math.sin(2 * Math.PI * 50 * i * dt)))
+    chunk(probe, samples, 0, dt)
+    emit({
+      type: 'readings',
+      simTime: 0.2,
+      values: Object.fromEntries(command.probes.map((p) => [p.id, 0])),
+    })
+    const reading = getInstrumentReading('meter1')
+    expect(reading.status).toBe('ok')
+    expect(reading.value).toBeCloseTo(20 / Math.PI, 2)
+  })
 })

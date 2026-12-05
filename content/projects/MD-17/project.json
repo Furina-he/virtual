@@ -144,7 +144,7 @@
       ],
       "expect": {
         "measurePoint": "f_sq",
-        "min": 1450,
+        "min": 1320,
         "max": 2600
       },
       "dataTable": "wave_gen",

@@ -229,7 +229,8 @@
         "ff1.SW_K1": 1,
         "ff1.SW_K2": 1,
         "ff1.SW_K3": 1,
-        "ff1.CLK_RATE": 10
+        "ff1.CLK_RATE": 10,
+        "ins-oscilloscope.tdiv": 0.2
       }
     }
   ],

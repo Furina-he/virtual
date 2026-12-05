@@ -149,7 +149,8 @@
         }
       ],
       "settings": {
-        "ins-dc-power.ch1_v": 12
+        "ins-dc-power.ch1_v": 12,
+        "ins-oscilloscope.tdiv": 0.001
       }
     },
     {

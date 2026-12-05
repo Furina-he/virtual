@@ -87,7 +87,7 @@
     },
     {
       "id": "star_3w",
-      "text": "阶段 1（三相三线对称星形 Y 接法）：断电连接 U→U进、V→V进、W→W进，短接 A2-B2-C2（不接中线）；交流电压表接 A1–A2 测相电压 U_p，交流电流表串入 IU+/IU− 测线电流 I_L，点击“检查接线”。上电测录线电压 220 V、相电压约 127 V（U_L = √3 U_p）、线电流 = 相电流约 0.315 A。",
+      "text": "阶段 1a（三相三线对称星形 Y 接法，相电压与线电流）：断电连接 U→U进、V→V进、W→W进，短接 A2-B2-C2（不接中线）；交流电压表接 A1–A2 测相电压 U_p，交流电流表串入 IU+/IU− 测线电流 I_L，点击“检查接线”。上电测录相电压约 127 V、线电流约 0.315 A 记入第 1 行（接法填 1）。",
       "measurePoints": [
         "u_phase",
         "i_line"
@@ -106,6 +106,45 @@
         }
       ],
       "dataTable": "y_delta_compare",
+      "trials": [
+        {
+          "row": 1,
+          "label": "星形 Y 接法：记录相电压 U_p 与线电流 I_L"
+        }
+      ],
+      "settings": {
+        "ins-ac-power.u_phase": 127,
+        "lamp3.KA": 3,
+        "lamp3.KB": 3,
+        "lamp3.KC": 3
+      }
+    },
+    {
+      "id": "star_3w_all",
+      "text": "阶段 1b（星形 Y 接法线电压与相电流）：断电将交流电压表改接 U进–V进 测线电压 U_L，交流电流表改串 IA+/IA− 测相电流 I_p；上电测录线电压约 220 V（U_L = √3 U_p）、相电流约 0.315 A（I_p = I_L）补入第 1 行。",
+      "measurePoints": [
+        "u_line",
+        "i_phase"
+      ],
+      "expect": {
+        "measurePoint": "u_line",
+        "min": 216,
+        "max": 224
+      },
+      "expects": [
+        {
+          "measurePoint": "i_phase",
+          "min": 0.3,
+          "max": 0.33
+        }
+      ],
+      "dataTable": "y_delta_compare",
+      "trials": [
+        {
+          "row": 1,
+          "label": "星形 Y 接法：记录线电压 U_L 与相电流 I_p"
+        }
+      ],
       "settings": {
         "ins-ac-power.u_phase": 127,
         "lamp3.KA": 3,
@@ -115,7 +154,7 @@
     },
     {
       "id": "delta_3w",
-      "text": "阶段 2（三相三线对称三角形 △ 接法）：断电拆除星形短接线，改接首尾相接 A2→B1、B2→C1、C2→A相节点 Av；交流电压表接 A1–A2、交流电流表先后串入 IU+/IU−（线电流 I_L）与 IA+/IA−（相电流 I_p），点击“检查接线”。上电验证 U_p = U_L ≈ 220 V、I_p ≈ 0.545 A、I_L = √3 I_p ≈ 0.945 A（为 Y 接法线电流的 3 倍）。",
+      "text": "阶段 2a（三相三线对称三角形 △ 接法，相电压与线电流）：断电拆除星形短接线，改接首尾相接 A2→B1、B2→C1、C2→A相节点 Av；交流电压表接 A1–A2 测相电压 U_p、交流电流表串入 IU+/IU− 测线电流 I_L，点击“检查接线”。上电测录 U_p ≈ 220 V、I_L ≈ 0.945 A（为 Y 接法线电流的 3 倍）记入第 2 行（接法填 2）。",
       "referenceNets": [
         [
           "ins-ac-power.U",
@@ -160,6 +199,71 @@
         }
       ],
       "dataTable": "y_delta_compare",
+      "trials": [
+        {
+          "row": 2,
+          "label": "三角形 △ 接法：记录相电压 U_p 与线电流 I_L"
+        }
+      ],
+      "settings": {
+        "ins-ac-power.u_phase": 127,
+        "lamp3.KA": 3,
+        "lamp3.KB": 3,
+        "lamp3.KC": 3
+      }
+    },
+    {
+      "id": "delta_3w_all",
+      "text": "阶段 2b（三角形 △ 接法线电压与相电流）：断电将交流电压表改接 U进–V进 测线电压 U_L，交流电流表改串 IA+/IA− 测相电流 I_p；上电测录 U_L ≈ 220 V（U_L = U_p）、I_p ≈ 0.545 A（I_L = √3 I_p）补入第 2 行。",
+      "referenceNets": [
+        [
+          "ins-ac-power.U",
+          "lamp3.U_IN"
+        ],
+        [
+          "ins-ac-power.V",
+          "lamp3.V_IN"
+        ],
+        [
+          "ins-ac-power.W",
+          "lamp3.W_IN"
+        ],
+        [
+          "lamp3.A2",
+          "lamp3.B1"
+        ],
+        [
+          "lamp3.B2",
+          "lamp3.C1"
+        ],
+        [
+          "lamp3.C2",
+          "lamp3.A_VTX"
+        ]
+      ],
+      "measurePoints": [
+        "u_line",
+        "i_phase"
+      ],
+      "expect": {
+        "measurePoint": "u_line",
+        "min": 216,
+        "max": 224
+      },
+      "expects": [
+        {
+          "measurePoint": "i_phase",
+          "min": 0.52,
+          "max": 0.57
+        }
+      ],
+      "dataTable": "y_delta_compare",
+      "trials": [
+        {
+          "row": 2,
+          "label": "三角形 △ 接法：记录线电压 U_L 与相电流 I_p"
+        }
+      ],
       "settings": {
         "ins-ac-power.u_phase": 127,
         "lamp3.KA": 3,
@@ -190,25 +294,41 @@
           "id": "u_line",
           "title": "线电压 U_L",
           "unit": "V",
-          "measurePoint": "u_line"
+          "measurePoint": "u_line",
+          "captureSteps": [
+            "star_3w_all",
+            "delta_3w_all"
+          ]
         },
         {
           "id": "u_phase",
           "title": "相电压 U_p",
           "unit": "V",
-          "measurePoint": "u_phase"
+          "measurePoint": "u_phase",
+          "captureSteps": [
+            "star_3w",
+            "delta_3w"
+          ]
         },
         {
           "id": "i_line",
           "title": "线电流 I_L",
           "unit": "A",
-          "measurePoint": "i_line"
+          "measurePoint": "i_line",
+          "captureSteps": [
+            "star_3w",
+            "delta_3w"
+          ]
         },
         {
           "id": "i_phase",
           "title": "相电流 I_p",
           "unit": "A",
-          "measurePoint": "i_phase"
+          "measurePoint": "i_phase",
+          "captureSteps": [
+            "star_3w_all",
+            "delta_3w_all"
+          ]
         },
         {
           "id": "u_ratio",

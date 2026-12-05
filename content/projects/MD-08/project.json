@@ -98,6 +98,7 @@
       "dataTable": "rect_filter",
       "settings": {
         "ins-ac-power.u_phase": 220,
+        "ins-oscilloscope.tdiv": 0.005,
         "reg1.SW_CFILT": 0,
         "reg1.SW_RLOAD": 1,
         "reg1.R317_ADJ": 1200
@@ -159,6 +160,7 @@
       ],
       "settings": {
         "ins-ac-power.u_phase": 220,
+        "ins-oscilloscope.tdiv": 0.005,
         "reg1.SW_RLOAD": 1
       }
     },

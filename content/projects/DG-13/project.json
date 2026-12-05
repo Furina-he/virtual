@@ -256,7 +256,8 @@
         "ins-func-gen.ch1_wave": "sine",
         "ins-func-gen.ch1_freq": 50,
         "ins-func-gen.ch1_amp": 10,
-        "ins-func-gen.ch1_offset": 0
+        "ins-func-gen.ch1_offset": 0,
+        "ins-oscilloscope.tdiv": 0.005
       }
     },
     {

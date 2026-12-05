@@ -66,14 +66,14 @@
   "steps": [
     {
       "id": "prepare",
-      "text": "保持断电，从仪表柜拖出双通道函数信号发生器、双通道数字示波器与数字万用表；直流电源 CH1 设 12 V，信号源 CH1 设 1 kHz 正弦波 0.4 Vpp；OTL 板“中点偏置电位器 RP1”置 50%，“交越偏置开关”置“正常三管偏置”。",
+      "text": "保持断电，从仪表柜拖出双通道函数信号发生器、双通道数字示波器与数字万用表；直流电源 CH1 设 12 V，信号源 CH1 设 1 kHz 正弦波 0.12 Vpp；OTL 板“中点偏置电位器 RP1”置 50%，“交越偏置开关”置“正常三管偏置”。",
       "measurePoints": [],
       "dataTable": "otl_debug",
       "settings": {
         "ins-dc-power.ch1_v": 12,
         "ins-func-gen.ch1_wave": "sine",
         "ins-func-gen.ch1_freq": 1000,
-        "ins-func-gen.ch1_amp": 0.4,
+        "ins-func-gen.ch1_amp": 0.12,
         "ins-func-gen.ch1_offset": 0,
         "otl1.RP_MID": 50,
         "otl1.SW_XOVER": 0
@@ -94,7 +94,8 @@
       "id": "midpoint_tune",
       "text": "静态中点电压调整：上电观察直流电压表读数，带电调节“中点偏置电位器 RP1”（20%、50%、80%），实测中点电压 U_K 随偏置平滑变化，最终调回约 VCC/2 = 6.0 V（5.4~6.6 V 之间），记录各档中点电压与 8 Ω 扬声器不失真输出幅值。",
       "measurePoints": [
-        "u_mid"
+        "u_mid",
+        "u_spk_vpp"
       ],
       "expect": {
         "measurePoint": "u_mid",
@@ -131,7 +132,7 @@
         "ins-dc-power.ch1_v": 12,
         "ins-func-gen.ch1_wave": "sine",
         "ins-func-gen.ch1_freq": 1000,
-        "ins-func-gen.ch1_amp": 0.4,
+        "ins-func-gen.ch1_amp": 0.12,
         "ins-func-gen.ch1_offset": 0,
         "otl1.SW_XOVER": 0
       }
@@ -152,7 +153,7 @@
         "ins-dc-power.ch1_v": 12,
         "ins-func-gen.ch1_wave": "sine",
         "ins-func-gen.ch1_freq": 1000,
-        "ins-func-gen.ch1_amp": 0.4,
+        "ins-func-gen.ch1_amp": 0.12,
         "ins-func-gen.ch1_offset": 0,
         "otl1.RP_MID": 50,
         "otl1.SW_XOVER": 0

@@ -117,7 +117,8 @@
       "settings": {
         "cnt1.CLK_RATE": 10,
         "cnt1.SW_K0": 0,
-        "cnt1.SW_K1": 1
+        "cnt1.SW_K1": 1,
+        "ins-oscilloscope.tdiv": 0.5
       }
     },
     {
@@ -181,7 +182,8 @@
       "settings": {
         "cnt1.CLK_RATE": 10,
         "cnt1.SW_K0": 0,
-        "cnt1.SW_K1": 1
+        "cnt1.SW_K1": 1,
+        "ins-oscilloscope.tdiv": 0.5
       }
     }
   ],

@@ -527,7 +527,8 @@
         }
       ],
       "settings": {
-        "ins-dc-power.ch1_v": 5
+        "ins-dc-power.ch1_v": 5,
+        "ins-oscilloscope.tdiv": 0.2
       }
     },
     {
@@ -627,7 +628,8 @@
         }
       ],
       "settings": {
-        "ins-dc-power.ch1_v": 5
+        "ins-dc-power.ch1_v": 5,
+        "ins-oscilloscope.tdiv": 0.0002
       }
     },
     {
@@ -727,7 +729,8 @@
         }
       ],
       "settings": {
-        "ins-dc-power.ch1_v": 5
+        "ins-dc-power.ch1_v": 5,
+        "ins-oscilloscope.tdiv": 0.0002
       }
     },
     {
@@ -801,7 +804,8 @@
       "checkWiring": true,
       "dataTable": "ambulance",
       "settings": {
-        "ins-dc-power.ch1_v": 5
+        "ins-dc-power.ch1_v": 5,
+        "ins-oscilloscope.tdiv": 0.0002
       }
     },
     {
@@ -1039,7 +1043,8 @@
         }
       ],
       "settings": {
-        "ins-dc-power.ch1_v": 5
+        "ins-dc-power.ch1_v": 5,
+        "ins-oscilloscope.tdiv": 0.2
       }
     },
     {
@@ -1122,7 +1127,8 @@
         "max": 2.94
       },
       "settings": {
-        "ins-dc-power.ch1_v": 5
+        "ins-dc-power.ch1_v": 5,
+        "ins-oscilloscope.tdiv": 0.2
       }
     },
     {
@@ -1206,7 +1212,8 @@
         "max": 1060
       },
       "settings": {
-        "ins-dc-power.ch1_v": 5
+        "ins-dc-power.ch1_v": 5,
+        "ins-oscilloscope.tdiv": 0.0002
       }
     },
     {
@@ -1290,7 +1297,8 @@
         "max": 1140
       },
       "settings": {
-        "ins-dc-power.ch1_v": 5
+        "ins-dc-power.ch1_v": 5,
+        "ins-oscilloscope.tdiv": 0.0002
       }
     },
     {
@@ -1374,7 +1382,8 @@
         "max": 1230
       },
       "settings": {
-        "ins-dc-power.ch1_v": 5
+        "ins-dc-power.ch1_v": 5,
+        "ins-oscilloscope.tdiv": 0.0002
       }
     },
     {
@@ -1451,7 +1460,8 @@
       "checkWiring": true,
       "dataTable": "fire-buffered",
       "settings": {
-        "ins-dc-power.ch1_v": 5
+        "ins-dc-power.ch1_v": 5,
+        "ins-oscilloscope.tdiv": 0.0002
       }
     },
     {

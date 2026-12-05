@@ -373,4 +373,176 @@ describe('Capture actual project measurement points', () => {
     expect(tableValue({ ...base, powerQuantity: 'pf' }, mk(0.885), '')).toBe(0.885)
     expect(tableValue({ ...base, powerQuantity: 'pf' }, mk(0.885), 'W')).toBeUndefined()
   })
+
+  it('prefers direct single-ended scope channels over synthetic CHx-CHy differences when one probe is grounded', () => {
+    const scope = Instrument.parse(load('content/instruments/ins-oscilloscope/instrument.json'))
+    const wfPoint: MeasurePoint = {
+      id: 'u_out_vpp',
+      kind: 'waveform',
+      quantity: 'vpp',
+      between: ['dc1.KH_A', 'dc1.KH_D'],
+    }
+    const base = snapshot(
+      [
+        ['dc1.KH_F', 'dc1.KH_D'],
+        ['scope1.CH1', 'dc1.KH_F'],
+        ['scope1.CH2', 'dc1.KH_A'],
+        ['scope1.GND', 'dc1.KH_D'],
+      ],
+      {},
+      [instrument('scope1', scope)],
+    )
+    const sample = { min: -3, max: 3, vpp: 6, mean: 0, period: 0.001, frequency: 1000, completeCycles: 10 }
+    const withSynth: MeasurementSnapshot = {
+      ...base,
+      waveforms: [
+        {
+          instanceId: 'scope1',
+          channelId: 'CH1',
+          positiveRef: 'scope1.CH1',
+          negativeRef: 'scope1.GND',
+          coupling: 'dc',
+          current: true,
+          measurement: { min: 0, max: 0, vpp: 0, mean: 0, period: null, frequency: null, completeCycles: 0 },
+        },
+        {
+          instanceId: 'scope1',
+          channelId: 'CH2',
+          positiveRef: 'scope1.CH2',
+          negativeRef: 'scope1.GND',
+          coupling: 'dc',
+          current: true,
+          measurement: sample,
+        },
+        {
+          instanceId: 'scope1',
+          channelId: 'CH2-CH1',
+          positiveRef: 'scope1.CH2',
+          negativeRef: 'scope1.CH1',
+          coupling: 'dc',
+          current: true,
+          measurement: sample,
+        },
+      ],
+    }
+    expect(captureMeasurePoint(withSynth, wfPoint)).toMatchObject({
+      ok: true,
+      measurement: { instanceId: 'scope1', channelId: 'CH2', referenceValueSI: 6 },
+    })
+
+    // Pure floating differential measurement (no direct single-ended match) still works
+    const floatingPoint: MeasurePoint = {
+      id: 'u_diff',
+      kind: 'waveform',
+      quantity: 'vpp',
+      between: ['dc1.KH_A', 'dc1.KH_B'],
+    }
+    const floatingBase = snapshot(
+      [
+        ['scope1.CH1', 'dc1.KH_B'],
+        ['scope1.CH2', 'dc1.KH_A'],
+        ['scope1.GND', 'dc1.KH_D'],
+      ],
+      {},
+      [instrument('scope1', scope)],
+    )
+    const floatingSnap: MeasurementSnapshot = {
+      ...floatingBase,
+      waveforms: [
+        {
+          instanceId: 'scope1',
+          channelId: 'CH2-CH1',
+          positiveRef: 'scope1.CH2',
+          negativeRef: 'scope1.CH1',
+          coupling: 'dc',
+          current: true,
+          measurement: sample,
+        },
+      ],
+    }
+    expect(captureMeasurePoint(floatingSnap, floatingPoint)).toMatchObject({
+      ok: true,
+      measurement: { instanceId: 'scope1', channelId: 'CH2-CH1', referenceValueSI: 6 },
+    })
+
+    // Two independent oscilloscopes (direct on scope1 + differential on scope2) stay ambiguous
+    const twoScopeBase = snapshot(
+      [
+        ['dc1.KH_F', 'dc1.KH_D'],
+        ['scope1.CH1', 'dc1.KH_A'],
+        ['scope1.GND', 'dc1.KH_D'],
+        ['scope2.CH1', 'dc1.KH_A'],
+        ['scope2.CH2', 'dc1.KH_F'],
+        ['scope2.GND', 'dc1.KH_D'],
+      ],
+      {},
+      [instrument('scope1', scope), instrument('scope2', scope)],
+    )
+    const twoScopeBothValid: MeasurementSnapshot = {
+      ...twoScopeBase,
+      waveforms: [
+        {
+          instanceId: 'scope1',
+          channelId: 'CH1',
+          positiveRef: 'scope1.CH1',
+          negativeRef: 'scope1.GND',
+          coupling: 'dc',
+          current: true,
+          measurement: sample,
+        },
+        {
+          instanceId: 'scope2',
+          channelId: 'CH1-CH2',
+          positiveRef: 'scope2.CH1',
+          negativeRef: 'scope2.CH2',
+          coupling: 'dc',
+          current: true,
+          measurement: sample,
+        },
+      ],
+    }
+    expect(captureMeasurePoint(twoScopeBothValid, wfPoint)).toMatchObject({
+      ok: false,
+      reason: 'ambiguous',
+      candidates: ['scope1.CH1', 'scope2.CH1-CH2'],
+    })
+
+    // Even when scope1 direct channel is disabled (current: false), scope2 differential stays a selectable candidate
+    const twoScopeDirectDisabled: MeasurementSnapshot = {
+      ...twoScopeBase,
+      waveforms: [
+        {
+          instanceId: 'scope1',
+          channelId: 'CH1',
+          positiveRef: 'scope1.CH1',
+          negativeRef: 'scope1.GND',
+          coupling: 'dc',
+          current: false,
+          measurement: null,
+        },
+        {
+          instanceId: 'scope2',
+          channelId: 'CH1-CH2',
+          positiveRef: 'scope2.CH1',
+          negativeRef: 'scope2.CH2',
+          coupling: 'dc',
+          current: true,
+          measurement: sample,
+        },
+      ],
+    }
+    expect(captureMeasurePoint(twoScopeDirectDisabled, wfPoint)).toMatchObject({
+      ok: false,
+      reason: 'ambiguous',
+      candidates: ['scope1.CH1', 'scope2.CH1-CH2'],
+    })
+    expect(captureMeasurePoint(twoScopeDirectDisabled, wfPoint, 'scope2.CH1-CH2')).toMatchObject({
+      ok: true,
+      measurement: { instanceId: 'scope2', channelId: 'CH1-CH2', referenceValueSI: 6 },
+    })
+    expect(captureMeasurePoint(twoScopeDirectDisabled, wfPoint, 'scope1.CH1')).toMatchObject({
+      ok: false,
+      reason: 'unavailable',
+    })
+  })
 })

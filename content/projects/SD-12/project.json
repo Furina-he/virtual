@@ -123,7 +123,8 @@
       },
       "dataTable": "modn_test",
       "settings": {
-        "cn1.CLK_RATE": 10
+        "cn1.CLK_RATE": 10,
+        "ins-oscilloscope.tdiv": 0.2
       }
     },
     {
@@ -181,7 +182,8 @@
       "dataTable": "modn_test",
       "settings": {
         "cn1.CLK_RATE": 10,
-        "cn1.LD_VAL": 10
+        "cn1.LD_VAL": 10,
+        "ins-oscilloscope.tdiv": 0.2
       }
     },
     {
@@ -192,7 +194,11 @@
         "f_q2"
       ],
       "recordTable": "modn_test",
-      "dataTable": "modn_test"
+      "dataTable": "modn_test",
+      "settings": {
+        "cn1.CLK_RATE": 10,
+        "ins-oscilloscope.tdiv": 0.2
+      }
     }
   ],
   "dataTables": [

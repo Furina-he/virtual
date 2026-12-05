@@ -97,12 +97,15 @@
       "id": "linear_u1",
       "text": "线性工况 1（U1 单独作用）：设 K1=1、K2=0（U2 支路短路置零）、K3=0（选 R5）。分次测量 I1'、I2'、I3' 与 U_AD' 并记入“线性叠加定理验证”表第 1 行（序号填 1）。",
       "measurePoints": [
+        "i1",
+        "i2",
+        "i3",
         "u_ad"
       ],
       "expect": {
         "measurePoint": "u_ad",
-        "min": 1.1,
-        "max": 1.4
+        "min": 1.45,
+        "max": 1.75
       },
       "dataTable": "superposition_linear",
       "settings": {
@@ -117,12 +120,15 @@
       "id": "linear_u2",
       "text": "线性工况 2（U2 单独作用）：设 K1=0（U1 支路短路置零）、K2=1、K3=0。分次测量 I1''、I2''、I3'' 与 U_AD'' 并记入“线性叠加定理验证”表第 2 行（序号填 2）。",
       "measurePoints": [
+        "i1",
+        "i2",
+        "i3",
         "u_ad"
       ],
       "expect": {
         "measurePoint": "u_ad",
-        "min": 2.6,
-        "max": 2.95
+        "min": 2.3,
+        "max": 2.6
       },
       "dataTable": "superposition_linear",
       "settings": {
@@ -137,6 +143,9 @@
       "id": "linear_both",
       "text": "线性工况 3（U1 与 U2 共同作用）：设 K1=1、K2=1、K3=0。分次测量 I1、I2、I3 与 U_AD 并记入“线性叠加定理验证”表第 3 行（序号填 3），验证 I_k = I_k' + I_k'' 及 U_AD = U_AD' + U_AD''。",
       "measurePoints": [
+        "i1",
+        "i2",
+        "i3",
         "u_ad"
       ],
       "expect": {
@@ -157,6 +166,9 @@
       "id": "nonlinear_vd1",
       "text": "非线性对比（K3=1 切入二极管 VD1）：依次在（K1=1, K2=0）、（K1=0, K2=1）、（K1=1, K2=1）三种状态下测量 I1、I2、I3 与 U_AD 并记入“非线性叠加反例”表，验证含二极管非线性支路时叠加定理不再成立。",
       "measurePoints": [
+        "i1",
+        "i2",
+        "i3",
         "u_ad"
       ],
       "expect": {
@@ -292,7 +304,7 @@
           "column": "u_ad",
           "min": -1,
           "max": 6,
-          "message": "线性工况下 U_AD 依次约为 1.25 V、2.79 V、4.04 V。"
+          "message": "线性工况下 U_AD 依次约为 1.59 V、2.44 V、4.04 V。"
         }
       ]
     },

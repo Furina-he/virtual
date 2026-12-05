@@ -92,16 +92,33 @@ export function scopedReference(project: Project, step?: Step): Project['referen
   }
 }
 
-export function rowColumns(table: DataTable, step?: Step) {
-  if (!step || table.rows === 1 || !requiredMeasurements(step).length) return table.columns
-  const active = new Set(requiredMeasurements(step))
-  const excluded = new Set(
-    table.columns
-      .filter(
-        (c) => c.measurePoint && (c.captureSteps ? !c.captureSteps.includes(step.id) : !active.has(c.measurePoint)),
-      )
-      .map((c) => c.id),
-  )
+export function rowColumns(table: DataTable, step?: Step, project?: Project, row?: number) {
+  if (!step || table.rows === 1) return table.columns
+  const req = requiredMeasurements(step)
+  const excluded = new Set<string>()
+  if (req.length > 0) {
+    const active = new Set(req)
+    for (const c of table.columns) {
+      if (c.measurePoint && (c.captureSteps ? !c.captureSteps.includes(step.id) : !active.has(c.measurePoint))) {
+        excluded.add(c.id)
+      }
+    }
+  } else if (project && row !== undefined) {
+    // 无测点的收尾/分析步骤复核多阶段多行表时，仅要求该行所属工况步骤（trials）对应的 captureSteps 列
+    const rowOwners = new Set(
+      project.steps
+        .filter((s) => s.dataTable === table.id && s.trials?.some((t) => t.row === row + 1))
+        .map((s) => s.id),
+    )
+    if (rowOwners.size > 0) {
+      for (const c of table.columns) {
+        if (c.captureSteps && !c.captureSteps.some((id) => rowOwners.has(id))) {
+          excluded.add(c.id)
+        }
+      }
+    }
+  }
+  if (excluded.size === 0) return table.columns
   // A derived column may itself feed another derived column.
   for (let size = -1; size !== excluded.size; ) {
     size = excluded.size
@@ -120,7 +137,7 @@ export function tableRowComplete(project: Project, state: TaskState, tableId: st
       row >= 0 &&
       row < table.rows &&
       values &&
-      rowColumns(table, step).every(
+      rowColumns(table, step, project, row).every(
         (column) => typeof values[column.id] === 'number' && Number.isFinite(values[column.id]),
       ),
   )

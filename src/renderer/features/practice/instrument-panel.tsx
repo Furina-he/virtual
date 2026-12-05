@@ -163,6 +163,7 @@ export const InstrumentPanel = memo(function InstrumentPanel({
           instrument={instrument}
           settings={panel.settings}
           onChange={(patch) => setSettings(panel.id, patch)}
+          guidedDiffs={guidedDiffs}
         />
       ) : instrument.kind === 'dcSupply' ? (
         (() => {

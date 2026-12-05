@@ -817,6 +817,7 @@ describe('step-guide 语义化引导与真机实测 Bug 回归', () => {
       ),
     ).toBe(false)
     const dcPower = instrumentCatalog.find((e) => e.id === 'ins-dc-power')
+    const scope = instrumentCatalog.find((e) => e.id === 'ins-oscilloscope')
     const step3 = deriveStepGuide({
       project,
       taskState,
@@ -824,7 +825,13 @@ describe('step-guide 语义化引导与真机实测 Bug 回归', () => {
       instrumentCatalog,
       powered: false,
       selectedTable: cvStep?.dataTable,
-      instrumentSettings: dcPower ? { 'ins-dc-power': { ...getInstrumentDefaults(dcPower), ch1_v: 5 } } : undefined,
+      instrumentSettings:
+        dcPower && scope
+          ? {
+              'ins-dc-power': { ...getInstrumentDefaults(dcPower), ch1_v: 5 },
+              scope1: { ...getInstrumentDefaults(scope), tdiv: 0.2 },
+            }
+          : undefined,
     })
     expect(step3.action.kind).toBe('power-on')
 
@@ -1193,8 +1200,47 @@ describe('step-guide 语义化引导与真机实测 Bug 回归', () => {
       }
       expect(currentTaskStep(project, taskState), `${project.id} finished all steps`).toBeUndefined()
     }
-    expect(passedSteps).toBe(324)
+    expect(passedSteps).toBe(326)
     expect(targetSettingAdjustments).toBeGreaterThan(50)
     expect(moduleControlAdjustments).toBeGreaterThan(20)
+  })
+
+  it('flags stale voltage lead separated by a currentSocket opened in the current step (DG-16 star_3w -> star_3w_all)', () => {
+    const project = Project.parse(loadJson('content/projects/DG-16/project.json'))
+    const modules = project.modules.map((entry) => {
+      const module = moduleCatalog.get(entry.moduleId)
+      if (!module) throw new Error(`Missing module ${entry.moduleId}`)
+      return { instanceId: entry.instanceId, module }
+    })
+    const instruments = fixedInstruments
+    const settings = Object.fromEntries(
+      instruments.map((entry) => [entry.instanceId, getInstrumentDefaults(entry.instrument)]),
+    )
+    settings['ins-ac-power'] = { ...settings['ins-ac-power'], u_phase: 127 }
+    const wires = [
+      { id: 'w1', a: 'ins-ac-power.U', b: 'lamp3.U_IN' },
+      { id: 'w2', a: 'ins-ac-power.V', b: 'lamp3.V_IN' },
+      { id: 'w3', a: 'ins-ac-power.W', b: 'lamp3.W_IN' },
+      { id: 'w4', a: 'lamp3.A2', b: 'lamp3.B2' },
+      { id: 'w5', a: 'lamp3.B2', b: 'lamp3.C2' },
+      { id: 'w6', a: 'ins-ac-voltmeter.U', b: 'lamp3.A1' },
+      { id: 'w7', a: 'ins-ac-voltmeter.STAR', b: 'lamp3.A2' },
+      { id: 'w8', a: 'ins-ac-ammeter.I', b: 'lamp3.IA_A' },
+      { id: 'w9', a: 'ins-ac-ammeter.STAR', b: 'lamp3.IA_B' },
+    ]
+    const taskState = { ...createTaskState(project), completedSteps: ['prepare', 'star_3w'] }
+    const guide = deriveStepGuide({
+      project,
+      taskState,
+      checkInput: { modules, instruments, wires },
+      instrumentCatalog,
+      powered: false,
+      selectedTable: 'y_delta_compare',
+      selectedRow: 0,
+      instrumentSettings: settings,
+      controlValues: { 'lamp3.KA': 3, 'lamp3.KB': 3, 'lamp3.KC': 3, 'lamp3.KN': 1 },
+    })
+    expect(guide.step?.id).toBe('star_3w_all')
+    expect(guide.wires.extra.some((item) => item.wireId === 'w6' && item.isStaleMeterLead)).toBe(true)
   })
 })

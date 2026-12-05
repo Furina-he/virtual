@@ -680,7 +680,7 @@ describe('M2 B1（DG-01~09）真实 ngspice 金标准验证', () => {
     const lin1 = await measureUad(1, 0, 0)
     const lin2 = await measureUad(0, 1, 0)
     const linBoth = await measureUad(1, 1, 0)
-    assertWiringClean(project, 'linear_both', linBoth.plan)
+    assertWiringClean(project, 'wire', linBoth.plan)
     const u1 = defined(lin1.rawV['ins-dc-voltmeter'], 'u1')
     const u2 = defined(lin2.rawV['ins-dc-voltmeter'], 'u2')
     const uBoth = defined(linBoth.rawV['ins-dc-voltmeter'], 'uboth')

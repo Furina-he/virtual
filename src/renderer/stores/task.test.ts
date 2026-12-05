@@ -5,7 +5,7 @@ import { getInstrumentDefaults } from '../../domain/instruments/index.ts'
 import { buildMeasurementPlan } from '../../domain/measurement/plan.ts'
 import { type MeasurementSnapshot, scopedReference } from '../../domain/task/index.ts'
 import { checkWiring } from '../../domain/wiring-check/index.ts'
-import { Instrument, Module, Project } from '../../shared/schema/index.ts'
+import { Instrument, Module, Project, SAVE_SCHEMA_VERSION } from '../../shared/schema/index.ts'
 
 const runtime = vi.hoisted(() => ({
   snapshot: vi.fn<() => MeasurementSnapshot | undefined>(),
@@ -27,6 +27,7 @@ import {
   parseTaskCellDraft,
   recordTaskReadings,
   resetTask,
+  restoreTaskFromSave,
   selectTaskRow,
   selectTaskSource,
   selectTaskTable,
@@ -1050,5 +1051,102 @@ describe('正式项目配置真实任务入口回归测试（MD-05 / MD-03 / SD-
     expect(taskStore.getState().notice).not.toContain('4 Vpp')
     expect(taskStore.getState().notice).not.toContain('3.6 V')
     expect(taskStore.getState().notice).not.toContain('5.4 V')
+  })
+
+  it('SD-20：完成第 1 行并保存恢复存档后，第二阶段 mr_check 锁定写入第 2 行且绝不覆盖第 1 行', () => {
+    const sd20 = Project.parse(load('content/projects/SD-20/project.json'))
+    const secModuleId = sd20.modules[0]?.moduleId ?? ''
+    const modSec = Module.parse(load(`content/modules/${secModuleId}/module.json`))
+    const cirSec = readFileSync(`content/modules/${secModuleId}/module.cir`, 'utf8')
+    const scope = Instrument.parse(load('content/instruments/ins-oscilloscope/instrument.json'))
+    const scopeSettings = { ...getInstrumentDefaults(scope), tdiv: 0.5 }
+    const baseWires = sd20.reference.nets.flatMap((net, netIdx) =>
+      net.slice(1).map((target, idx) => ({ id: `n${netIdx}_${idx}`, a: net[0] as string, b: target, color: 'black' })),
+    )
+    const makeInput = (ch1Target: string): AssembleInput => ({
+      title: 'sd20-save-restore',
+      modules: [{ instanceId: 'sec1', module: modSec, subckt: cirSec }],
+      instruments: [
+        { instanceId: 'ins-dc-power', instrument: supply, settings: getInstrumentDefaults(supply) },
+        { instanceId: 'scope1', instrument: scope, settings: scopeSettings },
+      ],
+      wires: [
+        ...baseWires,
+        { id: 'sc1', a: 'scope1.CH1', b: ch1Target, color: 'red' },
+        { id: 'sc2', a: 'scope1.CH2', b: 'sec1.FF_Q', color: 'blue' },
+        { id: 'scg', a: 'scope1.GND', b: 'sec1.GND', color: 'black' },
+      ],
+      controlValues: { 'sec1.SW_MR': 0 },
+      analysis: [],
+    })
+    const wf = (channelId: string, positiveRef: string, frequency: number) => ({
+      instanceId: 'scope1',
+      channelId,
+      positiveRef,
+      negativeRef: 'scope1.GND',
+      coupling: 'dc' as const,
+      current: true,
+      measurement: { min: 0, max: 5, vpp: 5, mean: 2.5, period: 1 / frequency, frequency, completeCycles: 4 },
+    })
+
+    resetTask(sd20)
+    expect(completeCurrentTaskStep(sd20)).toBe(true) // prepare
+    const stage1Input = makeInput('sec1.C4060_Q14')
+    runtime.powered = false
+    runtime.input.mockReturnValue(stage1Input)
+    expect(completeCurrentTaskStep(sd20)).toBe(true) // wire
+
+    // 阶段 1：记录 Q14 (2 Hz) 与 1 Hz 至第 1 行
+    runtime.powered = true
+    runtime.snapshot.mockReturnValue({
+      current: true,
+      plan: buildMeasurementPlan(stage1Input, true, 'sd20-s1'),
+      readings: {},
+      waveforms: [wf('CH1', 'scope1.CH1', 2.0), wf('CH2', 'scope1.CH2', 1.0)],
+    })
+    expect(recordTaskReadings(sd20)).toBe(true)
+    expect(taskStore.getState().task.completedSteps).toEqual(['prepare', 'wire', 'verify_chain'])
+    expect(taskStore.getState().task.tables.sec_test?.[0]).toEqual({ f_q12: null, f_q14: 2, f_1hz: 1 })
+    expect(taskStore.getState().task.tables.sec_test?.[1]).toEqual({ f_q12: null, f_q14: null, f_1hz: null })
+
+    // 模拟保存并恢复存档
+    const savedState = taskStore.getState()
+    restoreTaskFromSave(sd20, {
+      schemaVersion: SAVE_SCHEMA_VERSION,
+      projectId: sd20.id,
+      updatedAt: '2026-12-05T00:00:00.000Z',
+      circuit: { placedInstruments: [], wires: [], controlValues: { 'sec1.SW_MR': 0 } },
+      completedSteps: [...savedState.task.completedSteps],
+      verifiedRows: structuredClone(savedState.task.verifiedRows),
+      cellCaptures: structuredClone(savedState.captures),
+      sequentialReadings: {},
+      tables: structuredClone(savedState.task.tables),
+      answers: {},
+      guideMode: 'guided',
+    })
+    // 恢复后应自动定位到第 2 行（索引 1）
+    expect(taskStore.getState().selectedRow).toBe(1)
+
+    const stage2Input = makeInput('sec1.C4060_Q12')
+    runtime.input.mockReturnValue(stage2Input)
+    runtime.snapshot.mockReturnValue({
+      current: true,
+      plan: buildMeasurementPlan(stage2Input, true, 'sd20-s2'),
+      readings: {},
+      waveforms: [wf('CH1', 'scope1.CH1', 8.0), wf('CH2', 'scope1.CH2', 1.01)],
+    })
+
+    // 即使手动切回第 1 行再点“记录当前读数”，也不允许覆写第 1 行或提前完成步骤
+    selectTaskRow(sd20, 0)
+    expect(recordTaskReadings(sd20)).toBe(false)
+    expect(taskStore.getState().selectedRow).toBe(1)
+    expect(taskStore.getState().task.tables.sec_test?.[0]).toEqual({ f_q12: null, f_q14: 2, f_1hz: 1 })
+    expect(taskStore.getState().task.completedSteps).toEqual(['prepare', 'wire', 'verify_chain'])
+
+    // 正确写入第 2 行并完成 mr_check，第 1 行读数完整保留
+    expect(recordTaskReadings(sd20)).toBe(true)
+    expect(taskStore.getState().task.tables.sec_test?.[0]).toEqual({ f_q12: null, f_q14: 2, f_1hz: 1 })
+    expect(taskStore.getState().task.tables.sec_test?.[1]).toEqual({ f_q12: 8, f_q14: null, f_1hz: 1.01 })
+    expect(taskStore.getState().task.completedSteps).toEqual(['prepare', 'wire', 'verify_chain', 'mr_check'])
   })
 })

@@ -87,6 +87,7 @@
       "dataTable": "lm386_gain",
       "wiringMeasurePoints": [
         "u_out_dc",
+        "u_wip_vpp",
         "u_spk_vpp"
       ]
     },
@@ -95,6 +96,7 @@
       "text": "20×（26 dB）默认增益与静态中点测试：上电核实脚 5 静态电压约 VS/2 = 4.5 V；测录 IN+ 输入幅值与 8 Ω 扬声器输出幅值（增益约 20 倍，输出约 2.0 Vpp）记入第 1 行，同时调节“输入音量电位器”观察音量线性变化。",
       "measurePoints": [
         "u_out_dc",
+        "u_wip_vpp",
         "u_spk_vpp"
       ],
       "expect": {
@@ -124,6 +126,7 @@
       "id": "gain_200",
       "text": "200×（46 dB）高增益切换测试：将信号发生器幅值降至 0.02 Vpp（20 mVpp）避免削顶，带电将“增益电容开关 (1–8 脚)”切至“200× (46 dB，1–8 接 10 µF)”，测录扬声器输出跃升至约 4.0 Vpp（电压增益约 200 倍）并聆听 8 Ω 扬声器实时音频。",
       "measurePoints": [
+        "u_wip_vpp",
         "u_spk_vpp"
       ],
       "expect": {

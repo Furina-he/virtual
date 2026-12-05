@@ -106,7 +106,7 @@
     },
     {
       "id": "monostable",
-      "text": "阶段 2（单稳态触发器）：断电将 IC2 改接为单稳态（RA2=10 kΩ 与 C2=47 nF 接至 IC2 6 TH/IC2 7 DIS，信号源 CH1 设 500 Hz、5 Vpp、+2.5 V 偏置方波送至 IC2 2 TR），上电用示波器测得触发输出单稳脉宽 tw ≈ 1.1·RA2·C2 ≈ 0.52 ms，记录第 2 行。",
+      "text": "阶段 2（单稳态触发器）：断电将 IC2 改接为单稳态（RA2=10 kΩ 与 C2=47 nF 接至 IC2 6 TH/IC2 7 DIS，信号源 CH1 设 500 Hz、5 Vpp、+2.5 V 偏置方波送至 IC2 2 TR），上电用示波器测得触发输出单稳脉宽 tw ≈ 1.1·RA2·C2 ≈ 0.52 ms（双极型 NE555 在 5 V 供电下高电平约 VCC−1.7 V ≈ 3.3 V），记录第 2 行。",
       "measurePoints": [
         "f_ast",
         "v_out_vpp"
@@ -145,8 +145,8 @@
       ],
       "expect": {
         "measurePoint": "v_out_vpp",
-        "min": 3.5,
-        "max": 5.2
+        "min": 2.9,
+        "max": 3.7
       },
       "dataTable": "t555_test",
       "settings": {

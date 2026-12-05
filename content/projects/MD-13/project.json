@@ -192,6 +192,7 @@
         ]
       ],
       "measurePoints": [
+        "u_in1",
         "u_out_vpp"
       ],
       "checkWiring": true,

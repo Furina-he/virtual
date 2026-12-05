@@ -17,11 +17,13 @@ import {
   WAVEFORM_LABEL,
 } from '../../domain/instruments'
 import { LONG_WINDOW_SECONDS, type LongWindowSnapshot } from '../../domain/instruments/long-window'
+import { MeanWindow } from '../../domain/instruments/mean-window'
 import { RmsWindow } from '../../domain/instruments/rms-window'
 import type { SignalMeasurement } from '../../domain/instruments/scope'
 import { formatRealtimeRatio, type SimulationPace, SimulationPaceMonitor } from '../../domain/measurement/pace'
 import {
   buildMeasurementPlan,
+  METER_DC_MEAN_WINDOW,
   METER_RMS_WINDOW,
   type MeasurementPlan,
   moduleControlChanges,
@@ -197,6 +199,7 @@ export function connectInstrumentRuntime(onStatus: (status: RuntimeStatus) => vo
   let lastPacePublishedAt = Number.NEGATIVE_INFINITY
   const paceMonitor = new SimulationPaceMonitor()
   const rmsWindows = new Map<string, RmsWindow>()
+  const meanWindows = new Map<string, MeanWindow>()
   const powerWindows = new Map<string, PowerWindow>()
   const waveformScratch = new Float32Array(65_536)
   let offMeterSamples: (() => void)[] = []
@@ -683,6 +686,7 @@ export function connectInstrumentRuntime(onStatus: (status: RuntimeStatus) => vo
     for (const off of offMeterSamples) off()
     offMeterSamples = []
     rmsWindows.clear()
+    meanWindows.clear()
     powerWindows.clear()
   }
 
@@ -758,6 +762,18 @@ export function connectInstrumentRuntime(onStatus: (status: RuntimeStatus) => vo
             }),
             sim.onSamples(meter.currentProbe, (data, t0, dt) => {
               if (job === next && loadBoundary?.applied) window.pushCurrent(data, t0, dt)
+            }),
+          )
+          continue
+        }
+        if (meter.config.mode === 'dcv' || meter.config.mode === 'dca') {
+          const dcProbe = meter.config.mode === 'dcv' ? meter.voltageProbe : meter.currentProbe
+          if (!dcProbe || meanWindows.has(dcProbe)) continue
+          const window = new MeanWindow(METER_DC_MEAN_WINDOW)
+          meanWindows.set(dcProbe, window)
+          offMeterSamples.push(
+            sim.onSamples(dcProbe, (data, t0, dt) => {
+              if (job === next && loadBoundary?.applied) window.push(data, t0, dt)
             }),
           )
           continue
@@ -969,6 +985,13 @@ export function connectInstrumentRuntime(onStatus: (status: RuntimeStatus) => vo
           if (meter.config.mode === 'acv') sample.rmsVoltage = value
           else sample.rmsCurrent = value
         }
+      } else if (transient && (meter.config.mode === 'dcv' || meter.config.mode === 'dca')) {
+        const id = meter.config.mode === 'dcv' ? meter.voltageProbe : meter.currentProbe
+        const avg = id ? meanWindows.get(id)?.value : undefined
+        if (avg !== undefined) {
+          if (meter.config.mode === 'dcv') sample.voltage = avg
+          else sample.current = avg
+        }
       }
       const reading = readInstrument(meter.config, sample)
       setInstrumentReading(meter.instanceId, {
@@ -1107,6 +1130,7 @@ export function connectInstrumentRuntime(onStatus: (status: RuntimeStatus) => vo
       waveformBoundary.clear()
       resetScopeAcquisition(undefined, { preserveFrozenIds: manuallyFrozenScopes() })
       for (const window of rmsWindows.values()) window.clear()
+      for (const window of meanWindows.values()) window.clear()
       for (const window of powerWindows.values()) window.clear()
       if (replayed && moduleAudio && current.plan.command.analysis.kind === 'tran') {
         moduleAudio.dispose()
@@ -1135,6 +1159,7 @@ export function connectInstrumentRuntime(onStatus: (status: RuntimeStatus) => vo
         }
       }
       for (const window of rmsWindows.values()) window.clear()
+      for (const window of meanWindows.values()) window.clear()
       for (const window of powerWindows.values()) window.clear()
       return
     }

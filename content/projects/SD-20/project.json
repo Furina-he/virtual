@@ -90,7 +90,7 @@
     },
     {
       "id": "verify_chain",
-      "text": "将示波器 CH1 接“Q14 (2 Hz)”、CH2 接“1 Hz 秒脉冲 Q”、GND 接“公共地 GND”（设时基 500 ms/div）；上电观察实时 1 Hz 秒脉冲 LED 以每秒一次节奏规律闪烁，实测 f_Q14 ≈ 2.00 Hz、f_1Hz ≈ 1.00 Hz，记录数据。",
+      "text": "将示波器 CH1 接“Q14 (2 Hz)”、CH2 接“1 Hz 秒脉冲 Q”、GND 接“公共地 GND”（设时基 500 ms/div）；上电观察实时 1 Hz 秒脉冲 LED 以每秒一次节奏规律闪烁，实测 f_Q14 ≈ 2.00 Hz、f_1Hz ≈ 1.00 Hz，记录第 1 行。",
       "measurePoints": [
         "f_q14",
         "f_1hz"
@@ -102,18 +102,41 @@
       },
       "recordTable": "sec_test",
       "dataTable": "sec_test",
+      "trials": [
+        {
+          "row": 1,
+          "label": "记录 Q14 (2 Hz) 与 1 Hz 秒脉冲"
+        }
+      ],
       "settings": {
-        "sec1.SW_MR": 0
+        "sec1.SW_MR": 0,
+        "ins-oscilloscope.tdiv": 0.5
       }
     },
     {
       "id": "mr_check",
-      "text": "可切换“CD4060 清零开关 MR”至“清零复位 (1)”验证分频链立即停振清零，复归“正常分频 (0)”恢复 1 Hz 脉冲输出；断电并完成思考题。",
+      "text": "先将“CD4060 清零开关 MR”拨至“清零复位 (1)”验证分频链立即停振清零，再复归“正常分频 (0)”恢复输出；断电将示波器 CH1 改接“Q12 (8 Hz)”（CH2 保持 1 Hz 秒脉冲 Q），上电测记 f_Q12 ≈ 8.00 Hz 与 f_1Hz ≈ 1.00 Hz 至第 2 行，断电并完成思考题。",
       "measurePoints": [
-        "f_q14",
+        "f_q12",
         "f_1hz"
       ],
-      "dataTable": "sec_test"
+      "expect": {
+        "measurePoint": "f_q12",
+        "min": 7.5,
+        "max": 8.5
+      },
+      "recordTable": "sec_test",
+      "dataTable": "sec_test",
+      "trials": [
+        {
+          "row": 2,
+          "label": "记录 Q12 (8 Hz) 与 1 Hz 秒脉冲"
+        }
+      ],
+      "settings": {
+        "sec1.SW_MR": 0,
+        "ins-oscilloscope.tdiv": 0.5
+      }
     }
   ],
   "dataTables": [
@@ -128,7 +151,6 @@
           "unit": "Hz",
           "measurePoint": "f_q12",
           "captureSteps": [
-            "verify_chain",
             "mr_check"
           ]
         },
@@ -138,8 +160,7 @@
           "unit": "Hz",
           "measurePoint": "f_q14",
           "captureSteps": [
-            "verify_chain",
-            "mr_check"
+            "verify_chain"
           ]
         },
         {
